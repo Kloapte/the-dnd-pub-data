@@ -1,6 +1,6 @@
 ﻿# Step 3 — Equipment Foundation: Phase 4 Reproducible Conversion
 
-**Status:** All source rows in the Phase 4 scope manifest now have an individual disposition, including all 2,512 `items.json` entries. No record remains pending or ambiguous. Phase 4 remains open at its approval gate; broader conversion and Phase 5 have not begun.
+**Status:** All source rows in the Phase 4 scope manifest have an individual disposition, including all 2,512 `items.json` entries. The user approved Phase 4 closure on 2026-10-30. No broader conversion has begun.
 
 ## Authorization and baseline
 
@@ -48,9 +48,9 @@ The manifest has no generated canonical-ID collisions among Item identities. All
 
 The Dreamlily entry (`$.item[631].entries[0]`) describes a one-hour intoxication effect but says varieties may vary in duration/price and gives no addiction/withdrawal procedure; those unspecified details remain unmodeled. Flensing Claws (`$.item[806]`) are Step 3 creature-size-specific implanted metal weapons; anatomical integration, noninterchangeability, and surgical removal are noted as potential Item schema gaps for later review only.
 
-## Phase 4 approval gate
+## Phase 4 closure record
 
-The user-required per-record scope manifest now has a disposition for every source row, and the Phase 4 deliverables are documented. Phase 4 remains open at its approval gate. No broader conversion or Phase 5 work has begun.
+The user-required per-record scope manifest has a disposition for every source row, and the Phase 4 deliverables are documented. The user approved Phase 4 closure on 2026-10-30. Full-catalog conversion has not begun.
 
 ### Potential Item schema gap: Clockwork Dog
 
@@ -308,5 +308,4 @@ Wyvern Poison (DMG/XPHB), Yahcha, and Yellow Death (`$.item[2497]`–`$.item[249
 ### Final semantic classifications: items.json indices 2503–2511
 
 Yew Wands (PHB/XPHB) and Zabou (`$.item[2505]`–`$.item[2506]`, `$.item[2508]`) are Step 3: ordinary druidic foci and a nonmagical spore hazard/consumable with source-defined area, save, condition, duration, and ending procedure. Yester Hill Axe and Ythryn Mythallar (`$.item[2504]`, `$.item[2507]`) are Step 9 magical equipment. Yellow Sapphire (XDMG), Zhentarim Trinket, and Zircon (DMG/XDMG) (`$.item[2503]`, `$.item[2509]`–`$.item[2511]`) are out of scope as gemstone trade records or a composite random-trinket table; exact table rows are recorded and no separate Item identities are created.
-
 

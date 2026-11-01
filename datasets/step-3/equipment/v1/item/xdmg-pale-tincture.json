@@ -9,9 +9,6 @@
     }
   },
   "category": "ADVENTURING_GEAR",
-  "sourceTypeCode": "G",
-  "edition": "one",
-  "rarity": "none",
   "poison": true,
   "useMechanics": [
     {
@@ -72,6 +69,13 @@
         {
           "kind": "SUCCESSFUL_SAVES",
           "successfulSaves": 7
+        }
+      ],
+      "additionalOutcomes": [
+        {
+          "kind": "RESTRICTION",
+          "restriction": "DAMAGE_CANNOT_BE_HEALED",
+          "damageSource": "THIS_POISON"
         }
       ]
     }

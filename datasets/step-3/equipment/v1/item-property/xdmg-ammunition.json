@@ -10,6 +10,20 @@
     "expendedPerAttack": 1,
     "drawingIsPartOfAttack": true,
     "oneHandedWeaponRequiresFreeHand": true,
-    "destroyedOnUse": true
+    "ammunitionOutcomes": [
+      {
+        "ammunitionClass": "MODERN_FIREARM_BULLETS",
+        "result": "DESTROYED"
+      },
+      {
+        "ammunitionClass": "FUTURISTIC_ENERGY_CELLS",
+        "result": "DEPLETED",
+        "recharge": {
+          "availability": "POSSIBLE",
+          "requires": "PROPER_EQUIPMENT",
+          "atGmDiscretion": true
+        }
+      }
+    ]
   }
 }

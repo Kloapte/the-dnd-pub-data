@@ -1,0 +1,44 @@
+{
+  "id": "item:phb:climber-s-kit",
+  "name": "Climber's Kit",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 151,
+    "flags": {
+      "srd": true,
+      "basicRules": true
+    }
+  },
+  "category": "ADVENTURING_GEAR",
+  "price": {
+    "amount": 2500,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 12,
+    "unit": "pound"
+  },
+  "useMechanics": [
+    {
+      "kind": "ANCHORING_PROCEDURE",
+      "activation": {
+        "timing": {
+          "kind": "action"
+        },
+        "action": {
+          "targetType": "action",
+          "id": "action:phb:use-an-object"
+        }
+      },
+      "anchorPoint": "FIXED_POINT",
+      "restrictions": {
+        "maximumFallDistanceFeet": 25,
+        "maximumDistanceFromAnchorFeet": 25,
+        "distanceRestrictionScope": "CLIMBING"
+      },
+      "release": {
+        "requiredToExceedDistance": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "item:test:contents-group-missing-source",
+  "name": "Invalid Contents Group",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "category": "ADVENTURING_GEAR",
+  "contents": [
+    {
+      "kind": "SOURCE_ITEM_GROUP",
+      "sourceName": "holy symbol"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "item:test:condition-level-gain-non-exhaustion",
+  "name": "Invalid Condition Level Gain Target",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "category": "ADVENTURING_GEAR",
+  "useMechanics": [
+    {
+      "kind": "POISON_EXPOSURE",
+      "administrations": ["injury"],
+      "resolution": {
+        "kind": "SAVING_THROW",
+        "abilities": ["constitution"],
+        "abilitySelection": "rule-specified",
+        "dc": { "kind": "FIXED", "value": 15 }
+      },
+      "outcomes": [
+        {
+          "kind": "CONDITION_LEVEL_GAIN",
+          "when": "ON_FAILED_SAVE",
+          "condition": { "targetType": "condition", "id": "condition:xphb:poisoned" },
+          "levelsAdded": 1
+        }
+      ]
+    }
+  ]
+}

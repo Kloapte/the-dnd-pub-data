@@ -1,0 +1,65 @@
+{
+  "id": "item:oota:hooked-shortspear",
+  "name": "Hooked Shortspear",
+  "sourceMetadata": {
+    "source": "OotA",
+    "page": 224
+  },
+  "category": "WEAPON",
+  "weight": {
+    "amount": 2,
+    "unit": "pound"
+  },
+  "weapon": {
+    "category": "martial",
+    "properties": [
+      {
+        "targetType": "item-property",
+        "id": "item-property:phb:light"
+      }
+    ],
+    "damageEntries": [
+      {
+        "usage": "MELEE",
+        "damage": {
+          "kind": "DAMAGE_ROLL",
+          "damageTypes": [
+            "piercing"
+          ],
+          "base": {
+            "kind": "DICE",
+            "count": 1,
+            "die": "d4"
+          }
+        }
+      }
+    ],
+    "specialMechanics": [
+      {
+        "kind": "ALTERNATIVE_ON_HIT_SAVE",
+        "trigger": "ON_HIT",
+        "replacesDamage": true,
+        "savingThrow": {
+          "kind": "SAVING_THROW",
+          "abilities": [
+            "strength"
+          ],
+          "abilitySelection": "rule-specified",
+          "dc": {
+            "kind": "ABILITY_PLUS_PROFICIENCY",
+            "base": 8,
+            "ability": "strength",
+            "proficiencyBonus": true
+          }
+        },
+        "failureOutcome": {
+          "kind": "CONDITION",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:phb:prone"
+          }
+        }
+      }
+    ]
+  }
+}

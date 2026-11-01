@@ -1,0 +1,53 @@
+{
+  "id": "item:xdmg:truth-serum",
+  "name": "Truth Serum",
+  "sourceMetadata": {
+    "source": "XDMG",
+    "page": 91
+  },
+  "category": "ADVENTURING_GEAR",
+  "poison": true,
+  "poisonAdministration": [
+    "ingested"
+  ],
+  "useMechanics": [
+    {
+      "kind": "POISON_EXPOSURE",
+      "administrations": [
+        "ingested"
+      ],
+      "resolution": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "constitution"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 11
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "CONDITION",
+          "when": "ON_FAILED_SAVE",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:xphb:poisoned"
+          },
+          "durationHours": 1
+        },
+        {
+          "kind": "TRUTH_RESTRICTION",
+          "when": "ON_FAILED_SAVE",
+          "durationMinutes": 60,
+          "restriction": "CANNOT_KNOWINGLY_COMMUNICATE_A_LIE",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:xphb:poisoned"
+          }
+        }
+      ]
+    }
+  ]
+}

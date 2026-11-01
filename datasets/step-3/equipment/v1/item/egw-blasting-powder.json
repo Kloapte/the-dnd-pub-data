@@ -1,0 +1,67 @@
+{
+  "id": "item:egw:blasting-powder",
+  "name": "Blasting Powder",
+  "sourceMetadata": {
+    "source": "EGW",
+    "page": 225
+  },
+  "category": "ADVENTURING_GEAR",
+  "useMechanics": [
+    {
+      "kind": "AREA_HAZARD",
+      "area": {
+        "shape": "CIRCLE",
+        "radiusFeet": 5,
+        "centeredOn": "IMPACT_POINT"
+      },
+      "trigger": "IGNITED",
+      "requiresIgnition": true,
+      "savingThrow": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "dexterity"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 13
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "DAMAGE",
+          "damage": {
+            "kind": "DAMAGE_ROLL",
+            "damageTypes": [
+              "bludgeoning"
+            ],
+            "base": {
+              "kind": "DICE",
+              "count": 3,
+              "die": "d6"
+            }
+          },
+          "when": "ON_FAILED_SAVE",
+          "targetClass": "CREATURES"
+        },
+        {
+          "kind": "DAMAGE",
+          "damage": {
+            "kind": "DAMAGE_ROLL",
+            "damageTypes": [
+              "bludgeoning"
+            ],
+            "base": {
+              "kind": "DICE",
+              "count": 3,
+              "die": "d6"
+            }
+          },
+          "when": "ON_SUCCESSFUL_SAVE",
+          "amountOnSuccessfulSave": "HALF",
+          "targetClass": "CREATURES"
+        }
+      ]
+    }
+  ]
+}

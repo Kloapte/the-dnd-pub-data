@@ -1,0 +1,74 @@
+{
+  "id": "item:phb:priest-s-pack",
+  "name": "Priest's Pack",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 151,
+    "flags": {
+      "srd": true,
+      "basicRules": true
+    }
+  },
+  "category": "ADVENTURING_GEAR",
+  "contents": [
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:backpack"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:blanket"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:candle"
+      },
+      "quantity": 10
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:tinderbox"
+      },
+      "quantity": 1
+    },
+    {
+      "kind": "NAMED_CONTENT",
+      "name": "alms box"
+    },
+    {
+      "kind": "NAMED_CONTENT",
+      "name": "block of incense",
+      "quantity": 2
+    },
+    {
+      "kind": "NAMED_CONTENT",
+      "name": "censer"
+    },
+    {
+      "kind": "NAMED_CONTENT",
+      "name": "vestments"
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:rations-1-day"
+      },
+      "quantity": 2
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:waterskin"
+      },
+      "quantity": 1
+    }
+  ]
+}

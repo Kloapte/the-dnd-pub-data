@@ -9,9 +9,6 @@
     }
   },
   "category": "ADVENTURING_GEAR",
-  "sourceTypeCode": "G",
-  "edition": "one",
-  "rarity": "none",
   "poison": true,
   "useMechanics": [
     {

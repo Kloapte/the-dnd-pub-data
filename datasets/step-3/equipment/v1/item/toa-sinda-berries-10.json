@@ -1,0 +1,38 @@
+{
+  "id": "item:toa:sinda-berries-10",
+  "name": "Sinda berries (10)",
+  "sourceMetadata": {
+    "source": "ToA",
+    "page": 205
+  },
+  "category": "FOOD_AND_DRINK",
+  "price": {
+    "amount": 500,
+    "unit": "copper-piece"
+  },
+  "conditionalModifiers": [
+    {
+      "kind": "CONDITIONAL_D20_MODIFIER",
+      "modifier": {
+        "kind": "D20_ROLL_MODIFIER",
+        "roll": "saving-throw",
+        "direction": "advantage",
+        "diceCount": 2,
+        "select": "higher"
+      },
+      "appliesTo": {
+        "roll": "saving-throw",
+        "context": "DISEASE_OR_POISON"
+      },
+      "when": {
+        "kind": "AFTER_ITEM_USE",
+        "consumption": "USE"
+      },
+      "duration": {
+        "amount": 24,
+        "unit": "hour"
+      },
+      "uses": 1
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "item:egw:theki-root",
+  "name": "Theki Root",
+  "sourceMetadata": {
+    "source": "EGW",
+    "page": 70
+  },
+  "category": "FOOD_AND_DRINK",
+  "price": {
+    "amount": 300,
+    "unit": "copper-piece"
+  },
+  "conditionalModifiers": [
+    {
+      "kind": "CONDITIONAL_D20_MODIFIER",
+      "modifier": {
+        "kind": "D20_ROLL_MODIFIER",
+        "roll": "saving-throw",
+        "direction": "advantage",
+        "diceCount": 2,
+        "select": "higher"
+      },
+      "appliesTo": {
+        "roll": "saving-throw",
+        "context": "POISON_OR_TOXIN"
+      },
+      "when": {
+        "kind": "AFTER_ITEM_USE",
+        "consumption": "EAT"
+      },
+      "duration": {
+        "amount": 8,
+        "unit": "hour"
+      },
+      "uses": 1
+    }
+  ]
+}

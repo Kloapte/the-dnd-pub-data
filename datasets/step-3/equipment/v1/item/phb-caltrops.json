@@ -10,8 +10,6 @@
     }
   },
   "category": "ADVENTURING_GEAR",
-  "sourceTypeCode": "G",
-  "rarity": "none",
   "useMechanics": [
     {
       "kind": "AREA_HAZARD",

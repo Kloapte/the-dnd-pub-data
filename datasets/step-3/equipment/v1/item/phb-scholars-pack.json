@@ -1,0 +1,58 @@
+{
+  "id": "item:phb:scholar-s-pack",
+  "name": "Scholar's Pack",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 151,
+    "flags": {
+      "srd": true,
+      "basicRules": true
+    }
+  },
+  "category": "ADVENTURING_GEAR",
+  "contents": [
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:backpack"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:book"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:ink-1-ounce-bottle"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:ink-pen"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:parchment-one-sheet"
+      },
+      "quantity": 10
+    },
+    {
+      "kind": "NAMED_CONTENT",
+      "name": "little bag of sand"
+    },
+    {
+      "kind": "NAMED_CONTENT",
+      "name": "small knife"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "item:dmg:smoke-grenade",
+  "name": "Smoke Grenade",
+  "sourceMetadata": {
+    "source": "DMG",
+    "page": 268,
+    "reprintedAs": [
+      {
+        "targetType": "item",
+        "id": "item:xdmg:smoke-grenade"
+      }
+    ]
+  },
+  "category": "OTHER_EQUIPMENT",
+  "weight": {
+    "amount": 2,
+    "unit": "pound"
+  },
+  "equipmentEra": "modern",
+  "useMechanics": [
+    {
+      "kind": "AREA_HAZARD",
+      "area": {
+        "shape": "CIRCLE",
+        "radiusFeet": 20,
+        "centeredOn": "IMPACT_POINT"
+      },
+      "trigger": "ON_IMPACT",
+      "activationDelayRounds": 1,
+      "outcomes": [
+        {
+          "kind": "OBSCUREMENT",
+          "level": "HEAVILY_OBSCURED",
+          "durationMinutes": 4,
+          "windDispersal": [
+            {
+              "kind": "MINIMUM_WIND_SPEED",
+              "minimumWindMph": 10,
+              "rounds": 4
+            },
+            {
+              "kind": "MINIMUM_WIND_SPEED",
+              "minimumWindMph": 20,
+              "rounds": 1
+            }
+          ]
+        }
+      ],
+      "activation": {
+        "timing": {
+          "kind": "action"
+        }
+      },
+      "delivery": {
+        "kind": "THROW",
+        "rangeFeet": 60,
+        "target": "AREA"
+      }
+    }
+  ]
+}

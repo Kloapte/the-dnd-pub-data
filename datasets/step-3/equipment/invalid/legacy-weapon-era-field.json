@@ -1,0 +1,9 @@
+{
+  "id": "item:test:legacy-weapon-era-field",
+  "name": "Invalid Legacy Era Field",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "category": "ADVENTURING_GEAR",
+  "weaponEra": "modern"
+}

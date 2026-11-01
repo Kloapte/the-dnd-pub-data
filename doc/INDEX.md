@@ -32,8 +32,12 @@
 | [Status omissions](status/omitted.md) | Complete selected Status entries with unsupported behavior or applicability from Phase 3; restricted internal source excerpts. |
 | [Language omissions](language/omitted.md) | Complete Language source entries with remaining unsupported mechanics, unresolved references, descriptive exclusions, or out-of-scope content; restricted internal source excerpts. |
 | [Language duplicates](language/duplicate.md) | Complete Language source entries whose repeated facts are represented elsewhere in canonical Language fields; restricted internal source excerpts. |
+| [Item omissions](item/omitted.md) | Step 3 Item and Item Property source portions intentionally outside the approved Item contract or Step 3 boundary, with exact source locators and reasons. |
+| [Item duplicates](item/duplicate.md) | Step 3 Item source portions confirmed to repeat facts represented by another canonical Item, with exact source locators. |
+| [Equipment Item API](ITEMS.md) | Read-only Item, Item Property, and Item Mastery endpoints, identity behavior, canonical datasets, and DTO scope. |
 | [Backend roadmap](../ROADMAP.md) | Approved normalization sequence, scope, and phase checkpoints. |
 
 ## Execution reports
 
+- [Step 3 Phase 6 equipment DTO and API integration](../reports/step-3/phase-6/STEP_3_PHASE_6_EQUIPMENT_DTO_API_INTEGRATION.md) - Integrated datasets, read-only endpoints, round-trip/API validation, and remaining typed DTO coverage.
 - [Phase 5 Disease implementation report](../reports/step-2/CORE_RULES_FOUNDATION_PHASE_5_DISEASE_IMPLEMENTATION.md) - Disease contract refinements, migrations, accounting, and validation results.

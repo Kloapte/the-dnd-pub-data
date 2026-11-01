@@ -1,6 +1,6 @@
 # Step 3 — Equipment Foundation: Phase 1 Discovery
 
-**Status:** Phase 1 discovery complete; awaiting explicit review and approval. No Phase 2 schema design or conversion has begun.
+**Status:** Phase 1 discovery was explicitly approved, and its findings became the approved Phase 2 design baseline. Phase 2 design and subsequent conversion were authorized and completed as documented in the later phase reports.
 
 ## Scope reviewed
 

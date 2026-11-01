@@ -1,0 +1,56 @@
+{
+  "id": "item:qftis:sleep-grenade",
+  "name": "Sleep Grenade",
+  "sourceMetadata": {
+    "source": "QftIS",
+    "page": 192
+  },
+  "category": "OTHER_EQUIPMENT",
+  "useMechanics": [
+    {
+      "kind": "AREA_HAZARD",
+      "area": {
+        "shape": "CIRCLE",
+        "radiusFeet": 20,
+        "centeredOn": "IMPACT_POINT"
+      },
+      "trigger": "ON_IMPACT",
+      "delivery": {
+        "kind": "THROW",
+        "rangeFeet": 60,
+        "target": "AREA"
+      },
+      "savingThrow": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "constitution"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 15
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "CONDITION",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:phb:unconscious"
+          },
+          "when": "ON_FAILED_SAVE",
+          "durationMinutes": 60,
+          "endsWhen": [
+            "TARGET_TAKES_DAMAGE",
+            "ANOTHER_CREATURE_USES_ACTION_TO_SHAKE_AWAKE"
+          ]
+        }
+      ],
+      "activation": {
+        "timing": {
+          "kind": "action"
+        }
+      }
+    }
+  ]
+}

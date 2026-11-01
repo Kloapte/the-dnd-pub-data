@@ -1,0 +1,8 @@
+package com.thedndpub.data.dto.item;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+
+@JsonInclude(JsonInclude.Include.NON_EMPTY)
+public record ItemArmorClassRule(
+        String kind, Integer baseArmorClass, String abilityModifier, Boolean appliesWhenNotWearingArmor) {
+}

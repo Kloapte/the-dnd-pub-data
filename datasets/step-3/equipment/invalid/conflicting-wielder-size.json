@@ -1,0 +1,12 @@
+{
+  "id": "item:test:conflicting-wielder-size",
+  "name": "Invalid Conflicting Size Requirements",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "category": "OTHER_EQUIPMENT",
+  "wielderRequirements": {
+    "minimumCreatureSize": "medium",
+    "specificCreatureSize": "huge"
+  }
+}

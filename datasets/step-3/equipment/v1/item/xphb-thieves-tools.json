@@ -10,9 +10,6 @@
     }
   },
   "category": "TOOL",
-  "sourceTypeCode": "T",
-  "edition": "one",
-  "rarity": "none",
   "price": {
     "amount": 2500,
     "unit": "copper-piece"

@@ -1,0 +1,97 @@
+{
+  "id": "item:vrgr:monster-hunter-s-pack",
+  "name": "Monster Hunter's Pack",
+  "sourceMetadata": {
+    "source": "VRGR",
+    "page": 34,
+    "citations": [
+      {
+        "source": "CoS",
+        "page": 209
+      }
+    ]
+  },
+  "category": "ADVENTURING_GEAR",
+  "contents": [
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:backpack"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:chest"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:crowbar"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:hammer"
+      },
+      "quantity": 1
+    },
+    {
+      "kind": "NAMED_CONTENT",
+      "name": "wooden stake",
+      "quantity": 3
+    },
+    {
+      "kind": "SOURCE_ITEM_GROUP",
+      "sourceName": "holy symbol",
+      "source": "PHB"
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:holy-water-flask"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:manacles"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:steel-mirror"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:oil-flask"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:tinderbox"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:torch"
+      },
+      "quantity": 3
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "item:imr:thessaltoxin",
+  "name": "Thessaltoxin",
+  "sourceMetadata": {
+    "source": "IMR",
+    "page": 93
+  },
+  "category": "ADVENTURING_GEAR",
+  "poison": true,
+  "poisonAdministration": [
+    "ingested",
+    "injury"
+  ],
+  "sourceSpellMentions": [
+    {
+      "token": "polymorph",
+      "relationship": "ANALOGOUS_EFFECT"
+    },
+    {
+      "token": "dispel magic",
+      "relationship": "NOT_ENDED_BY"
+    },
+    {
+      "token": "remove curse",
+      "relationship": "NOT_ENDED_BY"
+    },
+    {
+      "token": "greater restoration",
+      "relationship": "ENDS_OR_REVERSES"
+    }
+  ],
+  "useMechanics": [
+    {
+      "kind": "POISON_EXPOSURE",
+      "administrations": [
+        "ingested",
+        "injury"
+      ],
+      "resolution": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "constitution"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 15
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "TRANSFORMATION",
+          "when": "ON_FAILED_SAVE",
+          "formSelection": "RANDOM_BEAST_OR_CREATURE_SEEN_WITHIN_24_HOURS",
+          "duration": "UNTIL_END_OF_TARGET_NEXT_LONG_REST",
+          "ending": {
+            "notEndedBySpellNames": [
+              "dispel magic",
+              "remove curse"
+            ],
+            "restoresOriginalFormBy": "greater restoration"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -16,9 +16,6 @@
     ]
   },
   "category": "ARMOR",
-  "sourceTypeCode": "HA",
-  "edition": "classic",
-  "rarity": "none",
   "price": {
     "amount": 7500,
     "unit": "copper-piece"
@@ -31,6 +28,22 @@
     "category": "heavy",
     "armorClass": 16,
     "minimumStrength": 13,
-    "stealthDisadvantage": true
-  }
+    "stealthDisadvantage": true,
+    "dexterityContribution": "NONE"
+  },
+  "conditionalModifiers": [
+    {
+      "kind": "CONDITIONAL_MOVEMENT_MODIFIER",
+      "modifier": {
+        "kind": "MOVEMENT_SPEED_MODIFIER",
+        "changeFeet": -10
+      },
+      "appliesTo": {
+        "movement": "WALKING_SPEED"
+      },
+      "when": {
+        "kind": "WEARER_STRENGTH_BELOW_ARMOR_REQUIREMENT"
+      }
+    }
+  ]
 }

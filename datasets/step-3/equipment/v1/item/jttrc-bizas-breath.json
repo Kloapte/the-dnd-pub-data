@@ -1,0 +1,68 @@
+{
+  "id": "item:jttrc:biza-s-breath",
+  "name": "Biza's Breath",
+  "sourceMetadata": {
+    "source": "JttRC",
+    "page": 70
+  },
+  "category": "ADVENTURING_GEAR",
+  "poison": true,
+  "poisonAdministration": [
+    "inhaled"
+  ],
+  "useMechanics": [
+    {
+      "kind": "POISON_EXPOSURE",
+      "administrations": [
+        "inhaled"
+      ],
+      "resolution": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "constitution"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 16
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "CONDITION",
+          "when": "ON_FAILED_SAVE",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:phb:poisoned"
+          },
+          "durationMinutes": 1,
+          "repeatSavingThrow": {
+            "timing": "END_OF_TARGET_TURN",
+            "savingThrow": {
+              "kind": "SAVING_THROW",
+              "abilities": [
+                "constitution"
+              ],
+              "abilitySelection": "rule-specified",
+              "dc": {
+                "kind": "FIXED",
+                "value": 16
+              }
+            },
+            "endOnSuccess": true
+          }
+        },
+        {
+          "kind": "FORCED_ATTACK",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:phb:poisoned"
+          },
+          "action": "MELEE_ATTACK",
+          "targetSelection": "RANDOM_CREATURE_WITHIN_REACH",
+          "noEligibleTarget": "NO_ACTION"
+        }
+      ]
+    }
+  ]
+}

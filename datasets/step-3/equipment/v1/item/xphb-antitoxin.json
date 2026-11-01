@@ -10,23 +10,16 @@
     }
   },
   "category": "ADVENTURING_GEAR",
-  "sourceTypeCode": "G",
-  "edition": "one",
-  "rarity": "none",
   "checkModifiers": [
     {
       "modifier": {
         "kind": "D20_ROLL_MODIFIER",
-        "roll": "ability-check",
+        "roll": "saving-throw",
         "direction": "advantage",
         "diceCount": 2,
         "select": "higher"
       },
       "scope": "SAVE_AGAINST_POISON",
-      "condition": {
-        "targetType": "condition",
-        "id": "condition:xphb:poisoned"
-      },
       "durationMinutes": 60,
       "activation": {
         "timing": {

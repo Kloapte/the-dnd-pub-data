@@ -127,8 +127,12 @@
           "minimum": 0,
           "maximum": 1
         },
-        "destroyedOnUse": {
-          "type": "boolean"
+        "ammunitionOutcomes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/ammunitionOutcome"
+          }
         }
       }
     },
@@ -415,6 +419,50 @@
         },
         "twoHandedDamageAppliesTo": {
           "const": "MELEE_ATTACK"
+        }
+      }
+    },
+    "ammunitionOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ammunitionClass",
+        "result"
+      ],
+      "properties": {
+        "ammunitionClass": {
+          "enum": [
+            "ALL_FIREARM_AMMUNITION",
+            "ALL_FIREARM_AMMUNITION",
+            "MODERN_FIREARM_BULLETS",
+            "FUTURISTIC_ENERGY_CELLS"
+          ]
+        },
+        "result": {
+          "enum": [
+            "DESTROYED",
+            "DEPLETED"
+          ]
+        },
+        "recharge": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "availability",
+            "requires",
+            "atGmDiscretion"
+          ],
+          "properties": {
+            "availability": {
+              "const": "POSSIBLE"
+            },
+            "requires": {
+              "const": "PROPER_EQUIPMENT"
+            },
+            "atGmDiscretion": {
+              "const": true
+            }
+          }
         }
       }
     }

@@ -1,0 +1,66 @@
+{
+  "id": "item:toa:zabou",
+  "name": "Zabou",
+  "sourceMetadata": {
+    "source": "ToA",
+    "page": 205
+  },
+  "category": "ADVENTURING_GEAR",
+  "price": {
+    "amount": 1000,
+    "unit": "copper-piece"
+  },
+  "useMechanics": [
+    {
+      "kind": "AREA_HAZARD",
+      "area": {
+        "shape": "CIRCLE",
+        "radiusFeet": 10,
+        "centeredOn": "IMPACT_POINT"
+      },
+      "trigger": "STRUCK_OR_CRUSHED",
+      "delivery": {
+        "kind": "THROW",
+        "rangeFeet": 30,
+        "target": "AREA"
+      },
+      "savingThrow": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "constitution"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 10
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "CONDITION",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:phb:poisoned"
+          },
+          "when": "ON_FAILED_SAVE",
+          "durationMinutes": 1,
+          "repeatSavingThrow": {
+            "timing": "END_OF_TARGET_TURN",
+            "savingThrow": {
+              "kind": "SAVING_THROW",
+              "abilities": [
+                "constitution"
+              ],
+              "abilitySelection": "rule-specified",
+              "dc": {
+                "kind": "FIXED",
+                "value": 10
+              }
+            },
+            "endOnSuccess": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "item:phb:brewer-s-supplies",
+  "name": "Brewer's Supplies",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 154,
+    "flags": {
+      "srd": true,
+      "basicRules": true
+    },
+    "reprintedAs": [
+      {
+        "targetType": "item",
+        "id": "item:xphb:brewer-s-supplies"
+      }
+    ]
+  },
+  "category": "ARTISAN_TOOL",
+  "price": {
+    "amount": 2000,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 9,
+    "unit": "pound"
+  },
+  "toolMechanics": {
+    "activities": [
+      {
+        "task": "Detect poison or impurities in a drink",
+        "dc": 10
+      },
+      {
+        "task": "Identify alcohol",
+        "dc": 15
+      },
+      {
+        "task": "Ignore effects of alcohol",
+        "dc": 20
+      }
+    ],
+    "proficiencyBenefits": [
+      {
+        "kind": "ADDITIONAL_INSIGHT",
+        "skills": [
+          {
+            "targetType": "skill",
+            "id": "skill:phb:history"
+          }
+        ],
+        "context": "Events in which alcohol is significant",
+        "requiresProficiency": true
+      },
+      {
+        "kind": "ADDITIONAL_INSIGHT",
+        "skills": [
+          {
+            "targetType": "skill",
+            "id": "skill:phb:medicine"
+          }
+        ],
+        "context": "Treating alcohol poisoning or using alcohol to dull pain",
+        "requiresProficiency": true
+      }
+    ]
+  }
+}

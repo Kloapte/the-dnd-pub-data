@@ -6,15 +6,12 @@
     "page": 73
   },
   "category": "WEAPON",
-  "sourceTypeCode": "R",
-  "edition": "one",
-  "rarity": "none",
   "marketValueRarity": "rare",
   "weight": {
     "amount": 8,
     "unit": "pound"
   },
-  "weaponEra": "modern",
+  "equipmentEra": "modern",
   "weapon": {
     "category": "martial",
     "range": {

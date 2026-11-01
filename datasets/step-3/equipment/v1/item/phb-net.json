@@ -16,9 +16,6 @@
     ]
   },
   "category": "WEAPON",
-  "sourceTypeCode": "R",
-  "edition": "classic",
-  "rarity": "none",
   "price": {
     "amount": 100,
     "unit": "copper-piece"

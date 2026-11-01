@@ -1,0 +1,56 @@
+{
+  "id": "item:oota:light-repeating-crossbow",
+  "name": "Light Repeating Crossbow",
+  "sourceMetadata": {
+    "source": "OotA",
+    "page": 224
+  },
+  "category": "WEAPON",
+  "weight": {
+    "amount": 5,
+    "unit": "pound"
+  },
+  "weapon": {
+    "category": "simple",
+    "range": {
+      "kind": "NORMAL_AND_LONG",
+      "normalFeet": 40,
+      "longFeet": 160
+    },
+    "properties": [
+      {
+        "targetType": "item-property",
+        "id": "item-property:phb:ammunition"
+      },
+      {
+        "targetType": "item-property",
+        "id": "item-property:phb:two-handed"
+      }
+    ],
+    "ammunition": {
+      "targetType": "item",
+      "id": "item:phb:crossbow-bolt"
+    },
+    "shotsBeforeReload": 6,
+    "damageEntries": [
+      {
+        "usage": "RANGED",
+        "damage": {
+          "kind": "DAMAGE_ROLL",
+          "damageTypes": [
+            "piercing"
+          ],
+          "base": {
+            "kind": "DICE",
+            "count": 1,
+            "die": "d8"
+          }
+        }
+      }
+    ],
+    "cartridgeFeed": {
+      "automaticFeeding": true,
+      "reloadAction": "action"
+    }
+  }
+}

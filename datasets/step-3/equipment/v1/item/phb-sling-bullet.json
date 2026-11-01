@@ -16,9 +16,6 @@
     ]
   },
   "category": "AMMUNITION",
-  "sourceTypeCode": "A",
-  "edition": "classic",
-  "rarity": "none",
   "price": {
     "amount": 0.2,
     "unit": "copper-piece"

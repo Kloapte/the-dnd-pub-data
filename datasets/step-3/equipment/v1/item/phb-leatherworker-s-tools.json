@@ -1,0 +1,67 @@
+{
+  "id": "item:phb:leatherworker-s-tools",
+  "name": "Leatherworker's Tools",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 154,
+    "flags": {
+      "srd": true,
+      "basicRules": true
+    },
+    "reprintedAs": [
+      {
+        "targetType": "item",
+        "id": "item:xphb:leatherworker-s-tools"
+      }
+    ]
+  },
+  "category": "ARTISAN_TOOL",
+  "price": {
+    "amount": 500,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 5,
+    "unit": "pound"
+  },
+  "toolMechanics": {
+    "activities": [
+      {
+        "task": "Determine a leather item’s history",
+        "dc": 20
+      },
+      {
+        "task": "Modify a leather item’s appearance",
+        "dc": 10
+      }
+    ],
+    "proficiencyBenefits": [
+      {
+        "kind": "ADDITIONAL_INSIGHT",
+        "skills": [
+          {
+            "targetType": "skill",
+            "id": "skill:phb:arcana"
+          },
+          {
+            "targetType": "skill",
+            "id": "skill:phb:history"
+          }
+        ],
+        "context": "Identifying leather goods and related properties",
+        "requiresProficiency": true
+      },
+      {
+        "kind": "ADDITIONAL_INSIGHT",
+        "skills": [
+          {
+            "targetType": "skill",
+            "id": "skill:phb:investigation"
+          }
+        ],
+        "context": "Examining leather wear and damage",
+        "requiresProficiency": true
+      }
+    ]
+  }
+}

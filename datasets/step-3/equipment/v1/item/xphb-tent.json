@@ -1,0 +1,24 @@
+{
+  "id": "item:xphb:tent",
+  "name": "Tent",
+  "sourceMetadata": {
+    "source": "XPHB",
+    "page": 229,
+    "flags": {
+      "srd52": true,
+      "basicRules2024": true
+    }
+  },
+  "category": "ADVENTURING_GEAR",
+  "price": {
+    "amount": 200,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 20,
+    "unit": "pound"
+  },
+  "capacity": {
+    "creatureCount": 2
+  }
+}

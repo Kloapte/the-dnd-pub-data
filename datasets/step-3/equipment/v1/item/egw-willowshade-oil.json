@@ -1,0 +1,32 @@
+{
+  "id": "item:egw:willowshade-oil",
+  "name": "Willowshade Oil",
+  "sourceMetadata": {
+    "source": "EGW",
+    "page": 70
+  },
+  "category": "ADVENTURING_GEAR",
+  "price": {
+    "amount": 3000,
+    "unit": "copper-piece"
+  },
+  "useMechanics": [
+    {
+      "kind": "CONDITION_OR_EFFECT_REMOVAL",
+      "method": "APPLY_TO_CREATURE",
+      "removes": {
+        "kind": "CONDITION",
+        "condition": {
+          "targetType": "condition",
+          "id": "condition:phb:petrified"
+        }
+      },
+      "targetMustHaveCondition": {
+        "targetType": "condition",
+        "id": "condition:phb:petrified"
+      },
+      "conditionMustHaveLastedLessThanMinutes": 1,
+      "endsAt": "START_OF_TARGET_NEXT_TURN"
+    }
+  ]
+}

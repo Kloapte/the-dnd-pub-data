@@ -1,0 +1,51 @@
+{
+  "id": "item:xdmg:smoke-grenade",
+  "name": "Smoke Grenade",
+  "sourceMetadata": {
+    "source": "XDMG",
+    "page": 73
+  },
+  "category": "OTHER_EQUIPMENT",
+  "price": {
+    "amount": 5000,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 2,
+    "unit": "pound"
+  },
+  "useMechanics": [
+    {
+      "kind": "AREA_HAZARD",
+      "area": {
+        "shape": "CIRCLE",
+        "radiusFeet": 20,
+        "centeredOn": "IMPACT_POINT"
+      },
+      "trigger": "ON_IMPACT",
+      "outcomes": [
+        {
+          "kind": "OBSCUREMENT",
+          "level": "HEAVILY_OBSCURED",
+          "durationMinutes": 1,
+          "windDispersal": [
+            {
+              "kind": "WIND_STRENGTH",
+              "strength": "STRONG"
+            }
+          ]
+        }
+      ],
+      "activation": {
+        "timing": {
+          "kind": "action"
+        }
+      },
+      "delivery": {
+        "kind": "THROW",
+        "rangeFeet": 60,
+        "target": "AREA"
+      }
+    }
+  ]
+}

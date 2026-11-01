@@ -1,0 +1,95 @@
+{
+  "id": "item:fraif:prespra",
+  "name": "Prespra",
+  "sourceMetadata": {
+    "source": "FRAiF",
+    "page": 237
+  },
+  "category": "ADVENTURING_GEAR",
+  "poison": true,
+  "poisonAdministration": [
+    "ingested"
+  ],
+  "useMechanics": [
+    {
+      "kind": "POISON_EXPOSURE",
+      "administrations": [
+        "ingested"
+      ],
+      "resolution": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "constitution"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 11
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "DAMAGE",
+          "when": "ON_FAILED_SAVE",
+          "damage": {
+            "kind": "DAMAGE_ROLL",
+            "damageTypes": [
+              "poison"
+            ],
+            "base": {
+              "kind": "DICE",
+              "count": 1,
+              "die": "d6"
+            }
+          }
+        },
+        {
+          "kind": "CONDITION",
+          "when": "ON_FAILED_SAVE",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:xphb:poisoned"
+          },
+          "secondaryConditions": [
+            {
+              "condition": {
+                "targetType": "condition",
+                "id": "condition:xphb:blinded"
+              },
+              "whileCondition": {
+                "targetType": "condition",
+                "id": "condition:xphb:poisoned"
+              }
+            }
+          ],
+          "repeatSavingThrow": {
+            "timing": "START_OF_TARGET_TURN",
+            "savingThrow": {
+              "kind": "SAVING_THROW",
+              "abilities": [
+                "constitution"
+              ],
+              "abilitySelection": "rule-specified",
+              "dc": {
+                "kind": "FIXED",
+                "value": 11
+              }
+            },
+            "endOnSuccess": true,
+            "damageOnFailure": {
+              "kind": "DAMAGE_ROLL",
+              "damageTypes": [
+                "poison"
+              ],
+              "base": {
+                "kind": "DICE",
+                "count": 1,
+                "die": "d6"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

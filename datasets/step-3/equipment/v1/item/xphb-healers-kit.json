@@ -10,9 +10,6 @@
     }
   },
   "category": "ADVENTURING_GEAR",
-  "sourceTypeCode": "G",
-  "edition": "one",
-  "rarity": "none",
   "limitedUses": {
     "maximumUses": 10,
     "consumedPerUse": 1,

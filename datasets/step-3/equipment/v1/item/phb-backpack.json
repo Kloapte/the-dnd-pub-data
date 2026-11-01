@@ -16,8 +16,6 @@
     ]
   },
   "category": "ADVENTURING_GEAR",
-  "sourceTypeCode": "G",
-  "rarity": "none",
   "price": {
     "amount": 200,
     "unit": "copper-piece"
@@ -29,5 +27,12 @@
   "capacity": {
     "weightPounds": 30,
     "volumeCubicFeet": 1
+  },
+  "externalAttachmentCapacity": {
+    "itemsMayBeStrapped": true,
+    "examples": [
+      "BEDROLL",
+      "COIL_OF_ROPE"
+    ]
   }
 }

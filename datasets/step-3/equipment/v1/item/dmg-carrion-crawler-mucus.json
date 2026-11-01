@@ -1,0 +1,70 @@
+{
+  "id": "item:dmg:carrion-crawler-mucus",
+  "name": "Carrion Crawler Mucus",
+  "sourceMetadata": {
+    "source": "DMG",
+    "page": 258
+  },
+  "category": "ADVENTURING_GEAR",
+  "poison": true,
+  "poisonAdministration": [
+    "contact"
+  ],
+  "useMechanics": [
+    {
+      "kind": "POISON_EXPOSURE",
+      "administrations": [
+        "contact"
+      ],
+      "resolution": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "constitution"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 13
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "CONDITION",
+          "when": "ON_FAILED_SAVE",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:phb:poisoned"
+          },
+          "durationMinutes": 1,
+          "secondaryConditions": [
+            {
+              "condition": {
+                "targetType": "condition",
+                "id": "condition:phb:paralyzed"
+              },
+              "whileCondition": {
+                "targetType": "condition",
+                "id": "condition:phb:poisoned"
+              }
+            }
+          ],
+          "repeatSavingThrow": {
+            "timing": "END_OF_TARGET_TURN",
+            "savingThrow": {
+              "kind": "SAVING_THROW",
+              "abilities": [
+                "constitution"
+              ],
+              "abilitySelection": "rule-specified",
+              "dc": {
+                "kind": "FIXED",
+                "value": 13
+              }
+            },
+            "endOnSuccess": true
+          }
+        }
+      ]
+    }
+  ]
+}

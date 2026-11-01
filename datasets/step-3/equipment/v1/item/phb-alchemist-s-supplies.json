@@ -1,0 +1,75 @@
+{
+  "id": "item:phb:alchemist-s-supplies",
+  "name": "Alchemist's Supplies",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 154,
+    "flags": {
+      "srd": true,
+      "basicRules": true
+    },
+    "reprintedAs": [
+      {
+        "targetType": "item",
+        "id": "item:xphb:alchemist-s-supplies"
+      }
+    ]
+  },
+  "category": "ARTISAN_TOOL",
+  "price": {
+    "amount": 5000,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 8,
+    "unit": "pound"
+  },
+  "toolMechanics": {
+    "activities": [
+      {
+        "task": "Create a puff of thick smoke",
+        "dc": 10
+      },
+      {
+        "task": "Identify a poison",
+        "dc": 10
+      },
+      {
+        "task": "Identify a substance",
+        "dc": 15
+      },
+      {
+        "task": "Start a fire",
+        "dc": 15
+      },
+      {
+        "task": "Neutralize acid",
+        "dc": 20
+      }
+    ],
+    "proficiencyBenefits": [
+      {
+        "kind": "ADDITIONAL_INSIGHT",
+        "skills": [
+          {
+            "targetType": "skill",
+            "id": "skill:phb:arcana"
+          }
+        ],
+        "context": "Potions and similar materials",
+        "requiresProficiency": true
+      },
+      {
+        "kind": "ADDITIONAL_INSIGHT",
+        "skills": [
+          {
+            "targetType": "skill",
+            "id": "skill:phb:investigation"
+          }
+        ],
+        "context": "Chemicals or substances encountered while inspecting an area",
+        "requiresProficiency": true
+      }
+    ]
+  }
+}

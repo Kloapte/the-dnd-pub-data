@@ -1,0 +1,51 @@
+{
+  "id": "item:wdh:oversized-longbow",
+  "name": "Oversized Longbow",
+  "sourceMetadata": {
+    "source": "WDH",
+    "page": 201
+  },
+  "category": "WEAPON",
+  "weight": {
+    "amount": 2,
+    "unit": "pound"
+  },
+  "weapon": {
+    "category": "martial",
+    "damageEntries": [
+      {
+        "usage": "RANGED",
+        "damage": {
+          "kind": "DAMAGE_ROLL",
+          "damageTypes": [
+            "piercing"
+          ],
+          "base": {
+            "kind": "DICE",
+            "count": 2,
+            "die": "d6"
+          },
+          "abilityModifier": "strength"
+        }
+      }
+    ],
+    "range": {
+      "kind": "NORMAL_AND_LONG",
+      "normalFeet": 150,
+      "longFeet": 600
+    },
+    "ammunition": {
+      "targetType": "item",
+      "id": "item:phb:arrow"
+    }
+  },
+  "wielderRequirements": {
+    "minimumCreatureSize": "medium",
+    "minimumAbilityScores": [
+      {
+        "ability": "strength",
+        "score": 18
+      }
+    ]
+  }
+}

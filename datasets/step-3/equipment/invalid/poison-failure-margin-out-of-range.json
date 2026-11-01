@@ -1,0 +1,34 @@
+{
+  "id": "item:test:poison-failure-margin-out-of-range",
+  "name": "Invalid Poison Failure Margin",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "category": "ADVENTURING_GEAR",
+  "useMechanics": [
+    {
+      "kind": "POISON_EXPOSURE",
+      "administrations": ["injury"],
+      "resolution": {
+        "kind": "SAVING_THROW",
+        "abilities": ["constitution"],
+        "abilitySelection": "rule-specified",
+        "dc": { "kind": "FIXED", "value": 13 }
+      },
+      "outcomes": [
+        {
+          "kind": "CONDITION",
+          "when": "ON_FAILED_SAVE",
+          "condition": { "targetType": "condition", "id": "condition:phb:poisoned" },
+          "secondaryConditions": [
+            {
+              "condition": { "targetType": "condition", "id": "condition:phb:unconscious" },
+              "whileCondition": { "targetType": "condition", "id": "condition:phb:poisoned" },
+              "minimumFailureMargin": 20
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

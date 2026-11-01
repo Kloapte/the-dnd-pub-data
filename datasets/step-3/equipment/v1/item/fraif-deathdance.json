@@ -1,0 +1,58 @@
+{
+  "id": "item:fraif:deathdance",
+  "name": "Deathdance",
+  "sourceMetadata": {
+    "source": "FRAiF",
+    "page": 237
+  },
+  "category": "ADVENTURING_GEAR",
+  "poison": true,
+  "poisonAdministration": [
+    "injury"
+  ],
+  "useMechanics": [
+    {
+      "kind": "POISON_EXPOSURE",
+      "administrations": [
+        "injury"
+      ],
+      "resolution": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "constitution"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 13
+        }
+      },
+      "automaticSuccessForCreatureTypes": [
+        "humanoid"
+      ],
+      "outcomes": [
+        {
+          "kind": "CONDITION",
+          "when": "ON_FAILED_SAVE",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:xphb:poisoned"
+          },
+          "durationMinutes": 1,
+          "secondaryConditions": [
+            {
+              "condition": {
+                "targetType": "condition",
+                "id": "condition:xphb:incapacitated"
+              },
+              "whileCondition": {
+                "targetType": "condition",
+                "id": "condition:xphb:poisoned"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

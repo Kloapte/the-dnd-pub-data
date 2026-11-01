@@ -1,0 +1,29 @@
+{
+  "id": "item:skt:clockwork-dog",
+  "name": "Clockwork Dog",
+  "sourceMetadata": {
+    "source": "SKT",
+    "page": 44
+  },
+  "category": "OTHER_EQUIPMENT",
+  "marketValueRarity": "unknown (magic)",
+  "durability": {
+    "armorClass": 5,
+    "hitPoints": 1
+  },
+  "useMechanics": [
+    {
+      "kind": "FOLLOWING_MOVEMENT",
+      "activation": {
+        "timing": {
+          "kind": "action"
+        }
+      },
+      "activationMethod": "WIND_UP_KEY",
+      "movementSpeedFeet": 30,
+      "behavior": "FOLLOWS_ACTIVATING_CREATURE",
+      "durationHours": 12,
+      "stopsWhenDurationEnds": true
+    }
+  ]
+}

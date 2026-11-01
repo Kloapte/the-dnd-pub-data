@@ -1,0 +1,28 @@
+{
+  "id": "item:dsotdq:narycrash",
+  "name": "Narycrash",
+  "sourceMetadata": {
+    "source": "DSotDQ",
+    "page": 188
+  },
+  "category": "ADVENTURING_GEAR",
+  "useMechanics": [
+    {
+      "kind": "DEPLOYMENT_PROCEDURE",
+      "trigger": "WHILE_FALLING",
+      "activation": {
+        "kind": "REACTION",
+        "trigger": "WHILE_FALLING"
+      },
+      "descentFeetPerRound": 60,
+      "preventsFallingDamage": true,
+      "wearingRequired": true,
+      "failureCheck": {
+        "die": "d20",
+        "whenAltitudeFeet": 10,
+        "failOnOrBelow": 5,
+        "failureResult": "RESUMES_NORMAL_FALL"
+      }
+    }
+  ]
+}

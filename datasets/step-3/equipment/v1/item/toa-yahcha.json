@@ -1,0 +1,39 @@
+{
+  "id": "item:toa:yahcha",
+  "name": "Yahcha",
+  "sourceMetadata": {
+    "source": "ToA",
+    "page": 205
+  },
+  "category": "FOOD_AND_DRINK",
+  "price": {
+    "amount": 100,
+    "unit": "copper-piece"
+  },
+  "conditionalModifiers": [
+    {
+      "kind": "CONDITIONAL_D20_MODIFIER",
+      "modifier": {
+        "kind": "D20_ROLL_MODIFIER",
+        "roll": "saving-throw",
+        "direction": "advantage",
+        "diceCount": 2,
+        "select": "higher"
+      },
+      "appliesTo": {
+        "roll": "saving-throw",
+        "diseases": [
+          {
+            "targetType": "disease",
+            "id": "disease:toa:blue-mist-fever"
+          }
+        ]
+      },
+      "when": {
+        "kind": "AFTER_ITEM_USE",
+        "consumption": "EAT"
+      },
+      "uses": 1
+    }
+  ]
+}

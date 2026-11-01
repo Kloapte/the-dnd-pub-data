@@ -10,9 +10,6 @@
     }
   },
   "category": "ADVENTURING_GEAR",
-  "sourceTypeCode": "G",
-  "edition": "classic",
-  "rarity": "none",
   "lightEmissions": [
     {
       "brightFeet": 60,

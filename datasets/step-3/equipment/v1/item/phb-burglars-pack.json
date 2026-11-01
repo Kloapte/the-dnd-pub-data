@@ -1,0 +1,110 @@
+{
+  "id": "item:phb:burglar-s-pack",
+  "name": "Burglar's Pack",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 151,
+    "flags": {
+      "srd": true,
+      "basicRules": true
+    }
+  },
+  "category": "ADVENTURING_GEAR",
+  "contents": [
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:backpack"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:ball-bearings-bag-of-1-000"
+      },
+      "quantity": 1
+    },
+    {
+      "kind": "NAMED_CONTENT",
+      "name": "10 feet of string"
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:bell"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:candle"
+      },
+      "quantity": 5
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:crowbar"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:hammer"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:piton"
+      },
+      "quantity": 10
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:hooded-lantern"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:oil-flask"
+      },
+      "quantity": 2
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:rations-1-day"
+      },
+      "quantity": 5
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:tinderbox"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:waterskin"
+      },
+      "quantity": 1
+    },
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:hempen-rope-50-feet"
+      },
+      "quantity": 1
+    }
+  ]
+}

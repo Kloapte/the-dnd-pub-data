@@ -1,0 +1,58 @@
+{
+  "id": "item:fraif:ulcrun",
+  "name": "Ulcrun",
+  "sourceMetadata": {
+    "source": "FRAiF",
+    "page": 237
+  },
+  "category": "ADVENTURING_GEAR",
+  "poison": true,
+  "poisonAdministration": [
+    "injury"
+  ],
+  "useMechanics": [
+    {
+      "kind": "POISON_EXPOSURE",
+      "administrations": [
+        "injury"
+      ],
+      "resolution": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "constitution"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 15
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "DAMAGE",
+          "when": "ON_FAILED_SAVE",
+          "damage": {
+            "kind": "DAMAGE_ROLL",
+            "damageTypes": [
+              "poison"
+            ],
+            "base": {
+              "kind": "DICE",
+              "count": 6,
+              "die": "d6"
+            }
+          }
+        },
+        {
+          "kind": "CONDITION_LEVEL_GAIN",
+          "when": "ON_FAILED_SAVE",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:xphb:exhaustion"
+          },
+          "levelsAdded": 1
+        }
+      ]
+    }
+  ]
+}

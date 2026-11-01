@@ -1,0 +1,58 @@
+{
+  "id": "item:xdmg:torpor",
+  "name": "Torpor",
+  "sourceMetadata": {
+    "source": "XDMG",
+    "page": 91,
+    "flags": {
+      "srd52": true
+    }
+  },
+  "category": "ADVENTURING_GEAR",
+  "poison": true,
+  "poisonAdministration": [
+    "ingested"
+  ],
+  "useMechanics": [
+    {
+      "kind": "POISON_EXPOSURE",
+      "administrations": [
+        "ingested"
+      ],
+      "resolution": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "constitution"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 15
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "CONDITION",
+          "when": "ON_FAILED_SAVE",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:xphb:poisoned"
+          },
+          "durationDice": {
+            "count": 4,
+            "die": "d6",
+            "unit": "hours"
+          }
+        },
+        {
+          "kind": "CONDITIONAL_SPEED_MODIFIER",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:xphb:poisoned"
+          },
+          "speedMultiplier": 0.5
+        }
+      ]
+    }
+  ]
+}

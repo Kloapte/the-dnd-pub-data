@@ -1,0 +1,16 @@
+{
+  "id": "item:vrgr:ivana-s-whisper",
+  "name": "Ivana's Whisper",
+  "sourceMetadata": {
+    "source": "VRGR",
+    "page": 83
+  },
+  "category": "ADVENTURING_GEAR",
+  "poison": true,
+  "sourceSpellMentions": [
+    {
+      "token": "dream",
+      "relationship": "EFFECTS_OF"
+    }
+  ]
+}

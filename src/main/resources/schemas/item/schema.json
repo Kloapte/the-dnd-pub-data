@@ -260,22 +260,38 @@
                 "additionalProperties": false,
                 "required": [
                   "kind",
-                  "closeTargetDistanceFeet",
-                  "attackDisadvantage",
-                  "unmountedHandsRequired"
+                  "handsRequiredWhenUnmounted",
+                  "mountedException"
                 ],
                 "properties": {
                   "kind": {
                     "const": "LANCE_RESTRICTIONS"
                   },
-                  "closeTargetDistanceFeet": {
+                  "handsRequiredWhenUnmounted": {
+                    "const": 2
+                  },
+                  "mountedException": {
+                    "const": true
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "withinFeet",
+                  "modifier"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "LANCE_CLOSE_TARGET_PENALTY"
+                  },
+                  "withinFeet": {
                     "const": 5
                   },
-                  "attackDisadvantage": {
-                    "const": true
-                  },
-                  "unmountedHandsRequired": {
-                    "const": 2
+                  "modifier": {
+                    "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/d20RollModifier"
                   }
                 }
               },
@@ -372,9 +388,53 @@
                     "const": true
                   }
                 }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "trigger",
+                  "replacesDamage",
+                  "savingThrow",
+                  "failureOutcome"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "ALTERNATIVE_ON_HIT_SAVE"
+                  },
+                  "trigger": {
+                    "const": "ON_HIT"
+                  },
+                  "replacesDamage": {
+                    "const": true
+                  },
+                  "savingThrow": {
+                    "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/savingThrow"
+                  },
+                  "failureOutcome": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "condition"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "CONDITION"
+                      },
+                      "condition": {
+                        "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/conditionReference"
+                      }
+                    }
+                  }
+                }
               }
             ]
           }
+        },
+        "cartridgeFeed": {
+          "$ref": "#/$defs/cartridgeFeed"
         }
       },
       "allOf": [
@@ -441,8 +501,71 @@
         },
         "stealthDisadvantage": {
           "type": "boolean"
+        },
+        "dexterityContribution": {
+          "enum": [
+            "FULL",
+            "CAPPED_AT_TWO",
+            "NONE"
+          ]
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "light"
+              }
+            },
+            "required": ["category"]
+          },
+          "then": {
+            "properties": {
+              "dexterityContribution": {
+                "const": "FULL"
+              }
+            },
+            "required": ["dexterityContribution"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "medium"
+              }
+            },
+            "required": ["category"]
+          },
+          "then": {
+            "properties": {
+              "dexterityContribution": {
+                "const": "CAPPED_AT_TWO"
+              }
+            },
+            "required": ["dexterityContribution"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "const": "heavy"
+              }
+            },
+            "required": ["category"]
+          },
+          "then": {
+            "properties": {
+              "dexterityContribution": {
+                "const": "NONE"
+              }
+            },
+            "required": ["dexterityContribution"]
+          }
+        }
+      ]
     },
     "contents": {
       "type": "array",
@@ -450,13 +573,93 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": [
-          "item",
-          "quantity"
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item",
+              "quantity"
+            ],
+            "properties": {
+              "item": {
+                "$ref": "#/$defs/itemReference"
+              },
+              "quantity": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "name"
+            ],
+            "properties": {
+              "kind": {
+                "const": "NAMED_CONTENT"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "quantity": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "sourceName",
+              "source"
+            ],
+            "properties": {
+              "kind": {
+                "const": "SOURCE_ITEM_GROUP"
+              },
+              "sourceName": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "quantity": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
         ],
         "properties": {
           "item": {
             "$ref": "#/$defs/itemReference"
+          },
+          "kind": {
+            "enum": [
+              "NAMED_CONTENT",
+              "SOURCE_ITEM_GROUP"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
           },
           "quantity": {
             "type": "number",
@@ -470,6 +673,10 @@
       "additionalProperties": false,
       "minProperties": 1,
       "properties": {
+        "creatureCount": {
+          "type": "integer",
+          "minimum": 1
+        },
         "weightPounds": {
           "type": "number",
           "minimum": 0
@@ -521,6 +728,29 @@
                 "minimum": 0
               }
             }
+          }
+        }
+      }
+    },
+    "externalAttachmentCapacity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "itemsMayBeStrapped"
+      ],
+      "properties": {
+        "itemsMayBeStrapped": {
+          "const": true
+        },
+        "examples": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "BEDROLL",
+              "COIL_OF_ROPE"
+            ]
           }
         }
       }
@@ -600,53 +830,15 @@
             "OTHER_EQUIPMENT"
           ]
         },
-        "sourceTypeCode": {
-          "enum": [
-            "$A",
-            "$C",
-            "$G",
-            "A",
-            "AF",
-            "AIR",
-            "AT",
-            "EXP",
-            "FD",
-            "G",
-            "GS",
-            "HA",
-            "INS",
-            "LA",
-            "M",
-            "MA",
-            "MNT",
-            "OTH",
-            "P",
-            "R",
-            "RD",
-            "RG",
-            "S",
-            "SC",
-            "SCF",
-            "SHP",
-            "SPC",
-            "T",
-            "TAH",
-            "TB",
-            "TG",
-            "VEH",
-            "WD"
-          ]
-        },
-        "edition": {
-          "enum": [
-            "classic",
-            "one"
-          ]
-        },
         "rarity": {
           "enum": [
-            "none",
-            "unknown"
+            "common",
+            "uncommon",
+            "rare",
+            "very rare",
+            "legendary",
+            "artifact",
+            "varies"
           ]
         },
         "marketValueRarity": {
@@ -698,6 +890,9 @@
         "capacity": {
           "$ref": "#/$defs/capacity"
         },
+        "externalAttachmentCapacity": {
+          "$ref": "#/$defs/externalAttachmentCapacity"
+        },
         "lightEmissions": {
           "type": "array",
           "minItems": 1,
@@ -720,7 +915,7 @@
           },
           "minProperties": 1
         },
-        "weaponEra": {
+        "equipmentEra": {
           "enum": [
             "renaissance",
             "modern",
@@ -788,6 +983,30 @@
               },
               {
                 "$ref": "#/$defs/ongoingDamage"
+              },
+              {
+                "$ref": "#/$defs/poisonExposure"
+              },
+              {
+                "$ref": "#/$defs/itemApplication"
+              },
+              {
+                "$ref": "#/$defs/followingMovement"
+              },
+              {
+                "$ref": "#/$defs/deploymentProcedure"
+              },
+              {
+                "$ref": "#/$defs/areaEvent"
+              },
+              {
+                "$ref": "#/$defs/conditionOrEffectRemoval"
+              },
+              {
+                "$ref": "#/$defs/consumableSavingThrow"
+              },
+              {
+                "$ref": "#/$defs/anchoringProcedure"
               }
             ]
           }
@@ -801,6 +1020,22 @@
         },
         "durability": {
           "$ref": "#/$defs/objectDurability"
+        },
+        "wielderRequirements": {
+          "$ref": "#/$defs/wielderRequirements"
+        },
+        "attachment": {
+          "$ref": "#/$defs/equipmentAttachment"
+        },
+        "armorClassRule": {
+          "$ref": "#/$defs/armorClassRule"
+        },
+        "sourceSpellMentions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/sourceSpellMention"
+          }
         },
         "lightSource": {
           "$ref": "#/$defs/lightSource"
@@ -824,6 +1059,26 @@
         },
         "bindingProcedure": {
           "$ref": "#/$defs/bindingProcedure"
+        },
+        "toolMechanics": {
+          "$ref": "#/$defs/toolMechanics"
+        },
+        "conditionalModifiers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/conditionalModifier"
+          }
+        },
+        "ammunitionUse": {
+          "$ref": "#/$defs/ammunitionUse"
+        },
+        "capacityModifiers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/capacityModifier"
+          }
         }
       },
       "allOf": [
@@ -1217,7 +1472,6 @@
       "additionalProperties": false,
       "required": [
         "kind",
-        "activation",
         "area",
         "trigger",
         "outcomes"
@@ -1230,32 +1484,17 @@
           "$ref": "#/$defs/activation"
         },
         "area": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "shape",
-            "sideFeet"
-          ],
-          "properties": {
-            "shape": {
-              "const": "SQUARE"
-            },
-            "sideFeet": {
-              "type": "number",
-              "exclusiveMinimum": 0
-            },
-            "withinFeet": {
-              "type": "number",
-              "minimum": 0
-            }
-          }
+          "$ref": "#/$defs/areaGeometry"
         },
         "trigger": {
           "enum": [
             "ENTERS_AREA",
             "CROSSES_AREA",
             "ENTERS_OR_ENDS_TURN_IN_AREA",
-            "IGNITED"
+            "IGNITED",
+            "ON_IMPACT",
+            "ACTIVATED",
+            "STRUCK_OR_CRUSHED"
           ]
         },
         "savingThrow": {
@@ -1290,6 +1529,17 @@
         },
         "firstEntryPerTurn": {
           "type": "boolean"
+        },
+        "delivery": {
+          "$ref": "#/$defs/delivery"
+        },
+        "activationDelayRounds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "durationMinutes": {
+          "type": "number",
+          "exclusiveMinimum": 0
         }
       }
     },
@@ -1400,8 +1650,12 @@
         "attackKind": {
           "enum": [
             "SIMPLE_MELEE",
-            "IMPROVISED_WEAPON"
+            "IMPROVISED_WEAPON",
+            "MELEE_WEAPON"
           ]
+        },
+        "attackRoll": {
+          "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/attackRoll"
         }
       }
     },
@@ -1684,6 +1938,77 @@
                 "ON_FAILED_SAVE",
                 "ON_SUCCESSFUL_SAVE"
               ]
+            },
+            "durationMinutes": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "endsWhen": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "TARGET_TAKES_DAMAGE",
+                  "ANOTHER_CREATURE_USES_ACTION_TO_SHAKE_AWAKE",
+                  "ESCAPE_CHECK_SUCCEEDS",
+                  "DISSOLVED_BY_SOURCE_NAMED_LIQUID"
+                ]
+              }
+            },
+            "escapeAction": {
+              "enum": [
+                "ACTION",
+                "UTILIZE"
+              ]
+            },
+            "escapeCheck": {
+              "$ref": "urn:thedndpub:schemas:core-rules:rule:v1#/$defs/abilityCheck"
+            },
+            "dissolvedBy": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "substance",
+                "amount",
+                "unit"
+              ],
+              "properties": {
+                "substance": {
+                  "enum": [
+                    "ALCOHOL"
+                  ]
+                },
+                "amount": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "unit": {
+                  "enum": [
+                    "gallon"
+                  ]
+                }
+              }
+            },
+            "repeatSavingThrow": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "timing",
+                "savingThrow",
+                "endOnSuccess"
+              ],
+              "properties": {
+                "timing": {
+                  "const": "END_OF_TARGET_TURN"
+                },
+                "savingThrow": {
+                  "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/savingThrow"
+                },
+                "endOnSuccess": {
+                  "const": true
+                }
+              }
             }
           }
         },
@@ -1707,6 +2032,19 @@
                 "ALWAYS",
                 "ON_FAILED_SAVE",
                 "ON_SUCCESSFUL_SAVE"
+              ]
+            },
+            "amountOnSuccessfulSave": {
+              "enum": [
+                "HALF"
+              ]
+            },
+            "targetClass": {
+              "enum": [
+                "CREATURES",
+                "OBJECTS",
+                "UNATTENDED_OBJECTS",
+                "STRUCTURES"
               ]
             }
           }
@@ -1748,6 +2086,12 @@
                 "ON_FAILED_SAVE",
                 "ON_SUCCESSFUL_SAVE"
               ]
+            },
+            "speedScope": {
+              "enum": [
+                "WALKING_ONLY",
+                "ALL_SPEEDS"
+              ]
             }
           }
         },
@@ -1768,6 +2112,75 @@
               ]
             }
           }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "OBSCUREMENT"
+            },
+            "level": {
+              "enum": [
+                "HEAVILY_OBSCURED"
+              ]
+            },
+            "windDispersal": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "minimumWindMph",
+                      "rounds"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "MINIMUM_WIND_SPEED"
+                      },
+                      "minimumWindMph": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "rounds": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "strength"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "WIND_STRENGTH"
+                      },
+                      "strength": {
+                        "const": "STRONG"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "durationMinutes": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "kind",
+            "level"
+          ]
         }
       ]
     },
@@ -2351,6 +2764,9 @@
             },
             "check": {
               "$ref": "urn:thedndpub:schemas:core-rules:rule:v1#/$defs/abilityCheck"
+            },
+            "action": {
+              "$ref": "#/$defs/actionReference"
             }
           }
         },
@@ -2559,6 +2975,1749 @@
           "items": {
             "$ref": "#/$defs/ongoingDamageTermination"
           }
+        },
+        "additionalOutcomes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/poisonSecondaryOutcome"
+          }
+        },
+        "targetClass": {
+          "enum": [
+            "CREATURES",
+            "OBJECTS"
+          ]
+        }
+      }
+    },
+    "poisonExposure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "administrations",
+        "resolution",
+        "outcomes"
+      ],
+      "properties": {
+        "kind": {
+          "const": "POISON_EXPOSURE"
+        },
+        "administrations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "ingested",
+              "inhaled",
+              "injury",
+              "contact"
+            ]
+          }
+        },
+        "resolution": {
+          "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/savingThrow"
+        },
+        "automaticSuccessForCreatureTypes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "humanoid"
+            ]
+          }
+        },
+        "outcomes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/poisonOutcome"
+          }
+        }
+      }
+    },
+    "poisonOutcome": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "when",
+            "damage"
+          ],
+          "properties": {
+            "kind": {
+              "const": "DAMAGE"
+            },
+            "when": {
+              "enum": [
+                "ON_FAILED_SAVE",
+                "ON_SUCCESSFUL_SAVE"
+              ]
+            },
+            "damage": {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/damageRoll"
+            },
+            "amountOnSuccessfulSave": {
+              "enum": [
+                "HALF"
+              ]
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/poisonSecondaryOutcome"
+        },
+        {
+          "$ref": "#/$defs/conditionLevelGainOutcome"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "condition",
+            "action",
+            "targetSelection"
+          ],
+          "properties": {
+            "kind": {
+              "const": "FORCED_ATTACK"
+            },
+            "condition": {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/conditionReference"
+            },
+            "action": {
+              "const": "MELEE_ATTACK"
+            },
+            "targetSelection": {
+              "const": "RANDOM_CREATURE_WITHIN_REACH"
+            },
+            "noEligibleTarget": {
+              "const": "NO_ACTION"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "when",
+            "durationMinutes",
+            "restriction"
+          ],
+          "properties": {
+            "kind": {
+              "const": "TRUTH_RESTRICTION"
+            },
+            "when": {
+              "const": "ON_FAILED_SAVE"
+            },
+            "durationMinutes": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "restriction": {
+              "enum": [
+                "CANNOT_KNOWINGLY_SPEAK_FALSEHOOD",
+                "CANNOT_KNOWINGLY_COMMUNICATE_A_LIE"
+              ]
+            },
+            "condition": {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/conditionReference"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/transformationOutcome"
+        }
+      ]
+    },
+    "poisonConditionOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "when",
+        "condition"
+      ],
+      "properties": {
+        "kind": {
+          "const": "CONDITION"
+        },
+        "when": {
+          "enum": [
+            "ON_HIT",
+            "ON_FAILED_SAVE",
+            "ON_SUCCESSFUL_SAVE"
+          ]
+        },
+        "condition": {
+          "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/conditionReference"
+        },
+        "durationMinutes": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "durationHours": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "durationDice": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "count",
+            "die",
+            "unit"
+          ],
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "die": {
+              "enum": [
+                "d4",
+                "d6",
+                "d8",
+                "d10",
+                "d12"
+              ]
+            },
+            "unit": {
+              "enum": [
+                "minutes",
+                "hours"
+              ]
+            }
+          }
+        },
+        "secondaryConditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "condition",
+              "whileCondition"
+            ],
+            "properties": {
+              "condition": {
+                "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/conditionReference"
+              },
+              "whileCondition": {
+                "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/conditionReference"
+              },
+              "minimumFailureMargin": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 19
+              },
+              "endsWhen": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "TARGET_TAKES_DAMAGE",
+                    "ANOTHER_CREATURE_USES_ACTION_TO_SHAKE_AWAKE"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "endsWhenSpellOrSimilarMagic": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sourceSpellToken",
+              "relationship",
+              "similarMagicAlsoEndsEffect"
+            ],
+            "properties": {
+              "sourceSpellToken": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relationship": {
+                "const": "ENDS_OR_REVERSES"
+              },
+              "similarMagicAlsoEndsEffect": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "repeatSavingThrow": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "timing",
+            "savingThrow"
+          ],
+          "properties": {
+            "timing": {
+              "enum": [
+                "END_OF_TARGET_TURN",
+                "START_OF_TARGET_TURN"
+              ]
+            },
+            "savingThrow": {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/savingThrow"
+            },
+            "endOnSuccess": {
+              "type": "boolean"
+            },
+            "damageOnFailure": {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/damageRoll"
+            }
+          }
+        }
+      }
+    },
+    "poisonSecondaryOutcome": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "condition",
+            "speedMultiplier"
+          ],
+          "properties": {
+            "kind": {
+              "const": "CONDITIONAL_SPEED_MODIFIER"
+            },
+            "condition": {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/conditionReference"
+            },
+            "speedMultiplier": {
+              "enum": [
+                0.5
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "restriction",
+            "damageSource"
+          ],
+          "properties": {
+            "kind": {
+              "const": "RESTRICTION"
+            },
+            "restriction": {
+              "const": "DAMAGE_CANNOT_BE_HEALED"
+            },
+            "damageSource": {
+              "const": "THIS_POISON"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/poisonConditionOutcome"
+        }
+      ]
+    },
+    "transformationOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "when",
+        "formSelection",
+        "duration",
+        "ending"
+      ],
+      "properties": {
+        "kind": {
+          "const": "TRANSFORMATION"
+        },
+        "when": {
+          "const": "ON_FAILED_SAVE"
+        },
+        "formSelection": {
+          "const": "RANDOM_BEAST_OR_CREATURE_SEEN_WITHIN_24_HOURS"
+        },
+        "duration": {
+          "const": "UNTIL_END_OF_TARGET_NEXT_LONG_REST"
+        },
+        "ending": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "restoresOriginalFormBy"
+          ],
+          "properties": {
+            "notEndedBySpellNames": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "dispel magic",
+                  "remove curse"
+                ]
+              }
+            },
+            "restoresOriginalFormBy": {
+              "const": "greater restoration"
+            }
+          }
+        }
+      }
+    },
+    "itemApplication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "activation",
+        "method",
+        "amount",
+        "unit",
+        "outcome"
+      ],
+      "properties": {
+        "kind": {
+          "const": "ITEM_APPLICATION"
+        },
+        "activation": {
+          "$ref": "#/$defs/activation"
+        },
+        "method": {
+          "enum": [
+            "APPLY_TO_SKIN"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "enum": [
+            "pint"
+          ]
+        },
+        "outcome": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "damageTypes",
+            "durationHours"
+          ],
+          "properties": {
+            "kind": {
+              "const": "DAMAGE_RESISTANCE"
+            },
+            "damageTypes": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "acid",
+                  "bludgeoning",
+                  "cold",
+                  "fire",
+                  "force",
+                  "lightning",
+                  "necrotic",
+                  "piercing",
+                  "poison",
+                  "psychic",
+                  "radiant",
+                  "slashing",
+                  "thunder"
+                ]
+              }
+            },
+            "durationHours": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      }
+    },
+    "followingMovement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "activation",
+        "activationMethod",
+        "movementSpeedFeet",
+        "behavior",
+        "durationHours",
+        "stopsWhenDurationEnds"
+      ],
+      "properties": {
+        "kind": {
+          "const": "FOLLOWING_MOVEMENT"
+        },
+        "activation": {
+          "$ref": "#/$defs/activation"
+        },
+        "activationMethod": {
+          "const": "WIND_UP_KEY"
+        },
+        "movementSpeedFeet": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "behavior": {
+          "const": "FOLLOWS_ACTIVATING_CREATURE"
+        },
+        "durationHours": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "stopsWhenDurationEnds": {
+          "const": true
+        }
+      }
+    },
+    "deploymentProcedure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "trigger",
+        "activation",
+        "descentFeetPerRound",
+        "preventsFallingDamage",
+        "wearingRequired",
+        "failureCheck"
+      ],
+      "properties": {
+        "kind": {
+          "const": "DEPLOYMENT_PROCEDURE"
+        },
+        "trigger": {
+          "const": "WHILE_FALLING"
+        },
+        "activation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "trigger"
+          ],
+          "properties": {
+            "kind": {
+              "const": "REACTION"
+            },
+            "trigger": {
+              "const": "WHILE_FALLING"
+            }
+          }
+        },
+        "descentFeetPerRound": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "preventsFallingDamage": {
+          "const": true
+        },
+        "wearingRequired": {
+          "const": true
+        },
+        "failureCheck": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "die",
+            "whenAltitudeFeet",
+            "failOnOrBelow",
+            "failureResult"
+          ],
+          "properties": {
+            "die": {
+              "const": "d20"
+            },
+            "whenAltitudeFeet": {
+              "type": "number",
+              "minimum": 0
+            },
+            "failOnOrBelow": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            },
+            "failureResult": {
+              "const": "RESUMES_NORMAL_FALL"
+            }
+          }
+        }
+      }
+    },
+    "areaEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "activation",
+        "area",
+        "durationMinutes",
+        "event",
+        "endOutcome"
+      ],
+      "properties": {
+        "kind": {
+          "const": "AREA_EVENT"
+        },
+        "activation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method"
+          ],
+          "properties": {
+            "method": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "EMBED_IN_EARTH",
+                  "POUND_INTO_SOLID_ROCK"
+                ]
+              }
+            }
+          }
+        },
+        "area": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "shape",
+            "radiusFeet",
+            "centeredOnItem"
+          ],
+          "properties": {
+            "shape": {
+              "const": "CIRCLE"
+            },
+            "radiusFeet": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "centeredOnItem": {
+              "const": true
+            }
+          }
+        },
+        "durationMinutes": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "event": {
+          "const": "GROUND_VIBRATION"
+        },
+        "endOutcome": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "itemState",
+            "targetClass",
+            "damage"
+          ],
+          "properties": {
+            "itemState": {
+              "const": "BROKEN_AND_USELESS"
+            },
+            "targetClass": {
+              "const": "STRUCTURES"
+            },
+            "damage": {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/damageRoll"
+            }
+          }
+        }
+      }
+    },
+    "wielderRequirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "minimumCreatureSize": {
+          "enum": [
+            "tiny",
+            "small",
+            "medium",
+            "large",
+            "huge",
+            "gargantuan"
+          ]
+        },
+        "specificCreatureSize": {
+          "enum": [
+            "tiny",
+            "small",
+            "medium",
+            "large",
+            "huge",
+            "gargantuan"
+          ]
+        },
+        "minimumAbilityScores": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ability",
+              "score"
+            ],
+            "properties": {
+              "ability": {
+                "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/ability"
+              },
+              "score": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 30
+              }
+            }
+          }
+        }
+      },
+      "not": {
+        "required": [
+          "minimumCreatureSize",
+          "specificCreatureSize"
+        ]
+      }
+    },
+    "equipmentAttachment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "location"
+      ],
+      "properties": {
+        "kind": {
+          "const": "IMPLANTED"
+        },
+        "location": {
+          "const": "ARMS"
+        },
+        "fit": {
+          "const": "ONE_SPECIFIC_CREATURE"
+        }
+      }
+    },
+    "armorClassRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "baseArmorClass",
+        "abilityModifier",
+        "appliesWhenNotWearingArmor"
+      ],
+      "properties": {
+        "kind": {
+          "const": "UNARMORED_BASE_ARMOR_CLASS"
+        },
+        "baseArmorClass": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "abilityModifier": {
+          "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/ability"
+        },
+        "appliesWhenNotWearingArmor": {
+          "const": true
+        }
+      }
+    },
+    "sourceSpellMention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "token",
+        "relationship"
+      ],
+      "properties": {
+        "token": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relationship": {
+          "enum": [
+            "ANALOGOUS_EFFECT",
+            "EFFECTS_OF",
+            "COMPARISON",
+            "NOT_ENDED_BY",
+            "ENDS_OR_REVERSES"
+          ]
+        }
+      }
+    },
+    "conditionOrEffectRemoval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "method",
+        "removes"
+      ],
+      "properties": {
+        "kind": {
+          "const": "CONDITION_OR_EFFECT_REMOVAL"
+        },
+        "method": {
+          "enum": [
+            "DRINK",
+            "APPLY_TO_CREATURE",
+            "INTRODUCE_TO_BLOODSTREAM"
+          ]
+        },
+        "activation": {
+          "$ref": "#/$defs/activation"
+        },
+        "removes": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "condition"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "CONDITION"
+                },
+                "condition": {
+                  "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/conditionReference"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "item",
+                "effectToken"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "IDENTIFIED_ITEM_EFFECT"
+                },
+                "item": {
+                  "$ref": "#/$defs/itemReference"
+                },
+                "effectToken": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "endsAt": {
+          "enum": [
+            "IMMEDIATELY",
+            "START_OF_TARGET_NEXT_TURN"
+          ]
+        },
+        "targetMustHaveCondition": {
+          "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/conditionReference"
+        },
+        "conditionMustHaveLastedLessThanMinutes": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "consumesItemOnUse": {
+          "type": "boolean"
+        },
+        "depletesProperty": {
+          "type": "boolean"
+        }
+      }
+    },
+    "toolMechanics": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "ability": {
+          "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/ability"
+        },
+        "activities": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "task"
+            ],
+            "properties": {
+              "task": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dc": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "check": {
+                "$ref": "urn:thedndpub:schemas:core-rules:rule:v1#/$defs/abilityCheck"
+              },
+              "action": {
+                "$ref": "#/$defs/actionReference"
+              },
+              "requiresProficiency": {
+                "const": true
+              }
+            }
+          }
+        },
+        "proficiencyBenefits": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "context",
+              "requiresProficiency"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "ADDITIONAL_INSIGHT",
+                  "EXPERTISE"
+                ]
+              },
+              "skills": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/reference"
+                }
+              },
+              "context": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requiresProficiency": {
+                "const": true
+              },
+              "abilities": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/ability"
+                }
+              }
+            },
+            "anyOf": [
+              {
+                "required": [
+                  "skills"
+                ]
+              },
+              {
+                "required": [
+                  "abilities"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "conditionalModifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "modifier",
+        "appliesTo",
+        "when"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "CONDITIONAL_D20_MODIFIER",
+            "CONDITIONAL_MOVEMENT_MODIFIER"
+          ]
+        },
+        "modifier": {
+          "oneOf": [
+            {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/d20RollModifier"
+            },
+            {
+              "$ref": "#/$defs/automaticSavingThrowSuccess"
+            },
+            {
+              "$ref": "#/$defs/movementSpeedModifier"
+            }
+          ]
+        },
+        "appliesTo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "roll": {
+              "enum": [
+                "attack",
+                "ability-check",
+                "saving-throw",
+                "d20-test"
+              ]
+            },
+            "abilities": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/ability"
+              }
+            },
+            "skills": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/reference"
+              }
+            },
+            "topic": {
+              "enum": [
+            "BOOK_SUBJECT",
+            "REMAIN_MOUNTED"
+              ]
+            },
+            "context": {
+              "enum": [
+                "EXTREME_COLD",
+                "DISEASE_OR_POISON",
+                "POISON_OR_TOXIN",
+                "DISEASE"
+              ]
+            },
+            "diseases": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/diseaseReference"
+              }
+            },
+            "movement": {
+              "enum": [
+                "WALKING_SPEED"
+              ]
+            }
+          }
+        },
+        "when": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/conditionalModifierCondition"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "conditions"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "ALL_OF_CONDITIONS"
+                },
+                "conditions": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "$ref": "#/$defs/conditionalModifierCondition"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "duration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "unit"
+          ],
+          "properties": {
+            "amount": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "enum": [
+                "minute",
+                "hour"
+              ]
+            }
+          }
+        },
+        "durationDice": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "count",
+            "die",
+            "unit"
+          ],
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "die": {
+              "enum": [
+                "d4",
+                "d6",
+                "d8",
+                "d10",
+                "d12"
+              ]
+            },
+            "unit": {
+              "enum": [
+                "minutes",
+                "hours"
+              ]
+            }
+          }
+        },
+        "uses": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "activation": {
+          "$ref": "#/$defs/activation"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "CONDITIONAL_D20_MODIFIER"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "appliesTo": {
+                "required": [
+                  "roll"
+                ],
+                "not": {
+                  "required": [
+                    "movement"
+                  ]
+                }
+              },
+              "modifier": {
+                "oneOf": [
+                  {
+                    "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/d20RollModifier"
+                  },
+                  {
+                    "$ref": "#/$defs/automaticSavingThrowSuccess"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "CONDITIONAL_MOVEMENT_MODIFIER"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "appliesTo": {
+                "required": [
+                  "movement"
+                ],
+                "not": {
+                  "required": [
+                    "roll"
+                  ]
+                }
+              },
+              "modifier": {
+                "$ref": "#/$defs/movementSpeedModifier"
+              },
+              "when": {
+                "properties": {
+                  "kind": {
+                    "const": "WEARER_STRENGTH_BELOW_ARMOR_REQUIREMENT"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "movementSpeedModifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "changeFeet"
+      ],
+      "properties": {
+        "kind": {
+          "const": "MOVEMENT_SPEED_MODIFIER"
+        },
+        "changeFeet": {
+          "type": "number",
+          "exclusiveMaximum": 0
+        }
+      }
+    },
+    "ammunitionUse": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "trigger",
+            "result"
+          ],
+          "properties": {
+            "kind": {
+              "const": "AMMUNITION_STATE_CHANGE"
+            },
+            "trigger": {
+              "const": "FIRED_FROM_MODERN_FIREARM"
+            },
+            "result": {
+              "const": "DESTROYED"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "trigger",
+            "result",
+            "recharge"
+          ],
+          "properties": {
+            "kind": {
+              "const": "AMMUNITION_STATE_CHANGE"
+            },
+            "trigger": {
+              "const": "ENERGY_CELL_DEPLETED"
+            },
+            "result": {
+              "const": "DEPLETED"
+            },
+            "recharge": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "availability",
+                "requires",
+                "atGmDiscretion"
+              ],
+              "properties": {
+                "availability": {
+                  "const": "POSSIBLE"
+                },
+                "requires": {
+                  "const": "PROPER_EQUIPMENT"
+                },
+                "atGmDiscretion": {
+                  "const": true
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "areaGeometry": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "shape",
+            "sideFeet"
+          ],
+          "properties": {
+            "shape": {
+              "const": "SQUARE"
+            },
+            "sideFeet": {
+              "description": "The side length of the affected square area.",
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "withinFeet": {
+              "description": "Placement distance from the user; it does not alter the area dimensions.",
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "shape",
+            "radiusFeet"
+          ],
+          "properties": {
+            "shape": {
+              "const": "CIRCLE"
+            },
+            "radiusFeet": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "centeredOn": {
+              "enum": [
+                "ITEM",
+                "IMPACT_POINT",
+                "TARGET"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "cartridgeFeed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "automaticFeeding",
+        "reloadAction"
+      ],
+      "properties": {
+        "automaticFeeding": {
+          "const": true
+        },
+        "reloadAction": {
+          "enum": [
+            "action",
+            "bonus-action"
+          ]
+        }
+      }
+    },
+    "diseaseReference": {
+      "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/reference",
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "targetType": {
+              "const": "disease"
+            }
+          },
+          "required": [
+            "targetType"
+          ]
+        }
+      ]
+    },
+    "conditionalModifierCondition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "USER_WEARING_ITEM"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "USER_INSIDE_ITEM"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ITEM_WRAPPED_AROUND_USER"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ITEM_IS_DRY"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "APPROPRIATE_ENVIRONMENT"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "TOPIC_MATCHES_ITEM"
+            },
+            "requiresConsultation": {
+              "const": true
+            },
+            "requiresAccurateNonfiction": {
+              "const": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "condition"
+          ],
+          "properties": {
+            "kind": {
+              "const": "CREATURE_HAS_CONDITION"
+            },
+            "condition": {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/conditionReference"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "activity"
+          ],
+          "properties": {
+            "kind": {
+              "const": "AFTER_ITEM_ACTIVITY"
+            },
+            "activity": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "consumption"
+          ],
+          "properties": {
+            "kind": {
+              "const": "AFTER_ITEM_USE"
+            },
+            "consumption": {
+              "enum": [
+                "EAT",
+                "DRINK",
+                "APPLY",
+                "USE"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "WORN_IN_APPROPRIATE_ENVIRONMENT"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "WEARER_STRENGTH_BELOW_ARMOR_REQUIREMENT"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "USER_USING_ITEM"
+            }
+          }
+        }
+      ]
+    },
+    "automaticSavingThrowSuccess": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "roll"
+      ],
+      "properties": {
+        "kind": {
+          "const": "AUTOMATIC_SUCCESS"
+        },
+        "roll": {
+          "const": "saving-throw"
+        }
+      }
+    },
+    "capacityModifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "multiplier"
+      ],
+      "properties": {
+        "kind": {
+          "const": "LIFTING_CAPACITY_MULTIPLIER"
+        },
+        "multiplier": {
+          "const": 4
+        }
+      }
+    },
+    "anchoringProcedure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "activation",
+        "anchorPoint",
+        "restrictions",
+        "release"
+      ],
+      "properties": {
+        "kind": {
+          "const": "ANCHORING_PROCEDURE"
+        },
+        "activation": {
+          "$ref": "#/$defs/activation"
+        },
+        "anchorPoint": {
+          "const": "FIXED_POINT"
+        },
+        "restrictions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "maximumFallDistanceFeet",
+            "maximumDistanceFromAnchorFeet",
+            "distanceRestrictionScope"
+          ],
+          "properties": {
+            "maximumFallDistanceFeet": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "maximumDistanceFromAnchorFeet": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "distanceRestrictionScope": {
+              "enum": [
+                "CLIMBING",
+                "MOVEMENT"
+              ]
+            }
+          }
+        },
+        "release": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "requiredToExceedDistance"
+          ],
+          "properties": {
+            "requiredToExceedDistance": {
+              "const": true
+            },
+            "timing": {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/turnTiming"
+            }
+          }
+        }
+      }
+    },
+    "consumableSavingThrow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "method",
+        "trigger",
+        "savingThrow",
+        "outcomes",
+        "cumulative"
+      ],
+      "properties": {
+        "kind": {
+          "const": "CONSUMABLE_SAVING_THROW"
+        },
+        "method": {
+          "const": "ORAL"
+        },
+        "trigger": {
+          "const": "EACH_DOSE_CONSUMED"
+        },
+        "savingThrow": {
+          "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/savingThrow"
+        },
+        "outcomes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/conditionLevelGainOutcome"
+          }
+        },
+        "cumulative": {
+          "const": true
+        }
+      }
+    },
+    "conditionLevelGainOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "when",
+        "condition",
+        "levelsAdded"
+      ],
+      "properties": {
+        "kind": {
+          "const": "CONDITION_LEVEL_GAIN"
+        },
+        "when": {
+          "enum": [
+            "ON_FAILED_SAVE",
+            "ON_SUCCESSFUL_SAVE"
+          ]
+        },
+        "condition": {
+          "allOf": [
+            {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/conditionReference"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id"
+              ],
+              "properties": {
+                "id": {
+                  "enum": [
+                    "condition:phb:exhaustion",
+                    "condition:xphb:exhaustion"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "levelsAdded": {
+          "type": "integer",
+          "minimum": 1
         }
       }
     }

@@ -10,9 +10,6 @@
     }
   },
   "category": "ADVENTURING_GEAR",
-  "sourceTypeCode": "G",
-  "edition": "one",
-  "rarity": "none",
   "price": {
     "amount": 50,
     "unit": "copper-piece"

@@ -1,0 +1,68 @@
+{
+  "id": "item:xphb:cobbler-s-tools",
+  "name": "Cobbler's Tools",
+  "sourceMetadata": {
+    "source": "XPHB",
+    "page": 220,
+    "flags": {
+      "srd52": true,
+      "basicRules2024": true
+    }
+  },
+  "category": "ARTISAN_TOOL",
+  "price": {
+    "amount": 500,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 5,
+    "unit": "pound"
+  },
+  "toolMechanics": {
+    "ability": "dexterity",
+    "activities": [
+      {
+        "task": "Modify footwear",
+        "dc": 10,
+        "check": {
+          "componentId": "tool-check-8",
+          "kind": "D20_TEST",
+          "subtype": "ABILITY_CHECK",
+          "abilities": [
+            "dexterity"
+          ],
+          "dc": 10
+        }
+      }
+    ]
+  },
+  "conditionalModifiers": [
+    {
+      "kind": "CONDITIONAL_D20_MODIFIER",
+      "modifier": {
+        "kind": "D20_ROLL_MODIFIER",
+        "roll": "ability-check",
+        "direction": "advantage",
+        "diceCount": 2,
+        "select": "higher"
+      },
+      "appliesTo": {
+        "roll": "ability-check",
+        "abilities": [
+          "dexterity"
+        ],
+        "skills": [
+          {
+            "targetType": "skill",
+            "id": "skill:phb:acrobatics"
+          }
+        ]
+      },
+      "when": {
+        "kind": "AFTER_ITEM_ACTIVITY",
+        "activity": "Modify footwear"
+      },
+      "uses": 1
+    }
+  ]
+}

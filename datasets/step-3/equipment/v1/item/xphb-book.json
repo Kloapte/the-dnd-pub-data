@@ -1,0 +1,62 @@
+{
+  "id": "item:xphb:book",
+  "name": "Book",
+  "sourceMetadata": {
+    "source": "XPHB",
+    "page": 224,
+    "flags": {
+      "srd52": true,
+      "basicRules2024": true
+    }
+  },
+  "category": "ADVENTURING_GEAR",
+  "price": {
+    "amount": 2500,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 5,
+    "unit": "pound"
+  },
+  "conditionalModifiers": [
+    {
+      "kind": "CONDITIONAL_D20_MODIFIER",
+      "modifier": {
+        "kind": "D20_ROLL_MODIFIER",
+        "roll": "ability-check",
+        "direction": "bonus",
+        "amount": 5
+      },
+      "appliesTo": {
+        "roll": "ability-check",
+        "abilities": [
+          "intelligence"
+        ],
+        "topic": "BOOK_SUBJECT",
+        "skills": [
+          {
+            "targetType": "skill",
+            "id": "skill:xphb:arcana"
+          },
+          {
+            "targetType": "skill",
+            "id": "skill:xphb:history"
+          },
+          {
+            "targetType": "skill",
+            "id": "skill:xphb:nature"
+          },
+          {
+            "targetType": "skill",
+            "id": "skill:xphb:religion"
+          }
+        ]
+      },
+      "when": {
+        "kind": "TOPIC_MATCHES_ITEM",
+        "requiresConsultation": true,
+        "requiresAccurateNonfiction": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "item:xphb:lance",
+  "name": "Lance",
+  "sourceMetadata": {
+    "source": "XPHB",
+    "page": 215,
+    "flags": {
+      "srd52": true,
+      "basicRules2024": true
+    }
+  },
+  "category": "WEAPON",
+  "price": {
+    "amount": 1000,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 6,
+    "unit": "pound"
+  },
+  "weapon": {
+    "category": "martial",
+    "properties": [
+      {
+        "targetType": "item-property",
+        "id": "item-property:xphb:reach"
+      }
+    ],
+    "masteries": [
+      {
+        "targetType": "item-mastery",
+        "id": "item-mastery:xphb:topple"
+      }
+    ],
+    "damageEntries": [
+      {
+        "usage": "MELEE",
+        "damage": {
+          "kind": "DAMAGE_ROLL",
+          "damageTypes": [
+            "piercing"
+          ],
+          "base": {
+            "kind": "DICE",
+            "count": 1,
+            "die": "d10"
+          }
+        }
+      }
+    ],
+    "specialMechanics": [
+      {
+        "kind": "LANCE_RESTRICTIONS",
+        "handsRequiredWhenUnmounted": 2,
+        "mountedException": true
+      }
+    ]
+  }
+}

@@ -16,8 +16,6 @@
     ]
   },
   "category": "FOOD_AND_DRINK",
-  "sourceTypeCode": "G",
-  "rarity": "none",
   "price": {
     "amount": 50,
     "unit": "copper-piece"

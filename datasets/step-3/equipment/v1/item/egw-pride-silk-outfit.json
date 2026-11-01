@@ -1,0 +1,23 @@
+{
+  "id": "item:egw:pride-silk-outfit",
+  "name": "Pride Silk Outfit",
+  "sourceMetadata": {
+    "source": "EGW",
+    "page": 103
+  },
+  "category": "ADVENTURING_GEAR",
+  "price": {
+    "amount": 50000,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 4,
+    "unit": "pound"
+  },
+  "armorClassRule": {
+    "kind": "UNARMORED_BASE_ARMOR_CLASS",
+    "baseArmorClass": 11,
+    "abilityModifier": "dexterity",
+    "appliesWhenNotWearingArmor": true
+  }
+}

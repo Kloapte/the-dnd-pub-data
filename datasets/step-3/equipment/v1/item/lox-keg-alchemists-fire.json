@@ -6,8 +6,6 @@
     "page": 35
   },
   "category": "ADVENTURING_GEAR",
-  "sourceTypeCode": "G",
-  "rarity": "none",
   "useMechanics": [
     {
       "kind": "ONGOING_DAMAGE",

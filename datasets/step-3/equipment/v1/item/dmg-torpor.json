@@ -1,0 +1,59 @@
+{
+  "id": "item:dmg:torpor",
+  "name": "Torpor",
+  "sourceMetadata": {
+    "source": "DMG",
+    "page": 258
+  },
+  "category": "ADVENTURING_GEAR",
+  "poison": true,
+  "poisonAdministration": [
+    "ingested"
+  ],
+  "useMechanics": [
+    {
+      "kind": "POISON_EXPOSURE",
+      "administrations": [
+        "ingested"
+      ],
+      "resolution": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "constitution"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 15
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "CONDITION",
+          "when": "ON_FAILED_SAVE",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:phb:poisoned"
+          },
+          "durationDice": {
+            "count": 4,
+            "die": "d6",
+            "unit": "hours"
+          },
+          "secondaryConditions": [
+            {
+              "condition": {
+                "targetType": "condition",
+                "id": "condition:phb:incapacitated"
+              },
+              "whileCondition": {
+                "targetType": "condition",
+                "id": "condition:phb:poisoned"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

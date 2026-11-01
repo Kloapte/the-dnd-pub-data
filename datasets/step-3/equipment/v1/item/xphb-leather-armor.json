@@ -10,9 +10,6 @@
     }
   },
   "category": "ARMOR",
-  "sourceTypeCode": "LA",
-  "edition": "one",
-  "rarity": "none",
   "price": {
     "amount": 1000,
     "unit": "copper-piece"
@@ -23,6 +20,7 @@
   },
   "armor": {
     "category": "light",
-    "armorClass": 11
+    "armorClass": 11,
+    "dexterityContribution": "FULL"
   }
 }

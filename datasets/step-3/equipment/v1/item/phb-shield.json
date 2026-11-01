@@ -16,9 +16,6 @@
     ]
   },
   "category": "SHIELD",
-  "sourceTypeCode": "S",
-  "edition": "classic",
-  "rarity": "none",
   "price": {
     "amount": 1000,
     "unit": "copper-piece"

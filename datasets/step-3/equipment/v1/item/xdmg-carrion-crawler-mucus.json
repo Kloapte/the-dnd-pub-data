@@ -1,0 +1,73 @@
+{
+  "id": "item:xdmg:carrion-crawler-mucus",
+  "name": "Carrion Crawler Mucus",
+  "sourceMetadata": {
+    "source": "XDMG",
+    "page": 90,
+    "flags": {
+      "srd52": true
+    }
+  },
+  "category": "ADVENTURING_GEAR",
+  "poison": true,
+  "poisonAdministration": [
+    "contact"
+  ],
+  "useMechanics": [
+    {
+      "kind": "POISON_EXPOSURE",
+      "administrations": [
+        "contact"
+      ],
+      "resolution": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "constitution"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 13
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "CONDITION",
+          "when": "ON_FAILED_SAVE",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:xphb:poisoned"
+          },
+          "durationMinutes": 1,
+          "secondaryConditions": [
+            {
+              "condition": {
+                "targetType": "condition",
+                "id": "condition:xphb:paralyzed"
+              },
+              "whileCondition": {
+                "targetType": "condition",
+                "id": "condition:xphb:poisoned"
+              }
+            }
+          ],
+          "repeatSavingThrow": {
+            "timing": "END_OF_TARGET_TURN",
+            "savingThrow": {
+              "kind": "SAVING_THROW",
+              "abilities": [
+                "constitution"
+              ],
+              "abilitySelection": "rule-specified",
+              "dc": {
+                "kind": "FIXED",
+                "value": 13
+              }
+            },
+            "endOnSuccess": true
+          }
+        }
+      ]
+    }
+  ]
+}

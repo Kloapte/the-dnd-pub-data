@@ -10,14 +10,11 @@
     }
   },
   "category": "ADVENTURING_GEAR",
-  "sourceTypeCode": "G",
-  "edition": "classic",
-  "rarity": "none",
   "checkModifiers": [
     {
       "modifier": {
         "kind": "D20_ROLL_MODIFIER",
-        "roll": "ability-check",
+        "roll": "saving-throw",
         "direction": "advantage",
         "diceCount": 2,
         "select": "higher"

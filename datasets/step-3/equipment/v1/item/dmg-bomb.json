@@ -1,0 +1,67 @@
+{
+  "id": "item:dmg:bomb",
+  "name": "Bomb",
+  "sourceMetadata": {
+    "source": "DMG",
+    "page": 268
+  },
+  "category": "ADVENTURING_GEAR",
+  "price": {
+    "amount": 15000,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 1,
+    "unit": "pound"
+  },
+  "useMechanics": [
+    {
+      "kind": "AREA_HAZARD",
+      "activation": {
+        "timing": {
+          "kind": "action"
+        }
+      },
+      "area": {
+        "shape": "CIRCLE",
+        "radiusFeet": 5,
+        "centeredOn": "IMPACT_POINT"
+      },
+      "trigger": "ON_IMPACT",
+      "delivery": {
+        "kind": "THROW",
+        "rangeFeet": 60,
+        "target": "AREA"
+      },
+      "savingThrow": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "dexterity"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 12
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "DAMAGE",
+          "damage": {
+            "kind": "DAMAGE_ROLL",
+            "damageTypes": [
+              "fire"
+            ],
+            "base": {
+              "kind": "DICE",
+              "count": 3,
+              "die": "d6"
+            }
+          },
+          "when": "ON_FAILED_SAVE",
+          "targetClass": "CREATURES"
+        }
+      ]
+    }
+  ]
+}

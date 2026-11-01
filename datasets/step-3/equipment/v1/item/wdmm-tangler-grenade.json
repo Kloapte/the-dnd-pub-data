@@ -1,0 +1,75 @@
+{
+  "id": "item:wdmm:tangler-grenade",
+  "name": "Tangler Grenade",
+  "sourceMetadata": {
+    "source": "WDMM",
+    "page": 244
+  },
+  "category": "OTHER_EQUIPMENT",
+  "useMechanics": [
+    {
+      "kind": "AREA_HAZARD",
+      "activation": {
+        "timing": {
+          "kind": "action"
+        }
+      },
+      "area": {
+        "shape": "CIRCLE",
+        "radiusFeet": 10,
+        "centeredOn": "IMPACT_POINT"
+      },
+      "trigger": "ON_IMPACT",
+      "delivery": {
+        "kind": "THROW",
+        "rangeFeet": 60,
+        "target": "AREA"
+      },
+      "savingThrow": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "dexterity"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 15
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "CONDITION",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:phb:restrained"
+          },
+          "when": "ON_FAILED_SAVE",
+          "durationMinutes": 60,
+          "endsWhen": [
+            "ESCAPE_CHECK_SUCCEEDS",
+            "DISSOLVED_BY_SOURCE_NAMED_LIQUID"
+          ],
+          "escapeAction": "ACTION",
+          "escapeCheck": {
+            "componentId": "tangler-escape",
+            "kind": "D20_TEST",
+            "subtype": "ABILITY_CHECK",
+            "abilities": [
+              "strength"
+            ],
+            "skill": {
+              "targetType": "skill",
+              "id": "skill:phb:athletics"
+            },
+            "dc": 20
+          },
+          "dissolvedBy": {
+            "substance": "ALCOHOL",
+            "amount": 1,
+            "unit": "gallon"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# The DnD Pub — Compendium Backend Roadmap
+﻿# The DnD Pub â€” Compendium Backend Roadmap
 
 **Scope:** Canonical normalization and read-only compendium backend  
 **Contract format:** JSON Schema Draft 2020-12
@@ -7,7 +7,7 @@
 
 Transform the original 5eTools JSON datasets into a coherent, strongly typed, semantically structured and referenceable D&D compendium. Codex researches and interprets the source data **offline**, producing canonical JSON conforming to approved schemas. Java services retrieve, search, filter, and resolve references between these records; **they do not execute D&D rules, interpret prose, or implement a mechanics engine**.
 
-**Guiding approach: Discover broadly, model coherently, convert incrementally — with the complete relevant domain and overall compendium in mind.**
+**Guiding approach: Discover broadly, model coherently, convert incrementally â€” with the complete relevant domain and overall compendium in mind.**
 
 The result should be easy to inspect, maintain, validate, extend, and consume independently of 5eTools' internal data format. Prefer the simplest faithful representation over a universal abstraction or executable simulation.
 
@@ -15,7 +15,7 @@ The result should be easy to inspect, maintain, validate, extend, and consume in
 
 Every normalization roadmap step uses these six approval-gated phases. A reference-resolution step may adapt the activities to its narrower objective, but must retain the six gates. No phase starts automatically after the previous phase is completed.
 
-### Phase 1 — Full-domain source and mechanics discovery
+### Phase 1 â€” Full-domain source and mechanics discovery
 
 **Objective:** Establish a comprehensive picture of the **entire in-scope domain**, including its structured source fields, recurring mechanics, exceptional cases, and dependencies, before designing schemas.
 
@@ -33,7 +33,7 @@ Activities:
 
 **Gate:** Explicit review and approval of the discovery coverage and scope before schema design.
 
-### Phase 2 — Complete intended canonical model and schema design
+### Phase 2 â€” Complete intended canonical model and schema design
 
 **Objective:** Design coherent canonical contracts for all known in-scope source structures and mechanic patterns, with explicit decisions for anything not represented.
 
@@ -51,7 +51,7 @@ Activities:
 
 **Gate:** Explicit approval of the schema and coverage decisions. Approval establishes the intended model, not a promise that all prose can be interpreted.
 
-### Phase 3 — Representative interpreted conversion and schema verification
+### Phase 3 â€” Representative interpreted conversion and schema verification
 
 **Objective:** Verify the schema and interpretation conventions with small, diverse batches before full conversion.
 
@@ -68,7 +68,7 @@ Activities:
 
 **Gate:** Explicit approval of the representative conversion and any schema changes before implementing the full conversion process.
 
-### Phase 4 — Reproducible interpreted conversion and validation
+### Phase 4 â€” Reproducible interpreted conversion and validation
 
 **Objective:** Establish a consistent, reviewable **manual, Codex-assisted interpretation process** grounded in full-domain research, approved schemas, and documented conventions. Reproducibility means that equivalent source evidence and the same conventions lead to equivalent canonical decisions and output.
 
@@ -85,7 +85,7 @@ Activities:
 
 **Gate:** Explicit approval of the interpretation conventions, validation evidence, and readiness for full-domain conversion.
 
-### Phase 5 — Full-domain conversion and coverage review
+### Phase 5 â€” Full-domain conversion and coverage review
 
 **Objective:** Convert every in-scope source record and measure actual structured and semantic coverage using the approved model.
 
@@ -101,7 +101,7 @@ Activities:
 
 **Gate:** Explicit approval of full conversion, known gaps, and coverage before backend integration.
 
-### Phase 6 — Read-only backend integration and finalization
+### Phase 6 â€” Read-only backend integration and finalization
 
 **Objective:** Make approved canonical data available through maintainable read-only Java services without interpreting or executing game mechanics.
 
@@ -135,15 +135,15 @@ The step sequence reflects the previously approved dependency analysis. This rev
 | 9 | World Building | World-facing compendium domains and deferred advanced equipment content within the previously approved scope |
 | Z | Bonus / Deferred Data | Explicitly deferred or optional domains, only when approved |
 
-### Step 0 — Dependency Analysis
+### Step 0 â€” Dependency Analysis
 
 **Status: Completed and approved.** Preserve existing discovery evidence and dependency decisions. Do not rerun Step 0 as a prerequisite for this revision.
 
-### Step 1 — Source Registry
+### Step 1 â€” Source Registry
 
-**Status: Completed and approved (Phases 1–6).** Canonical source registry and lookup services are established. It is a metadata-only domain; do not retroactively reinterpret it or reopen it under new mechanic-coverage rules without explicit authorization. Source codes may exist without complete publication metadata. Preserve ambiguity rather than inventing metadata.
+**Status: Completed and approved (Phases 1â€“6).** Canonical source registry and lookup services are established. It is a metadata-only domain; do not retroactively reinterpret it or reopen it under new mechanic-coverage rules without explicit authorization. Source codes may exist without complete publication metadata. Preserve ambiguity rather than inventing metadata.
 
-### Step 2 — Core Rules Foundation
+### Step 2 â€” Core Rules Foundation
 
 **Scope:** `actions.json`, `variantrules.json`, `skills.json`, `conditionsdiseases.json`, `senses.json`, `languages.json` and relevant arrays therein.
 
@@ -151,17 +151,17 @@ The step sequence reflects the previously approved dependency analysis. This rev
 
 **Focus:** Actions and timing; checks, saves, contests, attacks, modifiers, damage and healing; movement and spatial rules; conditions, concentration, statuses and diseases; skill/ability relationships; senses and languages; rules applicability, prerequisites, and exceptions. Reuse semantic structures where they genuinely fit. Avoid proliferating specialized procedure families for each source paragraph.
 
-**Status: Completed and approved (Phases 1–6; 2026-10-29).** The user explicitly approved the remaining Phase 2, Phase 3, Phase 4, and Phase 6 gates and final Step 2 closure. Documented partial representations, omissions, duplicates, unresolved references, ambiguities, authorized deferrals, and validation limitations remain in force as recorded in the phase reports. Step 3 Phases 1–3 are approved; Phase 4 is authorized and at its approval gate.
+**Status: Completed and approved (Phases 1-6; 2026-10-29).** The user explicitly approved the remaining Phase 2, Phase 3, Phase 4, and Phase 6 gates and final Step 2 closure. Documented partial representations, omissions, duplicates, unresolved references, ambiguities, authorized deferrals, and validation limitations remain in force as recorded in the phase reports. Step 3 Phases 1-6 and the Equipment Foundation domain were explicitly approved and closed on 2026-11-01. Step 4 has not begun.
 
-### Step 3 — Equipment Foundation
+### Step 3 â€” Equipment Foundation
 
 **Scope:** Foundational item content from `items-base.json`, `items.json`, and required templates or source structures; record dependencies on advanced items and `magicvariants.json` for later steps.
 
 **Focus:** Base-item identity, item types/properties, weapons and weapon masteries, armor/shields, damage, range, weight, requirements, item relationships, and offline template expansion. Do not expand advanced magical equipment merely to complete foundational references. Document the assignment of deferred equipment to the later step.
 
-**Current status:** Phases 1–3 approved. The user explicitly approved and closed Phase 3 and authorized Phase 4 on 2026-10-30. Phase 4 is at its approval gate; do not proceed to Phase 5 without explicit approval.
+**Current status: Completed and approved (Phases 1-6; 2026-11-01).** All six phases are approved and closed. Phase 4 was approved and closed on 2026-10-30; Phase 5 was explicitly approved and closed on 2026-10-31; Phase 6 and Step 3 were explicitly approved and closed on 2026-11-01. The authoritative Phase 4 scope manifest governs conversion: 636 Items, 25 in-scope Item Properties (two source definitions documented outside this foundation), and 8 Item Masteries, for 669 canonical records. DTO round-trip and collection, ID, and exact-name API-equivalence checks passed for all 669 records. All 149 representative Item fixtures validate; all 11 negative fixtures remain invalid as intended. The full Maven suite passed: 94 tests across 14 suites, 0 failures, 0 errors. Typed DTOs cover the approved schemas, including all 17 Item use-mechanic variants, with no schema-defined Item mechanic represented by JsonNode. Documented omissions, unresolved references, accepted limitations, deferred mechanics, and Step 9 scope assignments remain in force as recorded in the phase reports. Step 4 has not begun.
 
-### Step 4 — Spells
+### Step 4 â€” Spells
 
 **Scope:** All in-scope spell source files under `/spells/**.json`.
 
@@ -169,7 +169,7 @@ The step sequence reflects the previously approved dependency analysis. This rev
 
 **Completion expectation:** Design the **complete intended Spell schema** from the full spell catalog and convert all in-scope spells. References to not-yet-normalized monsters or other domains may remain unresolved but must be preserved and accounted for. Do not defer known spell mechanics solely because a referenced entity does not yet exist.
 
-### Step 5 — Creatures / Monsters
+### Step 5 â€” Creatures / Monsters
 
 **Scope:** All in-scope creature/monster source records under `/monsters/**.json`, including copies, variants, and relevant source relationships.
 
@@ -177,7 +177,7 @@ The step sequence reflects the previously approved dependency analysis. This rev
 
 **Dependency outcome:** Make available the canonical creature identities and data needed for subsequent spell reference validation.
 
-### Step 6 — Spells Reference Resolution & Validation
+### Step 6 â€” Spells Reference Resolution & Validation
 
 **Scope:** Deferred references and dependency-based validation issues recorded during Step 4, especially those resolvable after Step 5. This is **not** a second full spell conversion or a routine new-mechanics phase.
 
@@ -192,19 +192,19 @@ Use the same six approval gates, with reference-specific deliverables:
 
 Preserve existing spell identities and mechanics unless a separately reviewed correction is justified. Do not invent references when names are insufficient to establish equivalence.
 
-### Step 7 — Classes and Optional Features
+### Step 7 â€” Classes and Optional Features
 
 **Focus:** Classes, subclasses, level progression, class and subclass features, optional features, choices, prerequisites, and references to spells, equipment, and rules. Analyze all relevant source files during Phase 1 and confirm the exact in-scope catalog before schema design. Preserve choice requirements without inventing eligible sets.
 
-### Step 8 — Character Building
+### Step 8 â€” Character Building
 
 **Focus:** Character-building domains such as species, backgrounds, feats, traits, proficiencies, starting choices, and references to previously normalized foundations. Determine the complete in-scope catalog in Phase 1; keep canonical models as compendium data rather than an executable character builder.
 
-### Step 9 — World Building
+### Step 9 â€” World Building
 
 **Focus:** World-facing reference content and the advanced equipment/magical variants deferred from Step 3, subject to the existing approved scope and Phase 1 inventory. Avoid duplicating foundational item identities or turning descriptive lore into fabricated mechanics. Confirm domain subdivisions from source evidence.
 
-### Step Z — Bonus / Deferred Data
+### Step Z â€” Bonus / Deferred Data
 
 **Focus:** Optional, nonessential, or deliberately deferred content. No automatic inclusion. Inventory and approve the exact scope before work starts; apply the same six-phase workflow.
 

@@ -1,0 +1,26 @@
+{
+  "id": "item-property:dmg:ammunition-firearm",
+  "name": "Ammunition (firearm)",
+  "sourceMetadata": {
+    "source": "DMG",
+    "page": 267
+  },
+  "reprintedAsProperties": [
+    {
+      "targetType": "item-property",
+      "id": "item-property:xdmg:ammunition"
+    }
+  ],
+  "mechanic": {
+    "kind": "AMMUNITION",
+    "expendedPerAttack": 1,
+    "drawingIsPartOfAttack": true,
+    "oneHandedWeaponRequiresFreeHand": true,
+    "ammunitionOutcomes": [
+      {
+        "ammunitionClass": "ALL_FIREARM_AMMUNITION",
+        "result": "DESTROYED"
+      }
+    ]
+  }
+}

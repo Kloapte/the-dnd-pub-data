@@ -1,0 +1,48 @@
+{
+  "id": "item:vgm:flensing-claws-large",
+  "name": "Flensing Claws (Large)",
+  "sourceMetadata": {
+    "source": "VGM",
+    "page": 81
+  },
+  "category": "OTHER_EQUIPMENT",
+  "attachment": {
+    "kind": "IMPLANTED",
+    "location": "ARMS",
+    "fit": "ONE_SPECIFIC_CREATURE"
+  },
+  "wielderRequirements": {
+    "specificCreatureSize": "large"
+  },
+  "useMechanics": [
+    {
+      "kind": "ITEM_ATTACK_DAMAGE",
+      "trigger": "ATTACK_HIT",
+      "attackKind": "MELEE_WEAPON",
+      "attackRoll": {
+        "kind": "ATTACK_ROLL",
+        "forms": [
+          "melee",
+          "weapon"
+        ],
+        "target": "armor-class",
+        "bonus": {
+          "ability": "strength",
+          "proficiencyBonus": true
+        }
+      },
+      "damage": {
+        "kind": "DAMAGE_ROLL",
+        "damageTypes": [
+          "slashing"
+        ],
+        "base": {
+          "kind": "DICE",
+          "count": 1,
+          "die": "d12"
+        },
+        "abilityModifier": "strength"
+      }
+    }
+  ]
+}

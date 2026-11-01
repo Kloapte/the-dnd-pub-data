@@ -10,8 +10,6 @@
     }
   },
   "category": "ADVENTURING_GEAR",
-  "sourceTypeCode": "G",
-  "rarity": "none",
   "bindingProcedure": {
     "kind": "BINDING_PROCEDURE",
     "trigger": "BIND_CREATURE",

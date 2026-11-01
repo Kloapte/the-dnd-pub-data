@@ -6,8 +6,6 @@
     "page": 179
   },
   "category": "ADVENTURING_GEAR",
-  "sourceTypeCode": "G",
-  "rarity": "unknown",
   "useMechanics": [
     {
       "kind": "CONSUMABLE_ATTACK",

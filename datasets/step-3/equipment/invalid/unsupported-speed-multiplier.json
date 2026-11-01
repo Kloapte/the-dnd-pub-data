@@ -1,0 +1,37 @@
+{
+  "id": "item:test:unsupported-speed-multiplier",
+  "name": "Invalid Speed Multiplier",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "category": "ADVENTURING_GEAR",
+  "useMechanics": [
+    {
+      "kind": "POISON_EXPOSURE",
+      "administrations": [
+        "ingested"
+      ],
+      "resolution": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "constitution"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 10
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "CONDITIONAL_SPEED_MODIFIER",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:xphb:poisoned"
+          },
+          "speedMultiplier": 0.25
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "item:frhof:warm-fungal-clothing",
+  "name": "Warm Fungal Clothing",
+  "sourceMetadata": {
+    "source": "FRHoF",
+    "page": 132
+  },
+  "category": "ADVENTURING_GEAR",
+  "price": {
+    "amount": 1500,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 4,
+    "unit": "pound"
+  },
+  "conditionalModifiers": [
+    {
+      "kind": "CONDITIONAL_D20_MODIFIER",
+      "modifier": {
+        "kind": "AUTOMATIC_SUCCESS",
+        "roll": "saving-throw"
+      },
+      "appliesTo": {
+        "roll": "saving-throw",
+        "context": "EXTREME_COLD"
+      },
+      "when": {
+        "kind": "USER_WEARING_ITEM"
+      }
+    }
+  ]
+}

@@ -6,8 +6,6 @@
     "page": 21
   },
   "category": "WEAPON",
-  "sourceTypeCode": "M",
-  "rarity": "none",
   "price": {
     "amount": 10000,
     "unit": "copper-piece"

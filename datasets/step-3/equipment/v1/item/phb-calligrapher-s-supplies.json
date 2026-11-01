@@ -1,0 +1,91 @@
+{
+  "id": "item:phb:calligrapher-s-supplies",
+  "name": "Calligrapher's Supplies",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 154,
+    "flags": {
+      "srd": true,
+      "basicRules": true
+    },
+    "reprintedAs": [
+      {
+        "targetType": "item",
+        "id": "item:xphb:calligrapher-s-supplies"
+      }
+    ]
+  },
+  "category": "ARTISAN_TOOL",
+  "price": {
+    "amount": 1000,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 5,
+    "unit": "pound"
+  },
+  "toolMechanics": {
+    "activities": [
+      {
+        "task": "Identify the writer of nonmagical script",
+        "dc": 10
+      },
+      {
+        "task": "Determine a writer’s state of mind",
+        "dc": 15
+      },
+      {
+        "task": "Spot forged text",
+        "dc": 15
+      },
+      {
+        "task": "Forge a signature",
+        "dc": 20
+      },
+      {
+        "task": "Examine a map for its age, hidden messages, or similar facts",
+        "check": {
+          "componentId": "map-examination",
+          "kind": "D20_TEST",
+          "subtype": "ABILITY_CHECK",
+          "abilities": [
+            "intelligence"
+          ]
+        },
+        "requiresProficiency": true
+      }
+    ],
+    "proficiencyBenefits": [
+      {
+        "kind": "ADDITIONAL_INSIGHT",
+        "skills": [
+          {
+            "targetType": "skill",
+            "id": "skill:phb:arcana"
+          }
+        ],
+        "context": "Identifying the writer of magical script",
+        "requiresProficiency": true
+      },
+      {
+        "kind": "ADDITIONAL_INSIGHT",
+        "skills": [
+          {
+            "targetType": "skill",
+            "id": "skill:phb:history"
+          }
+        ],
+        "context": "Analyzing ancient writings and related displays",
+        "requiresProficiency": true
+      },
+      {
+        "kind": "EXPERTISE",
+        "abilities": [
+          "intelligence"
+        ],
+        "context": "Examining maps to determine age, hidden messages, or similar facts",
+        "requiresProficiency": true
+      }
+    ]
+  }
+}

@@ -16,8 +16,6 @@
     ]
   },
   "category": "OTHER_EQUIPMENT",
-  "sourceTypeCode": "SCF",
-  "rarity": "none",
   "price": {
     "amount": 500,
     "unit": "copper-piece"

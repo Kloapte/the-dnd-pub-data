@@ -1,0 +1,35 @@
+{
+  "id": "item:egw:muroosa-balm",
+  "name": "Muroosa Balm",
+  "sourceMetadata": {
+    "source": "EGW",
+    "page": 70
+  },
+  "category": "ADVENTURING_GEAR",
+  "price": {
+    "amount": 10000,
+    "unit": "copper-piece"
+  },
+  "useMechanics": [
+    {
+      "kind": "ITEM_APPLICATION",
+      "activation": {
+        "timing": {
+          "kind": "fixed_gametime",
+          "amount": 1,
+          "unit": "minute"
+        }
+      },
+      "method": "APPLY_TO_SKIN",
+      "amount": 0.25,
+      "unit": "pint",
+      "outcome": {
+        "kind": "DAMAGE_RESISTANCE",
+        "damageTypes": [
+          "fire"
+        ],
+        "durationHours": 1
+      }
+    }
+  ]
+}

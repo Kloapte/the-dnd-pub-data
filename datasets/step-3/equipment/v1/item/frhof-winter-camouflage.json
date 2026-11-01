@@ -1,0 +1,44 @@
+{
+  "id": "item:frhof:winter-camouflage",
+  "name": "Winter Camouflage",
+  "sourceMetadata": {
+    "source": "FRHoF",
+    "page": 132
+  },
+  "category": "ADVENTURING_GEAR",
+  "price": {
+    "amount": 5000,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 4,
+    "unit": "pound"
+  },
+  "conditionalModifiers": [
+    {
+      "kind": "CONDITIONAL_D20_MODIFIER",
+      "modifier": {
+        "kind": "D20_ROLL_MODIFIER",
+        "roll": "ability-check",
+        "direction": "advantage",
+        "diceCount": 2,
+        "select": "higher"
+      },
+      "appliesTo": {
+        "roll": "ability-check",
+        "abilities": [
+          "dexterity"
+        ],
+        "skills": [
+          {
+            "targetType": "skill",
+            "id": "skill:phb:stealth"
+          }
+        ]
+      },
+      "when": {
+        "kind": "WORN_IN_APPROPRIATE_ENVIRONMENT"
+      }
+    }
+  ]
+}

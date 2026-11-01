@@ -1,0 +1,40 @@
+{
+  "id": "item:idrotf:clothing-cold-weather",
+  "name": "Clothing, cold weather",
+  "sourceMetadata": {
+    "source": "IDRotF",
+    "page": 20
+  },
+  "category": "ADVENTURING_GEAR",
+  "edition": "classic",
+  "rarity": "none",
+  "price": {
+    "amount": 1000,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 5,
+    "unit": "pound"
+  },
+  "conditionalModifiers": [
+    {
+      "kind": "CONDITIONAL_D20_MODIFIER",
+      "modifier": {
+        "kind": "AUTOMATIC_SUCCESS",
+        "roll": "saving-throw"
+      },
+      "appliesTo": {
+        "roll": "saving-throw",
+        "context": "EXTREME_COLD"
+      },
+      "when": {
+        "kind": "ALL_OF_CONDITIONS",
+        "conditions": [
+          {
+            "kind": "USER_WEARING_ITEM"
+          }
+        ]
+      }
+    }
+  ]
+}

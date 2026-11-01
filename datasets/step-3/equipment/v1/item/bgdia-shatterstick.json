@@ -1,0 +1,46 @@
+{
+  "id": "item:bgdia:shatterstick",
+  "name": "Shatterstick",
+  "sourceMetadata": {
+    "source": "BGDIA",
+    "page": 99
+  },
+  "category": "OTHER_EQUIPMENT",
+  "weight": {
+    "amount": 4,
+    "unit": "pound"
+  },
+  "useMechanics": [
+    {
+      "kind": "AREA_EVENT",
+      "activation": {
+        "method": [
+          "EMBED_IN_EARTH",
+          "POUND_INTO_SOLID_ROCK"
+        ]
+      },
+      "area": {
+        "shape": "CIRCLE",
+        "radiusFeet": 20,
+        "centeredOnItem": true
+      },
+      "durationMinutes": 1,
+      "event": "GROUND_VIBRATION",
+      "endOutcome": {
+        "itemState": "BROKEN_AND_USELESS",
+        "targetClass": "STRUCTURES",
+        "damage": {
+          "kind": "DAMAGE_ROLL",
+          "damageTypes": [
+            "bludgeoning"
+          ],
+          "base": {
+            "kind": "DICE",
+            "count": 10,
+            "die": "d6"
+          }
+        }
+      }
+    }
+  ]
+}

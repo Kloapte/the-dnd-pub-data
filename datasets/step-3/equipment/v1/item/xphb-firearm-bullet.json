@@ -9,9 +9,6 @@
     }
   },
   "category": "AMMUNITION",
-  "sourceTypeCode": "A",
-  "edition": "one",
-  "rarity": "none",
   "price": {
     "amount": 30,
     "unit": "copper-piece"
@@ -19,5 +16,10 @@
   "weight": {
     "amount": 0.2,
     "unit": "pound"
+  },
+  "ammunitionUse": {
+    "kind": "AMMUNITION_STATE_CHANGE",
+    "trigger": "FIRED_FROM_MODERN_FIREARM",
+    "result": "DESTROYED"
   }
 }

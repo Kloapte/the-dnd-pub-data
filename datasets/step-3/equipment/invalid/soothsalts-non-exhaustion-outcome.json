@@ -1,0 +1,71 @@
+{
+  "id": "item:egw:soothsalts",
+  "name": "Soothsalts",
+  "sourceMetadata": {
+    "source": "EGW",
+    "page": 152
+  },
+  "category": "FOOD_AND_DRINK",
+  "rarity": "none",
+  "price": {
+    "amount": 15000,
+    "unit": "copper-piece"
+  },
+  "conditionalModifiers": [
+    {
+      "kind": "CONDITIONAL_D20_MODIFIER",
+      "modifier": {
+        "kind": "D20_ROLL_MODIFIER",
+        "roll": "ability-check",
+        "direction": "advantage",
+        "diceCount": 2,
+        "select": "higher"
+      },
+      "appliesTo": {
+        "roll": "ability-check",
+        "abilities": [
+          "intelligence"
+        ]
+      },
+      "when": {
+        "kind": "AFTER_ITEM_USE",
+        "consumption": "EAT"
+      },
+      "durationDice": {
+        "count": 1,
+        "die": "d4",
+        "unit": "hours"
+      }
+    }
+  ],
+  "useMechanics": [
+    {
+      "kind": "CONSUMABLE_SAVING_THROW",
+      "method": "ORAL",
+      "trigger": "EACH_DOSE_CONSUMED",
+      "savingThrow": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "constitution"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 15
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "CONDITION_LEVEL_GAIN",
+          "when": "ON_FAILED_SAVE",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:phb:poisoned"
+          },
+          "levelsAdded": 1
+        }
+      ],
+      "cumulative": true
+    }
+  ]
+}

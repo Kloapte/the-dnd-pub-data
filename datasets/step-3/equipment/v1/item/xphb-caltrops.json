@@ -10,9 +10,6 @@
     }
   },
   "category": "ADVENTURING_GEAR",
-  "sourceTypeCode": "G",
-  "edition": "one",
-  "rarity": "none",
   "useMechanics": [
     {
       "kind": "AREA_HAZARD",
@@ -62,7 +59,8 @@
           "when": "ON_FAILED_SAVE",
           "operation": "SET_TO",
           "feet": 0,
-          "duration": "UNTIL_START_OF_NEXT_TURN"
+          "duration": "UNTIL_START_OF_NEXT_TURN",
+          "speedScope": "ALL_SPEEDS"
         }
       ],
       "recoveryMinutes": 10,

@@ -1,0 +1,29 @@
+{
+  "id": "item:imr:thessaltoxin-antidote",
+  "name": "Thessaltoxin Antidote",
+  "sourceMetadata": {
+    "source": "IMR",
+    "page": 95
+  },
+  "category": "ADVENTURING_GEAR",
+  "sourceSpellMentions": [
+    {
+      "token": "polymorph",
+      "relationship": "ENDS_OR_REVERSES"
+    }
+  ],
+  "useMechanics": [
+    {
+      "kind": "CONDITION_OR_EFFECT_REMOVAL",
+      "method": "DRINK",
+      "removes": {
+        "kind": "IDENTIFIED_ITEM_EFFECT",
+        "item": {
+          "targetType": "item",
+          "id": "item:imr:thessaltoxin"
+        },
+        "effectToken": "polymorph"
+      }
+    }
+  ]
+}

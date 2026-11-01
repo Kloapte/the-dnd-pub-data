@@ -1,0 +1,87 @@
+{
+  "id": "item:scc:catapult-munition",
+  "name": "Catapult Munition",
+  "sourceMetadata": {
+    "source": "SCC",
+    "page": 174
+  },
+  "category": "ADVENTURING_GEAR",
+  "useMechanics": [
+    {
+      "kind": "AREA_HAZARD",
+      "area": {
+        "shape": "CIRCLE",
+        "radiusFeet": 15,
+        "centeredOn": "IMPACT_POINT"
+      },
+      "trigger": "ON_IMPACT",
+      "delivery": {
+        "kind": "THROW",
+        "rangeFeet": 30,
+        "target": "AREA"
+      },
+      "savingThrow": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "dexterity"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 14
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "DAMAGE",
+          "damage": {
+            "kind": "DAMAGE_ROLL",
+            "damageTypes": [
+              "fire"
+            ],
+            "base": {
+              "kind": "DICE",
+              "count": 10,
+              "die": "d6"
+            }
+          },
+          "when": "ON_FAILED_SAVE",
+          "targetClass": "CREATURES"
+        },
+        {
+          "kind": "DAMAGE",
+          "damage": {
+            "kind": "DAMAGE_ROLL",
+            "damageTypes": [
+              "fire"
+            ],
+            "base": {
+              "kind": "DICE",
+              "count": 10,
+              "die": "d6"
+            }
+          },
+          "when": "ON_SUCCESSFUL_SAVE",
+          "amountOnSuccessfulSave": "HALF",
+          "targetClass": "CREATURES"
+        },
+        {
+          "kind": "DAMAGE",
+          "damage": {
+            "kind": "DAMAGE_ROLL",
+            "damageTypes": [
+              "fire"
+            ],
+            "base": {
+              "kind": "DICE",
+              "count": 10,
+              "die": "d6"
+            }
+          },
+          "when": "ALWAYS",
+          "targetClass": "UNATTENDED_OBJECTS"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "item:dmg:essence-of-ether",
+  "name": "Essence of Ether",
+  "sourceMetadata": {
+    "source": "DMG",
+    "page": 258
+  },
+  "category": "ADVENTURING_GEAR",
+  "poison": true,
+  "poisonAdministration": [
+    "inhaled"
+  ],
+  "useMechanics": [
+    {
+      "kind": "POISON_EXPOSURE",
+      "administrations": [
+        "inhaled"
+      ],
+      "resolution": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "constitution"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 15
+        }
+      },
+      "outcomes": [
+        {
+          "kind": "CONDITION",
+          "when": "ON_FAILED_SAVE",
+          "condition": {
+            "targetType": "condition",
+            "id": "condition:phb:poisoned"
+          },
+          "durationHours": 8,
+          "secondaryConditions": [
+            {
+              "condition": {
+                "targetType": "condition",
+                "id": "condition:phb:unconscious"
+              },
+              "whileCondition": {
+                "targetType": "condition",
+                "id": "condition:phb:poisoned"
+              },
+              "endsWhen": [
+                "TARGET_TAKES_DAMAGE",
+                "ANOTHER_CREATURE_USES_ACTION_TO_SHAKE_AWAKE"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

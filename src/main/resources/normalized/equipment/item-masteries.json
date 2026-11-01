@@ -1,0 +1,162 @@
+[
+    {
+        "id":  "item-mastery:xphb:cleave",
+        "name":  "Cleave",
+        "sourceMetadata":  {
+                               "source":  "XPHB",
+                               "page":  214,
+                               "flags":  {
+                                             "srd52":  true,
+                                             "basicRules2024":  true
+                                         }
+                           },
+        "mechanic":  {
+                         "kind":  "CLEAVE",
+                         "secondaryTargetRangeFeet":  5,
+                         "secondaryTargetMustBeWithinReachOfFirst":  true,
+                         "oncePerTurn":  true,
+                         "abilityModifierUnlessNegative":  true
+                     }
+    },
+    {
+        "id":  "item-mastery:xphb:graze",
+        "name":  "Graze",
+        "sourceMetadata":  {
+                               "source":  "XPHB",
+                               "page":  214,
+                               "flags":  {
+                                             "srd52":  true,
+                                             "basicRules2024":  true
+                                         }
+                           },
+        "mechanic":  {
+                         "kind":  "GRAZE",
+                         "trigger":  "attack-roll-misses",
+                         "damage":  "used-ability-modifier",
+                         "damageTypeMatchesWeapon":  true,
+                         "onlyAbilityModifierCanIncrease":  true
+                     }
+    },
+    {
+        "id":  "item-mastery:xphb:nick",
+        "name":  "Nick",
+        "sourceMetadata":  {
+                               "source":  "XPHB",
+                               "page":  214,
+                               "flags":  {
+                                             "srd52":  true,
+                                             "basicRules2024":  true
+                                         }
+                           },
+        "mechanic":  {
+                         "kind":  "NICK",
+                         "trigger":  "LIGHT_PROPERTY_EXTRA_ATTACK",
+                         "extraAttackPartOf":  "attack-action",
+                         "replaces":  "bonus-action",
+                         "oncePerTurn":  true
+                     }
+    },
+    {
+        "id":  "item-mastery:xphb:push",
+        "name":  "Push",
+        "sourceMetadata":  {
+                               "source":  "XPHB",
+                               "page":  214,
+                               "flags":  {
+                                             "srd52":  true,
+                                             "basicRules2024":  true
+                                         }
+                           },
+        "mechanic":  {
+                         "kind":  "PUSH",
+                         "trigger":  "hit",
+                         "maximumDistanceFeet":  10,
+                         "maximumTargetSize":  "large",
+                         "direction":  "straight-away-from-wielder"
+                     }
+    },
+    {
+        "id":  "item-mastery:xphb:sap",
+        "name":  "Sap",
+        "sourceMetadata":  {
+                               "source":  "XPHB",
+                               "page":  214,
+                               "flags":  {
+                                             "srd52":  true,
+                                             "basicRules2024":  true
+                                         }
+                           },
+        "mechanic":  {
+                         "kind":  "SAP",
+                         "trigger":  "hit",
+                         "affectedRoll":  "next-attack-roll",
+                         "direction":  "disadvantage",
+                         "duration":  "before-start-of-wielder-next-turn"
+                     }
+    },
+    {
+        "id":  "item-mastery:xphb:slow",
+        "name":  "Slow",
+        "sourceMetadata":  {
+                               "source":  "XPHB",
+                               "page":  214,
+                               "flags":  {
+                                             "srd52":  true,
+                                             "basicRules2024":  true
+                                         }
+                           },
+        "mechanic":  {
+                         "kind":  "SLOW",
+                         "trigger":  "hit-and-deal-damage",
+                         "speedReductionFeet":  10,
+                         "duration":  "before-start-of-wielder-next-turn",
+                         "maximumCumulativeReductionFeet":  10
+                     }
+    },
+    {
+        "id":  "item-mastery:xphb:topple",
+        "name":  "Topple",
+        "sourceMetadata":  {
+                               "source":  "XPHB",
+                               "page":  214,
+                               "flags":  {
+                                             "srd52":  true,
+                                             "basicRules2024":  true
+                                         }
+                           },
+        "mechanic":  {
+                         "kind":  "TOPPLE",
+                         "trigger":  "hit",
+                         "savingThrow":  {
+                                             "ability":  "constitution",
+                                             "dc":  {
+                                                        "base":  8,
+                                                        "abilityModifier":  "attack-ability",
+                                                        "proficiencyBonus":  true
+                                                    }
+                                         },
+                         "failureCondition":  {
+                                                  "targetType":  "condition",
+                                                  "id":  "condition:phb:prone"
+                                              }
+                     }
+    },
+    {
+        "id":  "item-mastery:xphb:vex",
+        "name":  "Vex",
+        "sourceMetadata":  {
+                               "source":  "XPHB",
+                               "page":  214,
+                               "flags":  {
+                                             "srd52":  true,
+                                             "basicRules2024":  true
+                                         }
+                           },
+        "mechanic":  {
+                         "kind":  "VEX",
+                         "trigger":  "hit-and-deal-damage",
+                         "affectedTarget":  "same-target",
+                         "duration":  "before-end-of-wielder-next-turn"
+                     }
+    }
+]

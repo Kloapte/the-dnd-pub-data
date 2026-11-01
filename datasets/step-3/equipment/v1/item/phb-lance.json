@@ -16,9 +16,6 @@
     ]
   },
   "category": "WEAPON",
-  "sourceTypeCode": "M",
-  "edition": "classic",
-  "rarity": "none",
   "price": {
     "amount": 1000,
     "unit": "copper-piece"
@@ -42,9 +39,19 @@
     "specialMechanics": [
       {
         "kind": "LANCE_RESTRICTIONS",
-        "closeTargetDistanceFeet": 5,
-        "attackDisadvantage": true,
-        "unmountedHandsRequired": 2
+        "handsRequiredWhenUnmounted": 2,
+        "mountedException": true
+      },
+      {
+        "kind": "LANCE_CLOSE_TARGET_PENALTY",
+        "withinFeet": 5,
+        "modifier": {
+          "kind": "D20_ROLL_MODIFIER",
+          "roll": "attack",
+          "direction": "disadvantage",
+          "diceCount": 2,
+          "select": "lower"
+        }
       }
     ],
     "damageEntries": [

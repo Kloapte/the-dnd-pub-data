@@ -1,6 +1,6 @@
 ﻿# Step 3 Phase 4 — Spell Component and Equipment Coverage
 
-**Status:** Focused source-catalog comparison complete for review. Step 3 Phase 4 remains open. No Item classifications, schemas, fixtures, normalized data, or production code were changed.
+**Status:** Focused source-catalog comparison complete. Phase 4 is approved and closed. No Item classifications, schemas, fixtures, normalized data, or production code were changed.
 
 ## Method and counts
 
@@ -52,9 +52,9 @@ For example, Revivify requires a consumed diamond worth 300 gp in PHB and XPHB (
 
 Two Clairvoyance records (PHB and XPHB) have the same possible equipment gap described below.
 
-Clairvoyance specifies a focus worth 100 gp, either a jeweled horn or a glass eye, in both editions (`spells-phb.json $.spell[49].components.m`; `spells-xphb.json $.spell[51].components.m`). Step 3 has a Horn instrument, but no clearly corresponding jeweled-horn focus or glass-eye Item identity. The existing generic Arcane Focus category does not satisfy this costed component. Review whether these specially valued forms should remain spell-specific components or warrant a source-supported equipment identity.
+Clairvoyance specifies a focus worth 100 gp, either a jeweled horn or a glass eye, in both editions (`spells-phb.json $.spell[49].components.m`; `spells-xphb.json $.spell[51].components.m`). Step 3 has a Horn instrument, but no clearly corresponding jeweled-horn focus or glass-eye Item identity. The existing generic Arcane Focus category does not satisfy this costed component. The user approved that these remain spell-specific material requirements and do not require new Item identities.
 
-Scrying's other 1,000 gp focus options include a silver mirror and a font filled with holy water (PHB `$.spell[286].components.m`; XPHB `$.spell[296].components.m`). The Step 3 Mirror and Steel Mirror records (`items.json $.item[1344]`, `$.item[2212]`) do not establish the specified silver mirror or font form. Only the crystal-ball option has a clear Step 9 match.
+Scrying's other 1,000 gp focus options include a silver mirror and a font filled with holy water (PHB `$.spell[286].components.m`; XPHB `$.spell[296].components.m`). The Step 3 Mirror and Steel Mirror records (`items.json $.item[1344]`, `$.item[2212]`) do not establish the specified silver mirror or font form. Only the crystal-ball option has a clear Step 9 match. The user approved that alternative focus forms do not require new Item identities.
 
 ### Ambiguous
 
@@ -66,6 +66,18 @@ PHB Imprisonment requires a special component that varies with the chosen versio
 2. Decide whether the two Clairvoyance focus forms need Item identities or should remain spell-specific component descriptions.
 3. Preserve the explicit source ambiguity in PHB Imprisonment. Do not treat gemstone records as equipment solely because spells consume them.
 
-This report does not close Phase 4, begin broader conversion, or authorize Phase 5.
+The review points below were resolved by the user's subsequent explicit decisions recorded at the end of this report. Phase 4 is closed; the decisions are preserved here for Phase 5 and later Spell-domain work.
+
+
+
+
+## Approved Phase 4 decisions — 2026-10-30
+
+- Spell-specific material requirements belong in the future Spell domain, with optional canonical Item references.
+- Clairvoyance's jeweled horn and glass eye, and Scrying's alternative focus forms, do not require new Item identities.
+- PHB Imprisonment's unspecified material component remains unresolved.
+- Gemstones are not reclassified solely because spells consume them.
+
+Phase 4 is approved and closed. These decisions are the Phase 5 gap-review baseline; no schema or Item identity changes are authorized by them.
 
 

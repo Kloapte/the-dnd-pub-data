@@ -1,0 +1,94 @@
+{
+  "id": "item:phb:cartographer-s-tools",
+  "name": "Cartographer's Tools",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 154,
+    "flags": {
+      "srd": true,
+      "basicRules": true
+    },
+    "reprintedAs": [
+      {
+        "targetType": "item",
+        "id": "item:xphb:cartographer-s-tools"
+      }
+    ]
+  },
+  "category": "ARTISAN_TOOL",
+  "price": {
+    "amount": 1500,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 6,
+    "unit": "pound"
+  },
+  "toolMechanics": {
+    "activities": [
+      {
+        "task": "Determine a map’s age and origin",
+        "dc": 10
+      },
+      {
+        "task": "Estimate direction and distance to a landmark",
+        "dc": 15
+      },
+      {
+        "task": "Discern that a map is fake",
+        "dc": 15
+      },
+      {
+        "task": "Fill in a missing part of a map",
+        "dc": 20
+      },
+      {
+        "task": "Create an accurate map while traveling, drawing as you go in addition to another activity",
+        "requiresProficiency": true
+      }
+    ],
+    "proficiencyBenefits": [
+      {
+        "kind": "ADDITIONAL_INSIGHT",
+        "skills": [
+          {
+            "targetType": "skill",
+            "id": "skill:phb:arcana"
+          },
+          {
+            "targetType": "skill",
+            "id": "skill:phb:history"
+          },
+          {
+            "targetType": "skill",
+            "id": "skill:phb:religion"
+          }
+        ],
+        "context": "Interpreting map and location details",
+        "requiresProficiency": true
+      },
+      {
+        "kind": "ADDITIONAL_INSIGHT",
+        "skills": [
+          {
+            "targetType": "skill",
+            "id": "skill:phb:nature"
+          }
+        ],
+        "context": "Questions about nearby physical geography",
+        "requiresProficiency": true
+      },
+      {
+        "kind": "ADDITIONAL_INSIGHT",
+        "skills": [
+          {
+            "targetType": "skill",
+            "id": "skill:phb:survival"
+          }
+        ],
+        "context": "Finding paths, predicting settlements, and avoiding becoming lost",
+        "requiresProficiency": true
+      }
+    ]
+  }
+}

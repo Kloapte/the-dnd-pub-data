@@ -16,8 +16,6 @@
     ]
   },
   "category": "MOUNT",
-  "sourceTypeCode": "MNT",
-  "rarity": "none",
   "price": {
     "amount": 7500,
     "unit": "copper-piece"

@@ -1,0 +1,89 @@
+{
+  "id": "item:phb:caltrops-bag-of-20",
+  "name": "Caltrops (bag of 20)",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 151,
+    "flags": {
+      "srd": true,
+      "basicRules": true
+    }
+  },
+  "category": "ADVENTURING_GEAR",
+  "price": {
+    "amount": 100,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 2,
+    "unit": "pound"
+  },
+  "contents": [
+    {
+      "item": {
+        "targetType": "item",
+        "id": "item:phb:caltrop"
+      },
+      "quantity": 20
+    }
+  ],
+  "useMechanics": [
+    {
+      "kind": "AREA_HAZARD",
+      "activation": {
+        "timing": {
+          "kind": "action"
+        },
+        "action": {
+          "targetType": "action",
+          "id": "action:phb:use-an-object"
+        }
+      },
+      "area": {
+        "shape": "SQUARE",
+        "sideFeet": 5
+      },
+      "trigger": "ENTERS_AREA",
+      "savingThrow": {
+        "kind": "SAVING_THROW",
+        "abilities": [
+          "dexterity"
+        ],
+        "abilitySelection": "rule-specified",
+        "dc": {
+          "kind": "FIXED",
+          "value": 15
+        }
+      },
+      "avoidByMovingAtHalfSpeed": true,
+      "outcomes": [
+        {
+          "kind": "DAMAGE",
+          "when": "ON_FAILED_SAVE",
+          "damage": {
+            "kind": "DAMAGE_ROLL",
+            "damageTypes": [
+              "piercing"
+            ],
+            "base": {
+              "kind": "FIXED",
+              "amount": 1
+            }
+          }
+        },
+        {
+          "kind": "STOP_MOVEMENT",
+          "when": "ON_FAILED_SAVE"
+        },
+        {
+          "kind": "SPEED_CHANGE",
+          "operation": "REDUCE_BY",
+          "feet": 10,
+          "duration": "UNTIL_REGAINS_HIT_POINTS",
+          "when": "ON_FAILED_SAVE",
+          "speedScope": "WALKING_ONLY"
+        }
+      ]
+    }
+  ]
+}

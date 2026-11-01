@@ -1,0 +1,27 @@
+{
+  "id": "item:toa:wildroot",
+  "name": "Wildroot",
+  "sourceMetadata": {
+    "source": "ToA",
+    "page": 205
+  },
+  "category": "ADVENTURING_GEAR",
+  "price": {
+    "amount": 2500,
+    "unit": "copper-piece"
+  },
+  "useMechanics": [
+    {
+      "kind": "CONDITION_OR_EFFECT_REMOVAL",
+      "method": "INTRODUCE_TO_BLOODSTREAM",
+      "removes": {
+        "kind": "CONDITION",
+        "condition": {
+          "targetType": "condition",
+          "id": "condition:phb:poisoned"
+        }
+      },
+      "depletesProperty": true
+    }
+  ]
+}

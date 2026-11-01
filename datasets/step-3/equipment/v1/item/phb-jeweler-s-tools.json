@@ -1,0 +1,74 @@
+{
+  "id": "item:phb:jeweler-s-tools",
+  "name": "Jeweler's Tools",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 154,
+    "flags": {
+      "srd": true,
+      "basicRules": true
+    },
+    "reprintedAs": [
+      {
+        "targetType": "item",
+        "id": "item:xphb:jeweler-s-tools"
+      }
+    ]
+  },
+  "category": "ARTISAN_TOOL",
+  "price": {
+    "amount": 2500,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 2,
+    "unit": "pound"
+  },
+  "toolMechanics": {
+    "activities": [
+      {
+        "task": "Determine a gem’s history",
+        "dc": 20
+      },
+      {
+        "task": "Modify a gem’s appearance",
+        "dc": 15
+      }
+    ],
+    "proficiencyBenefits": [
+      {
+        "kind": "ADDITIONAL_INSIGHT",
+        "skills": [
+          {
+            "targetType": "skill",
+            "id": "skill:phb:arcana"
+          }
+        ],
+        "context": "Gem-related checks and reputed mystical uses",
+        "requiresProficiency": true
+      },
+      {
+        "kind": "ADDITIONAL_INSIGHT",
+        "skills": [
+          {
+            "targetType": "skill",
+            "id": "skill:phb:investigation"
+          }
+        ],
+        "context": "Inspecting jeweled objects",
+        "requiresProficiency": true
+      },
+      {
+        "kind": "EXPERTISE",
+        "skills": [
+          {
+            "targetType": "skill",
+            "id": "skill:phb:arcana"
+          }
+        ],
+        "context": "Identifying precious stones",
+        "requiresProficiency": true
+      }
+    ]
+  }
+}

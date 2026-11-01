@@ -1,0 +1,50 @@
+{
+  "id": "item:scc:alchemist-s-doom",
+  "name": "Alchemist's Doom",
+  "sourceMetadata": {
+    "source": "SCC",
+    "page": 179
+  },
+  "category": "ADVENTURING_GEAR",
+  "useMechanics": [
+    {
+      "kind": "ONGOING_DAMAGE",
+      "trigger": "ON_HIT",
+      "damage": {
+        "kind": "DAMAGE_ROLL",
+        "damageTypes": [
+          "fire"
+        ],
+        "base": {
+          "kind": "DICE",
+          "count": 2,
+          "die": "d6"
+        }
+      },
+      "startsAt": "NEXT_START_OF_TARGET_TURN",
+      "repeats": {
+        "cadence": "EACH_TARGET_TURN",
+        "resolution": {
+          "kind": "AUTOMATIC"
+        }
+      },
+      "endsWhen": [
+        {
+          "kind": "ABILITY_CHECK",
+          "timing": {
+            "kind": "action"
+          },
+          "check": {
+            "componentId": "extinguish-burning",
+            "kind": "D20_TEST",
+            "subtype": "ABILITY_CHECK",
+            "abilities": [
+              "dexterity"
+            ],
+            "dc": 10
+          }
+        }
+      ]
+    }
+  ]
+}

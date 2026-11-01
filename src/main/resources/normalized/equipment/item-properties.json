@@ -1,0 +1,465 @@
+[
+  {
+    "id": "item-property:dmg:ammunition-firearm",
+    "name": "Ammunition (firearm)",
+    "sourceMetadata": {
+      "source": "DMG",
+      "page": 267
+    },
+    "reprintedAsProperties": [
+      {
+        "targetType": "item-property",
+        "id": "item-property:xdmg:ammunition"
+      }
+    ],
+    "mechanic": {
+      "kind": "AMMUNITION",
+      "expendedPerAttack": 1,
+      "drawingIsPartOfAttack": true,
+      "oneHandedWeaponRequiresFreeHand": true,
+      "ammunitionOutcomes": [
+        {
+          "ammunitionClass": "ALL_FIREARM_AMMUNITION",
+          "result": "DESTROYED"
+        }
+      ]
+    }
+  },
+  {
+    "id": "item-property:dmg:burst-fire",
+    "name": "Burst Fire",
+    "sourceMetadata": {
+      "source": "DMG",
+      "page": 267
+    },
+    "reprintedAsProperties": [
+      {
+        "targetType": "item-property",
+        "id": "item-property:xdmg:burst-fire"
+      }
+    ],
+    "mechanic": {
+      "kind": "BURST_FIRE",
+      "ammunitionPerUse": 10,
+      "areaFeet": 10,
+      "savingThrow": {
+        "ability": "dexterity",
+        "dc": 15
+      },
+      "damagePerFailedSave": "weapon-damage"
+    }
+  },
+  {
+    "id": "item-property:dmg:reload",
+    "name": "Reload",
+    "sourceMetadata": {
+      "source": "DMG",
+      "page": 267
+    },
+    "reprintedAsProperties": [
+      {
+        "targetType": "item-property",
+        "id": "item-property:xdmg:reload"
+      }
+    ],
+    "mechanic": {
+      "kind": "RELOAD",
+      "reloadAction": "choice"
+    }
+  },
+  {
+    "id": "item-property:phb:ammunition",
+    "name": "Ammunition",
+    "sourceMetadata": {
+      "source": "PHB",
+      "page": 146
+    },
+    "reprintedAsProperties": [
+      {
+        "targetType": "item-property",
+        "id": "item-property:xphb:ammunition"
+      }
+    ],
+    "mechanic": {
+      "kind": "AMMUNITION",
+      "expendedPerAttack": 1,
+      "drawingIsPartOfAttack": true,
+      "oneHandedWeaponRequiresFreeHand": true,
+      "recoveryFraction": 0.5
+    }
+  },
+  {
+    "id": "item-property:phb:finesse",
+    "name": "Finesse",
+    "sourceMetadata": {
+      "source": "PHB",
+      "page": 147
+    },
+    "reprintedAsProperties": [
+      {
+        "targetType": "item-property",
+        "id": "item-property:xphb:finesse"
+      }
+    ],
+    "mechanic": {
+      "kind": "FINESSE",
+      "abilityChoice": [
+        "strength",
+        "dexterity"
+      ],
+      "sameAbilityForAttackAndDamage": true
+    }
+  },
+  {
+    "id": "item-property:phb:heavy",
+    "name": "Heavy",
+    "sourceMetadata": {
+      "source": "PHB",
+      "page": 147
+    },
+    "reprintedAsProperties": [
+      {
+        "targetType": "item-property",
+        "id": "item-property:xphb:heavy"
+      }
+    ],
+    "mechanic": {
+      "kind": "HEAVY_SIZE_LIMIT",
+      "affectedSizes": [
+        "small",
+        "tiny"
+      ],
+      "attackDisadvantage": true
+    }
+  },
+  {
+    "id": "item-property:phb:light",
+    "name": "Light",
+    "sourceMetadata": {
+      "source": "PHB",
+      "page": 147
+    },
+    "reprintedAsProperties": [
+      {
+        "targetType": "item-property",
+        "id": "item-property:xphb:light"
+      }
+    ],
+    "mechanic": {
+      "kind": "LIGHT_PROPERTY_RULE",
+      "ruleReference": {
+        "targetType": "action",
+        "id": "action:phb:two-weapon-fighting"
+      }
+    }
+  },
+  {
+    "id": "item-property:phb:loading",
+    "name": "Loading",
+    "sourceMetadata": {
+      "source": "PHB",
+      "page": 147
+    },
+    "reprintedAsProperties": [
+      {
+        "targetType": "item-property",
+        "id": "item-property:xphb:loading"
+      }
+    ],
+    "mechanic": {
+      "kind": "LOADING",
+      "shotsPerAction": 1
+    }
+  },
+  {
+    "id": "item-property:phb:reach",
+    "name": "Reach",
+    "sourceMetadata": {
+      "source": "PHB",
+      "page": 147
+    },
+    "reprintedAsProperties": [
+      {
+        "targetType": "item-property",
+        "id": "item-property:xphb:reach"
+      }
+    ],
+    "mechanic": {
+      "kind": "REACH",
+      "extraReachFeet": 5,
+      "appliesToOpportunityAttacks": true
+    }
+  },
+  {
+    "id": "item-property:phb:special",
+    "name": "Special",
+    "sourceMetadata": {
+      "source": "PHB",
+      "page": 147
+    },
+    "mechanic": {
+      "kind": "SPECIAL",
+      "itemSpecificProcedure": true
+    }
+  },
+  {
+    "id": "item-property:phb:thrown",
+    "name": "Thrown",
+    "sourceMetadata": {
+      "source": "PHB",
+      "page": 147
+    },
+    "mechanic": {
+      "kind": "THROWN",
+      "meleeWeaponUsesMeleeAbility": true
+    },
+    "reprintedAsProperties": [
+      {
+        "targetType": "item-property",
+        "id": "item-property:xphb:thrown"
+      }
+    ]
+  },
+  {
+    "id": "item-property:phb:two-handed",
+    "name": "Two-Handed",
+    "sourceMetadata": {
+      "source": "PHB",
+      "page": 147
+    },
+    "reprintedAsProperties": [
+      {
+        "targetType": "item-property",
+        "id": "item-property:xphb:two-handed"
+      }
+    ],
+    "mechanic": {
+      "kind": "TWO_HANDED",
+      "handsRequired": 2
+    }
+  },
+  {
+    "id": "item-property:phb:versatile",
+    "name": "Versatile",
+    "sourceMetadata": {
+      "source": "PHB",
+      "page": 147
+    },
+    "mechanic": {
+      "kind": "VERSATILE",
+      "twoHandedDamageAppliesTo": "MELEE_ATTACK"
+    },
+    "reprintedAsProperties": [
+      {
+        "targetType": "item-property",
+        "id": "item-property:xphb:versatile"
+      }
+    ]
+  },
+  {
+    "id": "item-property:xdmg:ammunition",
+    "name": "Ammunition",
+    "sourceMetadata": {
+      "source": "XDMG",
+      "page": 72
+    },
+    "mechanic": {
+      "kind": "AMMUNITION",
+      "expendedPerAttack": 1,
+      "drawingIsPartOfAttack": true,
+      "oneHandedWeaponRequiresFreeHand": true,
+      "ammunitionOutcomes": [
+        {
+          "ammunitionClass": "MODERN_FIREARM_BULLETS",
+          "result": "DESTROYED"
+        },
+        {
+          "ammunitionClass": "FUTURISTIC_ENERGY_CELLS",
+          "result": "DEPLETED",
+          "recharge": {
+            "availability": "POSSIBLE",
+            "requires": "PROPER_EQUIPMENT",
+            "atGmDiscretion": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "item-property:xdmg:burst-fire",
+    "name": "Burst Fire",
+    "sourceMetadata": {
+      "source": "XDMG",
+      "page": 72
+    },
+    "mechanic": {
+      "kind": "BURST_FIRE",
+      "ammunitionPerUse": 10,
+      "areaFeet": 10,
+      "savingThrow": {
+        "ability": "dexterity",
+        "dc": 15
+      },
+      "damagePerFailedSave": "one-roll-applied-to-each-failed-save"
+    }
+  },
+  {
+    "id": "item-property:xdmg:reload",
+    "name": "Reload",
+    "sourceMetadata": {
+      "source": "XDMG",
+      "page": 72
+    },
+    "mechanic": {
+      "kind": "RELOAD",
+      "reloadAction": "choice"
+    }
+  },
+  {
+    "id": "item-property:xphb:ammunition",
+    "name": "Ammunition",
+    "sourceMetadata": {
+      "source": "XPHB",
+      "page": 213,
+      "flags": {
+        "basicRules2024": true
+      }
+    },
+    "mechanic": {
+      "kind": "AMMUNITION",
+      "expendedPerAttack": 1,
+      "drawingIsPartOfAttack": true,
+      "oneHandedWeaponRequiresFreeHand": true,
+      "recoveryFraction": 0.5
+    }
+  },
+  {
+    "id": "item-property:xphb:finesse",
+    "name": "Finesse",
+    "sourceMetadata": {
+      "source": "XPHB",
+      "page": 213,
+      "flags": {
+        "basicRules2024": true
+      }
+    },
+    "mechanic": {
+      "kind": "FINESSE",
+      "abilityChoice": [
+        "strength",
+        "dexterity"
+      ],
+      "sameAbilityForAttackAndDamage": true
+    }
+  },
+  {
+    "id": "item-property:xphb:heavy",
+    "name": "Heavy",
+    "sourceMetadata": {
+      "source": "XPHB",
+      "page": 213,
+      "flags": {
+        "basicRules2024": true
+      }
+    },
+    "mechanic": {
+      "kind": "HEAVY_ABILITY_THRESHOLD",
+      "meleeStrengthMinimum": 13,
+      "rangedDexterityMinimum": 13
+    }
+  },
+  {
+    "id": "item-property:xphb:light",
+    "name": "Light",
+    "sourceMetadata": {
+      "source": "XPHB",
+      "page": 213,
+      "flags": {
+        "basicRules2024": true
+      }
+    },
+    "mechanic": {
+      "kind": "LIGHT_EXTRA_ATTACK",
+      "extraAttackTiming": "bonus-action",
+      "requiresDifferentLightWeapon": true,
+      "abilityModifierUnlessNegative": true
+    }
+  },
+  {
+    "id": "item-property:xphb:loading",
+    "name": "Loading",
+    "sourceMetadata": {
+      "source": "XPHB",
+      "page": 214,
+      "flags": {
+        "basicRules2024": true
+      }
+    },
+    "mechanic": {
+      "kind": "LOADING",
+      "shotsPerAction": 1
+    }
+  },
+  {
+    "id": "item-property:xphb:reach",
+    "name": "Reach",
+    "sourceMetadata": {
+      "source": "XPHB",
+      "page": 214,
+      "flags": {
+        "basicRules2024": true
+      }
+    },
+    "mechanic": {
+      "kind": "REACH",
+      "extraReachFeet": 5,
+      "appliesToOpportunityAttacks": true
+    }
+  },
+  {
+    "id": "item-property:xphb:thrown",
+    "name": "Thrown",
+    "sourceMetadata": {
+      "source": "XPHB",
+      "page": 214,
+      "flags": {
+        "basicRules2024": true
+      }
+    },
+    "mechanic": {
+      "kind": "THROWN",
+      "drawAsPartOfAttack": true,
+      "meleeWeaponUsesMeleeAbility": true
+    }
+  },
+  {
+    "id": "item-property:xphb:two-handed",
+    "name": "Two-Handed",
+    "sourceMetadata": {
+      "source": "XPHB",
+      "page": 214,
+      "flags": {
+        "basicRules2024": true
+      }
+    },
+    "mechanic": {
+      "kind": "TWO_HANDED",
+      "handsRequired": 2
+    }
+  },
+  {
+    "id": "item-property:xphb:versatile",
+    "name": "Versatile",
+    "sourceMetadata": {
+      "source": "XPHB",
+      "page": 214,
+      "flags": {
+        "basicRules2024": true
+      }
+    },
+    "mechanic": {
+      "kind": "VERSATILE",
+      "twoHandedDamageAppliesTo": "MELEE_ATTACK"
+    }
+  }
+]

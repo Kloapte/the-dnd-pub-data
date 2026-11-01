@@ -1,0 +1,52 @@
+{
+  "id": "item:xphb:alchemist-s-supplies",
+  "name": "Alchemist's Supplies",
+  "sourceMetadata": {
+    "source": "XPHB",
+    "page": 220,
+    "flags": {
+      "srd52": true,
+      "basicRules2024": true
+    }
+  },
+  "category": "ARTISAN_TOOL",
+  "price": {
+    "amount": 5000,
+    "unit": "copper-piece"
+  },
+  "weight": {
+    "amount": 8,
+    "unit": "pound"
+  },
+  "toolMechanics": {
+    "ability": "intelligence",
+    "activities": [
+      {
+        "task": "Identify a substance",
+        "dc": 15,
+        "check": {
+          "componentId": "tool-check-1",
+          "kind": "D20_TEST",
+          "subtype": "ABILITY_CHECK",
+          "abilities": [
+            "intelligence"
+          ],
+          "dc": 15
+        }
+      },
+      {
+        "task": "Start a fire",
+        "dc": 15,
+        "check": {
+          "componentId": "tool-check-2",
+          "kind": "D20_TEST",
+          "subtype": "ABILITY_CHECK",
+          "abilities": [
+            "intelligence"
+          ],
+          "dc": 15
+        }
+      }
+    ]
+  }
+}
