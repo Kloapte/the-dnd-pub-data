@@ -1218,3 +1218,86 @@ Batch 10 brings spell-record coverage to 470 of 969; 499 records remain unexamin
 Open review points include Reincarnate's source table encoding for its final d100 band (`min: 97`, `max: 0`, `pad: true`), the SCC/AU Wither and Bloom differences above, the reuse boundary between new R48 and existing U40, and whether R49 should later consolidate prior U26 daily-casting examples. Wish's undefined requests remain intentionally DM-adjudicated. Creature forms without fixed IDs remain unresolved until a form or target is selected. These are discovery notes, not Phase 2 schema decisions.
 
 The count and crosswalk artifacts reconcile to the mapping; new evidence locators were checked against immutable spell source records; occurrence IDs are unique; all occurrences have known catalog assignments; and the new batch provenance is `VERIFIED_FROM_BATCH_JSON`. CSV/JSON parsing and UTF-8 integrity checks are recorded for this batch. Phase 1 remains in progress and unapproved. Phase 2 has not started. No source datasets, canonical datasets, schemas, DTOs, APIs, or runtime files were changed.
+## Batch 11 - source-order ordinals 1-100
+
+The fixed selection contains 13 TCE records (spells-tce.json $.spell[8] through $.spell[20]) followed by 87 XGE records (spells-xge.json $.spell[0] through $.spell[86]). All 100 structured roots and complete nested entries/entriesHigherLevel trees, including tables, choices, and conditional branches, were reviewed. The batch JSON retains each selected root field and the occurrence ledger links source-backed effect clusters to the complete entry subtree. Batch 11 adds 124 occurrences (100 entry-mechanics clusters plus 24 separately recorded material-component facts) and 681 assignments. New occurrence IDs are SPM-1591 through SPM-1714. All new assignments use VERIFIED_FROM_BATCH_JSON provenance.
+
+### Batch assignment reconciliation
+
+| Pattern | Catalog entry | Assignments | Affected spells |
+|---|---|---:|---:|
+| N01 | Conditional narrative signifier | 1 | 1 |
+| R01 | Target eligibility and selection | 47 | 47 |
+| R02 | Target cardinality and per-target choice | 17 | 17 |
+| R03 | Area geometry origin and placement | 32 | 32 |
+| R04 | Spatial event trigger and frequency | 17 | 17 |
+| R05 | Saving throw gate and outcome | 57 | 57 |
+| R06 | Repeated saving throw schedule | 6 | 6 |
+| R07 | Ability or skill check against DC | 8 | 8 |
+| R08 | Attack rolls and projectile sequences | 12 | 12 |
+| R09 | Roll modifiers and resolution exceptions | 20 | 20 |
+| R10 | Damage application | 55 | 55 |
+| R11 | Condition or status application, prevention and removal | 28 | 28 |
+| R12 | Numeric modifier or benefit | 17 | 17 |
+| R13 | Movement restriction or displacement | 24 | 24 |
+| R14 | Hit point temporary hit point and recovery change | 12 | 12 |
+| R15 | Entity transformation | 12 | 12 |
+| R16 | Illusion and perceptual effect | 7 | 7 |
+| R17 | Action economy and event timing | 45 | 45 |
+| R18 | Duration concentration and persistence | 22 | 22 |
+| R19 | Termination per-target lifecycle and reapplication | 51 | 51 |
+| R20 | Material cost and consumption | 24 | 24 |
+| R21 | Upcast target-count scaling | 7 | 7 |
+| R22 | Upcast effect-magnitude scaling | 20 | 20 |
+| R23 | Upcast created-quantity scaling | 8 | 8 |
+| R25 | Summon manifestation and eligibility | 19 | 19 |
+| R26 | Summoned entity control choice and lifecycle | 18 | 18 |
+| R27 | Triggered or proxy-mediated spell delivery and target routing | 1 | 1 |
+| R28 | Damage reduction, resistance and immunity | 14 | 14 |
+| R30 | Bounded resource accumulation and expenditure | 4 | 4 |
+| R31 | Linked effect transfer | 1 | 1 |
+| R32 | Table-driven conditional outcome | 3 | 3 |
+| R34 | Character-level effect scaling | 6 | 6 |
+| R35 | Zero-HP annihilation | 2 | 2 |
+| R36 | Object state and interaction | 13 | 13 |
+| R37 | Environmental field and hazard alteration | 29 | 29 |
+| R38 | Spellcasting capability restriction | 4 | 4 |
+| R39 | Magical effect suppression | 2 | 2 |
+| R41 | Creation and removal of nonliving matter | 5 | 5 |
+| R42 | Presence, location, and property detection | 3 | 3 |
+| R44 | Conditional spell-native creature creation | 1 | 1 |
+| R46 | Spell-mediated communication channel | 2 | 2 |
+| R49 | Repeated casting produces permanent effect | 3 | 3 |
+| U56 | Captured humanoid soul as a six-use multi-purpose resource | 1 | 1 |
+| U57 | Homunculus life-force sharing and creator-bound death | 1 | 1 |
+
+The mapping was regenerated from the occurrence ledger and the cumulative pattern counts and crosswalk from those mappings. Batch 11 adds no reusable pattern. It adds unique exceptions U56 and U57. Catalog totals are 49 reusable patterns, 56 unique exceptions (U01-U40 and U42-U57), and N01: 106 entries in seven families. U41 is left unassigned pending evidence.
+
+### Summoning, creation, transformation, and Step 5 boundary
+
+The nine TCE Summon spells use the same source structure: a 90-foot visible unoccupied-space manifestation, a spell-defined choice that controls creature stat-block traits or attacks, disappearance at 0 HP or spell end, allied initiative immediately after the caster, verbal command without an action, and default Dodge/avoid-danger behavior. Higher-level text substitutes slot level into the referenced stat block; this scaling rule is recorded as spell-native instruction, while the resulting creature statistics remain deferred. The referenced TCE stat blocks and all traits/actions/attacks are Step 5 dependencies.
+
+Other reviewed cases include Create Homunculus (component/blood creation and creator-linked HP/death rules), Danse Macabre (corpse choice, shared command and post-duration reversion), Druid Grove (animated Awakened Tree guardians and ward-bound behavior), Find Greater Steed (form/type choice, control, telepathy, shared self-targeted spells, resummoning and release), Healing Spirit (spell-defined healing triggers and finite uses without independent creature behavior), Infernal Calling and both Summon Demon spells (initiative, hostility, commands, contested or repeat control saves, protective circle and release), Negative Energy Flood (delayed Zombie creation), Mass Polymorph (Beast statistic replacement deferred while transformation/reversion rules remain in scope), and Tiny Servant (object animation, command, reversion and damage carryover). The Illusory Dragon is a spell-defined tangible illusion, not an external creature-stat block. The 21 source-reference rows and exact nested spell locators are in the creature review and deferral inventories.
+
+### Source and edition differences
+
+The selected XGE records point to several source variants; a pointer alone was not treated as proof of equivalence. Six AU reprints are available: five materially alter mechanics and Catnap is semantically aligned but modernizes its terminology.
+
+- Catnap AU (spells-au.json $.spell[2]) modernizes condition and rest references; its target count, duration, rest benefit and long-rest lockout align with XGE.
+- Enervation AU (`spells-au.json` `$.spell[7]`) uses 6d8 initial damage and 2d8 bonus-action recurring damage, versus XGE's failed-save 4d8 and action-based recurring 4d8; the upcast scope also differs.
+- Illusory Dragon AU (`spells-au.json` `$.spell[13]`) uses 6d6 breath damage versus XGE's 7d6, and changes fear/illusion-discovery outcomes.
+- Invulnerability AU (`spells-au.json` `$.spell[15]`) lasts 1 minute versus XGE's 10 minutes; both grant all-damage immunity and consume adamantine.
+- Negative Energy Flood AU (`spells-au.json` `$.spell[20]`) uses different damage and temporary-HP formulas and specifies Humanoid-only zombie creation; XGE specifies the broader killed-target zombie outcome and 5d12 formulas.
+- Power Word Pain AU (`spells-au.json` `$.spell[21]`) deals force damage and applies Charmed at the HP threshold, unlike the XGE pain-only effect; its casting interruption also preserves a spell slot.
+
+TCE reprint pointers to XPHB and XGE pointers to XPHB, EEPC, GGR, SCAG, and other sources remain explicit references. No unselected reprint was silently merged. Find Greater Steed's FTD inset permits Dragonnel only with DM permission and is retained as a bounded source variation.
+
+### Catalog gap, preserved questions, and cumulative coverage
+
+An exact search of the current Phase 1 artifacts and available Git history found no U41 definition, mapping, crosswalk, or report reference. Available evidence cannot establish whether U41 was intentionally reserved or its prior definition was removed. U41 remains an unexplained catalog-ID gap; existing IDs were not renumbered and no assignment was fabricated. The R48/U40 body-integrity question and R49/U26 repeated-casting question remain open exactly as before Batch 11; no prior assignments were consolidated.
+
+Coverage is now 570 of 969 spells, with 399 unexamined. The cumulative ledger contains 1703 occurrences and the mapping contains 4620 assignments. The prior 1,579 occurrences and 3,939 assignments are preserved. The historical 550-versus-552 mapping discrepancy and eight unexplained occurrence-ID gaps remain unresolved and were not used to infer records or assignments. Phase 1 remains in progress and unapproved; Phase 2 has not started.
+
+Mighty Fortress also references 100 Unseen Servants (PHB); this is recorded as a Step 4 spell-to-spell dependency at spells-xge.json $.spell[53].entries[3], with no Step 5 stat-block dependency.
+
+The nine TCE summon records are not identical in source metadata: eight carry an XPHB `reprintedAs` pointer while Summon Shadowspawn does not. This metadata difference is recorded as-is; it does not prove a mechanical-version difference. The three Batch 11 repeated-casting permanence mechanics (Druid Grove, Mighty Fortress, and Temple of the Gods) use R49. Prior U26 assignments remain unchanged while the R49/U26 consolidation boundary stays open.
