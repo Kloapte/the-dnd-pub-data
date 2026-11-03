@@ -1110,3 +1110,111 @@ Spell-native effects remain in Step 4. For Mordenkainen's Faithful Hound, the sp
 Batch 09 contributes 281 occurrences and 785 assignments. Cumulative discovery now covers 370 of 969 spell records; 599 remain unexamined. The ledger contains 1,273 surviving occurrences and the mapping contains 3,149 assignments. The mapping provenance totals 2,518 `VERIFIED_FROM_BATCH_JSON` assignments and 631 `RECLASSIFIED_FROM_SOURCE` assignments. The existing 992 recovered occurrences and their 2,364 assignments were preserved before appending this batch. The crosswalk and pattern-count inventory were rebuilt from the cumulative mapping.
 
 The historical pre-Batch-07 totals of 550 versus 552 assignments and the eight unexplained occurrence-ID gaps remain unresolved; neither was used to create an assignment or occurrence. Batch 09 is discovery only. Phase 1 remains unapproved, and Phase 2 has not started. No source data, schemas, canonical datasets, DTOs, APIs, or runtime behavior were modified.
+## Batch 10 - source-order ordinals 1-100
+
+The fixed selection contains 100 records in deterministic source/record order: 85 PHB spells (`spells-phb.json` `$.spell[276]` through `$.spell[360]`), two SatO spells (`$.spell[0]` through `$.spell[1]`), five SCC spells (`$.spell[0]` through `$.spell[4]`), and eight TCE spells (`$.spell[0]` through `$.spell[7]`). Every selected spell's structured root fields, complete nested `entries` and `entriesHigherLevel` trees, lists, tables, branches, and spell-native mechanics were reviewed. The batch JSON preserves all structured root properties separately from source prose; the occurrence ledger records 306 distinct mechanics with exact locators and 790 pattern assignments. Every costed or consumed material component has a separate R20 occurrence at its structured `components.m` locator.
+
+### Batch pattern reconciliation
+
+| Pattern | Catalog entry | Assignments | Affected spells |
+|---|---|---:|---:|
+| R01 | Target eligibility and selection | 63 | 55 |
+| R02 | Target cardinality and per-target choice | 22 | 19 |
+| R03 | Area geometry origin and placement | 36 | 34 |
+| R04 | Spatial event trigger and frequency | 21 | 18 |
+| R05 | Saving throw gate and outcome | 46 | 34 |
+| R06 | Repeated saving throw schedule | 5 | 5 |
+| R07 | Ability or skill check against DC | 10 | 9 |
+| R08 | Attack rolls and projectile sequences | 11 | 10 |
+| R09 | Roll modifiers and resolution exceptions | 22 | 20 |
+| R10 | Damage application | 46 | 37 |
+| R11 | Condition or status application, prevention and removal | 31 | 23 |
+| R12 | Numeric modifier or benefit | 15 | 15 |
+| R13 | Movement restriction or displacement | 44 | 35 |
+| R14 | Hit point temporary hit point and recovery change | 12 | 11 |
+| R15 | Entity transformation | 17 | 8 |
+| R16 | Illusion and perceptual effect | 20 | 15 |
+| R17 | Action economy and event timing | 68 | 45 |
+| R18 | Duration concentration and persistence | 30 | 28 |
+| R19 | Termination per-target lifecycle and reapplication | 55 | 43 |
+| R20 | Material cost and consumption | 17 | 17 |
+| R21 | Upcast target-count scaling | 1 | 1 |
+| R22 | Upcast effect-magnitude scaling | 15 | 15 |
+| R23 | Upcast created-quantity scaling | 1 | 1 |
+| R24 | Upcast resource or capacity scaling | 2 | 1 |
+| R25 | Summon manifestation and eligibility | 5 | 5 |
+| R26 | Summoned entity control choice and lifecycle | 8 | 4 |
+| R27 | Triggered or proxy-mediated spell delivery and target routing | 6 | 5 |
+| R28 | Damage reduction, resistance and immunity | 9 | 8 |
+| R31 | Linked effect transfer | 3 | 2 |
+| R32 | Table-driven conditional outcome | 9 | 4 |
+| R34 | Character-level effect scaling | 8 | 8 |
+| R36 | Object state and interaction | 32 | 24 |
+| R37 | Environmental field and hazard alteration | 23 | 20 |
+| R38 | Spellcasting capability restriction | 5 | 5 |
+| R39 | Magical effect suppression | 7 | 7 |
+| R40 | Damage vulnerability | 1 | 1 |
+| R41 | Creation and removal of nonliving matter | 4 | 4 |
+| R42 | Presence, location, and property detection | 9 | 8 |
+| R46 | Spell-mediated communication channel | 10 | 7 |
+| R47 | Barrier passage and interaction restrictions | 14 | 11 |
+| R48 | Body-part restoration and integrity in revival | 4 | 3 |
+| R49 | Repeated casting produces permanent effect | 1 | 1 |
+| U11 | Barrier-independent planar rift | 1 | 1 |
+| U42 | Simulacrum fixed progression limits and laboratory repair | 2 | 1 |
+| U43 | HP-budget priority selection | 1 | 1 |
+| U44 | Delayed one-action spell resolution under slowed time | 1 | 1 |
+| U45 | Fixed round-indexed storm effect sequence | 1 | 1 |
+| U46 | Corpse interrogation through bounded animating spirit | 2 | 1 |
+| U47 | Discretionary beast favor after communication | 1 | 1 |
+| U48 | Reasonable course-of-activity magical suggestion | 1 | 1 |
+| U49 | Personal turns during global time stop | 2 | 1 |
+| U50 | Moving wall with round-by-round height and damage decay | 1 | 1 |
+| U51 | Temporary acquisition of a missing skill proficiency | 1 | 1 |
+| U52 | Spell duplication without copied requirements | 1 | 1 |
+| U53 | Open-ended wish with adjudicated partial or adverse result | 1 | 1 |
+| U54 | Wish casting stress and lasting ability risk | 3 | 1 |
+| U55 | Six-hour dream-mediated travel between worlds | 3 | 1 |
+
+### Catalog changes
+
+The catalog adds two reusable patterns and fourteen bounded exceptions. It now has 49 reusable patterns (R01-R49), 54 unique exceptions (U01-U55, with earlier IDs retained), and N01, for 104 entries across seven families.
+
+- R48 records source-defined body-part outcomes on revival: restoration, non-restoration, or survival-critical eligibility. It is supported by Resurrection, Revivify, and True Resurrection (4 occurrences across 3 spells); the earlier U40 assignment remains preserved.
+- R49 records repeated same-location daily casting that makes an effect permanent. It is currently assigned to Teleportation Circle (1 occurrence/1 spell); the two earlier U26 ward classifications remain unchanged.
+- U42 Simulacrum's no-progression/no-slot-recovery rule and alchemical repair (2/1).
+- U43 Sleep's rolled HP-budget allocation in ascending current-HP order (1/1).
+- U44 Slow's die-gated delay and later action completion of a one-action spell (1/1).
+- U45 Storm of Vengeance's fixed round-indexed storm sequence (1/1).
+- U46 Speak with Dead's bounded corpse interrogation, knowledge, truth, and soul limits (2/1).
+- U47 Speak with Animals' discretionary small favor, without compulsion (1/1).
+- U48 Suggestion's reasonable activity command, conditional activity, and harm/completion limits (1/1).
+- U49 Time Stop's random consecutive caster turns and termination boundaries (2/1).
+- U50 Tsunami's moving wall with round-by-round height and damage decay (1/1).
+- U51 Borrowed Knowledge's temporary acquisition of a missing skill proficiency (1/1).
+- U52 Wish's spell duplication without copied requirements (1/1).
+- U53 Wish's open-ended adjudicated outcome, including failure or adverse consequence (1/1).
+- U54 Wish's unavoidable casting stress, ability reduction/recovery, and permanent lockout chance (3/1).
+- U55 Dream of the Blue Veil's duration-gated travel between worlds and source-dependent destination (3/1).
+
+Batch-local and cumulative occurrence-level counts are in `spell-pattern-consolidation-counts.csv`; occurrence-to-pattern assignments are in `spell-pattern-occurrence-mapping.csv`.
+
+### Source-version differences
+
+Blade of Disaster has a TCE/FRHoF version difference. TCE (`spells-tce.json` `$.spell[0]`) deals 4d12 force and adds 8d12 on a critical hit (12d12 total), and moves the blade up to 30 feet on later turns. FRHoF (`spells-frhof.json` `$.spell[2]`) deals 10d6 on a hit, states no additional critical damage, and permits movement up to 60 feet. The separate existing FRHoF occurrences and IDs were retained; this batch records the TCE form and U11 barrier interaction.
+
+Wither and Bloom also varies by source. SCC (`spells-scc.json` `$.spell[4]`) deals 2d6 necrotic damage; the AU reprint (`spells-au.json` `$.spell[31]`) deals 3d6. AU higher-level text explicitly adds the spellcasting modifier only once when multiple Hit Dice are rolled, while SCC higher-level text omits that sentence. The source-specific wording and unresolved modifier scope are recorded. PHB reprint pointers to XPHB and TCE's SCAG other-source citations remain references; those alternate records were not added to this fixed selection or assumed mechanically identical.
+
+### Creature generation, transformation, and Step 5 dependencies
+
+Simulacrum and Unseen Servant create spell-defined entities. Shapechange and True Polymorph transform or create forms selected from creature data. Spirit Guardians and Spirit Shroud name manifested spirits but supply no independent stat blocks or actions; their sourced appearance and all effects remain spell-native. Their exact source locators, Step 4 mechanics, Step 5 statistic/behavior scope, and unresolved entity identities are in the creature-reference and deferral inventories.
+
+For Simulacrum, the selected source creature's statistics, traits, attacks, and abilities remain Step 5 inputs; half HP, construct type, no equipment, spoken command, initiative, inability to advance/regain slots, repair price, and destruction/recast behavior are documented as spell-native rules. Shapechange's form statistics are deferred while eligibility, retained caster values, HP transfer, form capability, equipment, and remorph rules remain Step 4. True Polymorph's selected creature block is deferred while both transformation directions and its object-to-creature command/control change are retained. Unseen Servant's explicit AC 10, 1 HP, Strength 2, Medium size, and inability to attack are recorded as creature-domain data for Step 5 review; its manifestation, tasks, command timing, and termination stay in Step 4. No external creature record was invented for selected forms or created spirits.
+
+### Cumulative coverage, open questions, and limits
+
+Batch 10 brings spell-record coverage to 470 of 969; 499 records remain unexamined. The cumulative ledger contains 1,579 occurrences and the mapping contains 3,939 assignments. The 1,273 prior occurrences and 3,149 assignments remain in place, including the verified legacy reclassification and Batch 07-09 provenance. The historical 550-versus-552 assignment claim and eight unexplained occurrence-ID gaps remain unresolved and were not used to infer records or assignments.
+
+Open review points include Reincarnate's source table encoding for its final d100 band (`min: 97`, `max: 0`, `pad: true`), the SCC/AU Wither and Bloom differences above, the reuse boundary between new R48 and existing U40, and whether R49 should later consolidate prior U26 daily-casting examples. Wish's undefined requests remain intentionally DM-adjudicated. Creature forms without fixed IDs remain unresolved until a form or target is selected. These are discovery notes, not Phase 2 schema decisions.
+
+The count and crosswalk artifacts reconcile to the mapping; new evidence locators were checked against immutable spell source records; occurrence IDs are unique; all occurrences have known catalog assignments; and the new batch provenance is `VERIFIED_FROM_BATCH_JSON`. CSV/JSON parsing and UTF-8 integrity checks are recorded for this batch. Phase 1 remains in progress and unapproved. Phase 2 has not started. No source datasets, canonical datasets, schemas, DTOs, APIs, or runtime files were changed.
