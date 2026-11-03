@@ -851,3 +851,59 @@ The mapping contains **1,856 assignments**: 1,733 verified Batch 07-08 rows plus
 The three absent IDs SPM-135, SPM-147, and SPM-237 have removed-duplicate dispositions. The six IDs SPM-269-SPM-274 are between the nine `AUDIT` ledger rows (SPM-260-SPM-268) and the first Batch 07 occurrence (SPM-275); no surviving source occurrence, batch record, report locator, or disposition identifies them. SPM-557 and SPM-558 precede Nathair's Mischief outcome rows SPM-559-SPM-562. The source and Batch 07 analysis contain the parent table occurrences SPM-323/324 and four individual outcome rows, while historical report notes discuss a parent-table/outcome classification correction, but no artifact connects that correction to IDs 557/558. All eight gaps remain unexplained; none were created, assigned, or renumbered.
 
 The occurrence mapping now carries `assignmentProvenance`; the occurrence ledger carries `classificationProvenance` and a classification note for unresolved facets. Batch 07-08 rows retain their assignments and are labeled `VERIFIED_FROM_BATCH_JSON`. Phase 1 remains unapproved and Phase 2 has not started.
+## Evidence-based legacy reclassification checkpoint - SPM-051 through SPM-100
+
+The next 50 surviving pre-Batch-07 ledger rows (SPM-051-SPM-100) were reviewed in ledger order against their source records and exact evidence locators. They cover 13 AU records: Battle Familiar, Catnap, Detonate, Disruptive Tune, Distorted Distance, Dueling Ground, Enervation, Entrancing Mirrors, Festering Blast, Fractured Awareness, Grave Ground, Hindsight, and Illusory Dragon. All 50 received at least one existing catalog assignment, with `RECLASSIFIED_FROM_SOURCE` provenance. No catalog definition was added or broadened.
+
+### Pattern assignments in this pass
+
+| Pattern | Assignments | Example occurrence IDs |
+|---|---:|---|
+| N01 | 1 | SPM-073 |
+| R01 | 14 | SPM-053, SPM-057, SPM-058, SPM-060 |
+| R02 | 8 | SPM-053, SPM-058, SPM-064, SPM-067 |
+| R03 | 7 | SPM-058, SPM-061, SPM-063, SPM-068 |
+| R04 | 3 | SPM-067, SPM-069, SPM-091 |
+| R05 | 15 | SPM-057, SPM-058, SPM-061, SPM-062 |
+| R06 | 4 | SPM-082, SPM-085, SPM-089, SPM-091 |
+| R09 | 4 | SPM-059, SPM-062, SPM-088, SPM-092 |
+| R10 | 11 | SPM-057, SPM-058, SPM-060, SPM-065 |
+| R11 | 10 | SPM-053, SPM-062, SPM-071, SPM-080 |
+| R12 | 3 | SPM-066, SPM-081, SPM-092 |
+| R13 | 3 | SPM-065, SPM-070, SPM-071 |
+| R14 | 4 | SPM-051, SPM-070, SPM-071, SPM-077 |
+| R15 | 1 | SPM-051 |
+| R16 | 3 | SPM-063, SPM-079, SPM-098 |
+| R17 | 12 | SPM-054, SPM-066, SPM-067, SPM-068 |
+| R18 | 12 | SPM-053, SPM-062, SPM-063, SPM-066 |
+| R19 | 12 | SPM-051, SPM-054, SPM-055, SPM-067 |
+| R20 | 1 | SPM-094 |
+| R21 | 2 | SPM-056, SPM-072 |
+| R22 | 3 | SPM-078, SPM-086, SPM-093 |
+| R26 | 1 | SPM-052 |
+| R28 | 2 | SPM-098, SPM-099 |
+| R31 | 1 | SPM-077 |
+| R36 | 2 | SPM-060, SPM-100 |
+| R37 | 2 | SPM-060, SPM-090 |
+| U06 | 1 | SPM-051 |
+| U07 | 1 | SPM-071 |
+| U08 | 1 | SPM-055 |
+| U09 | 1 | SPM-095 |
+
+This adds 145 assignments across the 50 occurrences. Existing exceptions are used where their definitions fit: U06 for Battle Familiar's temporary-HP layer on an existing familiar; U07 for Dueling Ground's prevention of instant death with stabilization/relocation; U08 for Catnap's completed-rest benefit and Long Rest reapplication lockout; U09 for Hindsight's bounded retrospective viewing and playback. SPM-073 maps to N01 because its brief crown-like rune flash has no stated game-state consequence.
+
+### SPM-012 service compulsion review
+
+This pass provides no second source example of a creature being compelled to perform friendly services or activities. Battle Familiar specifies ally status and initiative, while Catnap, Dueling Ground, and the remaining reviewed spells impose conditions, outcomes, or triggers rather than a requested-service obligation. This does not establish a reusable service-compulsion pattern. SPM-012 remains unassigned: R43's definition requires a mental link, and U27 remains specific to Geas's service/restraint rule and suicide-command termination. No pattern was forced or added.
+
+### Source and boundary notes
+
+Battle Familiar's SPM-051 temporary-HP award, per-target depletion ending, and form reversion map to R14/R19/R15 with U06. SPM-052's spell-slot level input maps to R26; the corresponding stat-block values and creature behavior remain Step 5 dependencies. Illusory Dragon is recorded as an illusion, not a summoned creature or embedded stat block: its manifestation and perceptual effects, damage and condition immunities, save outcomes, dropped objects, and fear remain spell-defined effects.
+
+Classification keeps outcome families distinct: SPM-070's ordinary 0-HP stabilization/teleport maps to R14/R13; SPM-071's no-damage instant-death interception additionally maps to U07. SPM-077 maps the damage-triggered healing transfer to R31/R14. SPM-060 separately represents damage to eligible objects, object interaction, and flammable-object ignition. The source ambiguities in SPM-062, SPM-067, SPM-077, and SPM-081 remain in the occurrence ledger.
+
+### Cumulative reconciliation
+
+The mapping now contains **2,001 assignments**: 1,733 verified Batch 07-08 assignments and 268 `RECLASSIFIED_FROM_SOURCE` assignments across the first 100 surviving pre-Batch-07 occurrences. The 73-row catalog-count inventory sums to 2,001; the 852-label crosswalk has 94 labels without a mapped ID. The interim label counts still sum to all 992 ledger rows. There are 826 mapped occurrence IDs and 166 unmapped ledger rows: SPM-012 plus 165 pre-Batch-07 rows outside the first 100. The pre-Batch-07 aggregate gap is 282 if the historical 550 count is used, or 284 against the separate 552 claim. Neither total is forced. The eight unexplained occurrence-ID gaps remain unchanged and unresolved.
+
+Phase 1 remains unapproved; Phase 2 has not started.
