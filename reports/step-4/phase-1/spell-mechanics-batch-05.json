@@ -1,0 +1,1407 @@
+﻿{
+    "batch":  "05",
+    "method":  "Manual review of each selected spell\u0027s complete structured record, entries, nested tables/lists, and entriesHigherLevel.",
+    "records":  [
+                    {
+                        "source":  "AU",
+                        "name":  "Negative Energy Flood",
+                        "sourceFile":  "spells-au.json",
+                        "recordLocator":  "$.spell[20]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "targeting_and_eligibility",
+                                              "locator":  "$.spell[20].entries[0]",
+                                              "mechanic":  "Choose one visible creature within range.",
+                                              "basis":  "Source prose"
+                                          },
+                                          {
+                                              "pattern":  "single_target_initial_save_damage",
+                                              "locator":  "$.spell[20].entries[0]",
+                                              "mechanic":  "A non-Undead target makes a Constitution save; failure deals 3d10+25 necrotic damage, success half.",
+                                              "basis":  "Structured save/damage plus prose",
+                                              "dependencies":  [
+                                                                   "Step 2 saves and damage"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "conditional_creature_creation_and_control",
+                                              "locator":  "$.spell[20].entries[0]",
+                                              "mechanic":  "A Humanoid killed by this spell rises at the start of the caster\u0027s next turn as a Zombie; it follows verbal orders for 24 hours, then acts according to its nature.",
+                                              "basis":  "Source prose and creature reference",
+                                              "dependencies":  [
+                                                                   "Step 5 Zombie identity/stat block; Step 2 death/creature state"
+                                                               ],
+                                              "deferral":  "Zombie statistics and autonomous/commanded behavior deferred to Step 5; spell-native trigger, delay, creature type, command period and transition retained."
+                                          },
+                                          {
+                                              "pattern":  "temporary_hp_grant",
+                                              "locator":  "$.spell[20].entries[1]",
+                                              "mechanic":  "An Undead target instead gains 3d10 temporary HP.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 temporary HP"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "upcast_initial_damage_scaling",
+                                              "locator":  "$.spell[20].entriesHigherLevel[0].entries[0]",
+                                              "mechanic":  "Damage increases by 1d10 per slot level above 5th.",
+                                              "basis":  "Higher-level prose"
+                                          }
+                                      ],
+                        "entryDisposition":  "Both target branches and higher-level paragraph reviewed.",
+                        "summoningBoundary":  "Conditional creation/animation of a Zombie from a Humanoid killed by the spell; no stat block embedded. Creature reference is XMM Zombie. Spell-native trigger/control/time analyzed; creature behavior deferred.",
+                        "structuredSourceFields":  {
+                                                       "name":  "Negative Energy Flood",
+                                                       "source":  "AU",
+                                                       "page":  42,
+                                                       "level":  5,
+                                                       "school":  "N",
+                                                       "time":  [
+                                                                    {
+                                                                        "number":  1,
+                                                                        "unit":  "action"
+                                                                    }
+                                                                ],
+                                                       "range":  {
+                                                                     "type":  "point",
+                                                                     "distance":  {
+                                                                                      "type":  "feet",
+                                                                                      "amount":  60
+                                                                                  }
+                                                                 },
+                                                       "components":  {
+                                                                          "v":  true,
+                                                                          "m":  "a broken bone and a square of black silk"
+                                                                      },
+                                                       "duration":  [
+                                                                        {
+                                                                            "type":  "instant"
+                                                                        }
+                                                                    ],
+                                                       "damageInflict":  [
+                                                                             "necrotic"
+                                                                         ],
+                                                       "savingThrow":  [
+                                                                           "constitution"
+                                                                       ],
+                                                       "miscTags":  [
+                                                                        "SGT",
+                                                                        "SMN",
+                                                                        "THP"
+                                                                    ],
+                                                       "areaTags":  [
+                                                                        "ST"
+                                                                    ]
+                                                   }
+                    },
+                    {
+                        "source":  "AU",
+                        "name":  "Power Word Pain",
+                        "sourceFile":  "spells-au.json",
+                        "recordLocator":  "$.spell[21]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "targeting_and_eligibility",
+                                              "locator":  "$.spell[21].entries[0]",
+                                              "mechanic":  "One visible creature within range; effect branches at 100 HP or fewer.",
+                                              "basis":  "Source prose"
+                                          },
+                                          {
+                                              "pattern":  "hit_point_threshold_damage_and_state",
+                                              "locator":  "$.spell[21].entries[0]; $.spell[21].entries[1]",
+                                              "mechanic":  "Both HP-threshold branches deal 6d8 force damage; no initial saving throw is stated. At 100 HP or fewer target also becomes Charmed.",
+                                              "basis":  "Source prose plus condition/damage metadata",
+                                              "dependencies":  [
+                                                                   "Step 2 HP threshold, condition, speed, roll modifiers, action economy, spell-slot state"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "end_turn_repeat_save_and_termination",
+                                              "locator":  "$.spell[21].entries[2]",
+                                              "mechanic":  "At the end of each charmed target\u0027s turns it makes Constitution save; success ends the spell on itself.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 save schedule and termination"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "conditional_condition_and_action_restrictions",
+                                              "locator":  "$.spell[21].entries[0]; $.spell[21].entries[1]",
+                                              "mechanic":  "At 100 HP or fewer, target becomes Charmed; while Charmed its Speed is capped at 10 feet, D20 Tests have disadvantage except Constitution saves, and spellcasting is gated by a Constitution save with failure wasting action/bonus action/reaction but not spell slot.",
+                                              "basis":  "Source prose and structured condition metadata",
+                                              "dependencies":  [
+                                                                   "Step 2 condition, speed, roll modifiers, action economy, spell slot state"
+                                                               ]
+                                          }
+                                      ],
+                        "entryDisposition":  "All three paragraphs reviewed; no higher-level entry.",
+                        "structuredSourceFields":  {
+                                                       "name":  "Power Word Pain",
+                                                       "source":  "AU",
+                                                       "page":  42,
+                                                       "level":  7,
+                                                       "school":  "E",
+                                                       "time":  [
+                                                                    {
+                                                                        "number":  1,
+                                                                        "unit":  "action"
+                                                                    }
+                                                                ],
+                                                       "range":  {
+                                                                     "type":  "point",
+                                                                     "distance":  {
+                                                                                      "type":  "feet",
+                                                                                      "amount":  60
+                                                                                  }
+                                                                 },
+                                                       "components":  {
+                                                                          "v":  true
+                                                                      },
+                                                       "duration":  [
+                                                                        {
+                                                                            "type":  "timed",
+                                                                            "duration":  {
+                                                                                             "type":  "minute",
+                                                                                             "amount":  1
+                                                                                         }
+                                                                        }
+                                                                    ],
+                                                       "damageInflict":  [
+                                                                             "force"
+                                                                         ],
+                                                       "conditionInflict":  [
+                                                                                "charmed"
+                                                                            ],
+                                                       "savingThrow":  [
+                                                                           "constitution"
+                                                                       ],
+                                                       "miscTags":  [
+                                                                        "SGT"
+                                                                    ],
+                                                       "areaTags":  [
+                                                                        "ST"
+                                                                    ]
+                                                   }
+                    },
+                    {
+                        "source":  "AU",
+                        "name":  "Reweave Fate",
+                        "sourceFile":  "spells-au.json",
+                        "recordLocator":  "$.spell[22]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "triggered_roll_replacement",
+                                              "locator":  "$.spell[22].entries[0]",
+                                              "mechanic":  "A creature that failed a D20 Test rerolls it with advantage and must use the new result.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 D20 test and advantage semantics"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "temporary_hp_grant",
+                                              "locator":  "$.spell[22].entries[0]",
+                                              "mechanic":  "If the rerolled D20 Test succeeds, that creature gains 6d10 temporary HP.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 temporary HP"
+                                                               ]
+                                          }
+                                      ],
+                        "entryDisposition":  "Entire operative paragraph reviewed.",
+                        "structuredSourceFields":  {
+                                                       "name":  "Reweave Fate",
+                                                       "source":  "AU",
+                                                       "page":  42,
+                                                       "level":  7,
+                                                       "school":  "D",
+                                                       "time":  [
+                                                                    {
+                                                                        "number":  1,
+                                                                        "unit":  "reaction",
+                                                                        "condition":  "which you take when a creature you can see within 60 feet of you fails a D20 Test"
+                                                                    }
+                                                                ],
+                                                       "range":  {
+                                                                     "type":  "point",
+                                                                     "distance":  {
+                                                                                      "type":  "feet",
+                                                                                      "amount":  60
+                                                                                  }
+                                                                 },
+                                                       "components":  {
+                                                                          "s":  true
+                                                                      },
+                                                       "duration":  [
+                                                                        {
+                                                                            "type":  "instant"
+                                                                        }
+                                                                    ],
+                                                       "miscTags":  [
+                                                                        "ADV",
+                                                                        "SGT",
+                                                                        "THP"
+                                                                    ],
+                                                       "areaTags":  [
+                                                                        "ST"
+                                                                    ]
+                                                   }
+                    },
+                    {
+                        "source":  "AU",
+                        "name":  "Spirit Lantern",
+                        "sourceFile":  "spells-au.json",
+                        "recordLocator":  "$.spell[23]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "created_effect_and_persistence",
+                                              "locator":  "$.spell[23].entries[0]",
+                                              "mechanic":  "Creates a floating lantern above caster emitting dim light in 60-foot radius for spell duration.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 light and area"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "event_triggered_resource_accumulation",
+                                              "locator":  "$.spell[23].entries[0]",
+                                              "mechanic":  "When an enemy dies within the dim light, one soul fragment enters lantern; capacity equals spellcasting ability modifier; fragments dissipate when spell ends.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 death trigger/resource capacity"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "bonus_action_choice_resource_spend_and_outcomes",
+                                              "locator":  "$.spell[23].entries[1]; $.spell[23].entries[2].entries[0]; $.spell[23].entries[3].entries[0]; $.spell[23].entries[4].entries[0]",
+                                              "mechanic":  "As a Bonus Action expend one stored fragment and choose Drain Life, Repair Undead, or Ward Ally; each has its separately recorded effect outcome.",
+                                              "basis":  "Nested entries and list items",
+                                              "dependencies":  [
+                                                                   "Step 2 actions, resource expenditure, saves, damage, healing, attack modifiers"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "ward_ally_attack_disadvantage",
+                                              "locator":  "$.spell[23].entries[4].entries[0]",
+                                              "mechanic":  "Ward Ally gives other creatures disadvantage on attack rolls against chosen creature until start of next turn.",
+                                              "basis":  "Nested option prose",
+                                              "dependencies":  [
+                                                                   "Step 2 attack roll modifiers and turn timing"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "event_triggered_resource_capacity",
+                                              "locator":  "$.spell[23].entries[0]",
+                                              "mechanic":  "Each enemy death in 60-foot dim-light radius generates a soul fragment until capacity equal to spellcasting ability modifier; fragments disappear when spell ends.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 event trigger, bounded resource capacity and termination"
+                                                               ]
+                                          }
+                                      ],
+                        "entryDisposition":  "Entire paragraph and all three named nested options reviewed.",
+                        "summoningBoundary":  "Lantern is an animated magical object, not a creature; its soul-fragment effects remain spell-native.",
+                        "structuredSourceFields":  {
+                                                       "name":  "Spirit Lantern",
+                                                       "source":  "AU",
+                                                       "page":  43,
+                                                       "level":  5,
+                                                       "school":  "N",
+                                                       "time":  [
+                                                                    {
+                                                                        "number":  1,
+                                                                        "unit":  "action"
+                                                                    }
+                                                                ],
+                                                       "range":  {
+                                                                     "type":  "point",
+                                                                     "distance":  {
+                                                                                      "type":  "self"
+                                                                                  }
+                                                                 },
+                                                       "components":  {
+                                                                          "v":  true,
+                                                                          "s":  true,
+                                                                          "m":  "a black lantern"
+                                                                      },
+                                                       "duration":  [
+                                                                        {
+                                                                            "type":  "timed",
+                                                                            "duration":  {
+                                                                                             "type":  "minute",
+                                                                                             "amount":  10
+                                                                                         }
+                                                                        }
+                                                                    ],
+                                                       "damageInflict":  [
+                                                                             "necrotic"
+                                                                         ],
+                                                       "savingThrow":  [
+                                                                           "constitution"
+                                                                       ],
+                                                       "miscTags":  [
+                                                                        "HL",
+                                                                        "LGT",
+                                                                        "SGT",
+                                                                        "UBA"
+                                                                    ],
+                                                       "areaTags":  [
+                                                                        "ST"
+                                                                    ]
+                                                   }
+                    },
+                    {
+                        "source":  "AU",
+                        "name":  "Summon Dinosaur",
+                        "sourceFile":  "spells-au.json",
+                        "recordLocator":  "$.spell[24]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "summon_prerequisite_and_manifestation",
+                                              "locator":  "$.spell[24].entries[0]",
+                                              "mechanic":  "Call a primeval dinosaur spirit into a visible unoccupied space within range; choose Ankylosaur, Triceratops, or Tyrannosaur, which selects stat-block details; it disappears at 0 HP or spell end.",
+                                              "basis":  "Source prose and creature reference",
+                                              "dependencies":  [
+                                                                   "Step 5 creature identity/stat block and space occupancy"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "summon_combat_control_and_initiative",
+                                              "locator":  "$.spell[24].entries[1]",
+                                              "mechanic":  "Spirit is allied; shares caster initiative and acts immediately after; obeys verbal commands without action, otherwise Dodges and uses movement to avoid danger.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 initiative/actions; Step 5 creature behavior/actions"
+                                                               ],
+                                              "deferral":  "Creature statistics, variant stat fields, attacks, traits, and autonomous tactical behavior deferred to Step 5."
+                                          },
+                                          {
+                                              "pattern":  "upcast_stat_block_level_scaling",
+                                              "locator":  "$.spell[24].entriesHigherLevel[0].entries[0]",
+                                              "mechanic":  "Use slot level as spell level within stat block.",
+                                              "basis":  "Higher-level prose",
+                                              "dependencies":  [
+                                                                   "Step 5 spell-level-dependent creature statistics"
+                                                               ],
+                                              "deferral":  "Statistical scaling application deferred to Step 5; source instruction and slot-level input retained."
+                                          }
+                                      ],
+                        "entryDisposition":  "Both operative paragraphs and higher-level paragraph reviewed.",
+                        "summoningBoundary":  "Creature Spirit AU: Dinosaur Spirit, variants Ankylosaur/Triceratops/Tyrannosaur; source stat block must be separately inspected; complete spell-native procedure/control/scaling retained; all creature statistics/abilities deferred.",
+                        "structuredSourceFields":  {
+                                                       "name":  "Summon Dinosaur",
+                                                       "source":  "AU",
+                                                       "page":  43,
+                                                       "level":  6,
+                                                       "school":  "C",
+                                                       "time":  [
+                                                                    {
+                                                                        "number":  1,
+                                                                        "unit":  "action"
+                                                                    }
+                                                                ],
+                                                       "range":  {
+                                                                     "type":  "point",
+                                                                     "distance":  {
+                                                                                      "type":  "feet",
+                                                                                      "amount":  90
+                                                                                  }
+                                                                 },
+                                                       "components":  {
+                                                                          "v":  true,
+                                                                          "s":  true,
+                                                                          "m":  {
+                                                                                    "text":  "polished scale worth 600+ GP",
+                                                                                    "cost":  60000
+                                                                                }
+                                                                      },
+                                                       "duration":  [
+                                                                        {
+                                                                            "type":  "timed",
+                                                                            "duration":  {
+                                                                                             "type":  "hour",
+                                                                                             "amount":  1
+                                                                                         },
+                                                                            "concentration":  true
+                                                                        }
+                                                                    ],
+                                                       "miscTags":  [
+                                                                        "SGT",
+                                                                        "SMN"
+                                                                    ]
+                                                   }
+                    },
+                    {
+                        "source":  "AU",
+                        "name":  "Summon Plant",
+                        "sourceFile":  "spells-au.json",
+                        "recordLocator":  "$.spell[25]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "summon_prerequisite_and_manifestation",
+                                              "locator":  "$.spell[25].entries[0]",
+                                              "mechanic":  "Call an animated plant spirit into visible unoccupied space within range; choose Fungus, Tree, or Vine, determining stat-block details; disappears at 0 HP or spell end.",
+                                              "basis":  "Source prose and creature reference",
+                                              "dependencies":  [
+                                                                   "Step 5 creature identity/stat block and space occupancy"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "summon_combat_control_and_initiative",
+                                              "locator":  "$.spell[25].entries[1]",
+                                              "mechanic":  "Spirit allies caster/allies, shares initiative and acts immediately after caster, obeys verbal commands without action, or Dodges and uses movement to avoid danger absent commands.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 initiative/actions; Step 5 creature behavior/actions"
+                                                               ],
+                                              "deferral":  "Creature statistics, variants, attacks, traits, and autonomous behavior deferred to Step 5."
+                                          },
+                                          {
+                                              "pattern":  "upcast_stat_block_level_scaling",
+                                              "locator":  "$.spell[25].entriesHigherLevel[0].entries[0]",
+                                              "mechanic":  "Use slot level as spell level within stat block.",
+                                              "basis":  "Higher-level prose",
+                                              "dependencies":  [
+                                                                   "Step 5 spell-level-dependent creature statistics"
+                                                               ],
+                                              "deferral":  "Statistical scaling application deferred to Step 5."
+                                          }
+                                      ],
+                        "entryDisposition":  "Both operative paragraphs and higher-level paragraph reviewed.",
+                        "summoningBoundary":  "Creature Spirit AU: Plant Spirit, variants Fungus/Tree/Vine; stat block separately inspected; spell-native mechanics retained; creature features/stats deferred.",
+                        "structuredSourceFields":  {
+                                                       "name":  "Summon Plant",
+                                                       "source":  "AU",
+                                                       "page":  44,
+                                                       "level":  5,
+                                                       "school":  "C",
+                                                       "time":  [
+                                                                    {
+                                                                        "number":  1,
+                                                                        "unit":  "action"
+                                                                    }
+                                                                ],
+                                                       "range":  {
+                                                                     "type":  "point",
+                                                                     "distance":  {
+                                                                                      "type":  "feet",
+                                                                                      "amount":  90
+                                                                                  }
+                                                                 },
+                                                       "components":  {
+                                                                          "v":  true,
+                                                                          "s":  true,
+                                                                          "m":  {
+                                                                                    "text":  "herbs worth 500+ GP",
+                                                                                    "cost":  50000
+                                                                                }
+                                                                      },
+                                                       "duration":  [
+                                                                        {
+                                                                            "type":  "timed",
+                                                                            "duration":  {
+                                                                                             "type":  "hour",
+                                                                                             "amount":  1
+                                                                                         },
+                                                                            "concentration":  true
+                                                                        }
+                                                                    ],
+                                                       "miscTags":  [
+                                                                        "SGT",
+                                                                        "SMN"
+                                                                    ]
+                                                   }
+                    },
+                    {
+                        "source":  "AU",
+                        "name":  "Transfix",
+                        "sourceFile":  "spells-au.json",
+                        "recordLocator":  "$.spell[26]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "multi_target_choice_and_saving_throw",
+                                              "locator":  "$.spell[26].entries[0]",
+                                              "mechanic":  "One visible creature within 60 feet makes Charisma save or is Charmed for duration.",
+                                              "basis":  "Source prose and structured save/condition fields"
+                                          },
+                                          {
+                                              "pattern":  "compelled_movement_damage_and_conditions",
+                                              "locator":  "$.spell[26].entries[1]",
+                                              "mechanic":  "While Charmed, target is Incapacitated and moves toward caster by most direct route when more than 5 feet away, attempting to reach within 5 feet; it does not avoid Opportunity Attacks and must repeat save before entering damaging terrain.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 conditions, movement, turn timing, damage"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "hazard_triggered_repeat_save",
+                                              "locator":  "$.spell[26].entries[2]",
+                                              "mechanic":  "Target does not avoid opportunity attacks while compelled; before entering damaging terrain it repeats save, success ends spell on itself.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 opportunity attacks, hazard movement, saving throws"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "subsequent_action_retarget_restriction",
+                                              "locator":  "$.spell[26].entries[3]",
+                                              "mechanic":  "On later turns caster may take Magic action to target another creature; cannot retarget a creature that succeeded against this casting.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 action economy; per-casting target history"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "upcast_initial_damage_scaling",
+                                              "locator":  "$.spell[26].entriesHigherLevel[0].entries[0]",
+                                              "mechanic":  "Damage increases by 1d8 per slot level above 7th.",
+                                              "basis":  "Higher-level prose"
+                                          },
+                                          {
+                                              "pattern":  "compelled_target_condition",
+                                              "locator":  "$.spell[26].entries[0]; $.spell[26].entries[1]",
+                                              "mechanic":  "Failed Charisma save imposes Charmed; while affected, target is Incapacitated and must move toward caster.",
+                                              "basis":  "Source prose and structured condition metadata",
+                                              "dependencies":  [
+                                                                   "Step 2 conditions and forced movement"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "end_turn_proximity_damage",
+                                              "locator":  "$.spell[26].entries[1]",
+                                              "mechanic":  "If affected target ends its turn within 5 feet of caster, it takes 4d8 psychic damage.",
+                                              "basis":  "Source prose and structured damage metadata",
+                                              "dependencies":  [
+                                                                   "Step 2 turn timing and damage"
+                                                               ]
+                                          }
+                                      ],
+                        "entryDisposition":  "All four paragraphs and higher-level text reviewed.",
+                        "structuredSourceFields":  {
+                                                       "name":  "Transfix",
+                                                       "source":  "AU",
+                                                       "page":  44,
+                                                       "level":  7,
+                                                       "school":  "E",
+                                                       "time":  [
+                                                                    {
+                                                                        "number":  1,
+                                                                        "unit":  "action"
+                                                                    }
+                                                                ],
+                                                       "range":  {
+                                                                     "type":  "point",
+                                                                     "distance":  {
+                                                                                      "type":  "self"
+                                                                                  }
+                                                                 },
+                                                       "components":  {
+                                                                          "v":  true,
+                                                                          "s":  true
+                                                                      },
+                                                       "duration":  [
+                                                                        {
+                                                                            "type":  "timed",
+                                                                            "duration":  {
+                                                                                             "type":  "minute",
+                                                                                             "amount":  1
+                                                                                         },
+                                                                            "concentration":  true
+                                                                        }
+                                                                    ],
+                                                       "damageInflict":  [
+                                                                             "psychic"
+                                                                         ],
+                                                       "conditionInflict":  [
+                                                                                "charmed",
+                                                                                "incapacitated"
+                                                                            ],
+                                                       "savingThrow":  [
+                                                                           "charisma"
+                                                                       ],
+                                                       "miscTags":  [
+                                                                        "SGT",
+                                                                        "UA"
+                                                                    ],
+                                                       "areaTags":  [
+                                                                        "ST"
+                                                                    ]
+                                                   }
+                    },
+                    {
+                        "source":  "AU",
+                        "name":  "Uncertain Footing",
+                        "sourceFile":  "spells-au.json",
+                        "recordLocator":  "$.spell[27]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "multi_target_choice_and_saving_throw",
+                                              "locator":  "$.spell[27].entries[0]",
+                                              "mechanic":  "Illusory obstacles affect up to three visible creatures within range; each makes Intelligence save.",
+                                              "basis":  "Source prose"
+                                          },
+                                          {
+                                              "pattern":  "save_failure_roll_penalty",
+                                              "locator":  "$.spell[27].entries[0]",
+                                              "mechanic":  "On failure, speed is halved and Dash cannot be taken; affected target repeats save at end of each turn, success ends spell on itself.",
+                                              "basis":  "Source prose and structured savingThrow",
+                                              "dependencies":  [
+                                                                   "Step 2 movement, action restrictions, saving throws and termination"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "movement_speed_and_action_restriction",
+                                              "locator":  "$.spell[27].entries[0]",
+                                              "mechanic":  "On a failed save target Speed is halved and it cannot take Dash; repeat save at each turn end and success ends spell on target.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 movement, actions, saves and termination"
+                                                               ]
+                                          }
+                                      ],
+                        "entryDisposition":  "Entire rule paragraph reviewed; no higher-level content.",
+                        "structuredSourceFields":  {
+                                                       "name":  "Uncertain Footing",
+                                                       "source":  "AU",
+                                                       "page":  44,
+                                                       "level":  2,
+                                                       "school":  "I",
+                                                       "time":  [
+                                                                    {
+                                                                        "number":  1,
+                                                                        "unit":  "action"
+                                                                    }
+                                                                ],
+                                                       "range":  {
+                                                                     "type":  "point",
+                                                                     "distance":  {
+                                                                                      "type":  "feet",
+                                                                                      "amount":  120
+                                                                                  }
+                                                                 },
+                                                       "components":  {
+                                                                          "v":  true,
+                                                                          "s":  true,
+                                                                          "m":  "a distorted lens"
+                                                                      },
+                                                       "duration":  [
+                                                                        {
+                                                                            "type":  "timed",
+                                                                            "duration":  {
+                                                                                             "type":  "minute",
+                                                                                             "amount":  1
+                                                                                         },
+                                                                            "concentration":  true
+                                                                        }
+                                                                    ],
+                                                       "savingThrow":  [
+                                                                           "intelligence"
+                                                                       ],
+                                                       "miscTags":  [
+                                                                        "SGT"
+                                                                    ],
+                                                       "areaTags":  [
+                                                                        "MT"
+                                                                    ]
+                                                   }
+                    },
+                    {
+                        "source":  "AU",
+                        "name":  "Vision of Elapsing Eons",
+                        "sourceFile":  "spells-au.json",
+                        "recordLocator":  "$.spell[28]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "single_target_initial_save_damage",
+                                              "locator":  "$.spell[28].entries[0]",
+                                              "mechanic":  "One visible creature makes Intelligence save; failure deals 10d12 psychic and Paralyzed for duration.",
+                                              "basis":  "Prose and structured fields"
+                                          },
+                                          {
+                                              "pattern":  "end_turn_repeat_save_and_termination",
+                                              "locator":  "$.spell[28].entries[1]",
+                                              "mechanic":  "At each affected turn end repeat save; failure adds one Exhaustion level, success ends spell; another creature within 5 feet can take an action to shake target free, ending spell early.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 turn timing, exhaustion levels, action-based termination"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "external_spell_termination_trigger",
+                                              "locator":  "$.spell[28].entries[1]",
+                                              "mechanic":  "Another creature within 5 feet may take an action to shake target free, ending the spell early.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 action economy and termination"
+                                                               ]
+                                          }
+                                      ],
+                        "entryDisposition":  "Both paragraphs reviewed; the shaken-free clause is a distinct termination trigger.",
+                        "structuredSourceFields":  {
+                                                       "name":  "Vision of Elapsing Eons",
+                                                       "source":  "AU",
+                                                       "page":  45,
+                                                       "level":  9,
+                                                       "school":  "I",
+                                                       "time":  [
+                                                                    {
+                                                                        "number":  1,
+                                                                        "unit":  "action"
+                                                                    }
+                                                                ],
+                                                       "range":  {
+                                                                     "type":  "point",
+                                                                     "distance":  {
+                                                                                      "type":  "feet",
+                                                                                      "amount":  120
+                                                                                  }
+                                                                 },
+                                                       "components":  {
+                                                                          "v":  true,
+                                                                          "s":  true
+                                                                      },
+                                                       "duration":  [
+                                                                        {
+                                                                            "type":  "timed",
+                                                                            "duration":  {
+                                                                                             "type":  "minute",
+                                                                                             "amount":  1
+                                                                                         }
+                                                                        }
+                                                                    ],
+                                                       "damageInflict":  [
+                                                                             "psychic"
+                                                                         ],
+                                                       "conditionInflict":  [
+                                                                                "exhaustion",
+                                                                                "paralyzed"
+                                                                            ],
+                                                       "savingThrow":  [
+                                                                           "intelligence"
+                                                                       ],
+                                                       "miscTags":  [
+                                                                        "SGT"
+                                                                    ],
+                                                       "areaTags":  [
+                                                                        "ST"
+                                                                    ]
+                                                   }
+                    },
+                    {
+                        "source":  "AU",
+                        "name":  "Wail of the Banshee",
+                        "sourceFile":  "spells-au.json",
+                        "recordLocator":  "$.spell[29]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "limited_multi_target_selection",
+                                              "locator":  "$.spell[29].entries[0]",
+                                              "mechanic":  "Choose up to ten creatures within range; inability to hear caster makes target unaffected.",
+                                              "basis":  "Source prose"
+                                          },
+                                          {
+                                              "pattern":  "threshold_instant_death_and_save_damage",
+                                              "locator":  "$.spell[29].entries[0]",
+                                              "mechanic":  "Target with 50 HP or fewer dies without a save; above 50 HP makes Constitution save, failing for 12d10 psychic and Deafened 1 hour, success half damage only.",
+                                              "basis":  "Source prose and structured savingThrow/damage/condition",
+                                              "dependencies":  [
+                                                                   "Step 2 HP threshold, death, saves, damage, condition"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "deafened_condition_duration",
+                                              "locator":  "$.spell[29].entries[0]",
+                                              "mechanic":  "A target above 50 HP that fails the save is Deafened for 1 hour.",
+                                              "basis":  "Source prose and structured condition metadata",
+                                              "dependencies":  [
+                                                                   "Step 2 condition duration"
+                                                               ]
+                                          }
+                                      ],
+                        "entryDisposition":  "Entire operative paragraph reviewed; no higher-level text.",
+                        "structuredSourceFields":  {
+                                                       "name":  "Wail of the Banshee",
+                                                       "source":  "AU",
+                                                       "page":  45,
+                                                       "level":  9,
+                                                       "school":  "N",
+                                                       "time":  [
+                                                                    {
+                                                                        "number":  1,
+                                                                        "unit":  "action"
+                                                                    }
+                                                                ],
+                                                       "range":  {
+                                                                     "type":  "point",
+                                                                     "distance":  {
+                                                                                      "type":  "feet",
+                                                                                      "amount":  60
+                                                                                  }
+                                                                 },
+                                                       "components":  {
+                                                                          "v":  true
+                                                                      },
+                                                       "duration":  [
+                                                                        {
+                                                                            "type":  "instant"
+                                                                        }
+                                                                    ],
+                                                       "damageInflict":  [
+                                                                             "psychic"
+                                                                         ],
+                                                       "conditionInflict":  [
+                                                                                "deafened"
+                                                                            ],
+                                                       "savingThrow":  [
+                                                                           "constitution"
+                                                                       ],
+                                                       "areaTags":  [
+                                                                        "MT"
+                                                                    ]
+                                                   }
+                    },
+                    {
+                        "source":  "AU",
+                        "name":  "Waves of Exhaustion",
+                        "sourceFile":  "spells-au.json",
+                        "recordLocator":  "$.spell[30]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "persistent_aura_and_repeated_action",
+                                              "locator":  "$.spell[30].entries[0]",
+                                              "mechanic":  "For duration, caster can use Magic action to emit a 60-foot cone; creatures in it save Constitution or gain one Exhaustion level, capped at level 4.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 action economy, area, saving throw, exhaustion"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "effect_reversal_at_termination",
+                                              "locator":  "$.spell[30].entries[1]",
+                                              "mechanic":  "Exhaustion levels gained from this spell are removed when spell ends.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 condition provenance and removal"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "exhaustion_cap_and_spell_end_removal",
+                                              "locator":  "$.spell[30].entries[0]; $.spell[30].entries[1]",
+                                              "mechanic":  "The spell cannot raise Exhaustion above level 4; Exhaustion levels gained from it are removed when spell ends.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 Exhaustion levels, provenance and condition removal"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "repeated_action_area_save",
+                                              "locator":  "$.spell[30].entries[0]",
+                                              "mechanic":  "For duration, caster may use a Magic action to emit 60-foot cone; creatures in it save Constitution or gain one Exhaustion level.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 action economy, area and saving throws"
+                                                               ]
+                                          }
+                                      ],
+                        "entryDisposition":  "Both complete paragraphs reviewed.",
+                        "structuredSourceFields":  {
+                                                       "name":  "Waves of Exhaustion",
+                                                       "source":  "AU",
+                                                       "page":  45,
+                                                       "level":  5,
+                                                       "school":  "N",
+                                                       "time":  [
+                                                                    {
+                                                                        "number":  1,
+                                                                        "unit":  "bonus"
+                                                                    }
+                                                                ],
+                                                       "range":  {
+                                                                     "type":  "cone",
+                                                                     "distance":  {
+                                                                                      "type":  "feet",
+                                                                                      "amount":  60
+                                                                                  }
+                                                                 },
+                                                       "components":  {
+                                                                          "v":  true,
+                                                                          "s":  true,
+                                                                          "m":  "a piece of dried meat"
+                                                                      },
+                                                       "duration":  [
+                                                                        {
+                                                                            "type":  "timed",
+                                                                            "duration":  {
+                                                                                             "type":  "minute",
+                                                                                             "amount":  1
+                                                                                         },
+                                                                            "concentration":  true
+                                                                        }
+                                                                    ],
+                                                       "conditionInflict":  [
+                                                                                "exhaustion"
+                                                                            ],
+                                                       "savingThrow":  [
+                                                                           "constitution"
+                                                                       ],
+                                                       "miscTags":  [
+                                                                        "UA"
+                                                                    ],
+                                                       "areaTags":  [
+                                                                        "N"
+                                                                    ]
+                                                   }
+                    },
+                    {
+                        "source":  "AU",
+                        "name":  "Wither and Bloom",
+                        "sourceFile":  "spells-au.json",
+                        "recordLocator":  "$.spell[31]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "area_save_damage_and_environmental_destruction",
+                                              "locator":  "$.spell[31].entries[0]",
+                                              "mechanic":  "In 10-foot-radius sphere, each chosen creature makes Constitution save for 3d6 necrotic damage or half; nonmagical noncreature plants in area wither.",
+                                              "basis":  "Source prose and structured fields",
+                                              "dependencies":  [
+                                                                   "Step 2 area and save/damage; Step 9 environmental flora"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "hit_point_dice_expending_healing",
+                                              "locator":  "$.spell[31].entries[1]",
+                                              "mechanic":  "One chosen creature in area may expend one unexpended Hit Point Die and regain its roll plus caster spellcasting modifier HP.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 Hit Point Dice and healing"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "upcast_dual_scaling_and_modifier_once",
+                                              "locator":  "$.spell[31].entriesHigherLevel[0].entries[0]",
+                                              "mechanic":  "Per slot level above 2, damage increases 1d6 and number of Hit Point Dice permitted increases by one; spellcasting modifier added only once regardless of dice count.",
+                                              "basis":  "Higher-level prose",
+                                              "dependencies":  [
+                                                                   "Step 2 spell scaling and Hit Point Dice"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "environmental_noncreature_plant_effect",
+                                              "locator":  "$.spell[31].entries[0]",
+                                              "mechanic":  "Nonmagical plants in the sphere that are not creatures wither.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 9 environmental flora/world rules"
+                                                               ]
+                                          }
+                                      ],
+                        "entryDisposition":  "Both effect paragraphs and complete scaling clause reviewed.",
+                        "structuredSourceFields":  {
+                                                       "name":  "Wither and Bloom",
+                                                       "source":  "AU",
+                                                       "page":  45,
+                                                       "level":  2,
+                                                       "school":  "N",
+                                                       "time":  [
+                                                                    {
+                                                                        "number":  1,
+                                                                        "unit":  "action"
+                                                                    }
+                                                                ],
+                                                       "range":  {
+                                                                     "type":  "point",
+                                                                     "distance":  {
+                                                                                      "type":  "feet",
+                                                                                      "amount":  60
+                                                                                  }
+                                                                 },
+                                                       "components":  {
+                                                                          "v":  true,
+                                                                          "s":  true,
+                                                                          "m":  "a withered vine twisted into a loop"
+                                                                      },
+                                                       "duration":  [
+                                                                        {
+                                                                            "type":  "instant"
+                                                                        }
+                                                                    ],
+                                                       "damageInflict":  [
+                                                                             "necrotic"
+                                                                         ],
+                                                       "savingThrow":  [
+                                                                           "constitution"
+                                                                       ],
+                                                       "miscTags":  [
+                                                                        "HL"
+                                                                    ],
+                                                       "areaTags":  [
+                                                                        "S"
+                                                                    ]
+                                                   }
+                    },
+                    {
+                        "source":  "AU",
+                        "name":  "Zone of Amicability",
+                        "sourceFile":  "spells-au.json",
+                        "recordLocator":  "$.spell[32]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "emanation_ability_check_floor",
+                                              "locator":  "$.spell[32].entries[0]",
+                                              "mechanic":  "60-foot emanation radiates from caster for duration; while making ability check to influence a creature in area, treat d20 result of 9 or lower as 10.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 emanation positioning; ability checks and roll floor"
+                                                               ]
+                                          }
+                                      ],
+                        "entryDisposition":  "Entire operative paragraph reviewed.",
+                        "structuredSourceFields":  {
+                                                       "name":  "Zone of Amicability",
+                                                       "source":  "AU",
+                                                       "page":  45,
+                                                       "level":  4,
+                                                       "school":  "E",
+                                                       "time":  [
+                                                                    {
+                                                                        "number":  1,
+                                                                        "unit":  "action"
+                                                                    }
+                                                                ],
+                                                       "range":  {
+                                                                     "type":  "emanation",
+                                                                     "distance":  {
+                                                                                      "type":  "feet",
+                                                                                      "amount":  60
+                                                                                  }
+                                                                 },
+                                                       "components":  {
+                                                                          "v":  true,
+                                                                          "s":  true
+                                                                      },
+                                                       "duration":  [
+                                                                        {
+                                                                            "type":  "timed",
+                                                                            "duration":  {
+                                                                                             "type":  "minute",
+                                                                                             "amount":  10
+                                                                                         }
+                                                                        }
+                                                                    ],
+                                                       "areaTags":  [
+                                                                        "E"
+                                                                    ]
+                                                   }
+                    },
+                    {
+                        "source":  "BMT",
+                        "name":  "Antagonize",
+                        "sourceFile":  "spells-bmt.json",
+                        "recordLocator":  "$.spell[0]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "single_target_initial_save_damage",
+                                              "locator":  "$.spell[0].entries[0]",
+                                              "mechanic":  "One creature within range makes Wisdom save; failure deals 4d4 psychic, success half damage only.",
+                                              "basis":  "Source prose and structured save/damage",
+                                              "dependencies":  [
+                                                                   "Step 2 saves, damage, reactions, melee attack eligibility, roll modifiers"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "upcast_initial_damage_scaling",
+                                              "locator":  "$.spell[0].entriesHigherLevel[0].entries[0]",
+                                              "mechanic":  "For each slot level above 3, damage increases by 1d4.",
+                                              "basis":  "Higher-level prose"
+                                          },
+                                          {
+                                              "pattern":  "forced_reaction_attack_or_fallback",
+                                              "locator":  "$.spell[0].entries[0]",
+                                              "mechanic":  "On failed save target must use reaction immediately to attack another creature chosen by caster; if unable (including no target in reach or reaction unavailable), target has disadvantage on next attack roll before start of caster next turn.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 reaction and melee attack eligibility; roll modifiers"
+                                                               ]
+                                          }
+                                      ],
+                        "entryDisposition":  "Complete rule paragraph and scaling paragraph reviewed.",
+                        "structuredSourceFields":  {
+                                                       "name":  "Antagonize",
+                                                       "source":  "BMT",
+                                                       "page":  50,
+                                                       "level":  3,
+                                                       "school":  "E",
+                                                       "time":  [
+                                                                    {
+                                                                        "number":  1,
+                                                                        "unit":  "action"
+                                                                    }
+                                                                ],
+                                                       "range":  {
+                                                                     "type":  "point",
+                                                                     "distance":  {
+                                                                                      "type":  "feet",
+                                                                                      "amount":  30
+                                                                                  }
+                                                                 },
+                                                       "components":  {
+                                                                          "v":  true,
+                                                                          "s":  true,
+                                                                          "m":  "a playing card depicting a rogue"
+                                                                      },
+                                                       "duration":  [
+                                                                        {
+                                                                            "type":  "instant"
+                                                                        }
+                                                                    ],
+                                                       "damageInflict":  [
+                                                                             "psychic"
+                                                                         ],
+                                                       "savingThrow":  [
+                                                                           "wisdom"
+                                                                       ],
+                                                       "miscTags":  [
+                                                                        "SGT"
+                                                                    ]
+                                                   }
+                    },
+                    {
+                        "source":  "BMT",
+                        "name":  "Spirit of Death",
+                        "sourceFile":  "spells-bmt.json",
+                        "recordLocator":  "$.spell[1]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "summon_prerequisite_and_manifestation",
+                                              "locator":  "$.spell[1].entries[0]",
+                                              "mechanic":  "Call a spirit into visible unoccupied space within range using reaper spirit|BMT stat block; it disappears at 0 HP or spell end.",
+                                              "basis":  "Source prose and creature reference",
+                                              "dependencies":  [
+                                                                   "Step 5 creature identity/stat block"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "summon_combat_control_and_initiative",
+                                              "locator":  "$.spell[1].entries[1]",
+                                              "mechanic":  "Spirit allied; shares caster initiative and acts immediately after; obeys verbal commands without action, otherwise Dodges and moves to avoid danger.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Step 2 initiative/actions; Step 5 creature behavior"
+                                                               ],
+                                              "deferral":  "Creature statistics/actions/traits and autonomous behavior deferred to Step 5."
+                                          },
+                                          {
+                                              "pattern":  "upcast_stat_block_level_scaling",
+                                              "locator":  "$.spell[1].entriesHigherLevel[0].entries[0]",
+                                              "mechanic":  "At slot level 5+, use slot level wherever spell level appears in stat block.",
+                                              "basis":  "Higher-level prose",
+                                              "dependencies":  [
+                                                                   "Step 5 level-dependent creature statistics"
+                                                               ],
+                                              "deferral":  "Statistical effects deferred to Step 5."
+                                          }
+                                      ],
+                        "entryDisposition":  "Both paragraphs and higher-level rule reviewed.",
+                        "summoningBoundary":  "Reaper Spirit BMT reference; no embedded block in spell. Spell-native manifestation, control, termination and scaling instruction retained; full stat block/behavior deferred.",
+                        "structuredSourceFields":  {
+                                                       "name":  "Spirit of Death",
+                                                       "source":  "BMT",
+                                                       "page":  50,
+                                                       "level":  4,
+                                                       "school":  "N",
+                                                       "time":  [
+                                                                    {
+                                                                        "number":  1,
+                                                                        "unit":  "action"
+                                                                    }
+                                                                ],
+                                                       "range":  {
+                                                                     "type":  "point",
+                                                                     "distance":  {
+                                                                                      "type":  "feet",
+                                                                                      "amount":  60
+                                                                                  }
+                                                                 },
+                                                       "components":  {
+                                                                          "v":  true,
+                                                                          "s":  true,
+                                                                          "m":  {
+                                                                                    "text":  "a gilded playing card worth at least 400 gp and depicting an avatar of death",
+                                                                                    "cost":  40000
+                                                                                }
+                                                                      },
+                                                       "duration":  [
+                                                                        {
+                                                                            "type":  "timed",
+                                                                            "duration":  {
+                                                                                             "type":  "hour",
+                                                                                             "amount":  1
+                                                                                         },
+                                                                            "concentration":  true
+                                                                        }
+                                                                    ],
+                                                       "miscTags":  [
+                                                                        "SGT",
+                                                                        "SMN"
+                                                                    ]
+                                                   }
+                    },
+                    {
+                        "source":  "BMT",
+                        "name":  "Spray of Cards",
+                        "sourceFile":  "spells-bmt.json",
+                        "recordLocator":  "$.spell[2]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "area_save_damage_condition",
+                                              "locator":  "$.spell[2].entries[0]",
+                                              "mechanic":  "Creatures in 15-foot cone make Dexterity saves; failure 2d10 force and Blinded until end of next turn; success half damage only.",
+                                              "basis":  "Source prose and structured save/damage/condition"
+                                          },
+                                          {
+                                              "pattern":  "upcast_initial_damage_scaling",
+                                              "locator":  "$.spell[2].entriesHigherLevel[0].entries[0]",
+                                              "mechanic":  "Damage increases by 1d10 per slot level above 2nd.",
+                                              "basis":  "Higher-level prose"
+                                          }
+                                      ],
+                        "entryDisposition":  "Complete sentence and scaling text reviewed.",
+                        "structuredSourceFields":  {
+                                                       "name":  "Spray of Cards",
+                                                       "source":  "BMT",
+                                                       "page":  50,
+                                                       "level":  2,
+                                                       "school":  "C",
+                                                       "time":  [
+                                                                    {
+                                                                        "number":  1,
+                                                                        "unit":  "action"
+                                                                    }
+                                                                ],
+                                                       "range":  {
+                                                                     "type":  "cone",
+                                                                     "distance":  {
+                                                                                      "type":  "feet",
+                                                                                      "amount":  15
+                                                                                  }
+                                                                 },
+                                                       "components":  {
+                                                                          "v":  true,
+                                                                          "s":  true,
+                                                                          "m":  "a deck of cards"
+                                                                      },
+                                                       "duration":  [
+                                                                        {
+                                                                            "type":  "instant"
+                                                                        }
+                                                                    ],
+                                                       "damageInflict":  [
+                                                                             "force"
+                                                                         ],
+                                                       "conditionInflict":  [
+                                                                                "blinded"
+                                                                            ],
+                                                       "savingThrow":  [
+                                                                           "dexterity"
+                                                                       ]
+                                                   }
+                    },
+                    {
+                        "source":  "EFA",
+                        "name":  "Homunculus Servant",
+                        "sourceFile":  "spells-efa.json",
+                        "recordLocator":  "$.spell[0]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "summon_prerequisite_and_manifestation",
+                                              "locator":  "$.spell[0].entries[0]",
+                                              "mechanic":  "Summon special homunculus into unoccupied space within range using Homunculus Servant|EFA stat block; if one from this spell already exists, replace it; caster chooses appearance.",
+                                              "basis":  "Source prose and creature reference",
+                                              "dependencies":  [
+                                                                   "Step 5 Homunculus Servant identity/stat block; Step 2 space and replacement state"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "summon_combat_control_and_initiative",
+                                              "locator":  "$.spell[0].entries[1].entries[0]",
+                                              "mechanic":  "Homunculus allies caster/allies; shares initiative and acts immediately after caster; obeys commands without action; absent commands Dodges and moves to avoid danger.",
+                                              "basis":  "Nested Combat entry",
+                                              "dependencies":  [
+                                                                   "Step 2 initiative/actions; Step 5 creature behavior/actions"
+                                                               ],
+                                              "deferral":  "Creature stats, traits, actions and behavior deferred to Step 5."
+                                          },
+                                          {
+                                              "pattern":  "upcast_stat_block_level_scaling",
+                                              "locator":  "$.spell[0].entriesHigherLevel[0].entries[0]",
+                                              "mechanic":  "Use slot level for spell level in stat block.",
+                                              "basis":  "Higher-level prose",
+                                              "dependencies":  [
+                                                                   "Step 5 level-dependent creature statistics"
+                                                               ],
+                                              "deferral":  "Statistical scaling deferred to Step 5."
+                                          }
+                                      ],
+                        "entryDisposition":  "Summoning paragraph, nested Combat paragraph, and higher-level paragraph reviewed.",
+                        "summoningBoundary":  "Homunculus Servant EFA reference. Spell-native appearance choice, single-instance replacement, manifestation, command/initiative, and slot-level input retained; stat block and creature behavior deferred to Step 5.",
+                        "structuredSourceFields":  {
+                                                       "name":  "Homunculus Servant",
+                                                       "source":  "EFA",
+                                                       "page":  21,
+                                                       "level":  2,
+                                                       "school":  "C",
+                                                       "time":  [
+                                                                    {
+                                                                        "number":  1,
+                                                                        "unit":  "hour"
+                                                                    }
+                                                                ],
+                                                       "range":  {
+                                                                     "type":  "point",
+                                                                     "distance":  {
+                                                                                      "type":  "feet",
+                                                                                      "amount":  10
+                                                                                  }
+                                                                 },
+                                                       "components":  {
+                                                                          "v":  true,
+                                                                          "s":  true,
+                                                                          "m":  {
+                                                                                    "text":  "a gem worth 100+ GP",
+                                                                                    "cost":  10000
+                                                                                }
+                                                                      },
+                                                       "duration":  [
+                                                                        {
+                                                                            "type":  "instant"
+                                                                        }
+                                                                    ],
+                                                       "meta":  {
+                                                                    "ritual":  true
+                                                                },
+                                                       "miscTags":  [
+                                                                        "PRM",
+                                                                        "SMN"
+                                                                    ]
+                                                   }
+                    }
+                ]
+}

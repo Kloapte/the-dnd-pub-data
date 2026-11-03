@@ -1,0 +1,81 @@
+{
+  "batch": "02",
+  "method": "Manual review of complete source records, all nested entries, and any higher-level entries.",
+  "records": [
+    {
+      "source": "AU", "name": "Aura of Evasion", "sourceFile": "spells-au.json", "recordLocator": "$.spell[0]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "emanation_and_concentration", "locator": "$.spell[0].range; $.spell[0].duration[0]", "mechanic": "A 30-foot emanation radiates from the caster for up to 1 minute with concentration.", "basis": "Structured range/duration plus prose"},
+        {"pattern": "saving_throw_advantage", "locator": "$.spell[0].entries[0]", "mechanic": "The caster and allies in the aura have advantage on Dexterity saving throws.", "basis": "Source prose plus savingThrow metadata", "dependencies": ["Saving throws and advantage (Step 2)"]},
+        {"pattern": "save_outcome_conversion", "locator": "$.spell[0].entries[0]", "mechanic": "For an effect that normally deals half damage on a successful Dexterity save, an affected creature instead takes no damage on success and half damage on failure.", "basis": "Source prose", "dependencies": ["Damage and save outcomes (Step 2)"]},
+        {"pattern": "condition_based_exclusion", "locator": "$.spell[0].entries[0]", "mechanic": "A creature with Incapacitated gains no aura benefit.", "basis": "Source prose plus condition reference", "dependencies": ["Condition: Incapacitated (Step 2)"]}
+      ],
+      "structuredMechanics": ["7th-level abjuration; action; 30-foot emanation; verbal/somatic; concentration up to 1 minute; Dexterity save metadata; ADV tag."],
+      "entryDisposition": "Entire operative sentence analyzed.",
+      "summoningBoundary": "Not creature generation."
+    },
+    {
+      "source": "AU", "name": "Battle Familiar", "sourceFile": "spells-au.json", "recordLocator": "$.spell[1]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "summon_prerequisite_and_manifestation", "locator": "$.spell[1].entries[0]", "mechanic": "Conjure one familiar into an unoccupied space within 10 feet; it resembles an animal chosen by the caster but its creature type is chosen from Celestial, Fey, or Fiend.", "basis": "Source prose", "dependencies": ["Creature identity/stat block: Battle Familiar, source AU (Step 5)"]},
+        {"pattern": "summon_form_choice", "locator": "$.spell[1].entries[0]", "mechanic": "Choose Brute, Flyer, or Stalker; this selects details in the referenced Battle Familiar stat block.", "basis": "Source prose", "deferredCreatureMechanics": "The form-specific stat details are creature statistics and deferred; exact creature source record must be found in the Step 5 catalog."},
+        {"pattern": "summon_combat_control_and_initiative", "locator": "$.spell[1].entries[1].entries[0]", "mechanic": "The familiar is an ally to the caster and allies, rolls its own initiative, and acts on its own turn.", "basis": "Source prose", "dependencies": ["Creature combat behavior and initiative (Step 5; initiative rules Step 2)"]},
+        {"pattern": "summon_termination_and_equipment", "locator": "$.spell[1].entries[2].entries[0]", "mechanic": "It disappears when the spell ends, it drops to 0 HP, or the caster dies; worn/carried objects remain in its space.", "basis": "Source prose", "dependencies": ["Creature HP (Step 5); death and object rules (Step 2/Step 3)"]},
+        {"pattern": "resummon_choice_and_single_instance", "locator": "$.spell[1].entries[2].entries[0]; $.spell[1].entries[3].entries[0]", "mechanic": "On recasting, choose the disappeared familiar or a different one. The caster cannot have more than one familiar from this spell; casting it while one exists replaces that familiar.", "basis": "Source prose"},
+        {"pattern": "upgrade_existing_familiar_and_stat_replacement", "locator": "$.spell[1].entries[3].entries[1]", "mechanic": "If the caster has a familiar from Find Familiar (XPHB), empower that familiar instead of conjuring another. It can attack in addition to its normal actions; its game statistics are replaced by the Battle Familiar stat block while retaining creature type, alignment, HP, Hit Dice, and Find Familiar-granted features.", "basis": "Source prose", "dependencies": ["Find Familiar (Step 4); familiar identity/stat block and features (Step 5); combat behavior (Step 5)"], "deferredCreatureMechanics": "The replacement stat block and its actions are deferred; preserved fields and extra-attack permission are recorded as spell-native modification/behavior instructions."},
+        {"pattern": "temporary_hp_and_per_target_termination", "locator": "$.spell[1].entries[3].entries[1]", "mechanic": "The empowered familiar gains temporary HP equal to the Battle Familiar stat block's HP. The spell ends early if these temporary HP are depleted; remaining granted temporary HP disappear when it ends; the familiar reverts to its prior form.", "basis": "Source prose", "dependencies": ["Temporary HP (Step 2); referenced creature HP value (Step 5)"], "ambiguity": "The source distinguishes these temporary HP from the retained original familiar HP; the stat-block value is deferred with the creature record."},
+        {"pattern": "upcast_stat_block_level_scaling", "locator": "$.spell[1].entriesHigherLevel[0].entries[0]", "mechanic": "Use the spell slot's level as the spell level in the Battle Familiar stat block.", "basis": "Source prose", "deferredCreatureMechanics": "Any resulting changes to creature statistics are deferred, but the scaling instruction and slot-level input remain in scope."}
+      ],
+      "structuredMechanics": ["2nd-level conjuration; action; range 10 feet; verbal/somatic; 25-gp diamond; duration 1 hour; misc SMN/THP."],
+      "entryDisposition": "All four nested entry sections and higher-level text reviewed. The summon-stat block is referenced, not embedded in this spell record.",
+      "summoningBoundary": "Spell-native procedure, selection, replacement, initiative instruction, duration, termination, retained fields, temporary HP, and scaling input are in scope. Battle Familiar stat block, form-specific statistics, actions, traits, and combat behavior are deferred.",
+      "summonedCreatureReview": {
+        "sourceFile": "bestiary-au.json",
+        "recordLocator": "$.monster[2]",
+        "identityAndDependencies": "The referenced creature record is explicitly linked back to the spell (`summonedBySpell: Battle Familiar|AU`, `summonedBySpellLevel: 2`). It defines Medium size; selectable Celestial/Fey/Fiend type; Neutral alignment; and proficiency bonus equal to the caster's. Languages: understands languages the caster knows.",
+        "commonStatistics": "AC is spell-level based (base 11 + spell level, with Brute variation); HP is 30 for Brute or 20 for Flyer/Stalker plus 5 per slot level above 2; walk 40 feet and swim 30 feet. Base ability scores STR 16, DEX 16, CON 12, INT 8, WIS 13, CHA 10; passive Perception 11; immune to charmed and frightened. Flyer has 30-foot hover flight.",
+        "commonTraitAndActions": "Talented adds half spell level, rounded down, to ability checks and saving throws. Multiattack makes a number of Rend attacks equal to half spell level, rounded down, and may replace one with Prowl if available. Rend uses the caster's spell attack modifier, reach 5 feet, and deals 1d8 + 3 + summon spell level force damage. Prowl (Stalker only) moves up to half speed without provoking opportunity attacks and may Hide at the end. Flyby (Flyer only) avoids opportunity attacks when flying out of an enemy's reach.",
+        "variantLocators": [
+          {"locator": "$.monster[2]._versions[0]", "form": "Brute", "differences": "AC 13 + spell level; HP 30 + 5 per slot level above 2; walk 40/swim 30; removes Flyby and Prowl."},
+          {"locator": "$.monster[2]._versions[1]", "form": "Flyer", "differences": "AC 11 + spell level; HP 20 + 5 per slot level above 2; walk 40, fly 30 with hover, swim 30; retains Flyby and removes Prowl."},
+          {"locator": "$.monster[2]._versions[2]", "form": "Stalker", "differences": "AC 11 + spell level; HP 20 + 5 per slot level above 2; walk 40/swim 30; retains Prowl under its unqualified name and removes Flyby."}
+        ],
+        "deferredComplete": "The above creature statistics, feature/action semantics, attack/damage resolution, and form variants are analyzed but explicitly deferred to Step 5 creature normalization. The spell-level input, choices, existing-familiar conversion, and termination remain Step 4 mechanics. No creature model or behavior was created.",
+        "sourceEvidenceNote": "The stat block is outside the spell file and not embedded under the spell's entries; the spell uses the tagged creature reference at $.spell[1].entries[0]."
+      }
+    },
+    {
+      "source": "AU", "name": "Catnap", "sourceFile": "spells-au.json", "recordLocator": "$.spell[2]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "willing_multi_target_status", "locator": "$.spell[2].entries[0]", "mechanic": "Up to three visible, willing creatures within 30 feet become Unconscious for 10 minutes.", "basis": "Structured duration/conditionInflict plus prose", "dependencies": ["Condition: Unconscious (Step 2)"]},
+        {"pattern": "damage_or_assistance_termination", "locator": "$.spell[2].entries[0]", "mechanic": "The spell ends for a target if it takes damage or another creature uses an action to shake it awake.", "basis": "Source prose", "dependencies": ["Damage event, action timing (Step 2)"]},
+        {"pattern": "rest_benefit_and_reapplication_restriction", "locator": "$.spell[2].entries[0]", "mechanic": "A target remaining Unconscious for the full duration gains the benefits of finishing a Short Rest and cannot be affected again by this spell until it finishes a Long Rest.", "basis": "Source prose", "dependencies": ["Short/Long Rest rules (Step 2)"]},
+        {"pattern": "upcast_target_scaling", "locator": "$.spell[2].entriesHigherLevel[0].entries[0]", "mechanic": "One additional willing target per slot level above 3rd.", "basis": "Source prose"}
+      ],
+      "structuredMechanics": ["3rd-level enchantment; action; range 30 feet; somatic and pinch of sand; 10-minute duration; conditionInflict unconscious; area MT; misc SCT/SGT."],
+      "entryDisposition": "Entire entry and scaling clause reviewed.", "summoningBoundary": "Not creature generation."
+    },
+    {
+      "source": "AU", "name": "Detonate", "sourceFile": "spells-au.json", "recordLocator": "$.spell[3]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "initial_target_save_damage", "locator": "$.spell[3].entries[0]", "mechanic": "Create an explosive seed inside one visible creature within 500 feet; Constitution save, taking 10d10 fire damage on failure or half on success.", "basis": "Structured savingThrow/damageInflict plus prose", "dependencies": ["Constitution saves, damage and resistance (Step 2); creature targeting (Step 5)"]},
+        {"pattern": "secondary_area_save_damage", "locator": "$.spell[3].entries[1]", "mechanic": "A 60-foot emanation originates from the initial target, excluding that target. Each other creature makes a Dexterity save and takes 10d10 fire damage on failure or half on success.", "basis": "Structured savingThrow/damageInflict plus prose", "dependencies": ["Dexterity saves and damage (Step 2)"]},
+        {"pattern": "conditional_save_modifier", "locator": "$.spell[3].entries[1]", "mechanic": "The secondary Dexterity save is at disadvantage if this spell reduced the initial target to 0 HP.", "basis": "Source prose", "dependencies": ["HP threshold and disadvantage (Step 2)"]},
+        {"pattern": "object_damage_and_environmental_ignition", "locator": "$.spell[3].entries[2]", "mechanic": "Nonmagical objects not worn or carried in the emanation also take the damage; flammable objects start burning.", "basis": "Source prose", "dependencies": ["Object properties and burning hazard (Step 2/Step 3/Step 9)"]}
+      ],
+      "structuredMechanics": ["9th-level evocation; action; 500 feet; verbal/somatic/tinder; instant; fire; Constitution and Dexterity saves; object and area tags."],
+      "entryDisposition": "All three effect paragraphs reviewed.",
+      "exception": "Two-stage damage with a conditional disadvantage on the second save, plus object damage and ignition. The initial creature is explicitly excluded from the secondary area.",
+      "summoningBoundary": "The explosive seed is an effect, not a creature."
+    },
+    {
+      "source": "AU", "name": "Disruptive Tune", "sourceFile": "spells-au.json", "recordLocator": "$.spell[4]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "chosen_point_area_and_save", "locator": "$.spell[4].entries[0]", "mechanic": "Choose a point within 120 feet; creatures in a 20-foot-radius sphere make Constitution saves.", "basis": "Structured range/savingThrow plus prose"},
+        {"pattern": "concentration_ending_and_future_save_penalty", "locator": "$.spell[4].entries[0]", "mechanic": "On a failed save, a target loses Concentration and has disadvantage on Constitution saves to maintain Concentration for the spell's duration (up to 1 minute, concentration).", "basis": "Structured duration plus source prose", "dependencies": ["Concentration status/save rules (Step 2)"], "ambiguity": "The wording applies a maintenance-save penalty for the duration even though the same failed save ends the target's current concentration; interaction with a later concentration effect needs clarification."}
+      ],
+      "structuredMechanics": ["2nd-level abjuration; action; range 120 feet; verbal/somatic; concentration up to 1 minute; Constitution save; area S."],
+      "entryDisposition": "Entire operative sentence reviewed.", "summoningBoundary": "Not creature generation."
+    }
+  ]
+}

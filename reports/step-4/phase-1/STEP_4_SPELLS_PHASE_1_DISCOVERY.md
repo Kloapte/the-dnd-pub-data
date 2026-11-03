@@ -1,0 +1,853 @@
+# Step 4 — Spells: Phase 1 Discovery and Inventory
+
+**Status:** Discovery is in progress. Phase 1 is not approved; Phase 2 has not started. Batches 01-06 manually analyze 70 of 969 records; 899 are marked unexamined. Whole-catalog mechanical completeness is not claimed.
+
+## Scope and method
+
+Inspected all JSON files directly under `src/main/resources/data/spells/`, enumerated each `spell[]` row, and counted source-provided fields and nested values across the complete catalog. The row-level inventory and source-file SHA-256 values are included in this directory. Structural counts and inline-tag counts are mechanical scans of source JSON; they are evidence about source encoding, not interpretations of spell behavior. The approved Step 3 component coverage report was reviewed as a dependency input. Step 2 action, rule, condition, status, and reference models were checked as existing semantic precedents.
+
+No source data, canonical records, schemas, DTOs, APIs, runtime code, or tests were changed.
+
+## 1. Full source inventory and reconciliation
+
+There are **18 files, 969 spell records, 583 distinct exact names, and 18 source codes**. Every spell has `name`, `source`, and a unique `(name, source)` key. No exact `(name, source)` duplicate was found. The 386 records beyond the distinct-name count are alternate source/edition records; maximum same-name multiplicity is two. PHB and XPHB share 359 names (359 records in each); each remains a distinct source record. The PHB source has explicit `reprintedAs` on 361/361 records; XPHB has none. Across the catalog, 389 records have `reprintedAs`, 105 `otherSources`, 469 `referenceSources`, and two `alias` fields. These source relationships do not establish mechanical equivalence by themselves.
+
+### Record counts by file and primary source
+
+| File | Source | Records |
+|---|---|---:|
+| `spells-aag.json` | AAG | 2 |
+| `spells-ai.json` | AI | 7 |
+| `spells-aitfr-avt.json` | AitFR-AVT | 1 |
+| `spells-au.json` | AU | 33 |
+| `spells-bmt.json` | BMT | 3 |
+| `spells-efa.json` | EFA | 1 |
+| `spells-egw.json` | EGW | 15 |
+| `spells-frhof.json` | FRHoF | 19 |
+| `spells-ftd.json` | FTD | 7 |
+| `spells-ggr.json` | GGR | 1 |
+| `spells-idrotf.json` | IDRotF | 2 |
+| `spells-llk.json` | LLK | 3 |
+| `spells-phb.json` | PHB | 361 |
+| `spells-sato.json` | SatO | 2 |
+| `spells-scc.json` | SCC | 5 |
+| `spells-tce.json` | TCE | 21 |
+| `spells-xge.json` | XGE | 95 |
+| `spells-xphb.json` | XPHB | 391 |
+| **Total** | **18 source codes** | **969** |
+
+PHB and XPHB account for 752 records; XGE contributes 95; the other 15 source codes contribute 122. PHB/XPHB represent the clearest edition comparison in the catalog; other source codes identify books or source collections, not a uniform rules edition. Spell level totals: 0—80, 1—145, 2—160, 3—133, 4—100, 5—119, 6—85, 7—55, 8—48, 9—44. The source school codes occur as follows: A 118, C 176, D 74, E 99, I 67, N 83, T 171, V 181.
+
+`spell-record-inventory.csv` enumerates all 969 rows with exact source code, display name, level, school code, file, array name, zero-based source array index, and direct field set. `source-file-sha256.csv` records the 18 input file hashes for this inventory snapshot.
+
+## 2. Structural field catalog
+
+All 969 rows contain `name`, `source`, `page`, `level`, `school`, `time`, `range`, `components`, `duration`, and `entries`. Root fields below are counted by presence; optional fields are not inferred when absent.
+
+| Root field | Records | Root field | Records |
+|---|---:|---|---:|
+| `abilityCheck` | 57 | `additionalSources` | 1 |
+| `affectsCreatureType` | 77 | `alias` | 2 |
+| `areaTags` | 643 | `basicRules` | 127 |
+| `basicRules2024` | 339 | `components` | 969 |
+| `conditionImmune` | 12 | `conditionInflict` | 184 |
+| `damageImmune` | 17 | `damageInflict` | 361 |
+| `damageResist` | 30 | `damageVulnerable` | 2 |
+| `duration` | 969 | `entries` | 969 |
+| `entriesHigherLevel` | 354 | `hasFluff` | 1 |
+| `hasFluffImages` | 91 | `level` | 969 |
+| `meta` | 68 | `miscTags` | 721 |
+| `name` | 969 | `otherSources` | 105 |
+| `page` | 969 | `range` | 969 |
+| `referenceSources` | 469 | `reprintedAs` | 389 |
+| `savingThrow` | 406 | `scalingLevelDice` | 41 |
+| `school` | 969 | `source` | 969 |
+| `spellAttack` | 65 | `srd` | 319 |
+| `srd52` | 339 | `time` | 969 |
+
+`range` and `components` are objects in every record. `time` is a one-element array in 967 and a two-element array in 2; `duration` is a one-element array in 966 and two-element array in 3. `savingThrow` appears as arrays of lengths 1 (381), 2 (19), 3 (5), and 4 (1). `abilityCheck` is length 1 in 54 and length 2 in 3. `scalingLevelDice` is an object in 36, a one-element array in 1, and a two-element array in 4. Other arrays permit multiple concurrent damage, condition, area, or miscellaneous tags; cardinality varies substantially.
+
+Nested `entries` are not plain text. The root and nested entry tree scan found typed objects including `entries` (233), `list` (56), `item` (58), `table` (27), `cell` (29), `quote` (3), and `inset` (1), as well as 2,078 string leaves. This is a node occurrence count, not a record count; most spells contain multiple nested nodes and markup tags. Entry markup also encodes dice, damage, DCs, conditions, creatures, spells, actions, rules, skills, senses, items, and presentation/reference constructs.
+
+## 3. Structured mechanical pattern catalog
+
+The following counts are direct source-field occurrences or record counts, as labeled. They identify normalization candidates and do not claim that the prose effects have been completely interpreted.
+
+| Pattern / evidence | Occurrences | Records | Interpretation boundary |
+|---|---:|---:|---|
+| Casting-time unit `action` | 733 | — | Structured in `time`; other units below. |
+| Casting-time unit `minute` | 104 | — | Structured. |
+| Casting-time unit `bonus` | 83 | — | Structured. |
+| Casting-time unit `hour` | 35 | — | Structured. |
+| Casting-time unit `reaction` | 16 | — | Structured; reaction trigger detail may be in prose. |
+| Material component `components.m` | — | 523 | Structured; 172 records include cost; 82 mark material consumed. Both can occur together. |
+| Verbal component `components.v` | — | 919 | Structured. |
+| Somatic component `components.s` | — | 838 | Structured. |
+| Ritual flag (`meta.ritual`) | — | 68 | Structured boolean marker; it is nested in `meta`, not a root `ritual` field. |
+| Timed duration | — | 662 | `duration[].type`; concentration is separately marked. |
+| Instant duration | — | 279 | `duration[].type`. |
+| Permanent duration | — | 28 | `duration[].type`. |
+| Special duration | — | 3 | `duration[].type`; details need interpretation. |
+| Concentration | — | 423 | Structured `duration[].concentration`; ending conditions can add prose mechanics. |
+| Range kind `point` | 890 | — | Structured `range.type`; does not alone specify all targets. |
+| Range kind `emanation` | 26 | — | Structured area/range form. |
+| Range kind `cone` | 17 | — | Structured area/range form. |
+| Range kind `radius` | 16 | — | Structured area/range form. |
+| Range kind `line` | 10 | — | Structured area/range form. |
+| Range kind `sphere` | 5 | — | Structured area/range form. |
+| Range kind `cube` | 3 | — | Structured area/range form. |
+| Range kind `hemisphere` | 1 | — | Structured exceptional area form. |
+| Range kind `special` | 1 | — | Structured exceptional form. |
+| Saving-throw metadata | — | 406 | `savingThrow`; save timing, partial outcomes, repeated saves, and consequences may be prose. |
+| Spell attack metadata | — | 65 | `spellAttack`; attack details/outcomes may be prose. |
+| Ability-check metadata | — | 57 | `abilityCheck`; DC/contest/choice may require prose interpretation. |
+| Damage-type metadata | — | 361 | `damageInflict`; damage amounts, triggers, repetition and scaling may be elsewhere. |
+| Condition metadata | — | 184 | `conditionInflict`; timing, duration, immunity and termination may be prose. |
+| Damage resistance/immunity/vulnerability metadata | 49 fields | 47 | `damageResist` 30, `damageImmune` 17, `damageVulnerable` 2; overlaps between records. |
+| Condition immunity metadata | — | 12 | Structured `conditionImmune`. |
+| Creature-type applicability | — | 77 | Structured `affectsCreatureType`; not a summoned-stat-block representation. |
+| Area tags | — | 643 | Structured `areaTags`; retain distinction from exact prose-defined shape/target behavior. |
+| Miscellaneous classification tags | — | 721 | Structured `miscTags`; code vocabulary and intended normalization require review. |
+| Higher-level text | — | 354 | `entriesHigherLevel` is a prose tree; it is not an interpreted scaling model. |
+| Scaling dice metadata | — | 41 | `scalingLevelDice`; relation to full spell scaling and editions requires source-by-source review. |
+
+### Inline-tag incidence in spell `entries`
+
+Counts below are **records containing the tag / total occurrences**, and tags can overlap within a spell. They are exact markup evidence, not necessarily complete conceptual reference counts: prose can mention a concept without a tag.
+
+| Tag | Records / occurrences | Tag | Records / occurrences |
+|---|---:|---|---:|
+| `{@damage}` | 359 / 560 | `{@dice}` | 90 / 120 |
+| `{@condition}` | 266 / 580 | `{@dc}` | 11 / 11 |
+| `{@creature}` | 59 / 115 | `{@spell}` | 86 / 159 |
+| `{@action}` | 97 / 117 | `{@variantrule}` | 294 / 705 |
+| `{@skill}` | 58 / 67 | `{@sense}` | 27 / 29 |
+| `{@status}` | 30 / 35 | `{@item}` | 9 / 13 |
+| `{@race}` | 2 / 24 | `{@filter}` | 23 / 43 |
+| `{@quickref}` | 41 / 49 | `{@chance}` | 19 / 19 |
+| `{@book}` | 6 / 6 | `{@hazard}` | 8 / 8 |
+
+The remaining observed tags are low-frequency/presentation or other references: `{@b}` 4 records/23 occurrences, `{@i}` 4/33, `{@hit}` 1/5, `{@d20}` 1/2, `{@note}` 1/1, `{@adventure}` 1/1, and `{@classFeature}` 1/1. Inline reference counts should guide an exact dependency audit, not be treated as already-resolved canonical links.
+
+### Semantic patterns visible in the source
+
+Structured metadata supports a broad first-pass pattern map: damage, attack, save, check, condition, immunity/resistance/vulnerability, area, duration/concentration, component/cost/consumption, casting time, higher-level text, and scaling. Prose and nested entry structures additionally express healing and temporary HP, targeting and target choice, repeated/per-turn effects, movement and forced movement, teleportation/planar travel, environmental creation/control, transformation, illusions and perceptions, barriers/objects, summons, spell interactions, conditional gates, effect termination, and special-case procedures. The latter list is a discovered pattern taxonomy from the corpus and tag/entry structure; exact per-pattern spell counts have not been assigned through a record-by-record semantic annotation in this discovery snapshot. Counts for prose-only patterns must not be inferred from lexical/tag search.
+
+## 4. Reprints, variants, edition/source differences
+
+- PHB and XPHB provide 359 exact-name pairs, while XPHB has 32 additional names relative to PHB. Same names are separate records and the source shows widespread differences in wording, mechanics, fields/tags, and page/source attribution. They must not be collapsed by name.
+- PHB `reprintedAs` and cross-source `referenceSources`/`otherSources` are explicit relationship evidence. The row inventory permits direct lookup of every record and source locator; pair-by-pair mechanic comparison remains necessary before claiming equivalence.
+- Spell data includes supplemental, setting, playtest/unearthed, and adventure sources (e.g. AU, EFA, FRHoF, AitFR-AVT) alongside PHB, XPHB, XGE, and TCE. Source code—not filename resemblance or spell name—must govern provenance.
+- `alias` occurs twice; no `_copy` root field was observed. Alternate spell definitions are represented as source-qualified records, with supplied reprint/source references retained as evidence.
+- Source flags are edition-specific: `srd` 319, `srd52` 339, `basicRules` 127, and `basicRules2024` 339. They are not interchangeable identity or equivalence flags.
+
+## 5. Summoning and creature-generation boundary
+
+The following **63 source records (40 distinct names)** were identified as spells whose entries create, summon, animate, call, or provision a creature or creature-like summon, including source-specific versions. Creature-specific statistics, actions, traits, abilities, behavior, and modifications/scaling of those creature statistics are deferred under the user's Step 4 boundary. Spell identity and independently representable spell properties/effects stay in scope: casting time, components, range, duration/concentration, summoning conditions, quantity/choice, source-supported creature reference intent, spell-level scaling outside creature statistics, and spell termination/return conditions. Creature targets remain unresolved until Step 5 where necessary; this is not a reason to drop the spell or its independent mechanics.
+
+| Source | Records in this set | Spell names |
+|---|---:|---|
+| AU | 3 | Battle Familiar; Summon Dinosaur; Summon Plant |
+| EFA | 1 | Homunculus Servant |
+| FRHoF | 2 | Conjure Constructs; Deryan's Helpful Homunculi |
+| FTD | 1 | Summon Draconic Spirit |
+| LLK | 1 | Flock of Familiars |
+| IDRotF | 1 | Create Magen |
+| PHB | 15 | Animate Dead; Animate Objects; Conjure Animals; Conjure Celestial; Conjure Elemental; Conjure Fey; Conjure Minor Elementals; Conjure Woodland Beings; Create Undead; Find Familiar; Find Steed; Giant Insect; Mordenkainen's Faithful Hound; Phantom Steed; Simulacrum |
+| TCE | 9 | Summon Aberration; Summon Beast; Summon Celestial; Summon Construct; Summon Elemental; Summon Fey; Summon Fiend; Summon Shadowspawn; Summon Undead |
+| XGE | 6 | Create Homunculus; Danse Macabre; Find Greater Steed; Infernal Calling; Summon Greater Demon; Summon Lesser Demons |
+| XPHB | 24 | Animate Dead; Animate Objects; Conjure Animals; Conjure Celestial; Conjure Elemental; Conjure Fey; Conjure Minor Elementals; Conjure Woodland Beings; Create Undead; Find Familiar; Find Steed; Giant Insect; Mordenkainen's Faithful Hound; Phantom Steed; Simulacrum; Summon Aberration; Summon Beast; Summon Celestial; Summon Construct; Summon Dragon; Summon Elemental; Summon Fey; Summon Fiend; Summon Undead |
+| **Total** | **63** | **40 distinct spell names across source records** |
+
+This boundary specifically defers summoned/created creature stat blocks and their combat behavior, creature-specific choices/stat scaling, and dependencies on monster identities/data. It does **not** defer ordinary damage or other spell effects merely because a summoned creature causes them, where those effects are independently described by the spell. Conjure Barrage, Conjure Volley, and Drawmij's Instant Summons are not included in this creature set: their names use summon/conjure terminology, but they do not summon a creature. Awaken is a creature-transformation case rather than a summon and needs explicit Phase 2 boundary review. The 63-record list is a provisional classification based on source names and full-corpus entry/tag scanning; the promised per-record nested creature-stat-block locator audit remains outstanding.
+
+The Step 3 component report established 523 material-component records, 172 with cost and 82 consumed; it also records approved handling for costly/consumed components, spell-specific requirements, and unresolved PHB Imprisonment material. These component decisions are direct dependencies for spell modeling and should be carried forward without inventing Item identities.
+
+## 6. Comparison with approved Step 2 and Step 3 foundations
+
+- Step 2 provides typed precedents for source-qualified identity/provenance, references, attacks, checks/DCs, damage, condition/status changes, conditions, and ending conditions. These concepts are potentially reusable when semantics match; spell-specific timing, target selection, area, concentration, components, and scaling need domain analysis. Existing approved contracts are not modified by this report.
+- Step 3 Item data already includes `ItemSourceSpellMention` and attached-spell references, and Phase 4 reviewed every spell record's material component in relation to foundational and advanced equipment. The Step 3 report's 969 spell count agrees with this raw recount. Its component decisions are evidence for dependencies, not a Spell schema.
+- No existing Spell schema, canonical spell dataset, or Spell DTO was found in the inspected paths. This is the expected starting condition for Step 4; Phase 1 makes no schema proposal.
+
+## 7. Coverage gaps, ambiguities, and Phase 2 questions
+
+### Structured-schema completeness questions
+
+1. Which of the 30 observed root fields are canonical spell facts, source/edition flags, reprint/reference provenance, classification metadata, or source-only presentation, and how should each be covered or explicitly excluded?
+2. What typed distinctions are needed for heterogeneous casting time, range/area, components (including compound cost/consumption), duration variants, repeated saves, multiple checks, mixed scaling forms, and the many tag arrays?
+3. Which values in `miscTags`, `areaTags`, and `affectsCreatureType` have stable meanings that should survive normalization, and which need a source-convention audit first?
+4. How should spell-to-spell, creature, item, condition/status, action/rule, and other references be distinguished from inline display markup, book references, and unresolved future-domain targets?
+5. How should same-name PHB/XPHB records, the 32 XPHB-only names, and the various source reprint/other-source links be represented without asserting equivalence?
+6. Which edition-specific component/material decisions from Step 3 remain relevant to all sources, and which are explicitly record-specific?
+
+### Mechanical-completeness questions
+
+1. Phase 2/3 must examine representative and difficult prose for healing/temp HP, damage triggers/repetition, save outcomes, attack resolution, target selection, conditional effects, forced/voluntary movement, teleportation, persistent areas, environmental changes, transformations, spell interactions, and termination conditions.
+2. Structured hints such as `damageInflict`, `conditionInflict`, `savingThrow`, `spellAttack`, `abilityCheck`, `entriesHigherLevel`, and `scalingLevelDice` do not by themselves capture the full mechanic or prove it is complete.
+3. Some tags refer to non-spell domains not yet normalized, and some references are untagged in prose. A later reference audit must preserve exact source intent and leave unresolved target identity explicit rather than guessing.
+4. Summoning sources differ in whether they reference a monster, provide a bespoke stat block, permit choices, use a template, or describe a creature procedurally. Spell-native requirements and duration/termination can be modeled independently, while creature statistics and behavior depend on Step 5. Determine which source records have custom creature details and record the deferred locator during conversion.
+5. Transformations, animated objects, awakened creatures, illusions with apparent creature behavior, and creations that are not conventional summons need a clear boundary decision; they are not silently classified as summons or excluded.
+
+## 8. Explicit completeness limitations
+
+The **source-file and record inventory is complete** for the 18 files present at this snapshot: 969/969 rows reconcile with the per-file counts, all source IDs are preserved in the row inventory, and exact duplicate `(name, source)` keys are zero. Root-field frequency, common source metadata, structured mechanical metadata, nested entry node types, and inline-tag incidence have been counted across the complete corpus.
+
+This report does **not** claim semantic adjudication of every prose sentence in all 969 spell records, a full per-spell mechanics disposition ledger, a pair-by-pair PHB/XPHB interpretation comparison, or a fully hand-verified summoning list with every nested creature-stat-block locator. Consequently, prose-only occurrence counts and mechanical-coverage percentages are not available here. Lexical and inline-tag incidence are not substitutes for interpretation. These are real gaps against the user's requested all-spell mechanical analysis and must be closed with record-level review before Phase 1 can be considered complete or approved. No gap is silently labeled supported, omitted, or deferred beyond the explicit summoned-creature boundary described above.
+
+## 9. Artifacts and checks
+
+- `spell-record-inventory.csv` — all 969 spell rows and source array locators.
+- `spell-record-analysis-status.csv` — all 969 spells, current analysis status, and exact locator; pending rows are explicitly `UNEXAMINED`.
+- `spell-mechanics-batch-01.json`, `spell-mechanics-batch-02.json`, `spell-mechanics-batch-03.json` — complete manually interpreted records and occurrence-level evidence for reviewed batches.
+- `spell-mechanic-occurrences.csv` — flattened occurrence ledger with source record, exact evidence locator, interpretation, dependency, and ambiguity.
+- `spell-pattern-counts-interim.csv` — reconciled counts for patterns found in completed batches only.
+- `STEP_4_PHASE_1_REUSABLE_MECHANIC_PATTERN_CATALOG.md` — consolidation rationale, families/patterns, unique exceptions, and reconciliation.
+- `spell-pattern-label-crosswalk.csv` — manual crosswalk for all 81 original labels.
+- `spell-reusable-pattern-catalog.csv` and `spell-pattern-consolidation-counts.csv` — consolidated definitions/dependencies and per-pattern occurrence/affected-spell counts.
+- `spell-pattern-occurrence-mapping.csv` — all original occurrences mapped to one or more patterns, retaining the original evidence fields.
+- `summoning-creature-deferral-inventory.csv` — current 63 provisional candidates, with reviewed membership/status for Battle Familiar and unreviewed status for the other rows.
+- `source-file-sha256.csv` — SHA-256 for each of the 18 source files.
+- This Markdown report — discovery findings, structural/mechanical evidence, dependencies, deferrals, questions, and explicit limitations.
+
+Reconciliation checks: 18 files; 969 source rows; per-file totals sum to 969; per-source totals sum to 969; 583 distinct names; zero repeated `(name, source)` keys; 63 spell records provisionally classified in the creature-generation/summoning deferral set. No tests were run because this was a research-only phase.
+
+## 10. Record-level review progress — Batch 01
+
+Batch 01 manually reviewed the complete source record, including every nested `entries` node and every `entriesHigherLevel` node, for the first ten records in source-file order: both AAG spells, all seven AI spells, and AitFR-AVT's one spell. The individual mechanic occurrences, exact locators, source evidence summaries, dependencies, deferred-boundary notes, and ambiguities are recorded in `spell-mechanics-batch-01.json` and flattened into `spell-mechanic-occurrences.csv`. Its measures below are a historical checkpoint after Batch 01.
+
+| Batch measure | Count |
+|---|---:|
+| Source records fully reviewed, including nested prose | 10 |
+| Mechanic occurrences recorded | 40 |
+| Distinct pattern labels found in this batch | 38 |
+| Records with at least one recorded mechanic | 10 |
+| Records remaining unexamined | 959 |
+
+The 38 pattern labels and 40 occurrence counts are an **interim batch catalog**, not whole-domain totals. `spell-pattern-counts-interim.csv` reconciles each current pattern's occurrence count and affected spell count against the 40 occurrence rows. Two patterns recur in this batch (`targeting_and_eligibility`: 2 occurrences across 2 spells; `costed_consumed_material`: 2 occurrences across 2 spells); all other current labels have one occurrence each. As additional records are analyzed, pattern definitions may be consolidated or split when evidence shows distinct semantics; earlier occurrence rows must remain traceable.
+
+### Source-backed exceptional mechanics found in Batch 01
+
+- **Linked Glyphs** (`spells-aitfr-avt.json $.spell[0]`) has two linked glyph modes, persistent placement constraints, customizable triggers and exclusions, different 100-mile/100-foot separation limits, stored prepared-spell rules, trigger-dependent target redirection, and a concentration-duration override. It also places summoned hostile creatures or harmful objects/traps near the effect glyph. The latter is a dependent stored-spell placement instruction; it does not make Linked Glyphs itself a creature-summoning spell.
+- **Jim's Magic Missile** (`spells-ai.json $.spell[5]`) uses three separately attacked darts, a spell-specific critical-hit damage exception, a natural-1 clause that makes all darts miss and damages the caster, and per-slot scaling of both dart count and the source's `r` component amount.
+- **Fast Friends** (`spells-ai.json $.spell[1]`) grants a task-oriented charm with task changes, a repeat save conditioned on harm/conflicting desires, advantage when the caster's side is fighting the target, certain-death termination, and post-effect awareness.
+- **Motivational Speech** (`spells-ai.json $.spell[6]`) combines temporary HP, save advantage, a triggered next-attack advantage, a per-target end condition, and upcast numeric scaling.
+- **Gift of Gab** (`spells-ai.json $.spell[2]`) rewrites a chosen recent speech in listeners' memory, replacing it with the verbal component; the record also carries an unexplained `components.r` marker.
+- **Distort Value** (`spells-ai.json $.spell[0]`) changes perceived object value by an exact factor and exposes it to an Investigation check against spell save DC, with object-size scaling.
+
+### Review decisions and unresolved interpretation questions exposed so far
+
+1. Source component key `components.r` appears on Gift of Gab, Jim's Glowing Coin, and Jim's Magic Missile, and Jim's Magic Missile calls its scaling amount a royalty component. Confirm the authoritative meaning and requirements before mapping it.
+2. Linked Glyphs has an `otherSources`/`referenceSources` association to AitFR-FCD. Its record has been counted and analyzed, but the alternate source's full spell record has not yet been compared; do not claim the variants identical.
+3. Create Spelljamming Helm references a Spelljamming Helm Item. Its item identity and assignment between foundational equipment and later advanced/world content require source/roadmap review; the spell's transformation and consumed material are independently inventoried.
+4. For Motivational Speech, the end condition refers to losing the temporary hit points granted by this spell; interaction with other simultaneous temporary hit points is unspecified in this record.
+5. Fast Friends' “would result in certain death” clause is source-backed but depends on adjudication of the requested service; no deterministic threshold is supplied.
+
+### Exact remaining record coverage
+
+At the Batch 01 checkpoint, `spell-record-analysis-status.csv` had 10 `ANALYZED_COMPLETE` and 959 `UNEXAMINED`. It gives exact source, display name, source file, and `$.spell[index]` locator for every row.
+
+Batch 01 contains no spell that is itself provisionally classified as summoning/creature generation. Linked Glyphs' nested stored-spell clause is recorded as a dependency and placement mechanic only.
+
+The record-level semantic reconciliation at that checkpoint was **10/969 complete**. Pattern totals in this report's earlier structural sections remain source-field/tag counts; only the occurrence rows then present were manually interpreted mechanic occurrences.
+
+## 11. Record-level review progress — Batch 02
+
+Batch 02 fully reviewed AU `spell[0..4]`: Aura of Evasion, Battle Familiar, Catnap, Detonate, and Disruptive Tune. Each record's complete `entries` and `entriesHigherLevel` content was included. Detailed occurrences and locators are in `spell-mechanics-batch-02.json`; the shared occurrence CSV and interim pattern-count CSV have been regenerated cumulatively from Batches 01–02.
+
+| Cumulative measure after Batch 02 | Count |
+|---|---:|
+| Records fully reviewed | 15 / 969 |
+| Mechanic occurrence rows | 62 |
+| Distinct pattern labels | 59 |
+| Records remaining unexamined | 954 |
+| Pattern-count reconciliation | 62 occurrence rows = sum of interim pattern counts |
+
+Batch 02 adds save-outcome conversion, aura exclusion by condition, summon manifestation/selection, independent initiative, single-instance/replacement rules, stat replacement while retaining named fields, creature-dependent temporary HP, rest benefits and reapplication restrictions, two-stage area damage, conditional save disadvantage, object ignition, and concentration disruption. These are interim catalog counts only; the per-pattern CSV gives affected spell counts and examples.
+
+### Complete deferred Battle Familiar analysis
+
+The provisional 63-record set includes AU Battle Familiar, and this membership is source-verified. The spell's tagged creature reference at `spells-au.json $.spell[1].entries[0]` resolves directly to `monsters/bestiary-au.json $.monster[2]`, whose `summonedBySpell` and `summonedBySpellLevel` point back to Battle Familiar (AU), level 2. The monster record has Brute, Flyer, and Stalker variants at `$.monster[2]._versions[0]`, `[1]`, and `[2]` respectively.
+
+The creature review in `spell-mechanics-batch-02.json` accounts for the referenced block's type/size/alignment, AC and HP formulas, speed and hover differences, ability scores, passive Perception, condition immunities, language comprehension, proficiency bonus, traits, multiattack, Rend, Prowl, and Flyby. Those details were analyzed solely to identify the dependency and complete deferred accounting; they remain creature-domain mechanics for Step 5. The spell-native form/type choices, use of slot level, initiative, familiar replacement, retained characteristics, temporary-HP grant, reversion, and termination conditions remain recorded as Step 4 mechanics. The summoning inventory now marks this one row reviewed and deferred; the remaining 62 rows still have provisional membership and unexamined mechanics/stat blocks.
+
+### Exact remaining record coverage after Batch 02
+
+`spell-record-analysis-status.csv` currently reports 15 `ANALYZED_COMPLETE` and 954 `UNEXAMINED`. Pending records by source: AU 28; BMT 3; EFA 1; EGW 15; FRHoF 19; FTD 7; GGR 1; IDRotF 2; LLK 3; PHB 361; SatO 2; SCC 5; TCE 21; XGE 95; XPHB 391. The CSV names and locates every pending record individually. `summoning-creature-deferral-inventory.csv` separately reports one source-reviewed creature-generation record and 62 provisional, unreviewed candidates; neither count is a claim that the 63 set is final.
+
+The record-level semantic reconciliation at the Batch 02 checkpoint was **15/969 complete**. The aggregate mechanic catalog is still interim and must be reconciled again after every batch.
+
+## 12. Record-level review progress — Batch 03
+
+Batch 03 manually reviewed AU `spell[5..9]`: Distorted Distance, Dueling Ground, Enervation, Entrancing Mirrors, and Festering Blast. Every nested list/item, prose entry, and higher-level entry in these records was reviewed and recorded in `spell-mechanics-batch-03.json`.
+
+| Cumulative measure after Batch 03 | Count |
+|---|---:|
+| Records fully reviewed | 20 / 969 |
+| Mechanic occurrence rows | 86 |
+| Distinct pattern labels | 81 |
+| Records remaining unexamined | 949 |
+| Pattern-count reconciliation | 86 occurrence rows = sum of interim pattern counts |
+
+The records add per-creature effect choices and once-per-turn area triggers; ritual-created bounded arenas, target eligibility, extra-target scaling, zero-HP stabilization, instant-death prevention, and teleportation; repeated bonus-action damage with damage-based healing; repeated saves and per-target termination; speed changes and difficult terrain; recurring start-turn damage; and object/creature-triggered environmental and combat effects. `spell-pattern-counts-interim.csv` contains the current pattern/record counts and representative spell IDs; it is explicitly limited to Batches 01–03.
+
+### Batch 03 review questions and exceptions
+
+1. **Distorted Distance** (`spells-au.json $.spell[5]`): subsequent entry/end-turn triggers can apply either listed effect, and the only-once-per-turn restriction is explicit. Confirm whether each repeat of Dizzying Elongation invokes its listed Intelligence save anew; the repeated-trigger clause does not restate the save.
+2. **Dueling Ground** (`spells-au.json $.spell[6]`): the target count increases when upcast, which affects who counts as a non-target for the early-end condition. The spell also replaces an instant, no-damage death outcome with 0 HP, Unconscious, Stable, and teleportation; treatment of that exception depends on Step 2 death/status rules.
+3. **Enervation** (`spells-au.json $.spell[7]`): healing is half of each necrotic damage instance, including the repeated automatic damage. The source does not state rounding for odd amounts.
+4. **Entrancing Mirrors** (`spells-au.json $.spell[8]`): the text separately says a Stunned target's speed is halved. The interaction with the source edition's Stunned condition requires edition-aware review.
+5. **Festering Blast** (`spells-au.json $.spell[9]`): targets take recurring poison damage at the start of their turns, then repeat the save at turn end; success ends the spell on that target. Preserve this turn order and per-target termination.
+
+All five records are in AU and complete for this batch. Cumulative exact status is **20 `ANALYZED_COMPLETE`, 949 `UNEXAMINED`**. AU now has 10/33 analyzed and 23 unexamined; pending rows in every other source remain exact in `spell-record-analysis-status.csv`. The current source-level unexamined counts are AAG 0; AI 0; AitFR-AVT 0; AU 23; BMT 3; EFA 1; EGW 15; FRHoF 19; FTD 7; GGR 1; IDRotF 2; LLK 3; PHB 361; SatO 2; SCC 5; TCE 21; XGE 95; XPHB 391.
+
+No summoning candidate beyond Battle Familiar was in Batch 03. The creature-generation inventory still has one reviewed member and 62 provisional/unreviewed members. Phase 1 remains incomplete at **20/969 records**, and the whole-domain mechanic pattern catalog is not yet reconciled.
+
+## 13. Reusable pattern consolidation update
+
+At this historical checkpoint, the consolidation report grouped the first 86 mechanic occurrences into 7 families, 27 reusable patterns, and 8 unique exceptions. The later cumulative update in Section 14 supersedes those totals and retains the original occurrence mappings.
+
+## 14. Record-level mechanical review - Batches 04-06
+
+The next 50 unexamined records were selected in deterministic `spell-record-analysis-status.csv` source-file and record order: AU `spells-au.json` `spell[10..32]` (23); BMT `spells-bmt.json` `spell[0..2]` (3); EFA `spells-efa.json` `spell[0]` (1); EGW `spells-egw.json` `spell[0..14]` (15); and FRHoF `spells-frhof.json` `spell[0..7]` (8). Every selected spell has an `ANALYZED_COMPLETE` record in batches 04-06. Every root source field other than prose-bearing `entries`/`entriesHigherLevel` and fluff fields is preserved source-exact in `structuredSourceFields` in batches 05-06. Batch 04 retains its reviewed structured-field summaries. Occurrences include exact spell and evidence locators, evidence basis, dependencies, ambiguities, and exceptions where present.
+
+| Batch | Spell records | Mechanic occurrences |
+|---|---:|---:|
+| 04 | 10 | 33 |
+| 05 | 17 | 58 |
+| 06 | 23 | 82 |
+| **This 50-record selection** | **50** | **173** |
+
+Across the reviewed subset, status is **70 `ANALYZED_COMPLETE` / 969 total**, **899 `UNEXAMINED`**. The occurrence ledger contains **259** rows, including 173 in this selection. The occurrence mapping contains **568** occurrence-to-pattern assignments, including **391** assignments from this selection. Every occurrence has at least one pattern assignment. Pattern assignment counts sum to 568; the sum exceeds occurrence rows because composite occurrences map to multiple patterns.
+
+The catalog has **7 mechanical families, 35 reusable patterns, 13 unique exceptions, and 1 nonmechanical cue category**. The artifacts already included R28, R29, and U09 as evidence-based extensions to the task's specified provisional seed of 27 reusable patterns and 8 exceptions; these prior additions are retained. This batch adds R30-R35 and U10-U13. Counts are cumulative over the 70 analyzed records, not whole-catalog prevalence.
+
+### Newly observed reusable patterns
+
+| ID | Pattern | Assignments | Affected spells | Evidence |
+|---|---|---:|---:|---|
+| R30 | Bounded resource accumulation and expenditure | 4 | 2 | AU Spirit Lantern; AU Wither and Bloom |
+| R31 | Linked effect transfer | 1 | 1 | EGW Tether Essence |
+| R32 | Table-driven conditional outcome | 2 | 1 | EGW Reality Break; table selection and outcome bundle are separately traceable |
+| R33 | Task assistance and production time modifier | 1 | 1 | FRHoF Deryan's Helpful Homunculi |
+| R34 | Character-level effect scaling | 1 | 1 | EGW Sapping Sting, including structured `scalingLevelDice` and prose thresholds |
+| R35 | Zero-HP annihilation | 2 | 2 | EGW Dark Star; EGW Ravenous Void |
+
+New unique exceptions U10-U13 are Circle-casting mode (FRHoF Dirge); barrier-independent planar rift (FRHoF Blade of Disaster); remaining-lifespan aging (EGW Time Ravage); and no-save death at a current-HP threshold (AU Wail of the Banshee). No earlier exception was consolidated. U13 remains distinct from U07: U13 kills at a source-defined HP threshold without a save; U07 intercepts an instant-death outcome and stabilizes/relocates the target.
+
+### Coverage and source evidence
+
+The occurrence records cover reaction/event timing; resource accrual, capacity and expenditure; Hit Point Dice expenditure; random table branches; linked damage and healing transfer; forced movement; object movement, destruction, fixation and weight limits; sound/light and verbal-component restrictions; damage reduction and resistance; conditions; repeated effects; extradimensional object storage; spell-slot and character-level scaling; creature creation and commands; and Circle-casting differences. Mechanics occur in prose, structured root metadata, nested options, higher-level entries, and Reality Break's nested table. Structured values are separately preserved from prose interpretations.
+
+The selection spans five source codes and contains no same-name PHB/XPHB edition pair. No paired-reprint comparison is claimed. Directly evidenced source encodings include several scaling forms (`scaledamage`, ordinary dice prose, `scalingLevelDice`) and the AU monster `_versions` structure. These do not establish rules equivalence across sources.
+
+### Summoning, creation, and creature boundary
+
+Reviewed candidates include AU Summon Dinosaur, AU Summon Plant, BMT Spirit of Death, EFA Homunculus Servant, and conditional AU Negative Energy Flood. FRHoF Conjure Constructs and Deryan's Helpful Homunculi were also reviewed as creature-like generation without an external stat block. AU Illusory Dragon is recorded as a boundary review case, not as a summon: it is a tangible creature-shaped illusion with defined placement and behavior but no creature identity/stat block.
+
+Five external monster blocks and their nested content were inspected at exact locators recorded in `spell-creature-reference-review.csv`: AU Dinosaur Spirit `bestiary-au.json $.monster[5]` and `_versions[0..2]`; AU Plant Spirit `bestiary-au.json $.monster[17]` and `_versions[0..2]`; BMT Reaper Spirit `bestiary-bmt.json $.monster[33]`; and EFA Homunculus Servant `bestiary-efa.json $.monster[10]`. Negative Energy Flood references XMM Zombie at `bestiary-xmm.json $.monster[502]`. Their statistics, traits, actions, reactions, bonuses, variant changes, and creature behavior were examined and summarized in the reference review, then deferred to Step 5. Spell-native prerequisites, creature choice, manifestation, command/initiative, level inputs, replacement/termination, and spell-defined effects remain in Step 4. Conjure Constructs and Deryan's helpers have no cited stat block; none was invented. The inventory now contains 7 source-reviewed creature-generation rows, 1 conditional creature-creation row, 1 illusion boundary row, and 57 provisional candidates still unreviewed.
+
+### Human review questions and limitations
+
+Ten records in this selection carry open questions: Hindsight, Illusory Dragon, Lightning Ring, Moment of Prescience, Temporal Shunt, Time Ravage, Backlash, Conjure Constructs, Deryan's Helpful Homunculi, and Dirge. Questions concern viewing-range reference, illusion/helper boundaries, trigger frequency, reaction resolution, additional reaction targets, creature aging, structured reaction wording, and Circle-casting mode. Exact questions appear in the record status and batch files.
+
+These 50 records are complete for the inspected source records, but ambiguous semantics remain open. Summoned-creature mechanics were fully examined and documented but not normalized or implemented. The other 899 spells remain unexamined, so Phase 1 is incomplete. No schema, canonical data, DTO, API, or runtime change was made, and Phase 2 remains unstarted.
+
+### Classification reconciliation notes
+
+The 50-record pass added 28 occurrence rows beyond the initial 231-row ledger to separate or fully classify independent effects that had been bundled: attack/reaction outcomes, conditions versus damage, linked transfer versus lifecycle, repeated-area cadence versus damage/condition payloads, environmental/object outcomes, and table result bundles. This expands audit granularity without changing the source-backed spell interpretations. Three interim labels were narrowed where their prior reuse conflated different semantics: Backlash damage-source targeting is distinct from Linked Glyphs stored-spell routing; Death Armor does not require a willing target; and non-illusion object restrictions are not illusion mechanics. Power Word Pain's HP threshold state was separated from its forced-save damage because its initial effect has no saving throw. Root structured-field shorthand in batches 05-06 was replaced by source-exact `structuredSourceFields` to remove paraphrase inaccuracies. These changes are documented in the batch records and crosswalk; original evidence and all prior 86 occurrence rows remain traceable.
+
+The locator audit corrected four historical Linked Glyphs evidence paths to the nested Spell Glyph at $.spell[0].entries[6].entries[0] and corrected Alustriel's Mooncloak nested option locators to entries[2].items[...]. These are locator-only corrections; no spell interpretation changed.
+
+The existing R28 definition was broadened to include fixed damage reduction as well as resistance/immunity after FRHoF Backlash evidence; its source-specific amount, reaction trigger, and return-damage clause remain separate parameters and occurrences.
+
+## 15. Classification-quality audit of the 70 completed records
+
+Inventory reconciliation for the prior audit: the authoritative disposition CSV contains exactly 3 removed duplicate occurrence rows, and the authoritative interim label count contains 185 distinct labels. The prior catalog text saying 7 removals and 178 labels was incorrect and is superseded here.
+
+This audit reviewed the existing occurrence evidence and corrected classifications and duplicate accounting without selecting additional spell records. It supersedes earlier cumulative totals in Sections 13-14 and the historical totals in the original catalog consolidation section. The 70 records remain the same reviewed set: 70 `ANALYZED_COMPLETE`, 899 `UNEXAMINED` of 969 total.
+
+| Reconciliation measure | Current audited total |
+|---|---:|
+| Distinct completed spell records | 70 |
+| Occurrence rows after corrections | 265 |
+| Occurrences mapped at least once | 265 |
+| Occurrence-to-pattern assignments | 552 |
+| Reusable patterns | 38 |
+| Unique exception patterns | 13 |
+| Nonmechanical cue patterns | 1 |
+| Mechanical families | 7 |
+| Interim occurrence labels represented | 185 |
+
+Per-pattern occurrence and affected-record counts are regenerated in `spell-pattern-consolidation-counts.csv`; original-label counts are in `spell-pattern-counts-interim.csv`. `spell-pattern-occurrence-mapping.csv` retains the source evidence and ambiguity for every assignment. `spell-occurrence-audit-dispositions.csv` retains the source evidence and represented occurrence for each removed duplicate. Three confirmed duplicate rows were removed: Spirit Lantern SPM-135, Transfix SPM-147, and Backlash SPM-237. Their source locators, original descriptions, and representing occurrence IDs are retained in `spell-occurrence-audit-dispositions.csv`. SPM-154 (external rescue termination) and SPM-161 (save/exhaustion payload) were retained after narrowing their composite rows; SPM-157 (Wail of the Banshee Deafened outcome) and SPM-165 (Wither and Bloom plant outcome) also remain distinct under their stable IDs.
+
+### Confirmed classification and occurrence corrections
+
+- Split R15's former object/environment/transformation scope. R15 now means actual form or functional-identity transformation. R36 covers object state and interaction; R37 covers environmental fields and hazards. Light/visibility and difficult-terrain mappings remain separately represented where applicable.
+- Narrowed R28 to damage reduction, resistance, and immunity. Condition immunity and application map to R11. Added R38 for spellcasting restrictions. Illusory Dragon's damage immunity and condition immunity are separate at `$.spell[13].entries[0]`; Dark Star's deafened state is separately recorded at `$.spell[0].entries[1]`.
+- Removed repeated descriptions of the same outcome while preserving independent clauses: repeated soul-fragment capacity (Spirit Lantern), repeated Charmed/incapacitated/movement description (Transfix), repeated Charmed/incapacitation/movement composite (Transfix), repeated resource-capacity description (Spirit Lantern), and repeated Backlash upcast scaling. External rescue termination (Vision of Elapsing Eons), Wail of the Banshee Deafened duration, Waves of Exhaustion save payload, and Wither and Bloom plant effect remain as distinct occurrences after narrowing their parent rows.
+- Narrowed composite rows so conditions, damage, forced movement, resource limits, triggers, and object/environment outcomes do not count as duplicate instances of one another. Examples include Gravity Fissure and Gravity Sinkhole damage versus pull, Ravenous Void cadence versus failed-save pull, and Alustriel's Mooncloak field/duration versus cover/resistance.
+- Added nine source-backed occurrences that had been omitted or bundled: Spirit Lantern Drain Life and Repair Undead, Tether Essence's linked damage/healing transfer, Illusory Dragon condition immunity, Jim's Glowing Coin light, Detonate ignition, Illusory Dragon forced item drop, Ravenous Void object destruction, and Dark Star Deafened. These nine additions are SPM-260 through SPM-268. The Wail of the Banshee Deafened outcome remains under its original ID, SPM-157.
+- Corrected Dark Star's chosen-point occurrence to area placement only, Gravity Fissure's line-save row to damage without a nonexistent condition, and Sapping Sting to include Prone. Corrected Mooncloak eligibility versus area benefits and Cacophonic Shield resistance versus ranged-attack disadvantage.
+
+### Pattern boundaries, exceptions, and source evidence
+
+A multi-pattern mapping is retained only when one occurrence contains independent mechanics. For example, an area-save-and-condition source clause may map to geometry, save, damage, and condition patterns. U-pattern assignments are retained alongside reusable constituents only when the source defines an exceptional architecture or override whose meaning is not captured by the generic pattern alone; examples include Glyph of Warding's linked triggers, critical-hit replacement, concentration override, and instant-death interception. These are deliberate compositional mappings, not duplicate occurrences.
+
+Summoning spells remain represented as complete spell records. Their spell-native targeting, costs, quantity, duration, command interface, initiative timing, replacement rules, and spell-level scaling remain in Step 4. Summoned-creature stat blocks, creature actions/traits, behavior execution, and creature-stat scaling remain explicit Step 5 deferrals. No creature behavior was reclassified as a general spell effect during this audit. The existing creature-reference review and deferral inventory remain the detailed source-locator register.
+
+### Remaining ambiguities and limits
+
+The audit does not resolve ambiguous source semantics. Open questions retained in occurrence rows include Tether Essence transfer ordering when damage/healing events coincide; whether an illusion that is tangible under a spell's wording is treated as a creature for every condition rule; source-specific eligibility based on creature traits or physiology; and interactions between spell-created objects and general object rules. Existing Step 2/3/5 dependencies remain attached to the individual occurrences. Pattern totals describe the 70-record audited subset only; they are not whole-catalog totals. The separate batch JSON files retain their original narrative review snapshots; the corrected flattened occurrence ledger, crosswalk, mapping, status inventory, and count tables are authoritative for this audit. Phase 1 remains incomplete and unapproved.
+
+### Audit checks
+
+- Reconciliation: 265 occurrence rows, 265 distinct mapped occurrence IDs, 552 assignments, and 70 completed spell records.
+- Source evidence paths: all 265 occurrence evidence locators resolve against the named immutable spell source files.
+- Status accounting: 70 complete and 899 unexamined; no additional spell was analyzed.
+- No schemas, canonical datasets, DTOs, APIs, or runtime code were changed. No tests were run because this was a discovery-artifact-only audit.
+
+## 16. Step 4 Phase 1 — Batch 07 (next 100 records)
+
+This section supersedes the 70-record cumulative totals above. It records the next 100 previously UNEXAMINED spell records in the status inventory's deterministic source-file and record-index order. The selection is preserved in spell-batch-07-selection.csv; record-level findings and exact evidence locators are in spell-mechanics-batch-07.json and spell-mechanic-occurrences.csv.
+
+| Source file | Completed in batch |
+|---|---:|
+| spells-frhof.json | 11 |
+| spells-ftd.json | 7 |
+| spells-ggr.json | 1 |
+| spells-idrotf.json | 2 |
+| spells-llk.json | 3 |
+| spells-phb.json | 76 |
+
+| Source code | Completed in batch |
+|---|---:|
+| FRHoF | 11 |
+| FTD | 7 |
+| GGR | 1 |
+| IDRotF | 2 |
+| LLK | 3 |
+| PHB | 76 |
+
+Every selected record was inspected across its structured root properties, complete entries tree (including nested lists and tables), and entriesHigherLevel content where present. The batch JSON preserves relevant structured source properties without the prose trees; the occurrence ledger records each manually interpreted mechanic, evidence basis, exact locator, dependency, and ambiguity. No selected record was marked complete without at least one source-backed occurrence.
+
+### Reconciliation
+
+| Measure | Batch 07 | Cumulative |
+|---|---:|---:|
+| Spell records | 100 | 170 / 969 |
+| Remaining unexamined | — | 799 / 969 |
+| Mechanical occurrence rows | 296 | 561 |
+| Occurrence-to-pattern assignments | 710 | 1260 |
+| Distinct original/interim labels in occurrence ledger | 434 | 434 |
+| Reusable pattern catalog entries | — | 40 |
+| Unique exception patterns | — | 16 |
+| Nonmechanical cue categories | — | 1 |
+| Mechanical families | — | 7 |
+
+The prior classification audit's authoritative artifacts recorded 3 removed duplicate occurrences and 185 interim labels for the 70-record snapshot; the earlier prose claims of 7 duplicates and 178 labels were incorrect. Current artifacts now contain the expanded 170-record ledger and 434 active labels. A crosswalk regeneration yields 550 assignments for the pre-batch occurrences, while the earlier audit report states 552. All 265 pre-batch occurrences remain present and mapped, and every mapping reconciles to the current occurrence ledger, but the two-assignment historical discrepancy cannot be attributed to a source interpretation change from available artifacts and remains flagged for manual review. The current machine-readable mapping has 1260 rows and is internally reconciled. The batch-07 occurrence IDs were shifted by nine where needed to preserve the three pre-existing audit IDs that had collided with the initial batch range; source evidence and mechanics were unchanged.
+
+### Consolidated patterns and batch counts
+
+One reusable pattern was added: **R40 Damage vulnerability**, supported by Contagion's Flesh Rot option. No new unique exception was required. Existing exceptional architectures are reused where appropriate. Batch 07 assignments to the exception catalog include U05 (1), U10 (6), U14 (1), U15 (1), and U16 (2); these remain separate from their reusable component patterns.
+
+The full current catalog and reconciliation are in the CSVs. The pattern table below reports cumulative mapped occurrence assignments and affected analyzed spells:
+
+| ID | Pattern | Occurrence assignments | Affected spells |
+|---|---|---:|---:|
+| R01 | Target eligibility and selection | 61 | 54 |
+| R02 | Target cardinality and per-target choice | 37 | 36 |
+| R03 | Area geometry origin and placement | 56 | 46 |
+| R04 | Spatial event trigger and frequency | 28 | 21 |
+| R05 | Saving throw gate and outcome | 97 | 81 |
+| R06 | Repeated saving throw schedule | 17 | 17 |
+| R07 | Ability or skill check against DC | 13 | 10 |
+| R08 | Attack rolls and projectile sequences | 13 | 13 |
+| R09 | Roll modifiers and resolution exceptions | 50 | 41 |
+| R10 | Damage application | 85 | 71 |
+| R11 | Condition or status application, prevention and removal | 72 | 47 |
+| R12 | Numeric modifier or benefit | 27 | 27 |
+| R13 | Movement restriction or displacement | 53 | 40 |
+| R14 | Hit point temporary hit point and recovery change | 26 | 21 |
+| R15 | Entity transformation | 14 | 10 |
+| R16 | Illusion and perceptual effect | 21 | 17 |
+| R17 | Action economy and event timing | 114 | 86 |
+| R18 | Duration concentration and persistence | 55 | 41 |
+| R19 | Termination per-target lifecycle and reapplication | 88 | 69 |
+| R20 | Material cost and consumption | 20 | 19 |
+| R21 | Upcast target-count scaling | 21 | 21 |
+| R22 | Upcast effect-magnitude scaling | 42 | 42 |
+| R23 | Upcast created-quantity scaling | 5 | 5 |
+| R24 | Upcast resource or capacity scaling | 10 | 10 |
+| R25 | Summon manifestation and eligibility | 49 | 27 |
+| R26 | Summoned entity control choice and lifecycle | 33 | 19 |
+| R27 | Linked or stored spell activation and target routing | 12 | 6 |
+| R28 | Damage reduction, resistance and immunity | 14 | 13 |
+| R29 | Spell-slot or limited-use resource recovery | 2 | 1 |
+| U01 | Cognitive memory replacement | 1 | 1 |
+| U02 | Critical hit damage replacement | 1 | 1 |
+| U03 | Attack roll cascade failure | 1 | 1 |
+| U04 | Two-glyph linked trigger architecture | 3 | 1 |
+| U05 | Concentration duration override | 2 | 2 |
+| U06 | Existing familiar stat-block conversion | 1 | 1 |
+| U07 | Instant-death interception and relocation | 1 | 1 |
+| U08 | Rest benefit with reapplication lockout | 1 | 1 |
+| U09 | Retrospective temporal observation | 1 | 1 |
+| N01 | Conditional narrative signifier | 1 | 1 |
+| R30 | Bounded resource accumulation and expenditure | 6 | 4 |
+| R31 | Linked effect transfer | 2 | 1 |
+| R32 | Table-driven conditional outcome | 13 | 11 |
+| R33 | Task assistance and production time modifier | 1 | 1 |
+| R34 | Character-level effect scaling | 3 | 3 |
+| U10 | Circle-casting mode | 8 | 4 |
+| U11 | Barrier-independent planar rift | 1 | 1 |
+| U12 | Remaining lifespan aging outcome | 2 | 1 |
+| U13 | Hit-point-threshold instant death | 1 | 1 |
+| R35 | Zero-HP annihilation | 2 | 2 |
+| R36 | Object state and interaction | 26 | 19 |
+| R37 | Environmental field and hazard alteration | 30 | 24 |
+| R38 | Spellcasting capability restriction | 4 | 4 |
+| U14 | Reflected spell redirection | 1 | 1 |
+| U15 | Area-triggered spell interruption with slot preservation | 1 | 1 |
+| R39 | Magical effect suppression | 8 | 3 |
+| U16 | Embedded animated-object stat block | 2 | 1 |
+| R40 | Damage vulnerability | 1 | 1 |
+
+Batch assignment counts by family:
+
+| Family | Assignments |
+|---|---:|
+| F1 | 91 |
+| F2 | 106 |
+| F3 | 232 |
+| F4 | 144 |
+| F5 | 63 |
+| F6 | 63 |
+| F7 | 11 |
+
+### Creature generation, transformation, and deferral boundary
+
+The creature deferral inventory now includes 16 reviewed batch-07 cases:
+- SOURCE_REVIEWED_CREATURE_GENERATION: 11
+- SOURCE_REVIEWED_EMBEDDED_CREATURE_STAT_BLOCK: 1
+- SOURCE_REVIEWED_CREATURE_TRANSFORMATION: 2
+- BOUNDARY_REVIEW_CREATURE_DEPENDENCY: 1
+- BOUNDARY_REVIEW_SUMMONED_ENTITY_INTERACTION: 1
+
+Spell-native mechanics remain in the spell occurrence inventory, including creation/manifestation procedure, prerequisites, selection and quantity, commands and initiative, duration and termination, spell-level scaling, target transformation effects, and interactions with summoned entities. Creature stat blocks, traits, actions, abilities, variant statistics, and creature behavior are documented in `spell-creature-reference-review.csv` and deferred to Step 5. Fixed external references inspected include Draconic Spirit (`bestiary-ftd.json $.monster[36]` and its three `_versions`), three Magen records (`bestiary-idrotf.json $.monster[19]`, `[26]`, `[39]`), Skeleton and Zombie, Couatl, and the Awakened Shrub/Tree examples. Animate Objects full size table and actions are embedded at `spells-phb.json $.spell[8].entries[2].rows`, `entries[3]`, and `entries[4]`, and are explicitly deferred as creature statistics. DM-selected creature types without fixed stat blocks remain unresolved references rather than invented targets. Galder's Speedy Courier says “Small Air Elemental”; its equivalence to the MM Air Elemental remains ambiguous.
+
+### Open questions
+
+Eight batch records retain explicit open questions:
+- **FRHoF: Doomtide:** Secondary-caster count effects beyond stated requirements need review.
+- **FRHoF: Holy Star of Mystra:** The source does not state how reflected effects resolve if the original spell has no save.
+- **FRHoF: Simbul's Synostodweomer:** The source allows the target to choose whether to use healing after casting.
+- **FRHoF: Songal's Elemental Suffusion:** The source does not state whether additional creatures must be within a distance of the primary caster.
+- **FRHoF: Spellfire Storm:** Table row 1-3 may include one primary caster; exact counting convention needs review.
+- **IDRotF: Create Magen:** Relationship between multiple castings and cumulative HP maximum reduction is not specified here.
+- **PHB: Antipathy/Sympathy:** Clarify source conjunction/disjunction in phrase not within 60 feet or able to see it.
+- **PHB: Bestow Curse:** DM may choose an alternative no more powerful curse and has final say; those alternative semantics are not specified.
+
+Additional source-boundary questions remain for chooser-supplied or DM-selected creatures and for whether the Small Air Elemental in Galder's Speedy Courier resolves to a published Air Elemental identity. These do not block spell-native interpretation; they require reference/model decisions before later phases.
+
+### Audit checks and limitations
+
+- Selected 100 records match the first 100 UNEXAMINED status entries and are unique by source identity.
+- All 561 occurrence IDs are unique; all 1,260 occurrence-to-pattern assignments have known catalog IDs; no duplicate (occurrenceId, patternId) pair exists; no occurrence is unmapped.
+- Every spell record locator and evidence locator in the occurrence ledger resolves against its immutable spell source file. The batch selection's per-record occurrence counts reconcile with the status inventory. The 314 explicitly qualified nested monster/spell locators in the creature-reference audit also resolve.
+- The pattern count table sums to the occurrence mapping row count. The occurrence ledger currently represents 434 distinct active interim labels; crosswalk rows for unused historical labels are retained for auditability.
+- Current coverage is 170 complete spells and 799 unexamined spells. Phase 1 remains incomplete and unapproved. This report does not assert whole-catalog mechanical completeness.
+- The historical two-assignment mismatch for the pre-batch subset remains unresolved; source evidence and all current records are retained for review.
+- No source data, canonical datasets, schemas, DTOs, APIs, or runtime behavior were modified. No tests were run because this was discovery-only work.
+
+
+## 17. Batch 07 classification-quality correction pass
+
+This pass corrects existing Batch 07 classifications only; it analyzes no additional spells. Occurrence IDs and source identities were retained. Two source clauses were separated into new, locator-specific occurrences: Call Lightning upcast damage (SPM-573) and Spellfire Storm Circle-casting recast termination (SPM-574).
+
+### Historical assignment reconciliation
+
+The saved prior audit report states 552 assignments for the 265 pre-Batch-07 occurrences. Recomputing from the current 265 occurrence rows and current crosswalk yields 550 assignments. The original 552-row mapping is not available in the workspace: spell-pattern-occurrence-mapping.csv is the regenerated mapping, the Phase 1 report directory has no versioned prior copy, and spell-occurrence-audit-dispositions.csv records removed occurrence rows rather than occurrence-to-pattern rows. The exact two historical assignments, their occurrence IDs, and whether they were lost or intentionally changed therefore cannot be recovered from current artifacts. No assignments were invented to force the historical total. All pre-batch occurrences still map through the current crosswalk; the unresolved historical difference is exactly two assignments.
+
+| Mapping reconciliation | Assignments |
+|---|---:|
+| Current crosswalk over pre-Batch-07 occurrences | 550 |
+| Batch 07 after this correction pass | 695 |
+| Current cumulative mapping | 1245 |
+| Current pattern-count sum | 1245 |
+
+### Confirmed corrections
+
+- **Ashardalon's Stride (SPM-314):** removed the incorrect R14 hit-point and R24 resource/capacity assignments. Its upcast movement and damage magnitude increase maps to R22; its base speed benefit remains R12 on SPM-312.
+- **Doomtide (SPM-279, SPM-281):** narrowed the Circle-mode occurrence to caster threshold, range/duration changes, and recast termination (R18, R19, U10). The consumed black-pearl component is represented once at SPM-281 (R20); the duplicate R20 assignment was removed from SPM-279.
+- **Nathair's Mischief (SPM-323, SPM-324, SPM-559–SPM-562):** SPM-323 records cube placement/movement and repeated roll timing (R03, R04, R17); SPM-324 records the d4-to-branch table architecture (R32); each result row retains its separate save, condition, movement, or terrain mechanics. The table architecture is no longer counted twice as R32 on both parent occurrences.
+- **Fizban's Platinum Shield (SPM-322):** removed R27 because the persistent field is retargeted, not stored, triggered, or proxy-delivered. The move action maps to target selection, action timing, and per-target lifecycle (R01, R17, R19).
+- **Draconic Transformation (SPM-315):** confirmed R15 is supported by the source's explicit self-transformation and gained draconic features; R16 separately captures the blindsight/perception benefit. No correction was needed.
+- **Scaling:** sphere quantity (SPM-285), additional blasts (SPM-300), and familiar/summon/object quantities (SPM-345, SPM-383, SPM-388, SPM-505, SPM-517, SPM-521) now use R23 rather than target-count or summon-eligibility patterns. Chain Lightning (SPM-462) retains R21 target-count and R23 bolt-quantity scaling. Tower stories (SPM-356) use R22 with R36; Animal Messenger duration scaling (SPM-376) uses R18; Confusion radius scaling (SPM-502) uses R03 and R22. Summon CR ceilings retain R22 plus R25 because both the numeric threshold and creature eligibility are represented.
+- **Dual scaling and resources:** Syluné's Viper (SPM-309) and Armor of Agathys (SPM-556) retain R14 and R22 for temporary-HP and damage changes; R24 was removed. Synostodweomer (SPM-293) is a triggered Hit Dice expenditure and healing effect (R30, R14), not upcast resource-capacity scaling. R30's definition now explicitly includes spending units from a finite external resource pool; it does not imply that Synostodweomer accumulates Hit Dice.
+- **Effect routing:** R27 now covers stored/triggered or proxy-mediated spell delivery. Flock of Familiars (SPM-344) remains R27 as proxy delivery. Thought-strand occurrences (SPM-335, SPM-336) moved off R27 to U19; Galder's Speedy Courier recipient teleport (SPM-347) maps to R01/R03/R13/R17, and its cross-planar slot threshold (SPM-351) maps to R13/U18.
+- **Transformation boundaries:** Astral Projection (SPM-400, SPM-402, SPM-404) no longer maps to R15 because it projects a tethered astral body without transforming the material body; U17 records that architecture alongside independent target, state, duration, travel, and lifecycle patterns. Clone (SPM-477) no longer maps to R14 because the source states no HP change; R15/R19 preserve identity transfer and lifecycle.
+- **Composite occurrence separation:** Call Lightning's storm-condition damage mode (SPM-457, R10/R37) is separate from higher-level damage scaling (SPM-573, R22). Spellfire Storm's Circle table (SPM-305) is separate from recast termination (SPM-574, R19/U10).
+
+Three source-backed unique exceptions were added: U17 Astral-body projection with tethered physical body, U18 Cross-planar courier delivery threshold, and U19 Thought-strand encoding and retrieval. No source mechanics or documented ambiguities were removed; the eight record-level open questions remain in the status inventory.
+
+### Current reconciliation after correction
+
+| Measure | Current total |
+|---|---:|
+| Complete spell records | 170 / 969 |
+| Unexamined spell records | 799 |
+| Batch 07 occurrence rows | 298 |
+| Cumulative occurrence rows | 563 |
+| Batch 07 assignments | 695 |
+| Cumulative assignments | 1245 |
+| Distinct active interim labels | 437 |
+| Mechanical families | 7 |
+| Reusable patterns | 40 |
+| Unique exceptions | 19 |
+| Nonmechanical cue categories | 1 |
+
+Current cumulative pattern assignments and affected-spell counts:
+
+| ID | Pattern | Assignments | Spells |
+|---|---|---:|---:|
+| R01 | Target eligibility and selection | 61 | 54 |
+| R02 | Target cardinality and per-target choice | 37 | 36 |
+| R03 | Area geometry origin and placement | 57 | 47 |
+| R04 | Spatial event trigger and frequency | 28 | 21 |
+| R05 | Saving throw gate and outcome | 97 | 81 |
+| R06 | Repeated saving throw schedule | 17 | 17 |
+| R07 | Ability or skill check against DC | 13 | 10 |
+| R08 | Attack rolls and projectile sequences | 13 | 13 |
+| R09 | Roll modifiers and resolution exceptions | 50 | 41 |
+| R10 | Damage application | 85 | 71 |
+| R11 | Condition or status application, prevention and removal | 72 | 47 |
+| R12 | Numeric modifier or benefit | 27 | 27 |
+| R13 | Movement restriction or displacement | 55 | 40 |
+| R14 | Hit point temporary hit point and recovery change | 24 | 19 |
+| R15 | Entity transformation | 11 | 9 |
+| R16 | Illusion and perceptual effect | 21 | 17 |
+| R17 | Action economy and event timing | 112 | 84 |
+| R18 | Duration concentration and persistence | 54 | 41 |
+| R19 | Termination per-target lifecycle and reapplication | 92 | 72 |
+| R20 | Material cost and consumption | 16 | 16 |
+| R21 | Upcast target-count scaling | 13 | 13 |
+| R22 | Upcast effect-magnitude scaling | 43 | 43 |
+| R23 | Upcast created-quantity scaling | 12 | 12 |
+| R24 | Upcast resource or capacity scaling | 5 | 5 |
+| R25 | Summon manifestation and eligibility | 43 | 27 |
+| R26 | Summoned entity control choice and lifecycle | 33 | 19 |
+| R27 | Triggered or proxy-mediated spell delivery and target routing | 7 | 3 |
+| R28 | Damage reduction, resistance and immunity | 14 | 13 |
+| R29 | Spell-slot or limited-use resource recovery | 2 | 1 |
+| U01 | Cognitive memory replacement | 1 | 1 |
+| U02 | Critical hit damage replacement | 1 | 1 |
+| U03 | Attack roll cascade failure | 1 | 1 |
+| U04 | Two-glyph linked trigger architecture | 3 | 1 |
+| U05 | Concentration duration override | 2 | 2 |
+| U06 | Existing familiar stat-block conversion | 1 | 1 |
+| U07 | Instant-death interception and relocation | 1 | 1 |
+| U08 | Rest benefit with reapplication lockout | 1 | 1 |
+| U09 | Retrospective temporal observation | 1 | 1 |
+| N01 | Conditional narrative signifier | 1 | 1 |
+| R30 | Bounded resource accumulation and expenditure | 6 | 4 |
+| R31 | Linked effect transfer | 2 | 1 |
+| R32 | Table-driven conditional outcome | 12 | 11 |
+| R33 | Task assistance and production time modifier | 1 | 1 |
+| R34 | Character-level effect scaling | 3 | 3 |
+| U10 | Circle-casting mode | 9 | 4 |
+| U11 | Barrier-independent planar rift | 1 | 1 |
+| U12 | Remaining lifespan aging outcome | 2 | 1 |
+| U13 | Hit-point-threshold instant death | 1 | 1 |
+| R35 | Zero-HP annihilation | 2 | 2 |
+| R36 | Object state and interaction | 26 | 19 |
+| R37 | Environmental field and hazard alteration | 30 | 24 |
+| R38 | Spellcasting capability restriction | 4 | 4 |
+| U14 | Reflected spell redirection | 1 | 1 |
+| U15 | Area-triggered spell interruption with slot preservation | 1 | 1 |
+| R39 | Magical effect suppression | 8 | 3 |
+| U16 | Embedded animated-object stat block | 2 | 1 |
+| R40 | Damage vulnerability | 1 | 1 |
+| U17 | Astral-body projection with tethered physical body | 3 | 1 |
+| U18 | Cross-planar courier delivery threshold | 1 | 1 |
+| U19 | Thought-strand encoding and retrieval | 2 | 1 |
+
+Batch 07 assignments by family:
+
+| Family | Assignments |
+|---|---:|
+| F1 | 92 |
+| F2 | 105 |
+| F3 | 229 |
+| F4 | 144 |
+| F5 | 55 |
+| F6 | 52 |
+| F7 | 18 |
+
+### Checks
+
+All 563 occurrence IDs are unique; every occurrence maps at least once; all 1245 assignments use a catalog ID; no duplicate occurrence/pattern pair exists; cumulative pattern counts sum to 1245. The batch still covers the same 100 selected spell records, and status remains 170 complete / 799 unexamined. All source record and evidence locators validate against immutable spell files. The exact two-assignment historical discrepancy remains unrecoverable; current mapping is internally consistent.
+
+
+## Batch 08 progress checkpoint — ordinals 1–20
+
+Batch 08 uses the preserved `spell-batch-08-selection.csv` order. Ordinals 1–20 (PHB `spells-phb.json` `$.spell[76]` through `$.spell[95]`) are now `ANALYZED_COMPLETE`; ordinals 21–100 remain unexamined. The 20 reviewed spells are Cordon of Arrows, Counterspell, Create Food and Water, Create or Destroy Water, Create Undead, Creation, Crown of Madness, Crusader's Mantle, Cure Wounds, Dancing Lights, Darkness, Darkvision, Daylight, Death Ward, Delayed Blast Fireball, Demiplane, Destructive Wave, Detect Evil and Good, Detect Magic, and Detect Poison and Disease.
+
+The batch JSON records complete source root-field lists and complete-entry-tree review, with 67 distinct mechanics at `SPM-575`–`SPM-641`. Every occurrence has a source locator and dependencies/ambiguities where applicable. The occurrence ledger has 630 rows cumulatively; the pattern mapping has 1,386 assignments; interim original-pattern counts sum to 630. Coverage is 190 of 969 complete and 779 unexamined. The 100-record Batch 08 selection remains fixed.
+
+Two reusable patterns were added: R41, Creation and removal of nonliving matter (6 assignments across 3 spells), and R42, Presence, location, and property detection (3 assignments across 3 spells). U20, Persistent demiplane connection selection, is recorded as one source-specific exception. The catalog now contains 42 reusable patterns, 20 unique exceptions, and N01, for 63 catalog entries across the existing seven families.
+
+Create Undead remains in Step 4 for its night requirement, corpse eligibility, material, creation choices, control commands, duration/reassertion, and upcast choices. Creature statistics, traits, actions, and creature-specific behavior for ghoul, ghast, wight, and mummy are deferred to Step 5. The spell has named references but no embedded creature stat block; their source/version resolution remains open.
+
+Open questions retained: the structured Create Undead component cost is `15000` while prose says `150 gp` per corpse (unit convention to confirm); mixed food/water recipient groups; the exact qualifying knowledge for another caster's demiplane; the undefined thickness of a “thin sheet” of lead in the three detection spells; and the documented per-spell ambiguities in the status and occurrence ledgers. PHB records identify XPHB reprints, but this batch did not compare those separate source records.
+
+This checkpoint supersedes earlier cumulative coverage and assignment totals only. The historical pre-Batch-07 552-versus-550 discrepancy remains documented as unrecoverable; no assignments were added to reconcile it. Phase 1 remains incomplete and unapproved; Phase 2 has not started.
+### Batch 08 classification reconciliation update
+
+A classification review corrected the new batch assignments without changing spell interpretations or the 67 source occurrences. Cordon of Arrows' upcast ammunition capacity maps to R24; Create Undead's upcast creature quantity maps to R23 and its control reassertion to R19/R26. Death Ward's non-damaging instant-death clause maps to the resolution exception pattern R09, with R17/R19 timing and lifecycle. Daylight's overlap dispel maps to spatial overlap R03 and suppression R39. Delayed Blast Fireball's end-turn damage accumulation is represented by unique exception U21; its detonation trigger maps to R03/R17/R18/R19. These assignments are reflected in the current crosswalk and pattern counts.
+
+U21 raises the catalog to 42 reusable patterns, 21 unique exceptions, and one non-mechanical label (64 total entries across seven families). Cumulative totals remain 630 occurrences and 1,386 assignments. The historical 552-versus-550 discrepancy remains unchanged.
+## Batch 08 progress checkpoint — ordinals 21–40
+
+Using the unchanged selection, ordinals 21–40 (PHB `spells-phb.json` `$.spell[96]`–`$.spell[115]`) are now complete: Detect Thoughts, Dimension Door, Disguise Self, Disintegrate, Dispel Evil and Good, Dispel Magic, Dissonant Whispers, Divination, Divine Favor, Divine Word, Dominate Beast, Dominate Monster, Dominate Person, Drawmij's Instant Summons, Dream, Druidcraft, Earthquake, Eldritch Blast, Elemental Weapon, and Enhance Ability. Batch 08 now has 40 complete spells and 159 mechanic occurrences (`SPM-575`–`SPM-733`); ordinals 41–100 remain unexamined.
+
+This checkpoint reconciles at 722 cumulative occurrences, 1,621 pattern assignments, and 583 interim original-pattern labels. Coverage is 210 of 969 spells complete and 759 unexamined. Occurrence and assignment counts are reconciled against the record status and mapping inventories.
+
+New patterns in this batch: R43, Compelled creature command and control (6 assignments across Dominate Beast, Dominate Monster, and Dominate Person); U22, bounded future-question divination (1); U23, repeat-cast cumulative random-reading risk (1); U24, thought reading and deeper mental probing (3 occurrences in Detect Thoughts). Current catalog totals are 43 reusable patterns, 24 unique exceptions, and N01, for 68 entries across seven families.
+
+No selected spell creates or summons a creature. Drawmij's Instant Summons transports an object. The three Dominate spells' command/control rules are recorded as spell-native mechanics, with the target creature's unspecified behavior and stat details noted as Step 5 dependencies where applicable. Existing Create Undead deferrals from the prior batch are unchanged.
+
+Open issues preserved in the ledger include the literal malformed `Ã—` token in Earthquake's fissure-depth expression (source data is unchanged), overlapping Divine Word hit-point thresholds, the cap for Divination's cumulative random-reading chance, details left to DM adjudication in Earthquake, and source-specific wording differences in Dispel Evil and Good. PHB records point to XPHB reprints; those separate records were not analyzed in this batch.
+
+This is a progress update only. The historical pre-Batch-07 552-versus-550 discrepancy remains documented and was not altered. Phase 1 remains incomplete and unapproved; Phase 2 has not started.
+## Batch 08 progress checkpoint — ordinals 41–60
+
+Using the preserved selection and order, ordinals 41–60 (PHB spells-phb.json $.spell[116]–$.spell[135]) are complete: Enlarge/Reduce, Ensnaring Strike, Entangle, Enthrall, Etherealness, Evard's Black Tentacles, Expeditious Retreat, Eyebite, Fabricate, Faerie Fire, False Life, Fear, Feather Fall, Feeblemind, Feign Death, Find Familiar, Find Steed, Find the Path, Find Traps, and Finger of Death. Each record's full root-field list and nested entries tree, including higher-level entries, were reviewed. Batch 08 now has 60 complete records; ordinals 61–100 remain unexamined.
+
+This batch adds 88 distinct source-backed mechanic occurrences (SPM-734–SPM-821) and 211 pattern assignments. One new F7 unique exception, U25 Divinatory route and path-choice guidance, separates automatic shortest/direct path-choice resolution from the general distance/direction information pattern; no reusable pattern was added. U25 maps the separate path-choice occurrence in Find the Path. Most frequent assignments in this batch are R19 termination/per-target lifecycle (25), R01 target eligibility/selection (22), R12 numeric modifier/benefit and R17 action timing (13 each), R05 saving-throw outcomes (12), R11 condition/status (11), and R13 movement (10). U25 is one occurrence in Find the Path. The catalog now has 43 reusable patterns, 25 unique exceptions, and N01, for 69 entries across seven families.
+
+Cumulative reconciliation: 810 mechanic occurrences, 1,832 pattern assignments, and 671 interim labels. Coverage is 230 of 969 records complete and 739 unexamined. The occurrence ledger, assignment mapping, crosswalk, interim counts, catalog counts, and status inventory were regenerated from the record-level analysis; exact pattern occurrence and affected-spell totals are in the CSV inventories.
+
+Creature-generation review identified Find Familiar and Find Steed as summoning spells, and Finger of Death as conditional creature creation when its damage kills a humanoid. Step 4 retains the selected forms/types, appearance, command and initiative rules, dismissal and reappearance, senses and communication, spell delivery/target-sharing, kill prerequisite, rise timing, and command duration. The 15 familiar forms, five steed forms, and zombie monster records are referenced in spell-creature-reference-review.csv; their complete creature statistics, traits, actions, abilities, and creature-specific behavior are explicitly deferred to Step 5. The creature-deferral inventory now records these three PHB spells as reviewed.
+
+Open questions include Eyebite's concurrent retargeting/effect scope; path selection when safest and shortest routes conflict; Fabricate's high degree of craftsmanship boundary; Feeblemind's persistent prose effect despite structured instant duration; Find Familiar's discretionary forms and recast form/type persistence; Find Steed's optional self-target sharing and Intelligence consequences; and Find Traps' information granularity with multiple traps. Other per-occurrence uncertainties remain in the ledger. PHB reprint pointers to XPHB were recorded but those separate spell records were not compared.
+
+This checkpoint supersedes the preceding cumulative coverage and assignment totals. The historical pre-Batch-07 552-versus-550 discrepancy remains preserved without invented assignments. Phase 1 remains incomplete and unapproved; Phase 2 has not started.
+## Batch 08 progress checkpoint — ordinals 61–80
+
+Using the unchanged selection, ordinals 61–80 (PHB spells-phb.json $.spell[136]–$.spell[155]) are complete: Fire Bolt, Fire Shield, Fire Storm, Fireball, Flame Blade, Flame Strike, Flaming Sphere, Flesh to Stone, Fly, Fog Cloud, Forbiddance, Forcecage, Foresight, Freedom of Movement, Friends, Gaseous Form, Gate, Geas, Gentle Repose, and Giant Insect. All structured root fields, prose entries, nested entries, and higher-level text were reviewed. Batch 08 now has 80 complete records; ordinals 81–100 remain unexamined.
+
+This batch adds 87 source-backed mechanic occurrences (SPM-822–SPM-908) and 211 pattern assignments. Three unique exceptions were added: U26, Daily same-location ward permanence sequence (Forbiddance); U27, Geas constrained service command and suicide termination; and U28, Planar authority veto on portal creation (Gate). Each has one source-backed occurrence in one spell. No reusable pattern was added. The most frequent assignments are R18 duration/persistence (20), R19 lifecycle/termination (16), R01 targeting (15), R13 movement (15), R03 geometry (14), R17 timing (14), and R36 object interaction (14).
+
+Cumulative reconciliation: 897 occurrences, 2,043 pattern assignments, and 757 interim labels. Coverage is 250 of 969 spells complete and 719 unexamined. The catalog now contains 43 reusable patterns, 28 unique exceptions, and N01, for 72 entries across seven families. Per-pattern occurrence and affected-spell totals are in the consolidation count inventory.
+
+Giant Insect transforms existing insects rather than summoning them. Its source-defined type/quantity choices, transformation, commands, turn timing, and per-creature termination remain Step 4. Four referenced MM stat blocks (Giant Centipede, Giant Spider, Giant Wasp, Giant Scorpion) and their creature-specific actions, traits, statistics, and behavior are deferred to Step 5; the source explicitly delegates statistics and action/movement resolution to the DM. Gate's named-creature transport is recorded as forced planar movement with no granted control, not as a summoning. Existing Find Familiar, Find Steed, and Finger of Death deferrals remain in the creature audit.
+
+Open questions recorded in the ledger include Forbiddance's missed-day reset for its 30-casting permanence sequence; Forcecage's cage/box wording in containment and Ethereal-plane clauses; Gate's portal placement when the named creature is not on another plane and planar rulers' domain boundaries; Geas's certain-death/direct-counteraction thresholds and 9th-level dismissal interaction; Flesh to Stone's broken-body outcome and lasting stone duration; and Giant Insect's mixed insect selection and discretionary alternative forms. Other uncertainties are preserved per occurrence. PHB XPHB reprint pointers were recorded but those versions were not compared.
+
+ROADMAP.md now states that Step 4 Phase 1 is in progress through Batch 08 ordinal 80; the approved scope and phase requirements are unchanged. Phase 1 remains unapproved and Phase 2 has not started. The historical pre-Batch-07 552-versus-550 discrepancy remains documented without invented assignments.
+## Batch 08 progress checkpoint - ordinals 81-100
+
+The final 20 records in the preserved selection (PHB `spells-phb.json` `$.spell[156]` through `$.spell[175]`) are complete: Glibness, Globe of Invulnerability, Glyph of Warding, Goodberry, Grasping Vine, Grease, Greater Invisibility, Greater Restoration, Guardian of Faith, Guards and Wards, Guidance, Guiding Bolt, Gust of Wind, Hail of Thorns, Hallow, Hallucinatory Terrain, Harm, Haste, Heal, and Healing Word. Each source root field and full nested `entries` / `entriesHigherLevel` tree was reviewed. The batch JSON records 20 completed records and 95 source-backed mechanic occurrences (`SPM-909`-`SPM-1003`).
+
+This tranche adds 240 pattern assignments. It reuses R01-R40 and the existing U26; no reusable pattern was added. U26 is generalized from Forbiddance's fixed 30-day sequence to repeated daily casting that makes a ward permanent after a source-defined fixed period; it now has two occurrences across Forbiddance and Guards and Wards. U29, Truth-detection magic reports a compelled signal, is added for Glibness (one occurrence / one spell) because existing roll-modifier and condition patterns do not represent magical truth-detection output being made to report a false state. The catalog has 43 reusable patterns, 29 unique exceptions, and N01 (73 catalog rows across seven families).
+
+Batch 08 now has 100 completed records, 429 occurrences, and 1,038 assignments. Domain coverage is 270 of 969 complete and 699 unexamined. The 20 new records use PHB source records; any PHB reprint pointers remain source metadata and the corresponding XPHB records were not compared. Per-pattern tranche assignments and affected-spell counts are in the occurrence mapping and consolidation-count inventory.
+
+### Creature-generation boundary
+
+Glyph of Warding's stored-spell eligibility, trigger, target routing, near-intruder placement, and hostile attack clause are spell-native Step 4 mechanics. Creature statistics, traits, actions, and behavior of any creature produced by an arbitrary stored spell remain Step 5 dependencies; Glyph contains no fixed creature selection or stat block. Guardian of Faith's spectral manifestation, placement, hostile-proximity trigger, saving throw, radiant damage, and damage-cap disappearance are recorded as source-defined spell mechanics. It supplies no independent creature stat block or actions, so none are inferred or deferred as missing facts. These reviews are added to the creature-reference and deferral inventories.
+
+### Assignment reconciliation limitation requiring repair
+
+The prior checkpoint reported 2,043 assignments. The new tranche adds 240, so the expected cumulative total is 2,283. The current occurrence-level mapping file contains 1,733 recoverable assignments: all 695 assignments from Batch 07 and all 1,038 assignments from Batch 08. The prior 550 assignments from Batches 01-06 cannot be reconstructed from the remaining files: those batch JSON records and the occurrence ledger retain interim labels but not consolidated pattern IDs, and the prior crosswalk/mapping rows were overwritten during cumulative regeneration. The current CSV count and crosswalk therefore do not reconcile to the prior cumulative total: 174 interim labels currently have no consolidated ID mapping. They must not be treated as a complete cumulative assignment inventory. No substitute assignments have been invented. The historical 552-versus-550 discrepancy remains separate and unchanged. Record coverage, source evidence, and per-spell analyses are complete for this tranche; cumulative assignment completeness remains unresolved pending restoration of those legacy rows from a backup or reviewable source.
+
+Open questions retained at occurrence level include the scope/interactions of Glibness truth-detection effects; Glyph of Warding custom-trigger adjudication and the arbitrary stored-spell dependency; Guards and Wards' one-year casting schedule edge cases; Hallow's optional DM-defined effect and target-filter semantics; and the spell-specific save, timing, spatial, and cross-effect ambiguities recorded in the ledger. Phase 1 remains unapproved; Phase 2 has not started.
+## Targeted cumulative-mapping recovery audit - 2026-11-03
+
+### Recovery sources checked
+
+- `git log --all --follow` has no history for the occurrence-mapping or label-crosswalk paths; the report directory is untracked in the current repository. HEAD is `fbdc175` and the reflog contains only repository commits predating these Step 4 report artifacts.
+- `git fsck --full --no-reflogs --unreachable` found five unreachable blobs (76, 10,684, 53,999, 21,826, and 17,026 bytes). Inspection identified Java/source-instruction/roadmap material, not the mapping or crosswalk.
+- No matching mapping/crosswalk backup was found in this workspace, its temporary directory, or the other same-project checkout inspected. The Volume Shadow Copy query could not enumerate snapshots because the command still requires administrator privileges.
+- Earlier Phase 1 reports preserve aggregate counts and pattern definitions, but not the missing per-occurrence assignment rows. Batch 01-06 JSON and the surviving occurrence ledger preserve source-specific mechanics and interim labels, not consolidated pattern IDs.
+
+### Verified recovery and reconciliation
+
+The current mapping was retained and checked against the batch JSON records that still contain consolidated IDs. Batch 07 contributes 695 assignment rows over 298 occurrences; Batch 08 contributes 1,038 rows over 429 occurrences. All 1,733 rows match their Batch 07-08 JSON occurrence/pattern assignments, have unique occurrence/pattern pairs, use catalog IDs, and resolve to source evidence. Rebuilt catalog counts sum to 1,733. The crosswalk has 852 interim labels: 678 have verified IDs from the surviving mapped batches and 174 remain unmapped. These are verified-subset totals, not complete historical cumulative totals.
+
+The prior checkpoint was 2,043 assignments: 550 from the pre-Batch-07 crosswalk, 695 from Batch 07, and 798 from Batch 08 ordinals 1-80. Adding the verified 240 assignments for ordinals 81-100 gives the expected 2,283 if the prior 550 aggregate is accepted. The exact missing rows are the 550 pre-Batch-07 assignments; their pattern distribution and occurrence-level pairings are not present in recoverable artifacts. A separate earlier report claimed 552 for that same pre-Batch-07 set. That two-assignment historical discrepancy remains unresolved and is not added to either the verified mapping or the expected 2,283 total. Using 552 would imply 2,285, not 2,283.
+
+The ledger contains 992 unique occurrence rows with IDs in the range SPM-001 through SPM-1003. Three absent IDs (SPM-135, SPM-147, SPM-237) have explicit removed-duplicate dispositions. Eight further sequence gaps (SPM-269 through SPM-274, SPM-557, and SPM-558) have no matching disposition or surviving occurrence record; their intended status is unknown. Existing IDs and Batch 07-08 mappings were not changed to fill these gaps.
+
+### Candidate overlap and proposed next step
+
+Eleven legacy interim labels also occur in mapped Batches 07-08. Applying their surviving label mappings would yield 66 candidate assignments across older rows. These are not restored as historical facts: the prior crosswalk is absent, and later assignments alone do not prove that each earlier occurrence had the same classification at the time. The other 174 legacy-only labels have no surviving consolidated IDs.
+
+If restoration from an external backup is unavailable, a separate evidence-based reclassification should be proposed for review before execution. It should inspect each of the 265 pre-Batch-07 ledger rows, including the nine `AUDIT` rows, against its immutable source record and exact nested locator; use current catalog definitions; record provenance distinguishing recovered mappings from newly reviewed assignments; and independently account for the eight unexplained ID gaps. Shared-label matches should be treated only as hypotheses until each source occurrence is checked. The 550/552 totals should be comparison checkpoints, never targets for adding assignments.
+
+Validation passed for the recoverable subset: 1,733 mapping rows exactly match Batch 07-08 JSON; all 727 mapped occurrences are represented; mapping pairs are unique; all catalog IDs and source evidence locators resolve; crosswalk IDs agree with the mapping; consolidation counts sum to the mapping; interim label counts sum to all 992 ledger rows; CSV/JSON files parse as UTF-8. Cumulative assignment completeness remains unresolved pending backup restoration or approval of the separate evidence-based review.
+## Evidence-based legacy reclassification checkpoint - first 50 surviving occurrences
+
+The first 50 surviving pre-Batch-07 ledger rows (`SPM-001`-`SPM-050`) were reviewed in ledger order against their original records and exact evidence locators. They cover 12 records from `spells-aag.json` (2), `spells-ai.json` (7), `spells-aitfr-avt.json` (1), and `spells-au.json` (2): Air Bubble, Create Spelljamming Helm, Distort Value, Fast Friends, Gift of Gab, Incite Greed, Jim's Glowing Coin, Jim's Magic Missile, Motivational Speech, Linked Glyphs, Aura of Evasion, and Battle Familiar.
+
+The pass adds **123 source-reclassified assignment rows** across **49 of the 50 occurrences**, all tagged `RECLASSIFIED_FROM_SOURCE` in the assignment mapping and occurrence ledger. SPM-012 (Fast Friends' friendly service/activity compulsion) remains without a catalog assignment: R43 explicitly requires a mental link, while U27 is Geas-specific. The associated Charmed condition is separately mapped at SPM-011. The behavior facet and proposed need for a reusable compelled-service pattern are recorded as an open question; no pattern was forced. No catalog pattern was added.
+
+### Pattern assignments in this pass
+
+| Pattern | Assignments | Example occurrence IDs |
+|---|---:|---|
+| R01 | 14 | SPM-001, SPM-010, SPM-024, SPM-045 |
+| R02 | 11 | SPM-001, SPM-019, SPM-028, SPM-049 |
+| R03 | 7 | SPM-032, SPM-034, SPM-035, SPM-045 |
+| R05 | 6 | SPM-011, SPM-013, SPM-019, SPM-043 |
+| R06 | 2 | SPM-013, SPM-021 |
+| R07 | 2 | SPM-008, SPM-033 |
+| R08 | 3 | SPM-024, SPM-025, SPM-026 |
+| R09 | 7 | SPM-013, SPM-023, SPM-025, SPM-028 |
+| R10 | 3 | SPM-024, SPM-025, SPM-026 |
+| R11 | 6 | SPM-002, SPM-011, SPM-019, SPM-032 |
+| R13 | 1 | SPM-020 |
+| R14 | 2 | SPM-028, SPM-031 |
+| R15 | 2 | SPM-006, SPM-050 |
+| R16 | 5 | SPM-007, SPM-014, SPM-017, SPM-032 |
+| R17 | 4 | SPM-016, SPM-029, SPM-032, SPM-050 |
+| R18 | 9 | SPM-002, SPM-006, SPM-007, SPM-014 |
+| R19 | 7 | SPM-013, SPM-014, SPM-021, SPM-029 |
+| R20 | 3 | SPM-004, SPM-018, SPM-040 |
+| R21 | 1 | SPM-015 |
+| R22 | 2 | SPM-009, SPM-031 |
+| R23 | 2 | SPM-003, SPM-027 |
+| R24 | 2 | SPM-027, SPM-039 |
+| R25 | 4 | SPM-037, SPM-045, SPM-046, SPM-049 |
+| R26 | 2 | SPM-047, SPM-049 |
+| R27 | 3 | SPM-034, SPM-035, SPM-036 |
+| R36 | 4 | SPM-022, SPM-032, SPM-037, SPM-048 |
+| R37 | 1 | SPM-002 |
+| U01 | 1 | SPM-017 |
+| U02 | 1 | SPM-025 |
+| U03 | 1 | SPM-026 |
+| U04 | 3 | SPM-034, SPM-035, SPM-036 |
+| U05 | 1 | SPM-038 |
+| U06 | 1 | SPM-050 |
+
+The specialized assignments U01-U06 reuse existing catalog definitions: cognitive memory replacement; critical-hit damage replacement; attack-roll cascade failure; paired glyph architecture (three Linked Glyphs occurrences); stored-spell concentration override; and existing-familiar stat-block conversion. Generic patterns capture independent eligibility, targeting, roll, damage, lifecycle, and spatial mechanics where the evidence supports them.
+
+### Classification corrections and boundaries
+
+- SPM-043 (Aura of Evasion) maps to R05 only for converting successful/failed save damage outcomes. R10 was removed because the aura does not itself apply a damage payload.
+- SPM-034 no longer duplicates its trigger event as generic R17; the alarm branch is represented by U04/R27 plus its separate distance termination and alarm-signal effects.
+- SPM-049 uses R02/R25/R26 for one-at-a-time choice and summoned-familiar replacement; the generic R19 assignment was removed because R26 already covers this summoned-entity lifecycle.
+- SPM-050 describes eligibility, stat-block conversion, and the added attack permission, mapped to R01/R15/R17/U06. Its temporary-HP depletion and reversion mechanics are separately recorded at SPM-051, and spell-slot input scaling at SPM-052; both are outside this 50-occurrence pass and were left unchanged.
+- Source review corrected SPM-037 and its Batch 01 JSON analysis to include the exact conditional placement: creatures or harmful objects/traps from the stored spell appear as close as possible to the effect glyph. The same occurrence ID, locator, dependencies, and Step 5 behavior boundary are preserved.
+
+Battle Familiar's spell-native creation, eligible form choice, initiative/lifecycle rules, existing-familiar conversion, and added attack permission remain discoverable in Step 4. Creature stat blocks, Brute/Flyer/Stalker statistics, traits, actions, and creature-specific combat behavior remain deferred to Step 5. Linked Glyphs records its AitFR-AVT two-glyph alarm/stored-spell architecture, distinct distance limits, effect-glyph area origin, and conditional near-glyph placement. Its AitFR-FCD `otherSources` reference was not independently compared in this pass.
+
+### Cumulative reconciliation after this pass
+
+The mapping contains **1,856 assignments**: 1,733 verified Batch 07-08 rows plus 123 `RECLASSIFIED_FROM_SOURCE` rows. The 73-row consolidation count inventory sums to 1,856; the 852-label crosswalk has 131 labels without a mapped ID. The occurrence ledger remains at 992 rows and the interim occurrence counts sum to 992. There are 776 mapped occurrence IDs and 216 unmapped ledger rows: the one unresolved SPM-012 plus 215 legacy rows outside this pass. The 50-row scope has not forced the prior aggregate discrepancy: if the pre-Batch-07 total of 550 is used, 427 assignments remain against that aggregate; the separate 552 claim would leave 429 and remains unresolved. The earlier expected total 2,283 is still not reached, and is not used to generate assignments.
+
+### Sequence-gap investigation
+
+The three absent IDs SPM-135, SPM-147, and SPM-237 have removed-duplicate dispositions. The six IDs SPM-269-SPM-274 are between the nine `AUDIT` ledger rows (SPM-260-SPM-268) and the first Batch 07 occurrence (SPM-275); no surviving source occurrence, batch record, report locator, or disposition identifies them. SPM-557 and SPM-558 precede Nathair's Mischief outcome rows SPM-559-SPM-562. The source and Batch 07 analysis contain the parent table occurrences SPM-323/324 and four individual outcome rows, while historical report notes discuss a parent-table/outcome classification correction, but no artifact connects that correction to IDs 557/558. All eight gaps remain unexplained; none were created, assigned, or renumbered.
+
+The occurrence mapping now carries `assignmentProvenance`; the occurrence ledger carries `classificationProvenance` and a classification note for unresolved facets. Batch 07-08 rows retain their assignments and are labeled `VERIFIED_FROM_BATCH_JSON`. Phase 1 remains unapproved and Phase 2 has not started.

@@ -1,0 +1,489 @@
+{
+    "batch":  "01",
+    "method":  "Manual record-by-record review of complete spell record, entries tree, and entriesHigherLevel tree; source locators use JSON array indexes.",
+    "records":  [
+                    {
+                        "source":  "AAG",
+                        "name":  "Air Bubble",
+                        "sourceFile":  "spells-aag.json",
+                        "recordLocator":  "$.spell[0]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "targeting_and_eligibility",
+                                              "locator":  "$.spell[0].entries[0]",
+                                              "mechanic":  "Create a globe around one visible, willing creature within 60 feet; only one head is surrounded if the creature has multiple heads.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Creature identity/traits (Step 5)",
+                                                                   "Suffocation rule (Step 2)"
+                                                               ],
+                                              "ambiguity":  "The source conditions suffocation protection on heads sharing one respiratory system; physiology is not otherwise defined."
+                                          },
+                                          {
+                                              "pattern":  "environmental_protection_and_duration",
+                                              "locator":  "$.spell[0].entries[0]; $.spell[0].duration[0]",
+                                              "mechanic":  "The globe supplies fresh air for 24 hours or until the spell ends, preventing suffocation for the covered creature under the stated physiological assumption.",
+                                              "basis":  "Structured duration plus source prose",
+                                              "dependencies":  [
+                                                                   "Suffocation rule (Step 2)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "upcast_quantity_scaling",
+                                              "locator":  "$.spell[0].entriesHigherLevel[0].entries[0]",
+                                              "mechanic":  "For each slot level above 2nd, create two additional fresh-air globes.",
+                                              "basis":  "Source prose"
+                                          }
+                                      ],
+                        "structuredMechanics":  [
+                                                    "2nd-level conjuration; one-action casting; point range 60 feet; somatic component; timed 24-hour duration; miscTag SGT."
+                                                ],
+                        "entryDisposition":  "All prose and higher-level mechanics represented in the discovery inventory; no prose omitted.",
+                        "summoningBoundary":  "Not a creature summon."
+                    },
+                    {
+                        "source":  "AAG",
+                        "name":  "Create Spelljamming Helm",
+                        "sourceFile":  "spells-aag.json",
+                        "recordLocator":  "$.spell[1]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "costed_consumed_material",
+                                              "locator":  "$.spell[1].components.m",
+                                              "mechanic":  "Requires a crystal rod worth at least 5,000 gp; the spell consumes the rod.",
+                                              "basis":  "Structured component fields and source text",
+                                              "dependencies":  [
+                                                                   "Item identity/reference (Step 3 or Step 9 boundary)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "targeting_and_object_restriction",
+                                              "locator":  "$.spell[1].entries[0]",
+                                              "mechanic":  "While holding the casting rod, touch an unoccupied chair of Large size or smaller.",
+                                              "basis":  "Source prose"
+                                          },
+                                          {
+                                              "pattern":  "object_transformation_and_item_reference",
+                                              "locator":  "$.spell[1].entries[0]",
+                                              "mechanic":  "The rod disappears and the chair becomes a spelljamming helm; the effect is instantaneous.",
+                                              "basis":  "Source prose plus duration",
+                                              "dependencies":  [
+                                                                   "Item reference: spelljamming helm (Step 3/Step 9 classification unresolved)",
+                                                                   "Object/size rules (Step 2/Step 3)"
+                                                               ],
+                                              "ambiguity":  "The generated helm\u0027s properties are not described here and depend on the referenced item/domain."
+                                          }
+                                      ],
+                        "structuredMechanics":  [
+                                                    "5th-level transmutation; one action; touch; verbal and somatic components; material cost 5,000 gp and consumed; instant duration."
+                                                ],
+                        "entryDisposition":  "All spell-level effects represented; generated item\u0027s independent properties remain a reference dependency.",
+                        "summoningBoundary":  "Not creature generation."
+                    },
+                    {
+                        "source":  "AI",
+                        "name":  "Distort Value",
+                        "sourceFile":  "spells-ai.json",
+                        "recordLocator":  "$.spell[0]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "object_eligibility_and_illusion",
+                                              "locator":  "$.spell[0].entries[1]",
+                                              "mechanic":  "Touch an object no more than 1 foot on a side; illusory polish/flourishes double its perceived value, or illusory damage reduces perceived value by half, for 8 hours.",
+                                              "basis":  "Source prose plus duration"
+                                          },
+                                          {
+                                              "pattern":  "ability_check_detection",
+                                              "locator":  "$.spell[0].entries[1]",
+                                              "mechanic":  "An examiner can identify true value with an Intelligence (Investigation) check against the caster\u0027s spell save DC.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Ability/skill check and DC (Step 2)",
+                                                                   "Spell save DC source convention (Step 2/Spell domain)"
+                                                               ],
+                                              "ambiguity":  "The prose defines an examination check but does not say whether repeated examinations are allowed."
+                                          },
+                                          {
+                                              "pattern":  "upcast_size_scaling",
+                                              "locator":  "$.spell[0].entriesHigherLevel[0].entries[0]",
+                                              "mechanic":  "Maximum object side length increases by 1 foot per slot level above 1st.",
+                                              "basis":  "Source prose"
+                                          }
+                                      ],
+                        "structuredMechanics":  [
+                                                    "1st-level illusion; 1-minute casting; touch; verbal component; timed 8-hour duration."
+                                                ],
+                        "entryDisposition":  "The introductory flavor sentence at entries[0] adds no actionable mechanic; both rules paragraphs and higher-level scaling are accounted for.",
+                        "summoningBoundary":  "Not a creature summon."
+                    },
+                    {
+                        "source":  "AI",
+                        "name":  "Fast Friends",
+                        "sourceFile":  "spells-ai.json",
+                        "recordLocator":  "$.spell[1]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "targeting_and_eligibility",
+                                              "locator":  "$.spell[1].entries[0]",
+                                              "mechanic":  "Choose one humanoid within 30 feet that can see, hear, and understand the caster.",
+                                              "basis":  "Source prose plus affectsCreatureType"
+                                          },
+                                          {
+                                              "pattern":  "saving_throw_and_condition",
+                                              "locator":  "$.spell[1].entries[0]",
+                                              "mechanic":  "A failed Wisdom save makes the target charmed by the caster while the spell lasts.",
+                                              "basis":  "Structured savingThrow/conditionInflict plus source prose",
+                                              "dependencies":  [
+                                                                   "Condition: charmed (Step 2)",
+                                                                   "Saving throw and spell DC (Step 2/Spell domain)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "compelled_service_and_task_choices",
+                                              "locator":  "$.spell[1].entries[0]; $.spell[1].entries[1]",
+                                              "mechanic":  "The charmed target undertakes requested services or activities in a friendly manner to the best of its ability; the caster may set new tasks after completion or end the current task.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Charm behavior/status semantics (Step 2)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "conditional_repeat_save",
+                                              "locator":  "$.spell[1].entries[1]",
+                                              "mechanic":  "A task that might harm the target or conflicts with its normal activities/desires permits another Wisdom save; the target has advantage on that save if the caster or companions are fighting it.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Saving throw, advantage, combat state (Step 2)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "termination_and_post_effect_awareness",
+                                              "locator":  "$.spell[1].entries[1]; $.spell[1].entries[2]; $.spell[1].duration[0]",
+                                              "mechanic":  "Certain death from the requested activity ends the spell; otherwise concentration lasts up to 1 hour. When it ends, the target knows it was charmed.",
+                                              "basis":  "Structured concentration/duration plus source prose",
+                                              "ambiguity":  "The threshold represented by \u0027would result in certain death\u0027 depends on adjudicating the requested activity."
+                                          },
+                                          {
+                                              "pattern":  "upcast_target_scaling",
+                                              "locator":  "$.spell[1].entriesHigherLevel[0].entries[0]",
+                                              "mechanic":  "Target one additional creature per slot level above 3rd.",
+                                              "basis":  "Source prose"
+                                          }
+                                      ],
+                        "structuredMechanics":  [
+                                                    "3rd-level enchantment; action; range 30 feet; verbal component; concentration up to 1 hour; Wisdom save; charmed; affects humanoids; area tags MT/ST; misc tags SCT/SGT."
+                                                ],
+                        "entryDisposition":  "All three rule paragraphs and scaling are represented; opening rationale is flavor.",
+                        "summoningBoundary":  "Not a creature summon."
+                    },
+                    {
+                        "source":  "AI",
+                        "name":  "Gift of Gab",
+                        "sourceFile":  "spells-ai.json",
+                        "recordLocator":  "$.spell[2]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "reaction_trigger",
+                                              "locator":  "$.spell[2].time[0]",
+                                              "mechanic":  "Cast as a reaction when the caster speaks to another creature.",
+                                              "basis":  "Structured time condition"
+                                          },
+                                          {
+                                              "pattern":  "memory_alteration_and_replacement",
+                                              "locator":  "$.spell[2].entries[2]",
+                                              "mechanic":  "Each creature of the caster\u0027s choice within 5 feet forgets everything the caster said during the preceding 6 seconds and remembers instead the words used as the spell\u0027s verbal component.",
+                                              "basis":  "Source prose",
+                                              "ambiguity":  "The entry describes listeners in the \u0027immediate area\u0027 and then specifies 5 feet; the exact scope is governed by the latter sentence. No save or resistance is specified."
+                                          }
+                                      ],
+                        "structuredMechanics":  [
+                                                    "2nd-level enchantment; reaction trigger; self range; verbal, somatic, and r components; instant; area tag MT."
+                                                ],
+                        "entryDisposition":  "The quote and introductory anecdote are flavor/origin; operative memory effect is accounted for.",
+                        "openQuestion":  "The meaning of source component key `r` is not apparent from this record; it is not interpreted as a rule component without source convention evidence.",
+                        "summoningBoundary":  "Not a creature summon."
+                    },
+                    {
+                        "source":  "AI",
+                        "name":  "Incite Greed",
+                        "sourceFile":  "spells-ai.json",
+                        "recordLocator":  "$.spell[3]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "costed_material_component",
+                                              "locator":  "$.spell[3].components.m",
+                                              "mechanic":  "Requires a gem worth at least 50 gp; source does not mark it consumed.",
+                                              "basis":  "Structured component"
+                                          },
+                                          {
+                                              "pattern":  "multi_target_choice_and_saving_throw",
+                                              "locator":  "$.spell[3].entries[0]",
+                                              "mechanic":  "Present the gem and choose any number of creatures within 30 feet that can see the caster; each makes a Wisdom save or is charmed.",
+                                              "basis":  "Structured savingThrow/conditionInflict plus prose",
+                                              "dependencies":  [
+                                                                   "Condition: charmed (Step 2)",
+                                                                   "Saving throw/DC (Step 2/Spell domain)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "compelled_movement_and_restriction",
+                                              "locator":  "$.spell[3].entries[0]",
+                                              "mechanic":  "Affected creatures can only use movement to approach safely; while within 5 feet of the caster, they cannot move and stare at the gem.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Movement and turn restrictions (Step 2)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "ongoing_save_and_termination",
+                                              "locator":  "$.spell[3].entries[0]; $.spell[3].entries[1]; $.spell[3].duration[0]",
+                                              "mechanic":  "Concentration lasts up to 1 minute; the effect also ends for a target if caster/allies harm it or if it succeeds on a Wisdom save at the end of its turn.",
+                                              "basis":  "Structured duration plus source prose",
+                                              "dependencies":  [
+                                                                   "Damage/harm trigger and saving throw timing (Step 2)"
+                                                               ]
+                                          }
+                                      ],
+                        "structuredMechanics":  [
+                                                    "3rd-level enchantment; action; 30 feet; verbal/somatic and 50-gp gem; concentration up to 1 minute; Wisdom save; charmed; area MT; misc SGT."
+                                                ],
+                        "entryDisposition":  "All operative clauses accounted for; opening setup is flavor.",
+                        "summoningBoundary":  "Not a creature summon."
+                    },
+                    {
+                        "source":  "AI",
+                        "name":  "Jim\u0027s Glowing Coin",
+                        "sourceFile":  "spells-ai.json",
+                        "recordLocator":  "$.spell[4]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "object_projectile_and_light_effect",
+                                              "locator":  "$.spell[4].entries[0]",
+                                              "mechanic":  "Hurl the coin component to a spot within 60 feet; it sheds light as the Light spell for 1 minute.",
+                                              "basis":  "Structured component/range/duration plus prose",
+                                              "dependencies":  [
+                                                                   "Spell reference: Light (Step 4)",
+                                                                   "Object identity (Step 3, if needed)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "multi_target_save_and_distraction",
+                                              "locator":  "$.spell[4].entries[0]",
+                                              "mechanic":  "Each visible creature of the caster\u0027s choice within 30 feet of the coin makes a Wisdom save or is distracted for the duration; it has disadvantage on Wisdom (Perception) checks and initiative rolls.",
+                                              "basis":  "Structured savingThrow plus prose",
+                                              "dependencies":  [
+                                                                   "Wisdom save/DC, skill check, disadvantage, initiative (Step 2)"
+                                                               ]
+                                          }
+                                      ],
+                        "structuredMechanics":  [
+                                                    "2nd-level enchantment; action; range 60 feet; somatic, coin material, and r component; 1-minute duration; Wisdom save; area MT; misc SGT."
+                                                ],
+                        "entryDisposition":  "Opening tactic anecdote is flavor; both operative sentences are accounted for.",
+                        "openQuestion":  "As in Gift of Gab, component key `r` requires source-convention research. \u0027Distracted\u0027 is an effect label, not a named condition in this record; the actual roll penalties are explicit.",
+                        "summoningBoundary":  "Not a creature summon."
+                    },
+                    {
+                        "source":  "AI",
+                        "name":  "Jim\u0027s Magic Missile",
+                        "sourceFile":  "spells-ai.json",
+                        "recordLocator":  "$.spell[5]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "multiple_attack_projectiles",
+                                              "locator":  "$.spell[5].entries[2]",
+                                              "mechanic":  "Create three darts; each targets a visible creature chosen by the caster within 120 feet and requires a separate ranged spell attack; a hit deals 2d4 force damage.",
+                                              "basis":  "Structured spellAttack/damageInflict plus prose",
+                                              "dependencies":  [
+                                                                   "Attack roll and damage (Step 2)",
+                                                                   "Target creature references (Step 5 as needed)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "critical_hit_exception",
+                                              "locator":  "$.spell[5].entries[3]",
+                                              "mechanic":  "A critical hit deals 5d4 for that dart instead of doubling damage dice.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Critical-hit rule (Step 2)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "catastrophic_roll_failure",
+                                              "locator":  "$.spell[5].entries[3]",
+                                              "mechanic":  "If any dart\u0027s attack roll is 1, all darts miss and the caster takes 1 force damage per missile.",
+                                              "basis":  "Source prose",
+                                              "ambiguity":  "The wording says an attack roll is a 1; no alternate natural-roll or attack-resolution convention is stated."
+                                          },
+                                          {
+                                              "pattern":  "upcast_projectile_and_cost_scaling",
+                                              "locator":  "$.spell[5].entriesHigherLevel[0].entries[0]",
+                                              "mechanic":  "One additional dart and a 1-gp increase in the royalty component per slot level above 1st.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Source component key `r` convention unresolved"
+                                                               ]
+                                          }
+                                      ],
+                        "structuredMechanics":  [
+                                                    "1st-level evocation; action; 120 feet; verbal/somatic/r components; instant; ranged attack; force damage; area MT/ST."
+                                                ],
+                        "entryDisposition":  "Quote and introductory comparison are flavor; attack, damage, critical exception, failure consequence, and scaling are accounted for.",
+                        "openQuestion":  "Source component key `r` appears to relate to royalty in the scaling text, but its baseline requirements and exact semantic field need source convention review.",
+                        "summoningBoundary":  "Darts are spell effects, not creatures."
+                    },
+                    {
+                        "source":  "AI",
+                        "name":  "Motivational Speech",
+                        "sourceFile":  "spells-ai.json",
+                        "recordLocator":  "$.spell[6]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "multi_target_benefit",
+                                              "locator":  "$.spell[6].entries[1]",
+                                              "mechanic":  "Choose up to five creatures within 60 feet that can hear the caster; each gains 5 temporary hit points and advantage on Wisdom saves for 1 hour.",
+                                              "basis":  "Structured duration plus prose",
+                                              "dependencies":  [
+                                                                   "Temporary HP, saving throws, advantage (Step 2)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "triggered_attack_modifier",
+                                              "locator":  "$.spell[6].entries[1]",
+                                              "mechanic":  "If an affected creature is hit by an attack, it has advantage on its next attack roll.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Attack event and advantage (Step 2)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "per_target_termination",
+                                              "locator":  "$.spell[6].entries[1]",
+                                              "mechanic":  "The spell ends for an affected creature once it loses the temporary hit points granted by this spell.",
+                                              "basis":  "Source prose",
+                                              "ambiguity":  "The record does not define how to distinguish these temporary hit points if they are combined with other temporary hit points."
+                                          },
+                                          {
+                                              "pattern":  "upcast_numeric_scaling",
+                                              "locator":  "$.spell[6].entriesHigherLevel[0].entries[0]",
+                                              "mechanic":  "Granted temporary hit points increase by 5 for each slot level above 3rd.",
+                                              "basis":  "Source prose"
+                                          }
+                                      ],
+                        "structuredMechanics":  [
+                                                    "3rd-level enchantment; 1-minute casting; 60 feet; verbal component; timed 1-hour duration; misc ADV/SGT/THP; area MT."
+                                                ],
+                        "entryDisposition":  "Quote is flavor; the operative benefit, attack trigger, per-target end condition, and upcast scaling are accounted for.",
+                        "summoningBoundary":  "Not a creature summon."
+                    },
+                    {
+                        "source":  "AitFR-AVT",
+                        "name":  "Linked Glyphs",
+                        "sourceFile":  "spells-aitfr-avt.json",
+                        "recordLocator":  "$.spell[0]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "mechanics":  [
+                                          {
+                                              "pattern":  "persistent_placed_triggered_effect",
+                                              "locator":  "$.spell[0].entries[0]; $.spell[0].entries[1]; $.spell[0].entries[2]; $.spell[0].entries[3]; $.spell[0].entries[4]; $.spell[0].duration[0]",
+                                              "mechanic":  "Create a nearly invisible detection glyph on a surface or inside a closable object, within a 10-foot-diameter maximum area. The spell is permanent until dispelled or triggered, but ends untriggered if the surface/object moves more than 10 feet from the casting location. The caster defines a trigger and may refine it by circumstances, physical characteristics, creature kind, alignment, and exclusions such as a password.",
+                                              "basis":  "Structured duration plus source prose",
+                                              "dependencies":  [
+                                                                   "Object/surface identity and movement (Step 3)",
+                                                                   "Creature-kind and alignment references (Step 5/character domains)",
+                                                                   "Investigation check/DC (Step 2)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "detection_check",
+                                              "locator":  "$.spell[0].entries[1]",
+                                              "mechanic":  "Finding either glyph requires an Intelligence (Investigation) check against the caster\u0027s spell save DC.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Ability/skill check and DC (Step 2)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "linked_glyph_choice_and_alarm",
+                                              "locator":  "$.spell[0].entries[5].entries[0]",
+                                              "mechanic":  "Choose an alarm glyph: detection/effect glyphs must remain within 100 miles. On trigger, the effect glyph produces the Alarm spell\u0027s mental ping if the caster is within 1 mile and wakes the caster if asleep.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Spell reference: Alarm (Step 4)",
+                                                                   "Distance, mental alert, sleep/waking rules (Step 2)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "linked_glyph_stored_spell",
+                                              "locator":  "$.spell[0].entries[6].entries[0]",
+                                              "mechanic":  "Alternatively, place glyphs within 100 feet and store a prepared spell of 4th level or lower, cast during glyph creation; stored spell must target one creature or an area and has no immediate effect.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Spell identity/preparation/targeting (Step 4)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "triggered_target_redirection",
+                                              "locator":  "$.spell[0].entries[6].entries[0]",
+                                              "mechanic":  "When triggered, a stored spell targets the creature that triggered it, or an area centered on the effect glyph.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Triggering creature (Step 5 as needed); stored spell targeting (Step 4)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "summon_and_harmful_object_placement",
+                                              "locator":  "$.spell[0].entries[6].entries[0]",
+                                              "mechanic":  "When the stored spell summons hostile creatures or creates harmful objects or traps, those creatures or objects appear as close as possible to the effect glyph; creature-specific behavior is deferred to Step 5.",
+                                              "basis":  "Source prose; Step 5 creature-behavior deferral",
+                                              "dependencies":  [
+                                                                   "Stored spell and creature/object/trap domains (Steps 4, 5, 9)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "concentration_duration_override",
+                                              "locator":  "$.spell[0].entries[6].entries[0]",
+                                              "mechanic":  "A stored concentration spell lasts for its full duration after activation.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Concentration and duration (Step 2/Spell domain)"
+                                                               ],
+                                              "ambiguity":  "This is a spell-specific override of the stored spell\u0027s ordinary concentration requirement; interaction with any other concentration spell by the caster is not described here."
+                                          },
+                                          {
+                                              "pattern":  "upcast_stored_spell_scaling",
+                                              "locator":  "$.spell[0].entriesHigherLevel[0].entries[0]",
+                                              "mechanic":  "When cast with a slot of 5th level or higher for a spell glyph, the stored prepared spell can be up to the level of the slot used.",
+                                              "basis":  "Source prose",
+                                              "dependencies":  [
+                                                                   "Spell level and preparation (Step 4)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "costed_consumed_material",
+                                              "locator":  "$.spell[0].components.m",
+                                              "mechanic":  "Requires incense and powdered diamond worth 300 gp; component is consumed.",
+                                              "basis":  "Structured component fields and source text",
+                                              "dependencies":  [
+                                                                   "Step 3 component precedent"
+                                                               ]
+                                          }
+                                      ],
+                        "structuredMechanics":  [
+                                                    "3rd-level abjuration; 1-hour casting; touch; verbal/somatic and consumed 300-gp material; permanent until dispelled or triggered; conditionInflict invisible; misc PRM."
+                                                ],
+                        "entryDisposition":  "Nested alarm and spell glyph subentries and higher-level clause all reviewed. This spell stores/activates another spell; summoning details of that stored spell remain part of the stored spell\u0027s own mechanics, with placement constraint supplied here.",
+                        "sourceVariation":  "otherSources links AitFR-FCD p. 11 and referenceSources contains AitFR-FCD; this record alone does not establish whether the linked-source version is mechanically identical.",
+                        "summoningBoundary":  "The spell\u0027s placement rule is in Step 4 scope. Creature stat blocks/behavior of a stored spell\u0027s summon are deferred to the underlying spell\u0027s record and Step 5 dependencies."
+                    }
+                ]
+}

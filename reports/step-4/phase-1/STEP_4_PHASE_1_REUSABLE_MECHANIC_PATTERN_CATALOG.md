@@ -1,0 +1,365 @@
+# Step 4 — Phase 1 Reusable Spell Mechanic Pattern Consolidation
+
+**Status:** Reusable-pattern consolidation covers 70 of 969 spells across batches 01-06. Phase 1 is incomplete and unapproved. Counts and occurrence mappings are cumulative only over analyzed records.
+
+## Scope and method
+
+Reviewed all 86 existing occurrence rows and their linked evidence summaries in `spell-mechanics-batch-01.json` through `spell-mechanics-batch-03.json`. This work consolidates their classifications only; it does not revise the underlying spell mechanics, prose summaries, evidence locators, dependencies, or ambiguities. The original interim pattern labels remain in `spell-mechanic-occurrences.csv` as `pattern`; each occurrence now also has a stable `occurrenceId` (`SPM-001`–`SPM-086`).
+
+The manual label crosswalk maps each of the 81 original labels to one or more reusable pattern IDs. The resulting occurrence mapping duplicates the original evidence fields on each mapping row so each assignment can be reviewed without losing its original source context.
+
+## Consolidation totals
+
+| Measure | Count |
+|---|---:|
+| Mechanical families | 7 |
+| Reusable patterns | 27 |
+| Unique exception patterns | 8 |
+| Nonmechanical source-cue classifications | 1 |
+| Original occurrence rows | 86 |
+| Original occurrence rows mapped at least once | 86 |
+| Occurrence-to-pattern assignments | 177 |
+| Distinct spells with mapped occurrences | 20 |
+
+The 177 assignments exceed 86 because a source occurrence may contain independent reusable mechanics. Pattern-level occurrence counts sum to 177; deduplicating by `occurrenceId` reconciles to exactly 86 originals. Eight unique exceptions are pattern categories, not a count of source rows: `U04` occurs three times in Linked Glyphs. One of the 86 source rows, Dueling Ground's conditional crown-like visual cue, is classified as nonmechanical because the source states no game-state consequence; it remains preserved as `N01`, so it is included in reconciliation.
+
+## Family catalog and counts
+
+Affected-spell counts are distinct `(source, name)` records within each pattern. They overlap across patterns.
+
+| Family | Theme | Assignment count |
+|---|---|---:|
+| F1 | Targeting and spatial structure | 33 |
+| F2 | Resolution and roll outcomes | 28 |
+| F3 | Effects and state changes | 41 |
+| F4 | Timing, duration, and lifecycle | 37 |
+| F5 | Components, resources, and scaling | 14 |
+| F6 | Summoning and spell composition | 13 |
+| F7 | Unique exceptions and source-only cues | 11 |
+| **Total** |  | **177** |
+
+The complete definitions, spell-specific parameters to retain, and Step 2/3/5 dependencies are in `spell-reusable-pattern-catalog.csv`. Reconciled occurrence and affected-spell counts for each catalog ID are in `spell-pattern-consolidation-counts.csv`.
+
+### F1 — Targeting and spatial structure
+
+| ID | Reusable pattern | Occurrences | Spells |
+|---|---|---:|---:|
+| R01 | Target eligibility and selection | 10 | 10 |
+| R02 | Target cardinality and per-target choice | 10 | 9 |
+| R03 | Area geometry, origin, and placement | 8 | 7 |
+| R04 | Spatial event trigger and frequency | 5 | 2 |
+
+The shared structure is eligibility, count/choice, spatial form, and event boundary. Preserve each spell's exact visibility/willingness/type/size limits, geometry, origin, and trigger cadence as parameters. Step 2 movement/area concepts and Step 5 creature identities are dependencies where applicable.
+
+### F2 — Resolution and roll outcomes
+
+| ID | Reusable pattern | Occurrences | Spells |
+|---|---|---:|---:|
+| R05 | Saving throw gate and outcome | 11 | 10 |
+| R06 | Repeated saving throw schedule | 5 | 5 |
+| R07 | Ability or skill check against DC | 2 | 2 |
+| R08 | Attack rolls and projectile sequences | 1 | 1 |
+| R09 | Roll modifiers and resolution exceptions | 9 | 7 |
+
+R05 captures save ability/DC dependency and success/failure branching; source-specific half damage, no damage, condition, and follow-up outcomes remain explicit. R06 preserves the exact start/end-turn schedule and per-target success consequence. R08 captures separate attack/projectile resolution. U02/U03 retain the unusual critical-hit and volley-wide attack-roll exceptions as named exceptions rather than treating them as ordinary roll modifiers. These patterns can reuse Step 2 checks, saves, attacks, damage, and roll modifiers when their meanings match.
+
+### F3 — Effects and state changes
+
+| ID | Reusable pattern | Occurrences | Spells |
+|---|---|---:|---:|
+| R10 | Damage application | 12 | 7 |
+| R11 | Condition or status application and exclusion | 8 | 6 |
+| R12 | Numeric modifier or benefit | 2 | 2 |
+| R13 | Movement restriction or displacement | 4 | 3 |
+| R14 | Hit point, temporary hit point, and recovery change | 5 | 4 |
+| R15 | Object, environmental, and transformation effect | 6 | 6 |
+| R16 | Illusion and perceptual effect | 4 | 4 |
+
+These separate effect payloads from how a spell targets or resolves them. Exact damage types/amounts/repetition, condition duration and exceptions, movement changes, HP attribution, environmental consequences, and perception scope remain spell parameters. Existing Step 2 conditions/status, damage, movement, and HP concepts are relevant; Step 3 item references are dependencies for object effects. U01 distinguishes a specific memory rewrite/substitution from general illusion or perceptual effects.
+
+### F4 — Timing, duration, and lifecycle
+
+| ID | Reusable pattern | Occurrences | Spells |
+|---|---|---:|---:|
+| R17 | Action economy and event timing | 9 | 8 |
+| R18 | Duration, concentration, and persistence | 11 | 7 |
+| R19 | Termination, per-target lifecycle, and reapplication | 17 | 12 |
+
+R17 separates reaction, bonus-action, turn-start/end, and other event timing. R18 records duration/concentration/permanent placement. R19 captures target-specific termination, replacement, repeat eligibility, and cooldown. Keep the event and duration distinct even when they occur in one source sentence. Step 2's Action, Status/Concentration, and ending-condition patterns are possible precedents. U05 marks Linked Glyphs' full-duration concentration override as an exception.
+
+### F5 — Components, resources, and scaling
+
+| ID | Reusable pattern | Occurrences | Spells |
+|---|---|---:|---:|
+| R20 | Material cost and consumption | 3 | 3 |
+| R21 | Upcast target-count scaling | 3 | 3 |
+| R22 | Upcast effect-magnitude scaling | 4 | 4 |
+| R23 | Upcast created-quantity scaling | 2 | 2 |
+| R24 | Upcast resource or capacity scaling | 2 | 2 |
+
+Scaling is classified by what changes: target count, effect magnitude/size, created quantity, or resource/capacity. Preserve the threshold, increment, selected effect, and whether another quantity scales. R20 retains cost and consumption independently. Step 3 component/item records are possible references; do not infer item identities from component prose.
+
+### F6 — Summoning and spell composition
+
+| ID | Reusable pattern | Occurrences | Spells |
+|---|---|---:|---:|
+| R25 | Summon manifestation and eligibility | 2 | 2 |
+| R26 | Summoned entity control, choice, and lifecycle | 7 | 1 |
+| R27 | Linked or stored spell activation and target routing | 4 | 1 |
+
+R25 covers appearance, space, and eligible identity/type; R26 covers form choices, initiative/control instructions, recasting/replacement, spell-native termination, and slot-level inputs; R27 covers delayed spell storage/linkage/activation/routing. Battle Familiar's monster statistics, form-specific traits/actions, and combat behavior are analyzed and deferred to Step 5; its spell-native selection, initiative instruction, replacement, temporary-HP rule, and scaling input remain in scope. Linked Glyphs' summons/object placement instruction remains a property of the stored spell's activation path. These counts reflect only the first 20 analyzed spells and do not revise the provisional 63-record summoning inventory.
+
+### F7 — Unique exceptions and source-only cues
+
+| ID | Exception | Occurrences | Spells |
+|---|---|---:|---:|
+| U01 | Cognitive memory replacement | 1 | 1 |
+| U02 | Critical-hit damage replacement | 1 | 1 |
+| U03 | Attack-roll cascade failure | 1 | 1 |
+| U04 | Two-glyph linked trigger architecture | 3 | 1 |
+| U05 | Concentration-duration override | 1 | 1 |
+| U06 | Existing familiar stat-block conversion | 1 | 1 |
+| U07 | Instant-death interception and relocation | 1 | 1 |
+| U08 | Rest benefit with reapplication lockout | 1 | 1 |
+| N01 | Conditional narrative signifier (nonmechanical) | 1 | 1 |
+
+These are retained separately because the current evidence does not justify folding their distinctive semantics into a broader reusable mechanic without losing a source-defined exception. Each still maps to a broader reusable pattern where appropriate (for example, U02/U03 also map to R09, U06 to R26, and U07 to R13/R14/R19). N01 is explicitly not counted as a mechanical pattern or as one of the eight unique exceptions.
+
+## Reconciliation and preservation
+
+- The crosswalk has one row for each of the 81 original interim labels, with no missing or extra labels.
+- All 86 original occurrences have stable IDs and map to at least one catalog row.
+- The expanded mapping has 177 rows. No source occurrence is lost when it maps to multiple independent concepts.
+- The per-pattern count file's `occurrenceCount` values sum to 177 assignments; deduplicating occurrence IDs yields 86 originals. `affectedSpellCount` is counted distinctly per pattern.
+- Every mapping row copies the original label, mechanic text, exact evidence locator, evidence basis, dependency, and ambiguity from `spell-mechanic-occurrences.csv`.
+- The original 86 interpretations and three batch evidence files were not changed. Only stable occurrence IDs were added to the occurrence CSV; pattern assignments are separate files.
+
+## Classification questions for review
+
+1. Should U01, U02, U03, U06, U07, and U08 remain named exceptions, or should later full-catalog evidence show they are instances of broader reusable patterns? They remain separate now to avoid flattening distinctive semantics based on only 20 spells.
+2. Is U04 best treated as one unique linked-glyph architecture with R27/R04 component patterns, or should future spells establish a reusable persistent trigger-and-stored-effect family?
+3. Does R09 appropriately cover ordinary advantage/disadvantage and the generic location for U02/U03 while preserving those exceptions independently?
+4. Are R04 (spatial event triggers), R17 (action/turn timing), and R19 (effect termination) sufficiently distinct? Several occurrences intentionally map to more than one because they encode both trigger cadence and lifecycle result.
+5. N01 reclassifies the Dueling Ground crown cue from an interim mechanic-pattern label to a preserved nonmechanical source cue, consistent with the prior record analysis that it specifies no game-state outcome. Confirm this disposition during review.
+6. R26 and R27 have occurrences concentrated in one spell each. They are retained as reusable structural patterns because the semantics are independently meaningful and likely recur across the in-scope summoning/spell catalog; counts are explicitly limited to the analyzed subset.
+
+No schema design or runtime change is proposed here. This catalog is a Phase 1 research artifact only.
+
+## Cumulative consolidation update - Batches 04-06
+
+The initial 20-spell consolidation remains documented above as a historical checkpoint. Batches 04-06 add 173 occurrence rows and 391 occurrence-to-pattern assignments from the next 50 selected spells. Cumulative reconciliation is 259 source occurrence rows, 568 assignments, and 70 distinct analyzed spells. Assignment counts in `spell-pattern-consolidation-counts.csv` sum to 568; all 259 occurrence IDs appear in the mapping.
+
+The source artifacts already carried R28, R29, and U09 as earlier evidence-based extensions to the provisional seed of 27 reusable patterns and 8 unique exceptions. This update retains those patterns. The cumulative catalog now has 7 families, 35 reusable patterns, 13 unique exceptions, and 1 nonmechanical cue category. Newly added IDs are R30-R35 and U10-U13. The interim source-label count is 183; these labels are preserved as evidence labels, not proposed schema types.
+
+New reusable patterns are bounded resource accumulation/expenditure (R30), linked effect transfer (R31), table-driven conditional outcomes (R32), task assistance with production-time changes (R33), character-level effect scaling (R34), and zero-HP annihilation (R35). New source-specific exceptions are Circle-casting mode (U10), barrier-independent planar rift (U11), remaining-lifespan aging (U12), and no-save death at an HP threshold (U13). R35 is supported by Dark Star and Ravenous Void; creature death and carried-item treatment remain parameterized by the source wording.
+
+Previous exceptions U01-U09 were reviewed against the 50 new spells. None could be consolidated without erasing distinct semantics. In particular, U13 differs from U07's death interception; Circle casting has a separate caster/resource/duration/effect mode; and U11 states barrier traversal that ordinary rift placement/attack patterns do not capture.
+
+The detailed current catalog definitions and dependency notes remain in `spell-reusable-pattern-catalog.csv`; source occurrence mappings and evidence are in `spell-mechanic-occurrences.csv` and `spell-pattern-occurrence-mapping.csv`. Counts are subset counts. No schema design, canonical conversion, or runtime implementation is proposed.
+
+R28's definition now includes fixed damage reduction as well as resistance/immunity, supported by FRHoF Backlash. The reduction amount, triggering reaction, and retaliatory damage remain independent source-specific mechanics; this is a definition refinement, not a new pattern ID.
+
+## Current audited catalog state (70 records)
+
+The classification-quality audit supersedes the initial 86-occurrence consolidation totals below. The current occurrence ledger covers 70 completed records and contains 265 distinct occurrence rows mapped by 552 assignments. The catalog has 7 families, 38 reusable patterns (R01-R38), 13 unique exception patterns (U01-U13), and one nonmechanical cue (N01). The 185 interim labels are source-specific evidence labels, not the reusable-pattern count. Current per-pattern totals are in `spell-pattern-consolidation-counts.csv`.
+
+R15 is limited to actual entity form or functional-identity transformation. R36 covers object creation, state, position, damage, destruction, and interaction. R37 covers environmental field and hazard changes, including air, light, sound, terrain, ecology, and ignition. R28 covers damage reduction/resistance/immunity; R11 covers condition/status application, prevention, immunity, and removal; R38 covers spellcasting capability restrictions. These boundaries are reflected in the catalog CSV and occurrence crosswalk.
+
+The audited occurrence ledger removes three confirmed duplicate occurrence rows and adds nine missing or separated source-backed outcomes; SPM-165 retains the Wither and Bloom plant effect as a distinct outcome. All three deleted duplicate rows are documented in Discovery Report Section 15. All retained occurrences preserve their source evidence locator and existing IDs. Multi-pattern assignment remains valid when a source occurrence contains independent constituent mechanics, or where a U-pattern records an exceptional architecture in addition to reusable constituent behavior.
+
+This remains a partial catalog: 70 of 969 records are analyzed; the remaining 899 are unexamined. It is research only, with Step 5 summoned-creature mechanics deferred as documented in the deferral inventory. Phase 1 is not approved.
+
+## Superseded Batch 07 snapshot before classification-quality corrections
+
+This snapshot was current before the classification-quality correction section below. It reflects 170 analyzed spell records and the then-current CSV mapping; use the following correction snapshot for current totals. The catalog has 7 families, 40 reusable patterns, 16 unique exceptions, and 1 nonmechanical cue category. Batch 07 added R40 Damage vulnerability; no new unique exception was introduced.
+
+| ID | Reusable or exception pattern | Assignments | Affected spells |
+|---|---|---:|---:|
+| R01 | Target eligibility and selection | 61 | 54 |
+| R02 | Target cardinality and per-target choice | 37 | 36 |
+| R03 | Area geometry origin and placement | 56 | 46 |
+| R04 | Spatial event trigger and frequency | 28 | 21 |
+| R05 | Saving throw gate and outcome | 97 | 81 |
+| R06 | Repeated saving throw schedule | 17 | 17 |
+| R07 | Ability or skill check against DC | 13 | 10 |
+| R08 | Attack rolls and projectile sequences | 13 | 13 |
+| R09 | Roll modifiers and resolution exceptions | 50 | 41 |
+| R10 | Damage application | 85 | 71 |
+| R11 | Condition or status application, prevention and removal | 72 | 47 |
+| R12 | Numeric modifier or benefit | 27 | 27 |
+| R13 | Movement restriction or displacement | 53 | 40 |
+| R14 | Hit point temporary hit point and recovery change | 26 | 21 |
+| R15 | Entity transformation | 14 | 10 |
+| R16 | Illusion and perceptual effect | 21 | 17 |
+| R17 | Action economy and event timing | 114 | 86 |
+| R18 | Duration concentration and persistence | 55 | 41 |
+| R19 | Termination per-target lifecycle and reapplication | 88 | 69 |
+| R20 | Material cost and consumption | 20 | 19 |
+| R21 | Upcast target-count scaling | 21 | 21 |
+| R22 | Upcast effect-magnitude scaling | 42 | 42 |
+| R23 | Upcast created-quantity scaling | 5 | 5 |
+| R24 | Upcast resource or capacity scaling | 10 | 10 |
+| R25 | Summon manifestation and eligibility | 49 | 27 |
+| R26 | Summoned entity control choice and lifecycle | 33 | 19 |
+| R27 | Linked or stored spell activation and target routing | 12 | 6 |
+| R28 | Damage reduction, resistance and immunity | 14 | 13 |
+| R29 | Spell-slot or limited-use resource recovery | 2 | 1 |
+| U01 | Cognitive memory replacement | 1 | 1 |
+| U02 | Critical hit damage replacement | 1 | 1 |
+| U03 | Attack roll cascade failure | 1 | 1 |
+| U04 | Two-glyph linked trigger architecture | 3 | 1 |
+| U05 | Concentration duration override | 2 | 2 |
+| U06 | Existing familiar stat-block conversion | 1 | 1 |
+| U07 | Instant-death interception and relocation | 1 | 1 |
+| U08 | Rest benefit with reapplication lockout | 1 | 1 |
+| U09 | Retrospective temporal observation | 1 | 1 |
+| N01 | Conditional narrative signifier | 1 | 1 |
+| R30 | Bounded resource accumulation and expenditure | 6 | 4 |
+| R31 | Linked effect transfer | 2 | 1 |
+| R32 | Table-driven conditional outcome | 13 | 11 |
+| R33 | Task assistance and production time modifier | 1 | 1 |
+| R34 | Character-level effect scaling | 3 | 3 |
+| U10 | Circle-casting mode | 8 | 4 |
+| U11 | Barrier-independent planar rift | 1 | 1 |
+| U12 | Remaining lifespan aging outcome | 2 | 1 |
+| U13 | Hit-point-threshold instant death | 1 | 1 |
+| R35 | Zero-HP annihilation | 2 | 2 |
+| R36 | Object state and interaction | 26 | 19 |
+| R37 | Environmental field and hazard alteration | 30 | 24 |
+| R38 | Spellcasting capability restriction | 4 | 4 |
+| U14 | Reflected spell redirection | 1 | 1 |
+| U15 | Area-triggered spell interruption with slot preservation | 1 | 1 |
+| R39 | Magical effect suppression | 8 | 3 |
+| U16 | Embedded animated-object stat block | 2 | 1 |
+| R40 | Damage vulnerability | 1 | 1 |
+
+Pattern counts are exact totals from spell-pattern-consolidation-counts.csv; evidence and occurrence assignments remain in spell-pattern-occurrence-mapping.csv. The current active occurrence ledger has 434 distinct source-specific interim labels. Historical unused crosswalk labels are retained.
+
+Before the subsequent correction pass, the crosswalk yielded 550 assignments across the pre-batch 265 occurrences, while the prior audit prose stated 552. The then-current cumulative mapping was 1,260 assignments across 561 occurrences; this snapshot is superseded by the following correction section.
+
+## Batch 07 classification-quality correction snapshot
+
+This update supersedes the previous current cumulative table. It reflects 170 analyzed spells, 563 occurrence rows, and 1245 assignments. R27 now covers triggered/stored or proxy-mediated spell delivery; R15 excludes Astral Projection's independently projected body. U17-U19 record source-backed exception architectures. Batch 07 has 298 occurrences and 695 assignments; no additional spell records were analyzed.
+
+| ID | Pattern | Assignments | Affected spells |
+|---|---|---:|---:|
+| R01 | Target eligibility and selection | 61 | 54 |
+| R02 | Target cardinality and per-target choice | 37 | 36 |
+| R03 | Area geometry origin and placement | 57 | 47 |
+| R04 | Spatial event trigger and frequency | 28 | 21 |
+| R05 | Saving throw gate and outcome | 97 | 81 |
+| R06 | Repeated saving throw schedule | 17 | 17 |
+| R07 | Ability or skill check against DC | 13 | 10 |
+| R08 | Attack rolls and projectile sequences | 13 | 13 |
+| R09 | Roll modifiers and resolution exceptions | 50 | 41 |
+| R10 | Damage application | 85 | 71 |
+| R11 | Condition or status application, prevention and removal | 72 | 47 |
+| R12 | Numeric modifier or benefit | 27 | 27 |
+| R13 | Movement restriction or displacement | 55 | 40 |
+| R14 | Hit point temporary hit point and recovery change | 24 | 19 |
+| R15 | Entity transformation | 11 | 9 |
+| R16 | Illusion and perceptual effect | 21 | 17 |
+| R17 | Action economy and event timing | 112 | 84 |
+| R18 | Duration concentration and persistence | 54 | 41 |
+| R19 | Termination per-target lifecycle and reapplication | 92 | 72 |
+| R20 | Material cost and consumption | 16 | 16 |
+| R21 | Upcast target-count scaling | 13 | 13 |
+| R22 | Upcast effect-magnitude scaling | 43 | 43 |
+| R23 | Upcast created-quantity scaling | 12 | 12 |
+| R24 | Upcast resource or capacity scaling | 5 | 5 |
+| R25 | Summon manifestation and eligibility | 43 | 27 |
+| R26 | Summoned entity control choice and lifecycle | 33 | 19 |
+| R27 | Triggered or proxy-mediated spell delivery and target routing | 7 | 3 |
+| R28 | Damage reduction, resistance and immunity | 14 | 13 |
+| R29 | Spell-slot or limited-use resource recovery | 2 | 1 |
+| U01 | Cognitive memory replacement | 1 | 1 |
+| U02 | Critical hit damage replacement | 1 | 1 |
+| U03 | Attack roll cascade failure | 1 | 1 |
+| U04 | Two-glyph linked trigger architecture | 3 | 1 |
+| U05 | Concentration duration override | 2 | 2 |
+| U06 | Existing familiar stat-block conversion | 1 | 1 |
+| U07 | Instant-death interception and relocation | 1 | 1 |
+| U08 | Rest benefit with reapplication lockout | 1 | 1 |
+| U09 | Retrospective temporal observation | 1 | 1 |
+| N01 | Conditional narrative signifier | 1 | 1 |
+| R30 | Bounded resource accumulation and expenditure | 6 | 4 |
+| R31 | Linked effect transfer | 2 | 1 |
+| R32 | Table-driven conditional outcome | 12 | 11 |
+| R33 | Task assistance and production time modifier | 1 | 1 |
+| R34 | Character-level effect scaling | 3 | 3 |
+| U10 | Circle-casting mode | 9 | 4 |
+| U11 | Barrier-independent planar rift | 1 | 1 |
+| U12 | Remaining lifespan aging outcome | 2 | 1 |
+| U13 | Hit-point-threshold instant death | 1 | 1 |
+| R35 | Zero-HP annihilation | 2 | 2 |
+| R36 | Object state and interaction | 26 | 19 |
+| R37 | Environmental field and hazard alteration | 30 | 24 |
+| R38 | Spellcasting capability restriction | 4 | 4 |
+| U14 | Reflected spell redirection | 1 | 1 |
+| U15 | Area-triggered spell interruption with slot preservation | 1 | 1 |
+| R39 | Magical effect suppression | 8 | 3 |
+| U16 | Embedded animated-object stat block | 2 | 1 |
+| R40 | Damage vulnerability | 1 | 1 |
+| U17 | Astral-body projection with tethered physical body | 3 | 1 |
+| U18 | Cross-planar courier delivery threshold | 1 | 1 |
+| U19 | Thought-strand encoding and retrieval | 2 | 1 |
+
+The historical 552-versus-550 pre-batch assignment discrepancy cannot be reconstructed: the original mapping snapshot is absent, and the duplicate-disposition CSV does not preserve pattern-assignment rows. The current crosswalk reproducibly maps the pre-batch occurrence ledger to 550 assignments. It is not padded to match the historical report. Current cumulative mapping and pattern counts reconcile at 1245.
+
+
+
+## Batch 08 progress checkpoint — ordinals 1–20
+
+The first 20 records in the fixed Batch 08 selection have 67 source-backed mechanic occurrences and 141 pattern assignments. The cumulative occurrence ledger has 630 occurrences and 1,386 assignments; all totals reconcile with `spell-pattern-occurrence-mapping.csv`.
+
+New catalog entries:
+
+| ID | Classification | Definition | Batch 08 count |
+|---|---|---|---:|
+| R41 | Reusable | Create or remove nonliving matter with source-defined kind, quantity, placement, or material limits. | 6 assignments / 3 spells |
+| R42 | Reusable | Sense the presence or location of specified entities, substances, conditions, or magical properties and identify source-defined kinds. | 3 assignments / 3 spells |
+| U20 | Unique exception | Select whether a created door connects to a new demiplane, the caster's prior demiplane, or another caster's demiplane subject to source-defined knowledge. | 1 assignment / 1 spell |
+
+Classification quality review kept generic event timing under R17 rather than spatial-trigger R04, kept detection distinct from target selection, and did not use U07's interception-and-relocation exception for Death Ward, which has no relocation. Independent supply perishability, light appearance, and prone outcomes have separate occurrence rows. See the batch JSON and occurrence mapping for exact source evidence and dependencies.
+
+Catalog totals are 42 reusable patterns, 20 unique exceptions, and one non-mechanical label across seven families. Batch 08 remains in progress; the remaining 80 selected spells have not been analyzed.
+### Batch 08 classification reconciliation update
+
+This update supersedes the preceding Batch 08 catalog totals and affected-pattern assignments. The audit distinguished upcast capacity from created quantity, assigned Create Undead's upcast creature counts to created-quantity scaling, and kept the Death Ward instant-death clause in resolution exceptions rather than spatial triggers or magical suppression. Delayed Blast Fireball's repeated end-turn damage growth does not fit the upcast or bounded-resource patterns, so it is recorded as unique exception U21.
+
+| ID | Classification | Definition | Cumulative assignments / spells |
+|---|---|---|---:|
+| R41 | Reusable | Create or remove nonliving matter with source-defined kind, quantity, placement, or material limits. | 6 / 3 |
+| R42 | Reusable | Sense the presence or location of specified entities, substances, conditions, or magical properties and identify source-defined kinds. | 3 / 3 |
+| U20 | Unique exception | Select a new or persistent demiplane destination for the created door under source-defined knowledge conditions. | 1 / 1 |
+| U21 | Unique exception | Accumulate damage by a fixed increment at the end of successive turns until a separate trigger detonates the effect. | 1 / 1 |
+
+Current catalog totals: 42 reusable patterns, 21 unique exceptions, and N01, for 64 entries across seven families. The current cumulative occurrence and assignment totals remain 630 and 1,386, respectively. See the CSV count inventory for all pattern totals.
+## Batch 08 ordinals 21–40 pattern update
+
+The next 20 spells contribute 92 occurrences and 235 assignments. R43 consolidates the repeated mental command and precise control rules across the three Dominate spells while keeping them distinct from R26's summoned-entity control. U22–U24 retain source-specific patterns for bounded future-question answers, cumulative repeat-casting risk, and thought reading/probing. The catalog now has 43 reusable patterns, 24 unique exceptions, and N01 (68 entries across seven families). Cumulative totals are 722 occurrences and 1,621 assignments.
+
+The CSV catalog and counts are authoritative for exact per-pattern counts. All 92 new occurrences retain individual source locators; the `Earthquake` source's malformed `Ã—` token is recorded literally and not normalized.
+## Batch 08 ordinals 41–60 pattern update
+
+The 20 newly reviewed spells contribute 88 occurrences and 211 assignments. They reuse existing patterns except for U25, Divinatory route and path-choice guidance (one occurrence in Find the Path), a unique exception for resolving route choices by shortest/direct criteria without guaranteeing safety. No reusable pattern was added. These records exercise patterns across all seven mechanical families, including target eligibility and choices, save gates, conditions, object/environment changes, timing and termination, upcast scaling, and summon/control boundaries. R19 appears in 25 assignments, R01 in 22, R12 and R17 in 13 each, R05 in 12, and R26 in 10. U25 appears once. All exact affected-spell and occurrence counts are in spell-pattern-consolidation-counts.csv.
+
+Batch 08 now contains 60 completed records. Cumulative discovery totals are 810 occurrences, 1,832 assignments, and 671 interim labels; 230 of 969 records are complete. Find Familiar and Find Steed retain their complete spell-native selection, command, lifecycle, communication, and spell-routing mechanics. Finger of Death's conditional zombie creation and permanent command are also Step 4; referenced creature records and creature-specific statistics/actions/traits/behavior are deferred to Step 5. U25 is recorded in the CSV pattern catalog and count inventory.
+## Batch 08 ordinals 61–80 pattern update
+
+The 20 reviewed spells contribute 87 occurrences and 211 assignments. Three new unique exceptions address source mechanics not adequately expressed by existing patterns: U26 daily same-location casting that makes Forbiddance permanent, U27 Geas's commanded service/refrain rule with a daily breach penalty and suicide-command termination, and U28 a planar ruler's authority to veto Gate portal creation. Each pattern affects one spell and has one occurrence. The remaining mechanics reuse existing patterns; no reusable pattern was added.
+
+The batch includes structured character-level scaling, two-choice damage/defense modes, connected cube and cylinder geometries, environmental ignition and visibility, repeated-save tallies, escape and movement constraints, cross-planar portal routing, and spell-native creature transformation/control. Giant Insect creature stat blocks, traits, actions, abilities, and behavior are documented for Step 5, while the spell's choices and command/lifecycle rules stay in Step 4.
+
+Cumulative totals are 897 occurrences, 2,043 assignments, and 757 interim labels; 250 of 969 spells are complete. Catalog totals are 43 reusable patterns, 28 unique exceptions, and N01 (72 entries across seven families). Exact pattern and affected-spell counts are in spell-pattern-consolidation-counts.csv.
+## Batch 08 ordinals 81-100 pattern update
+
+The final 20 selected records add 95 occurrences and 240 assignments. No reusable pattern was added. U26 is generalized to repeated daily casting that produces permanent warding after a source-defined period; it now covers Forbiddance and Guards and Wards (2 occurrences / 2 spells). U29, Truth-detection magic reports a compelled signal, captures Glibness's distinct alteration of what truth-detection magic reports (1 occurrence / 1 spell). Catalog classification totals are 43 reusable patterns, 29 unique exceptions, and N01 (73 rows across seven families).
+
+Batch 08 is complete for its fixed 100-record selection: 429 occurrences and 1,038 assignments. The tranche-specific counts are reconciled at 95 occurrences / 240 assignments. However, the mapping CSV currently recovers only 1,733 cumulative assignments (Batch 07: 695; Batch 08: 1,038), while the prior checkpoint plus this tranche implies 2,283. The 550 pre-Batch-07 assignments are absent from remaining occurrence-level files and cannot be regenerated without restoring the prior mapping/crosswalk. Per-pattern cumulative counts are therefore incomplete; do not interpret the current CSV as a complete cumulative catalog count. No inferred legacy assignments were added.
+## Targeted cumulative mapping recovery audit
+
+Repository history, reflog, unreachable Git objects, local workspace/temp backups, and the other same-project checkout contained no recoverable pre-Batch-08 mapping/crosswalk. The surviving mapping verifies Batch 07 (695 assignments) and Batch 08 (1,038 assignments), totaling 1,733. Its pattern counts reconcile to those rows. The historical pre-Batch-07 550 assignments are absent at occurrence level; a separate report's 552 remains a distinct, unresolved discrepancy. The current 852-label crosswalk has 174 unmapped labels. See `STEP_4_SPELLS_PHASE_1_DISCOVERY.md` for the recovery evidence, occurrence-ID gaps, and a proposed separately reviewed source-by-source reclassification approach. No legacy assignments were inferred or added.
+## Pre-Batch-07 source reclassification - first 50 surviving occurrences
+
+The first 50 ledger rows (SPM-001-SPM-050) were checked against source records. This adds 123 `RECLASSIFIED_FROM_SOURCE` assignments across 49 fully mapped occurrences. U01-U06 are reused where exact catalog semantics apply, including the three U04 Linked Glyphs branches. SPM-012 remains without a matching catalog assignment for Fast Friends' service compulsion; R43 requires a mental link and U27 is Geas-specific. No pattern was added. The cumulative mapping is 1,856 rows (1,733 verified Batch 07-08 plus 123 source-reclassified); pattern counts sum to this verified/reclassified subset. 216 of the 992 ledger rows still have no assignment, including 215 legacy rows outside this pass. The prior 550/552 aggregates are not treated as targets. Exact assignments and the source locators, provenance, corrections, Step 5 boundary, and sequence-gap investigation are in the discovery report and CSV inventories.

@@ -1,0 +1,111 @@
+{
+  "batch": "04",
+  "method": "Manual review of complete source records, structured fields, nested entries, and higher-level entries.",
+  "records": [
+    {
+      "source": "AU", "name": "Fractured Awareness", "sourceFile": "spells-au.json", "recordLocator": "$.spell[10]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "targeting_and_eligibility", "locator": "$.spell[10].entries[0]", "mechanic": "Choose one visible creature within 120 feet.", "basis": "Source prose"},
+        {"pattern": "single_target_initial_save_damage", "locator": "$.spell[10].entries[0]", "mechanic": "The target makes an Intelligence save; failure deals 12d10 psychic damage and imposes disadvantage on D20 Tests for the duration; success deals half damage only and ends the spell.", "basis": "Structured save/damage metadata plus source prose", "dependencies": ["Step 2 saving throws, damage, and roll modifiers"]},
+        {"pattern": "repeated_save_self_termination", "locator": "$.spell[10].entries[1]", "mechanic": "An affected target repeats the Intelligence save at the end of each turn; success ends the spell on that target.", "basis": "Source prose", "dependencies": ["Step 2 repeated saves and turn timing"]}
+      ],
+      "structuredMechanics": ["7th-level divination; action; 120 feet; verbal/somatic; concentration up to 1 minute; Intelligence save; psychic damage; single target."],
+      "entryDisposition": "Both complete entry paragraphs reviewed.", "summoningBoundary": "Not creature generation."
+    },
+    {
+      "source": "AU", "name": "Grave Ground", "sourceFile": "spells-au.json", "recordLocator": "$.spell[11]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "area_geometry_and_difficult_terrain", "locator": "$.spell[11].entries[0]", "mechanic": "Choose an area on the ground within 120 feet composed of up to four 10-foot squares; arrange them so each is contiguous with at least one other. Enemies treat the area as difficult terrain.", "basis": "Source prose", "dependencies": ["Step 2 area geometry and movement cost"]},
+        {"pattern": "area_trigger_and_once_per_turn_limit", "locator": "$.spell[11].entries[1]", "mechanic": "An enemy in the area when the hands appear makes the save; an enemy also saves on entering or ending its turn there. Each creature saves only once per turn.", "basis": "Source prose", "dependencies": ["Step 2 turn/event timing"]},
+        {"pattern": "save_damage_and_roll_penalty", "locator": "$.spell[11].entries[1]", "mechanic": "Each Strength save failure deals 6d6 necrotic damage and subtracts 1d6 from all the creature's damage rolls until the end of its next turn.", "basis": "Structured save/damage metadata plus prose", "dependencies": ["Step 2 saving throws, damage, and roll modifiers"]},
+        {"pattern": "upcast_initial_damage_scaling", "locator": "$.spell[11].entriesHigherLevel[0].entries[0]", "mechanic": "Damage increases by 1d6 per slot level above 5th.", "basis": "Source prose"}
+      ],
+      "structuredMechanics": ["5th-level necromancy; action; 120 feet; verbal/somatic/handful of grave dirt; concentration up to 1 minute; Strength save; necrotic damage; area Q; difficult-terrain tag."],
+      "entryDisposition": "Both prose paragraphs and higher-level entry reviewed.", "summoningBoundary": "Skeletal hands are environmental effect presentation; no creature identity or independent behavior is supplied."
+    },
+    {
+      "source": "AU", "name": "Hindsight", "sourceFile": "spells-au.json", "recordLocator": "$.spell[12]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "costed_consumed_material", "locator": "$.spell[12].components.m", "mechanic": "Requires a tiny hourglass worth at least 500 gp; the spell consumes it.", "basis": "Structured component fields and source text", "dependencies": ["Step 3 component/item-reference precedent"]},
+        {"pattern": "retrospective_temporal_observation", "locator": "$.spell[12].entries[0]", "mechanic": "View visions of events that occurred within the spell's 500-foot range during the preceding 10 years; the events race past at about one day per second. During the spell, freely slow, pause, rewind, or fast-forward the visions.", "basis": "Source prose", "ambiguity": "The source does not specify the spatial reference point for 'events ... within range' or what event-selection limits apply."},
+        {"pattern": "targeting_and_eligibility", "locator": "$.spell[12].range", "mechanic": "The historical events viewed must be within the 500-foot range.", "basis": "Structured range plus source prose", "ambiguity": "The spatial reference point for the viewing range is unspecified."},
+        {"pattern": "concentration_duration", "locator": "$.spell[12].duration[0]", "mechanic": "Concentration can be maintained for up to 1 hour while viewing and controlling the visions.", "basis": "Structured duration plus source prose"}
+      ],
+      "structuredMechanics": ["9th-level divination; 10-minute casting; range 500 feet; verbal/somatic/consumed 500-gp component; concentration up to 1 hour."],
+      "entryDisposition": "The single entry's complete information-access and playback-control effect reviewed.", "summoningBoundary": "Not creature generation."
+    },
+    {
+      "source": "AU", "name": "Illusory Dragon", "sourceFile": "spells-au.json", "recordLocator": "$.spell[13]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "illusion_entity_manifestation", "locator": "$.spell[13].entries[0]", "mechanic": "Create a Huge, tangible shadowy dragon illusion in a visible unoccupied space within 120 feet. It occupies space as a creature and lasts while concentration continues, up to 1 minute; the illusion is immune to all damage and conditions.", "basis": "Structured damageImmune plus source prose", "dependencies": ["Step 2 damage/condition immunity concepts"], "boundaryQuestion": "Creature-like illusion with no independent stat block or unscripted creature behavior; keep spell-defined behavior in Step 4 and confirm it is outside summoned-creature stat-block deferral."},
+        {"pattern": "damage_mitigation_and_immunity", "locator": "$.spell[13].entries[0]; $.spell[13].damageImmune", "mechanic": "The illusory dragon is immune to every damage type and all conditions.", "basis": "Structured damageImmune plus source prose", "dependencies": ["Step 2 damage/condition immunity concepts"]},
+        {"pattern": "fear_and_drop_item_outcome", "locator": "$.spell[13].entries[1]", "mechanic": "When it appears, each enemy that can see it makes a Wisdom save; failure makes it drop whatever it is holding and become Frightened for the spell duration.", "basis": "Structured Wisdom save/conditionInflict plus prose", "dependencies": ["Step 2 saving throw and condition; Step 3 held-item handling"]},
+        {"pattern": "line_of_sight_repeat_save", "locator": "$.spell[13].entries[1]", "mechanic": "A target Frightened by this spell repeats the Wisdom save at the end of a turn spent in a space without line of sight to the illusion; success ends the condition on itself.", "basis": "Source prose", "dependencies": ["Step 2 repeated saves, condition duration, and line of sight"]},
+        {"pattern": "illusion_movement_and_breath_weapon", "locator": "$.spell[13].entries[2]", "mechanic": "As a bonus action, move the illusion up to 60 feet. At any point during movement, emit a 60-foot cone of energy; choose acid, cold, fire, lightning, necrotic, or poison when creating the dragon. Creatures in the cone make Intelligence saves, taking 6d6 chosen-type damage on failure or half on success.", "basis": "Structured damage/save metadata plus source prose", "dependencies": ["Step 2 action timing, area, saving throws, damage"]},
+        {"pattern": "illusion_detection_and_counterplay", "locator": "$.spell[13].entries[3]", "mechanic": "A creature using the Study action can identify the illusion with a successful Intelligence (Investigation) check against the caster's spell save DC. A creature that discerns it sees through the image and has advantage on saves to end its Frightened condition and to resist the dragon's exhalation.", "basis": "Source prose", "dependencies": ["Step 2 action, ability check/DC, advantage, condition, saves"]}
+      ],
+      "structuredMechanics": ["8th-level illusion; action; 120 feet; somatic; concentration up to 1 minute; six damage types; Wisdom and Intelligence saves; Investigation check; Frightened; all damage types immune; all conditions immune; bonus-action movement; cone area."],
+      "entryDisposition": "All four effect paragraphs reviewed, including illusion detection and counterplay.",
+      "summoningBoundary": "Creature-like illusion is a reviewed boundary case, not a summoned monster; no stat block exists in this spell record. The spell defines its placement, movement, fear, breath, immunity, and counterplay, which remain Step 4 mechanics.",
+      "openQuestion": "Confirm the Step 4 boundary for a tangible creature-shaped illusion that occupies a creature's space but has no creature identity or external stat block."
+    },
+    {
+      "source": "AU", "name": "Inflict Doubt", "sourceFile": "spells-au.json", "recordLocator": "$.spell[14]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "targeting_and_eligibility", "locator": "$.spell[14].entries[0]", "mechanic": "Choose one creature the caster can see within 120 feet.", "basis": "Source prose"},
+        {"pattern": "save_failure_roll_penalty", "locator": "$.spell[14].entries[0]", "mechanic": "A failed Wisdom save imposes disadvantage on the target's D20 Tests while the spell lasts; concentration lasts up to 1 minute.", "basis": "Structured save metadata plus source prose", "dependencies": ["Step 2 saving throws, roll modifiers, concentration"]},
+        {"pattern": "repeated_save_self_termination", "locator": "$.spell[14].entries[0]", "mechanic": "At the end of each affected turn, repeat the Wisdom save; success ends the spell on that target.", "basis": "Source prose", "dependencies": ["Step 2 repeated saves and turn timing"]}
+      ],
+      "structuredMechanics": ["3rd-level enchantment; action; 120 feet; verbal/somatic; concentration up to 1 minute; Wisdom save; single target."],
+      "entryDisposition": "Entire single rule paragraph reviewed.", "summoningBoundary": "Not creature generation."
+    },
+    {
+      "source": "AU", "name": "Invulnerability", "sourceFile": "spells-au.json", "recordLocator": "$.spell[15]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "costed_consumed_material", "locator": "$.spell[15].components.m", "mechanic": "Requires a piece of adamantine worth at least 500 gp; the spell consumes it.", "basis": "Structured component fields and source text", "dependencies": ["Step 3 component/item-reference precedent"]},
+        {"pattern": "damage_mitigation_and_immunity", "locator": "$.spell[15].entries[0]; $.spell[15].damageImmune", "mechanic": "The caster has immunity to all damage until the spell ends; duration is up to 1 minute with concentration.", "basis": "Structured damageImmune plus source prose", "dependencies": ["Step 2 DamageMitigationEffect damage-immunity precedent"]}
+      ],
+      "structuredMechanics": ["9th-level abjuration; action; self; verbal/somatic/consumed 500-gp material; concentration up to 1 minute; damageImmune lists all 13 damage types."],
+      "entryDisposition": "Entire operative sentence and full immunity list reviewed.", "summoningBoundary": "Not creature generation."
+    },
+    {
+      "source": "AU", "name": "Iron Body", "sourceFile": "spells-au.json", "recordLocator": "$.spell[16]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "costed_consumed_material", "locator": "$.spell[16].components.m", "mechanic": "Requires diamond dust worth at least 250 gp; the spell consumes it.", "basis": "Structured component fields and source text"},
+        {"pattern": "willing_targeted_transformation", "locator": "$.spell[16].entries[0]; $.spell[16].duration[0]", "mechanic": "Transform one willing creature touched into living metal for up to 1 hour with concentration.", "basis": "Structured duration plus source prose"},
+        {"pattern": "damage_mitigation_and_immunity", "locator": "$.spell[16].entries[0]; $.spell[16].damageResist; $.spell[16].damageImmune", "mechanic": "Grant the listed four damage resistances and poison damage immunity for the transformation duration.", "basis": "Structured fields plus prose", "dependencies": ["Step 2 DamageMitigationEffect precedent"]},
+        {"pattern": "condition_immunity_and_removal", "locator": "$.spell[16].entries[0]; $.spell[16].conditionImmune", "mechanic": "The target's Exhaustion level cannot increase; it is immune to Paralyzed, Petrified, and Poisoned; any of those conditions already affecting it immediately ends when the spell is cast.", "basis": "Structured conditionImmune plus source prose", "dependencies": ["Step 2 condition levels, condition immunity, and condition ending"]}
+      ],
+      "structuredMechanics": ["8th-level transmutation; action; touch; verbal/somatic/consumed 250-gp material; concentration up to 1 hour; damage resistance/immunity; condition immunity; single target."],
+      "entryDisposition": "Entire operative sentence and structured defensive values reviewed.", "summoningBoundary": "Transformation of an existing creature; its own creature identity/stat block is not replaced or supplied. No summoned-creature deferral applies."
+    },
+    {
+      "source": "AU", "name": "Lightning Ring", "sourceFile": "spells-au.json", "recordLocator": "$.spell[17]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "moving_emanation_triggers", "locator": "$.spell[17].entries[0]; $.spell[17].range; $.spell[17].duration[0]", "mechanic": "A 10-foot emanation originates from the caster and moves with them for up to 10 minutes of concentration. The caster may force a Constitution save when the emanation enters a creature's space, when a creature enters the emanation, or when it ends its turn there.", "basis": "Structured range/duration plus source prose", "ambiguity": "No once-per-turn limit is stated; multiple listed spatial events could trigger multiple saves in one turn."},
+        {"pattern": "area_save_damage_condition", "locator": "$.spell[17].entries[0]", "mechanic": "On a failed Constitution save, the creature takes 3d6 lightning plus 3d6 thunder damage and is Deafened for 1 minute; success deals half damage only.", "basis": "Structured saves/damage/condition plus prose", "dependencies": ["Step 2 saves, damage, condition duration"]},
+        {"pattern": "secondary_action_line_attack", "locator": "$.spell[17].entries[1]", "mechanic": "As a Magic action while active, emit a 60-foot-long, 5-foot-wide line from the caster in a chosen direction. Creatures in it make Dexterity saves, taking 6d6 lightning damage on failure or half on success.", "basis": "Structured save/damage metadata plus source prose", "dependencies": ["Step 2 action timing, area geometry, saves, damage"]}
+      ],
+      "structuredMechanics": ["8th-level evocation; bonus-action casting; 10-foot emanation; verbal/somatic/fur and glass ring; concentration up to 10 minutes; Constitution and Dexterity saves; lightning/thunder; Deafened; emanation and line areas."],
+      "entryDisposition": "Both paragraphs reviewed; separate emanation-trigger and Magic-action line modes preserved.", "summoningBoundary": "Electricity effect, not creature generation."
+    },
+    {
+      "source": "AU", "name": "Moment of Prescience", "sourceFile": "spells-au.json", "recordLocator": "$.spell[18]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "reaction_trigger", "locator": "$.spell[18].time[0]", "mechanic": "Cast as a reaction when the caster fails a D20 Test or when a creature hits the caster with an attack roll.", "basis": "Structured time condition"},
+        {"pattern": "triggered_roll_replacement", "locator": "$.spell[18].entries[0]", "mechanic": "For a failed D20 Test, change the roll to 20; for an attack-roll trigger, change the triggering attack roll to 1.", "basis": "Source prose", "ambiguity": "The attack trigger is worded as occurring when the creature hits, followed by changing the attack roll to 1; timing/retroactive resolution is not further specified."}
+      ],
+      "structuredMechanics": ["8th-level divination; reaction with two alternative triggers; self; verbal/somatic; instant."],
+      "entryDisposition": "Introductory flavor plus operative replacement sentence reviewed.", "summoningBoundary": "Not creature generation."
+    },
+    {
+      "source": "AU", "name": "Mordenkainen's Lucubration", "sourceFile": "spells-au.json", "recordLocator": "$.spell[19]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "limited_use_resource_recovery", "locator": "$.spell[19].entries[0]", "mechanic": "Recover up to two expended spell slots, each of 2nd level or lower.", "basis": "Source prose", "dependencies": ["Step 2 spellcasting and spell-slot resource rules"]},
+        {"pattern": "upcast_recovery_limit_scaling", "locator": "$.spell[19].entriesHigherLevel[0].entries[0]", "mechanic": "When cast with a 6th- or 7th-level slot, maximum recovered slot level becomes 3rd; with an 8th-level or higher slot, maximum becomes 4th.", "basis": "Source prose", "dependencies": ["Step 2 spell-slot levels"]}
+      ],
+      "structuredMechanics": ["5th-level divination; action; self; verbal/somatic; instant."],
+      "entryDisposition": "Entire recovery sentence and higher-level threshold text reviewed.", "summoningBoundary": "Not creature generation."
+    }
+  ]
+}

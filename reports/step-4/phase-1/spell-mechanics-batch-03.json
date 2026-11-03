@@ -1,0 +1,65 @@
+{
+  "batch": "03",
+  "method": "Manual review of complete source records, every nested entries node, and higher-level entries.",
+  "records": [
+    {
+      "source": "AU", "name": "Distorted Distance", "sourceFile": "spells-au.json", "recordLocator": "$.spell[5]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "concentration_area_persistence", "locator": "$.spell[5].range; $.spell[5].duration[0]", "mechanic": "Create an illusory spatial dilation in a 60-foot-radius sphere centered on a point within 120 feet; it lasts up to 10 minutes with concentration.", "basis": "Structured range/duration plus source prose"},
+        {"pattern": "per_target_effect_choice", "locator": "$.spell[5].entries[0]; $.spell[5].entries[1].items[0]; $.spell[5].entries[1].items[1]", "mechanic": "For each visible creature in the sphere, choose Dizzying Elongation or Shortened Space.", "basis": "Source prose", "ambiguity": "The initial choice and later reapplication clause refer to a per-creature choice; the repeated-entry timing is specified separately."},
+        {"pattern": "save_damage_and_difficult_terrain", "locator": "$.spell[5].entries[1].items[0].entries[0]", "mechanic": "Dizzying Elongation requires an Intelligence save; failure deals 2d10 psychic damage and makes the sphere difficult terrain for that creature until the end of its turn.", "basis": "Structured savingThrow/damageInflict plus prose", "dependencies": ["Intelligence save, psychic damage, difficult terrain (Step 2)"]},
+        {"pattern": "speed_modifier_duration", "locator": "$.spell[5].entries[1].items[1].entries[0]", "mechanic": "Shortened Space increases the creature's speed by 20 feet until the end of its next turn.", "basis": "Source prose", "dependencies": ["Speed and turn timing (Step 2/Step 5)" ]},
+        {"pattern": "repeated_area_trigger_and_frequency_limit", "locator": "$.spell[5].entries[1].items[1].entries[1]", "mechanic": "While the spell lasts, when a creature enters the sphere or ends its turn there, the caster may choose for it to receive either effect; a creature can be affected by this spell only once per turn.", "basis": "Source prose", "ambiguity": "Whether each later Dizzying Elongation application calls for a new Intelligence save follows the listed effect, but the source does not restate the save in the trigger clause."}
+      ],
+      "structuredMechanics": ["4th-level illusion; action; 120 feet; verbal/somatic; concentration up to 10 minutes; Intelligence save; psychic damage; area S; misc DFT/SGT."],
+      "entryDisposition": "All lead-in, list, two choice items, and nested trigger language reviewed.", "summoningBoundary": "Not creature generation."
+    },
+    {
+      "source": "AU", "name": "Dueling Ground", "sourceFile": "spells-au.json", "recordLocator": "$.spell[6]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "ritual_placed_area", "locator": "$.spell[6].range; $.spell[6].duration[0]; $.spell[6].meta.ritual; $.spell[6].entries[0]", "mechanic": "As a ritual or 10-minute casting, touch the ground to create a 15-foot-radius sphere bounded by glowing runes; it lasts 1 hour.", "basis": "Structured casting time/range/duration/ritual plus prose"},
+        {"pattern": "willing_target_selection_and_entry_termination", "locator": "$.spell[6].entries[1]", "mechanic": "Designate two willing creatures in the sphere as targets; the spell ends early if a non-target creature enters the sphere.", "basis": "Source prose", "ambiguity": "Higher-level slots increase the number of targets, while the base sentence says two; the non-target-entry condition must be read against that increased target count."},
+        {"pattern": "zero_hp_stabilization_and_teleport", "locator": "$.spell[6].entries[2]", "mechanic": "A target that drops to 0 HP inside becomes Stable and teleports to the nearest unoccupied space outside the sphere.", "basis": "Source prose", "dependencies": ["HP, dying/stable state, teleportation, space occupancy (Step 2/Step 5)"]},
+        {"pattern": "instant_death_prevention", "locator": "$.spell[6].entries[2]", "mechanic": "If an effect would kill a target instantly without damage while inside, it instead has 0 HP, Unconscious, and Stable, and teleports outside.", "basis": "Source prose plus conditionInflict", "dependencies": ["Instant-death rules, Unconscious condition, Stable state, teleportation (Step 2)"]},
+        {"pattern": "upcast_target_scaling", "locator": "$.spell[6].entriesHigherLevel[0].entries[0]", "mechanic": "One additional willing creature can be targeted for each slot level above 2nd.", "basis": "Source prose"},
+        {"pattern": "remaining_target_visual_signal", "locator": "$.spell[6].entries[3]", "mechanic": "When only one target remains in the sphere, matching runes briefly flash around that target's head like a crown.", "basis": "Source prose", "ambiguity": "The clause is narrative/visual and does not specify a further mechanical outcome."}
+      ],
+      "structuredMechanics": ["2nd-level abjuration; touch; verbal/somatic and 100-gp silk flag; ritual; 1-hour duration; conditionInflict unconscious; area S; misc SCT/TP."],
+      "entryDisposition": "All four paragraphs and upcast text reviewed; visual crown signal retained as an explicitly non-outcome source effect.", "summoningBoundary": "Not creature generation."
+    },
+    {
+      "source": "AU", "name": "Enervation", "sourceFile": "spells-au.json", "recordLocator": "$.spell[7]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "single_target_initial_save_damage", "locator": "$.spell[7].entries[0]; $.spell[7].entries[1]; $.spell[7].entries[2]", "mechanic": "A visible creature within 60 feet makes a Dexterity save. Failure deals 6d8 necrotic damage and permits ongoing effect; success deals half the initial damage only and ends the spell.", "basis": "Structured save/damage metadata plus prose", "dependencies": ["Dexterity save, damage, resistance (Step 2)"]},
+        {"pattern": "repeated_bonus_action_damage", "locator": "$.spell[7].entries[1]", "mechanic": "On subsequent turns, the caster may use a bonus action to deal 2d8 necrotic damage automatically to the target.", "basis": "Source prose", "dependencies": ["Bonus-action timing (Step 2)"]},
+        {"pattern": "range_and_cover_termination", "locator": "$.spell[7].entries[1]; $.spell[7].duration[0]", "mechanic": "Concentration lasts up to 1 minute; the spell ends if the target is outside range or has Total Cover from the caster.", "basis": "Structured duration plus source prose", "dependencies": ["Range/cover rules (Step 2)"]},
+        {"pattern": "damage_based_self_healing", "locator": "$.spell[7].entries[3]", "mechanic": "Whenever this spell deals damage, the caster regains HP equal to half the necrotic damage dealt.", "basis": "Source prose", "dependencies": ["Damage amount after mitigation and healing (Step 2)"], "ambiguity": "The record does not state rounding for odd damage totals; apply the governing rules convention only after review."},
+        {"pattern": "upcast_initial_damage_scaling", "locator": "$.spell[7].entriesHigherLevel[0].entries[0]", "mechanic": "Initial damage increases by 1d8 per slot level above 5th; recurring damage is not stated to increase.", "basis": "Source prose"}
+      ],
+      "structuredMechanics": ["5th-level necromancy; action; 60 feet; verbal/somatic; concentration up to 1 minute; Dexterity save; necrotic damage; misc HL/SGT/UBA."],
+      "entryDisposition": "All four operative paragraphs and higher-level clause reviewed.", "summoningBoundary": "The tendril is an effect, not a creature."
+    },
+    {
+      "source": "AU", "name": "Entrancing Mirrors", "sourceFile": "spells-au.json", "recordLocator": "$.spell[8]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "limited_multi_target_selection", "locator": "$.spell[8].entries[0]", "mechanic": "Create illusory mirrors to affect up to three visible creatures chosen within 90 feet.", "basis": "Source prose"},
+        {"pattern": "save_damage_and_condition", "locator": "$.spell[8].entries[1]", "mechanic": "Each target makes an Intelligence save. Failure deals 7d6 psychic damage and imposes Stunned; success deals half damage only.", "basis": "Structured savingThrow/damageInflict/conditionInflict plus prose", "dependencies": ["Intelligence save, psychic damage, Stunned condition (Step 2)"]},
+        {"pattern": "condition_specific_speed_modifier", "locator": "$.spell[8].entries[1]", "mechanic": "While Stunned by this spell, the target's speed is halved.", "basis": "Source prose", "ambiguity": "The interaction with the source-edition Stunned condition's own speed rule requires edition-specific review."},
+        {"pattern": "repeated_save_self_termination", "locator": "$.spell[8].entries[2]; $.spell[8].duration[0]", "mechanic": "A Stunned target repeats the Intelligence save at the end of each of its turns; success ends the spell on that target. The caster maintains concentration for up to 1 minute.", "basis": "Structured duration plus source prose", "dependencies": ["Repeated saving throws and per-target effect termination (Step 2)"]}
+      ],
+      "structuredMechanics": ["8th-level illusion; action; 90 feet; verbal/somatic/mirror shard; concentration up to 1 minute; Intelligence save; psychic damage; Stunned; area MT; misc SGT."],
+      "entryDisposition": "All three operative paragraphs reviewed.", "summoningBoundary": "Mirrors are illusions, not creature generation."
+    },
+    {
+      "source": "AU", "name": "Festering Blast", "sourceFile": "spells-au.json", "recordLocator": "$.spell[9]", "analysisStatus": "ANALYZED_COMPLETE",
+      "mechanics": [
+        {"pattern": "line_area_save_damage_and_condition", "locator": "$.spell[9].range; $.spell[9].entries[0]", "mechanic": "A 60-foot-long, 10-foot-wide line in a chosen direction forces each creature in it to make a Constitution save; failure deals 4d10 necrotic damage and imposes Poisoned for 1 minute.", "basis": "Structured range/damage/condition/save metadata plus prose", "dependencies": ["Area geometry, Constitution save, damage, Poisoned condition (Step 2)"]},
+        {"pattern": "repeated_start_turn_damage", "locator": "$.spell[9].entries[1]", "mechanic": "A target Poisoned by the spell takes 2d10 poison damage at the start of each of its turns.", "basis": "Source prose", "dependencies": ["Turn timing and repeated damage (Step 2)"]},
+        {"pattern": "end_turn_repeat_save_and_termination", "locator": "$.spell[9].entries[1]", "mechanic": "At the end of each affected target's turn it repeats the Constitution save; success ends the spell on that target.", "basis": "Source prose", "dependencies": ["Repeated saving throws and per-target termination (Step 2)"]},
+        {"pattern": "upcast_initial_damage_scaling", "locator": "$.spell[9].entriesHigherLevel[0].entries[0]", "mechanic": "Initial damage increases by 1d10 for each slot level above 4th; the source does not scale the recurring poison damage.", "basis": "Source prose"}
+      ],
+      "structuredMechanics": ["4th-level necromancy; action; 60-foot line; verbal/somatic; 1-minute non-concentration duration; Constitution save; necrotic and poison damage; Poisoned; area L."],
+      "entryDisposition": "Both paragraphs and scaling clause reviewed.", "ambiguity": "The source says Poisoned lasts for the duration and repeats saves to end the spell on self; exact condition-vs-spell end coupling should be retained as stated.", "summoningBoundary": "Miasma is an effect, not creature generation."
+    }
+  ]
+}
