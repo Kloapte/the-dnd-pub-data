@@ -959,3 +959,59 @@ SPM-150 and SPM-151 cite the same Uncertain Footing source entry. Their classifi
 The cumulative mapping contains **2,093 assignments**: **1,733** `VERIFIED_FROM_BATCH_JSON` assignments for Batches 07-08 and **360** `RECLASSIFIED_FROM_SOURCE` assignments across the first 150 surviving pre-Batch-07 rows. The 74 catalog-count rows sum to 2,093 assignments. There are 876 mapped occurrence IDs among 992 surviving ledger rows, leaving 116 unmapped rows: SPM-012 and 115 legacy rows not yet reviewed. SPM-012 remains explicitly unresolved; this pass provides no new evidence about service compulsion. Current spell-record coverage remains 270 of 969 analyzed and 699 unexamined.
 
 The historical 550-versus-552 pre-Batch-07 assignment discrepancy and eight unexplained occurrence-ID gaps remain unresolved. No historical assignment was reconstructed from aggregate totals, and no occurrence ID was created or renumbered. Phase 1 remains unapproved; Phase 2 has not started.
+
+## Evidence-based legacy reclassification checkpoint - SPM-153 through SPM-206 ledger slice
+
+The next 50 unreviewed pre-Batch-07 rows immediately following SPM-152 in ledger order were checked against their source records and exact evidence locators. The reviewed IDs are SPM-153, SPM-155-SPM-156, SPM-158-SPM-160, SPM-162-SPM-164, and SPM-166-SPM-206. Existing ID gaps and rows located elsewhere in the ledger were not filled or reordered. The 50 rows cover 18 spell records: five AU, three BMT, one EFA, and nine EGW records. Every selected root, nested entry, and higher-level passage was inspected. All selected occurrences received source-backed assignments with `RECLASSIFIED_FROM_SOURCE` provenance.
+
+### New exception and source correction
+
+Added U30, **Compelled reaction attack with fallback**, from Antagonize SPM-169 (`spells-bmt.json` `$.spell[0].entries[0]`). A failed Wisdom save requires the target to use its reaction immediately to make a melee attack against another creature chosen by the caster; if the attack cannot be made, the target has disadvantage on its next attack roll before the caster's next turn. R17 records reaction timing and R09 the fallback modifier; U30 captures the forced-action/fallback architecture. R43 is not assigned because the source states no mental link or ongoing command. U30 is a unique exception pending evidence of another spell with the same bounded behavior.
+
+Source review corrected SPM-179 (Dark Star): the source says nonmagical light cannot illuminate the area, not that nonmagical light is extinguished. The revised occurrence text and note retain this distinction. Deafened is separately recorded under SPM-268, so SPM-179 maps the area field, persistence, and spellcasting restriction without duplicating the condition. Source review also corrected SPM-187 and SPM-188 (Gravity Fissure) and SPM-191 (Gravity Sinkhole): each uses a Constitution save per the source prose and structured savingThrow field; SPM-188 also targets creatures within 10 feet of but outside the line. Corrected summaries are preserved in the ledger and assignment mapping.
+
+### Creature boundary
+
+Spirit of Death references Reaper Spirit at `bestiary-bmt.json $.monster[33]`; Homunculus Servant references its stat block at `bestiary-efa.json $.monster[10]`. Their spell-native manifestation, replacement (where stated), form/appearance choices, initiative, commands, default Dodge behavior, termination, and slot-level input stay in Step 4. Creature statistics, traits, actions, and creature-specific behavior, including Homunculus Servant's Channel Magic feature, remain Step 5 deferrals. Existing creature-reference and deferral inventories already enumerate nested source locators and are retained. Dark Star, Ravenous Void, and other non-summoning fields in this slice are mapped to existing environmental, object, damage, status, timing, and lifecycle patterns.
+
+### Assignments in this pass
+
+| Pattern | Assignments |
+|---|---:|
+| R01 | 8 |
+| R02 | 4 |
+| R03 | 11 |
+| R04 | 3 |
+| R05 | 11 |
+| R06 | 1 |
+| R07 | 2 |
+| R09 | 4 |
+| R10 | 10 |
+| R11 | 4 |
+| R12 | 1 |
+| R13 | 8 |
+| R14 | 1 |
+| R17 | 7 |
+| R18 | 8 |
+| R19 | 2 |
+| R21 | 1 |
+| R22 | 8 |
+| R24 | 1 |
+| R25 | 2 |
+| R26 | 5 |
+| R28 | 1 |
+| R30 | 1 |
+| R35 | 1 |
+| R36 | 5 |
+| R37 | 3 |
+| R38 | 2 |
+| R39 | 1 |
+| U13 | 1 |
+| U30 | 1 |
+| **Total** | **118** |
+
+### Cumulative reconciliation
+
+The cumulative mapping contains **2,211 assignments**: 1,733 `VERIFIED_FROM_BATCH_JSON` assignments and 478 `RECLASSIFIED_FROM_SOURCE` assignments across the first 200 surviving legacy rows reviewed in sequence. The 75 catalog-count rows sum to 2,211. There are 926 mapped occurrence IDs among 992 ledger rows, leaving 66 unmapped rows: SPM-012 and 65 other legacy rows not yet reviewed. SPM-012 remains explicitly unassigned; this slice does not supply evidence for service compulsion. Current spell-record coverage remains 270 of 969 analyzed and 699 unexamined.
+
+The historical 550-versus-552 assignment discrepancy and eight unexplained ID gaps remain unresolved and were not used to create assignments. U30's unique-exception scope can be revisited only if additional source evidence demonstrates the same bounded forced-action mechanic. Phase 1 remains unapproved; Phase 2 has not started.
