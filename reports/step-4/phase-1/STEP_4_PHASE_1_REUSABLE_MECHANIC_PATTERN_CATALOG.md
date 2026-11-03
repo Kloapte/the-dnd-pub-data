@@ -376,3 +376,15 @@ The assignment mapping and catalog counts now reconcile to 2,093 assignments acr
 The next 50 ledger rows were source-checked and assigned 118 current catalog mappings. U30, **Compelled reaction attack with fallback**, was added as a unique exception for Antagonize SPM-169. It records the immediate reaction attack and disadvantage fallback; R17 and R09 preserve the independent timing and roll modifier. It remains distinct from R43's mental-link command semantics. Dark Star SPM-179 was corrected to say nonmagical light cannot illuminate the area; the source does not say such light is extinguished. Gravity Fissure SPM-187/188 and Gravity Sinkhole SPM-191 were corrected to Constitution saves and the exact SPM-188 outside-line target. SPM-179 no longer duplicates the Deafened condition recorded at SPM-268.
 
 The mapping and per-pattern counts reconcile to 2,211 assignments across 75 catalog entries. Step 4 spell-native summoning rules remain classified while Reaper Spirit and Homunculus Servant creature statistics, traits, actions, and behavior are deferred to Step 5. SPM-012, the historical 550/552 aggregate discrepancy, and the eight unexplained occurrence-ID gaps remain open. Phase 1 remains unapproved.
+
+## Final legacy recovery catalog update
+
+The source-based recovery is complete for all surviving ledger occurrences. The catalog contains 45 reusable patterns (R01-R45), 31 unique exceptions (U01-U31), and the non-mechanical cue N01, organized into seven families. The occurrence mapping contains 2,364 assignments over 992 surviving occurrence IDs; the consolidated count inventory reconciles to these assignments.
+
+R45, **Compelled service or task obligation**, captures an ongoing caster-requested service/activity duty with source-defined choice, replacement, and release limits. Fast Friends SPM-012 is mapped to R45. Geas SPM-898 remains on its verified U27 assignment; that mapping was not altered. R45 does not absorb R43 mental-link commands or immediate forced actions such as U30.
+
+U31, **Temporal shunt with origin return and memory loss**, preserves Temporal Shunt SPM-217's save-gated removal from the current time, attack/spell consequence, next-turn return placement, and memory loss. It remains a unique exception because the catalog has no reusable temporal transition with that complete lifecycle.
+
+R14's definition now includes prevention of HP recovery in addition to temporary HP changes, restoration, and HP/stability changes. This supports SPM-256 and SPM-259. The source-specific prevention scope remains recorded in each occurrence. No other catalog definition was broadened in this completion pass.
+
+The 550-versus-552 historical assignment totals remain unreconciled with each other. The evidence-based mapping currently has 631 reclassified pre-Batch-07 assignments; historical totals were not used as targets. Eight unexplained sequence gaps remain unfilled, and the three removed-duplicate dispositions remain separate from the 992 surviving occurrences. Phase 1 remains in progress and unapproved.
