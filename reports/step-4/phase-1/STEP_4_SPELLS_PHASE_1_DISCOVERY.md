@@ -907,3 +907,55 @@ Classification keeps outcome families distinct: SPM-070's ordinary 0-HP stabiliz
 The mapping now contains **2,001 assignments**: 1,733 verified Batch 07-08 assignments and 268 `RECLASSIFIED_FROM_SOURCE` assignments across the first 100 surviving pre-Batch-07 occurrences. The 73-row catalog-count inventory sums to 2,001; the 852-label crosswalk has 94 labels without a mapped ID. The interim label counts still sum to all 992 ledger rows. There are 826 mapped occurrence IDs and 166 unmapped ledger rows: SPM-012 plus 165 pre-Batch-07 rows outside the first 100. The pre-Batch-07 aggregate gap is 282 if the historical 550 count is used, or 284 against the separate 552 claim. Neither total is forced. The eight unexplained occurrence-ID gaps remain unchanged and unresolved.
 
 Phase 1 remains unapproved; Phase 2 has not started.
+## Evidence-based legacy reclassification checkpoint - SPM-101 through SPM-152 surviving rows
+
+The next 50 surviving pre-Batch-07 occurrence rows after SPM-100 were reviewed in ledger order. Their IDs span SPM-101-SPM-152, with the already documented gaps SPM-135 and SPM-147 excluded. They cover 16 AU source records (`spells-au.json` `$.spell[13]`-`$.spell[28]`): Illusory Dragon, Inflict Doubt, Invulnerability, Iron Body, Lightning Ring, Moment of Prescience, Mordenkainen's Lucubration, Negative Energy Flood, Power Word Pain, Reweave Fate, Spirit Lantern, Summon Dinosaur, Summon Plant, Transfix, Uncertain Footing, and Vision of Elapsing Eons. Every selected row received source-backed catalog assignment(s) with `RECLASSIFIED_FROM_SOURCE` provenance. Source JSON roots and each ledger evidence locator were inspected; assignment rows preserve the ledger locator, evidence basis, dependencies, and ambiguity.
+
+### New pattern and classification decisions
+
+One reusable pattern was added, R44, under F3 Effects and state changes: **Conditional spell-native creature creation**. SPM-122 (Negative Energy Flood, `$.spell[20].entries[0]`) is the evidence: a Humanoid killed by the spell rises as a Zombie at the start of the caster's next turn. R44 captures the conditional creation and identity; R26 separately captures the 24-hour verbal-command period and the change to behavior after that command window. This is creature creation, not a summoned-entity manifestation. The Zombie's referenced XMM stat block, traits, Slam action, statistics, and autonomous behavior after 24 hours remain explicitly deferred to Step 5; the creature-reference and deferral inventories already preserve the exact nested monster locators and are retained.
+
+R29 represents spell-slot recovery, with R24 for the higher-level slot thresholds that increase the maximum recoverable slot level (SPM-118/119). Summon Dinosaur and Summon Plant keep appearance, form choice, spell-native command/initiative/lifecycle, and slot-level input in R25/R26; their referenced stat blocks, variant traits/actions, and spell-level-dependent creature statistics remain Step 5 deferrals. Other assignments reuse current catalog semantics; no other new pattern or exception was needed.
+
+SPM-150 and SPM-151 cite the same Uncertain Footing source entry. Their classification facets are separated to avoid counting the same effect twice: SPM-150 carries the repeated-save schedule and target-specific termination (R06/R19), while SPM-151 carries the speed and Dash restrictions (R13). Both occurrence IDs and their full source evidence remain in the ledger. SPM-114 maps only the save, damage, and Deafened outcome; its emanation geometry and spatial triggers are represented once at SPM-113.
+
+### Assignments in this pass
+
+| Pattern | Assignments |
+|---|---:|
+| R01 | 7 |
+| R02 | 1 |
+| R03 | 3 |
+| R04 | 4 |
+| R05 | 7 |
+| R06 | 5 |
+| R07 | 1 |
+| R09 | 6 |
+| R10 | 7 |
+| R11 | 7 |
+| R12 | 1 |
+| R13 | 3 |
+| R14 | 2 |
+| R15 | 1 |
+| R16 | 2 |
+| R17 | 7 |
+| R18 | 1 |
+| R19 | 6 |
+| R20 | 2 |
+| R22 | 2 |
+| R24 | 1 |
+| R25 | 2 |
+| R26 | 5 |
+| R28 | 2 |
+| R29 | 2 |
+| R30 | 2 |
+| R37 | 1 |
+| R38 | 1 |
+| R44 | 1 |
+| **Total** | **92** |
+
+### Cumulative reconciliation
+
+The cumulative mapping contains **2,093 assignments**: **1,733** `VERIFIED_FROM_BATCH_JSON` assignments for Batches 07-08 and **360** `RECLASSIFIED_FROM_SOURCE` assignments across the first 150 surviving pre-Batch-07 rows. The 74 catalog-count rows sum to 2,093 assignments. There are 876 mapped occurrence IDs among 992 surviving ledger rows, leaving 116 unmapped rows: SPM-012 and 115 legacy rows not yet reviewed. SPM-012 remains explicitly unresolved; this pass provides no new evidence about service compulsion. Current spell-record coverage remains 270 of 969 analyzed and 699 unexamined.
+
+The historical 550-versus-552 pre-Batch-07 assignment discrepancy and eight unexplained occurrence-ID gaps remain unresolved. No historical assignment was reconstructed from aggregate totals, and no occurrence ID was created or renumbered. Phase 1 remains unapproved; Phase 2 has not started.
