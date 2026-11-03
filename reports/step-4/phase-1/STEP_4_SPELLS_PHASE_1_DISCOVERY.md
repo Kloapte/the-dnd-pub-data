@@ -1301,3 +1301,11 @@ Coverage is now 570 of 969 spells, with 399 unexamined. The cumulative ledger co
 Mighty Fortress also references 100 Unseen Servants (PHB); this is recorded as a Step 4 spell-to-spell dependency at spells-xge.json $.spell[53].entries[3], with no Step 5 stat-block dependency.
 
 The nine TCE summon records are not identical in source metadata: eight carry an XPHB `reprintedAs` pointer while Summon Shadowspawn does not. This metadata difference is recorded as-is; it does not prove a mechanical-version difference. The three Batch 11 repeated-casting permanence mechanics (Druid Grove, Mighty Fortress, and Temple of the Gods) use R49. Prior U26 assignments remain unchanged while the R49/U26 consolidation boundary stays open.
+
+## Batch 12 progress checkpoint � ordinals 1�8
+
+The first eight records in the preserved Batch 12 selection are complete: XGE `$.spell[87]`�`$.spell[94]` (Wall of Sand through Zephyr Strike). The records were reviewed from their complete source roots and entries, then recorded as eight source-backed effect clusters with exact record-entry locators and 61 assignments to existing patterns. No new catalog pattern was justified in this XGE segment. The batch JSON preserves every structured field and complete entry tree.
+
+The cumulative ledger now has 1,711 occurrences and the mapping has 4,681 assignments. Eight of the 100 selected records are complete; 92 remain uncompleted: XPHB `$.spell[0]`�`$.spell[91]` (selection ordinals 9�100). No XPHB records are marked complete. This checkpoint does not claim Batch 12 completion.
+
+The first segment contains no spell-created or summoned creature stat blocks requiring Step 5 deferral. Whirlwind's restraint, displacement, carried-creature and escape outcomes remain spell-native effects. Edition comparisons have not yet been made for the remaining XPHB reprints; no equivalence is inferred from names.

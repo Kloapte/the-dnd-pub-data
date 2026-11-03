@@ -400,3 +400,7 @@ Batch 10 adds R48-R49 and U42-U55. R48 captures body-part restoration and integr
 Batch 11 adds no reusable pattern. U56 captures the unique reaction-triggered capture of a dying humanoid soul in a cage, prevention of revival while trapped, and up to six uses across distinct benefits. U57 captures Create Homunculus's caster-linked death and Hit-Dice-funded, temporary transfer of vitality. Both retain Step 2 death/HP dependencies and Step 5 creature-stat dependencies as specified in the CSV. U41 remains undocumented in all available artifact and Git history inspected for this batch; intentional reservation versus lost definition cannot be determined, so the gap is preserved. R48/U40 and R49/U26 remain open consolidation questions.
 
 The catalog now contains 49 reusable patterns, 56 unique exceptions (U01-U40 and U42-U57), and N01, totaling 106 entries across seven families. Batch 11 adds 124 occurrences and 681 pattern assignments; cumulative occurrence and assignment counts are in the discovery report and count inventory.
+
+### Batch 12 partial checkpoint � XGE ordinals 1�8
+
+No catalog definitions changed. Wall of Sand, Wall of Water, Warding Wind, Watery Sphere, Whirlwind, Word of Radiance, Wrath of Nature, and Zephyr Strike add 61 assignments to existing patterns. Updated per-pattern totals are maintained in `spell-pattern-consolidation-counts.csv`. The remaining 92 Batch 12 selections are still unexamined for persisted occurrence accounting.

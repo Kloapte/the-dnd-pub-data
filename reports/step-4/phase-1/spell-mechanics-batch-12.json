@@ -1,0 +1,714 @@
+{
+    "batch":  "12",
+    "selection":  "Existing spell-batch-12-selection.csv ordinals 1-8 (XGE $.spell[87]-$.spell[94])",
+    "method":  "Manual review of complete structured source roots and all nested entry text for these records. Other selected records remain uncompleted.",
+    "records":  [
+                    {
+                        "source":  "XGE",
+                        "name":  "Wall of Sand",
+                        "sourceFile":  "spells-xge.json",
+                        "recordLocator":  "$.spell[87]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Wall of Sand raises a ground-based wall up to 30 by 10 by 10 feet; it blocks sight but not movement, imposes difficult terrain, blinds creatures in its space, and charges three feet of movement per foot crossed.",
+                        "structuredRootFields":  {
+                                                     "name":  "Wall of Sand",
+                                                     "source":  "XGE",
+                                                     "page":  170,
+                                                     "otherSources":  [
+                                                                          {
+                                                                              "source":  "EEPC",
+                                                                              "page":  23
+                                                                          }
+                                                                      ],
+                                                     "referenceSources":  [
+                                                                              "PotA"
+                                                                          ],
+                                                     "level":  3,
+                                                     "school":  "V",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  90
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true,
+                                                                        "m":  "a handful of sand"
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "minute",
+                                                                                           "amount":  10
+                                                                                       },
+                                                                          "concentration":  true
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "You create a wall of swirling sand on the ground at a point you can see within range. You can make the wall up to 30 feet long, 10 feet high, and 10 feet thick, and it vanishes when the spell ends. It blocks line of sight but not movement. A creature is {@condition blinded} while in the wall\u0027s space and must spend 3 feet of movement for every 1 foot it moves there."
+                                                                 ],
+                                                     "conditionInflict":  [
+                                                                              "blinded"
+                                                                          ],
+                                                     "miscTags":  [
+                                                                      "SGT"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "W"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1715",
+                                                        "patternIds":  [
+                                                                           "R03",
+                                                                           "R11",
+                                                                           "R13",
+                                                                           "R16",
+                                                                           "R37"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[87].entries",
+                                                        "mechanic":  "Wall of Sand raises a ground-based wall up to 30 by 10 by 10 feet; it blocks sight but not movement, imposes difficult terrain, blinds creatures in its space, and charges three feet of movement per foot crossed."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XGE",
+                        "name":  "Wall of Water",
+                        "sourceFile":  "spells-xge.json",
+                        "recordLocator":  "$.spell[88]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Wall of Water forms a straight wall or ring, imposes difficult terrain, disadvantages ranged weapon attacks passing through and halves fire damage through it; cold magic freezes a 5-foot section with AC 5 and 15 HP, and a broken section does not refill.",
+                        "structuredRootFields":  {
+                                                     "name":  "Wall of Water",
+                                                     "source":  "XGE",
+                                                     "page":  170,
+                                                     "otherSources":  [
+                                                                          {
+                                                                              "source":  "EEPC",
+                                                                              "page":  23
+                                                                          },
+                                                                          {
+                                                                              "source":  "VGM",
+                                                                              "page":  116
+                                                                          },
+                                                                          {
+                                                                              "source":  "MOT",
+                                                                              "page":  27
+                                                                          }
+                                                                      ],
+                                                     "referenceSources":  [
+                                                                              "PotA"
+                                                                          ],
+                                                     "level":  3,
+                                                     "school":  "V",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  60
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true,
+                                                                        "m":  "a drop of water"
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "minute",
+                                                                                           "amount":  10
+                                                                                       },
+                                                                          "concentration":  true
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "You create a wall of water on the ground at a point you can see within range. You can make the wall up to 30 feet long, 10 feet high, and 1 foot thick, or you can make a ringed wall up to 20 feet in diameter, 20 feet high, and 1 foot thick. The wall vanishes when the spell ends. The wall\u0027s space is {@quickref difficult terrain||3}.",
+                                                                     "Any ranged weapon attack that enters the wall\u0027s space has disadvantage on the attack roll, and fire damage is halved if the fire effect passes through the wall to reach its target. Spells that deal cold damage that pass through the wall cause the area of the wall they pass through to freeze solid (at least a 5-foot-square section is frozen). Each 5-foot-square frozen section has AC 5 and 15 hit points. Reducing a frozen section to 0 hit points destroys it. When a section is destroyed, the wall\u0027s water doesn\u0027t fill it."
+                                                                 ],
+                                                     "miscTags":  [
+                                                                      "DFT",
+                                                                      "SGT"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "W"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1716",
+                                                        "patternIds":  [
+                                                                           "R03",
+                                                                           "R09",
+                                                                           "R28",
+                                                                           "R36",
+                                                                           "R37"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[88].entries",
+                                                        "mechanic":  "Wall of Water forms a straight wall or ring, imposes difficult terrain, disadvantages ranged weapon attacks passing through and halves fire damage through it; cold magic freezes a 5-foot section with AC 5 and 15 HP, and a broken section does not refill."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XGE",
+                        "name":  "Warding Wind",
+                        "sourceFile":  "spells-xge.json",
+                        "recordLocator":  "$.spell[89]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Warding Wind creates a moving 10-foot aura that deafens creatures including caster, extinguishes small unprotected flames, hedges vapor/gas/fog, imposes difficult terrain on others and disadvantages ranged attacks entering or leaving.",
+                        "structuredRootFields":  {
+                                                     "name":  "Warding Wind",
+                                                     "source":  "XGE",
+                                                     "page":  170,
+                                                     "otherSources":  [
+                                                                          {
+                                                                              "source":  "EEPC",
+                                                                              "page":  23
+                                                                          }
+                                                                      ],
+                                                     "referenceSources":  [
+                                                                              "PotA"
+                                                                          ],
+                                                     "level":  2,
+                                                     "school":  "V",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "self"
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "minute",
+                                                                                           "amount":  10
+                                                                                       },
+                                                                          "concentration":  true
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "A strong wind (20 miles per hour) blows around you in a 10-foot radius and moves with you, remaining centered on you. The wind lasts for the spell\u0027s duration.",
+                                                                     "The wind has the following effects:",
+                                                                     {
+                                                                         "type":  "list",
+                                                                         "items":  [
+                                                                                       "It {@condition deafened||deafens} you and other creatures in its area.",
+                                                                                       "It extinguishes unprotected flames in its area that are torch-sized or smaller.",
+                                                                                       "It hedges out vapor, gas, and fog that can be dispersed by strong wind.",
+                                                                                       "The area is {@quickref difficult terrain||3} for creatures other than you.",
+                                                                                       "The attack rolls of ranged weapon attacks have disadvantage if the attacks pass in or out of the wind."
+                                                                                   ]
+                                                                     }
+                                                                 ],
+                                                     "conditionInflict":  [
+                                                                              "deafened"
+                                                                          ],
+                                                     "miscTags":  [
+                                                                      "DFT"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1717",
+                                                        "patternIds":  [
+                                                                           "R03",
+                                                                           "R09",
+                                                                           "R11",
+                                                                           "R16",
+                                                                           "R28",
+                                                                           "R37"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[89].entries",
+                                                        "mechanic":  "Warding Wind creates a moving 10-foot aura that deafens creatures including caster, extinguishes small unprotected flames, hedges vapor/gas/fog, imposes difficult terrain on others and disadvantages ranged attacks entering or leaving."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XGE",
+                        "name":  "Watery Sphere",
+                        "sourceFile":  "spells-xge.json",
+                        "recordLocator":  "$.spell[90]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Watery Sphere creates a hovering 5-foot sphere; STR save restrains eligible creatures, repeated turn-end saves can free them, capacity is four Medium or one Large with random ejection if exceeded; action moves sphere and rams targets; at end it falls, may knock restrained targets prone, extinguishes nearby flames and vanishes.",
+                        "structuredRootFields":  {
+                                                     "name":  "Watery Sphere",
+                                                     "source":  "XGE",
+                                                     "page":  170,
+                                                     "otherSources":  [
+                                                                          {
+                                                                              "source":  "EEPC",
+                                                                              "page":  23
+                                                                          }
+                                                                      ],
+                                                     "referenceSources":  [
+                                                                              "LR",
+                                                                              "PotA"
+                                                                          ],
+                                                     "level":  4,
+                                                     "school":  "C",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  90
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true,
+                                                                        "m":  "a droplet of water"
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "minute",
+                                                                                           "amount":  1
+                                                                                       },
+                                                                          "concentration":  true
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "You conjure up a sphere of water with a 5-foot radius at a point you can see within range. The sphere can hover but no more than 10 feet off the ground. The sphere remains for the spell\u0027s duration.",
+                                                                     "Any creature in the sphere\u0027s space must make a Strength saving throw. On a successful save, a creature is ejected from that space to the nearest unoccupied space of the creature\u0027s choice outside the sphere. A Huge or larger creature succeeds on the saving throw automatically, and a Large or smaller creature can choose to fail it. On a failed save, a creature is {@condition restrained} by the sphere and is engulfed by the water. At the end of each of its turns, a {@condition restrained} target can repeat the saving throw, ending the effect on itself on a success.",
+                                                                     "The sphere can restrain as many as four Medium or smaller creatures or one Large creature. If the sphere restrains a creature that causes it to exceed this capacity, a random creature that was already {@condition restrained} by the sphere falls out of it and lands {@condition prone} in a space within 5 feet of it.",
+                                                                     "As an action, you can move the sphere up to 30 feet in a straight line. If it moves over a pit, a cliff, or other drop-off, it safely descends until it is hovering 10 feet above the ground. Any creature {@condition restrained} by the sphere moves with it. You can ram the sphere into creatures, forcing them to make the saving throw.",
+                                                                     "When the spell ends, the sphere falls to the ground and extinguishes all normal flames within 30 feet of it. Any creature {@condition restrained} by the sphere is knocked {@condition prone} in the space where it falls. The water then vanishes."
+                                                                 ],
+                                                     "conditionInflict":  [
+                                                                              "prone",
+                                                                              "restrained"
+                                                                          ],
+                                                     "savingThrow":  [
+                                                                         "strength"
+                                                                     ],
+                                                     "miscTags":  [
+                                                                      "SGT",
+                                                                      "UA"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "S"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1718",
+                                                        "patternIds":  [
+                                                                           "R01",
+                                                                           "R02",
+                                                                           "R03",
+                                                                           "R05",
+                                                                           "R06",
+                                                                           "R10",
+                                                                           "R11",
+                                                                           "R13",
+                                                                           "R17",
+                                                                           "R19",
+                                                                           "R37"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[90].entries",
+                                                        "mechanic":  "Watery Sphere creates a hovering 5-foot sphere; STR save restrains eligible creatures, repeated turn-end saves can free them, capacity is four Medium or one Large with random ejection if exceeded; action moves sphere and rams targets; at end it falls, may knock restrained targets prone, extinguishes nearby flames and vanishes."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XGE",
+                        "name":  "Whirlwind",
+                        "sourceFile":  "spells-xge.json",
+                        "recordLocator":  "$.spell[91]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Whirlwind is a movable 10-foot-radius, 30-foot-high cylinder that vacuums loose small objects; first entry each turn prompts Dex save and bludgeoning damage, with Large-or-smaller targets additionally saved against restraint, elevation and carriage; action escape checks can hurl a freed target 3d6Ã—10 feet randomly, and termination drops carried creatures.",
+                        "structuredRootFields":  {
+                                                     "name":  "Whirlwind",
+                                                     "source":  "XGE",
+                                                     "page":  171,
+                                                     "otherSources":  [
+                                                                          {
+                                                                              "source":  "EEPC",
+                                                                              "page":  24
+                                                                          }
+                                                                      ],
+                                                     "referenceSources":  [
+                                                                              "PotA"
+                                                                          ],
+                                                     "level":  7,
+                                                     "school":  "V",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  300
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "m":  "a piece of straw"
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "minute",
+                                                                                           "amount":  1
+                                                                                       },
+                                                                          "concentration":  true
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "A whirlwind howls down to a point that you can see on the ground within range. The whirlwind is a 10-foot-radius, 30-foot-high cylinder centered on that point. Until the spell ends, you can use your action to move the whirlwind up to 30 feet in any direction along the ground. The whirlwind sucks up any Medium or smaller objects that aren\u0027t secured to anything and that aren\u0027t worn or carried by anyone.",
+                                                                     "A creature must make a Dexterity saving throw the first time on a turn that it enters the whirlwind or that the whirlwind enters its space, including when the whirlwind first appears. A creature takes {@damage 10d6} bludgeoning damage on a failed save, or half as much damage on a successful one. In addition, a Large or smaller creature that fails the save must succeed on a Strength saving throw or become {@condition restrained} in the whirlwind until the spell ends. When a creature starts its turn {@condition restrained} by the whirlwind, the creature is pulled 5 feet higher inside it, unless the creature is at the top. A {@condition restrained} creature moves with the whirlwind and falls when the spell ends, unless the creature has some means to stay aloft.",
+                                                                     "A {@condition restrained} creature can use an action to make a Strength or Dexterity check against your spell save DC. If successful, the creature is no longer {@condition restrained} by the whirlwind and is hurled {@dice 3d6 Ãƒâ€” 10} feet away from it in a random direction."
+                                                                 ],
+                                                     "damageInflict":  [
+                                                                           "bludgeoning"
+                                                                       ],
+                                                     "conditionInflict":  [
+                                                                              "restrained"
+                                                                          ],
+                                                     "savingThrow":  [
+                                                                         "dexterity",
+                                                                         "strength"
+                                                                     ],
+                                                     "abilityCheck":  [
+                                                                          "strength",
+                                                                          "dexterity"
+                                                                      ],
+                                                     "miscTags":  [
+                                                                      "FMV",
+                                                                      "SGT",
+                                                                      "UA"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "Y"
+                                                                  ],
+                                                     "hasFluffImages":  true
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1719",
+                                                        "patternIds":  [
+                                                                           "R03",
+                                                                           "R04",
+                                                                           "R05",
+                                                                           "R07",
+                                                                           "R10",
+                                                                           "R11",
+                                                                           "R13",
+                                                                           "R17",
+                                                                           "R19",
+                                                                           "R36",
+                                                                           "R37"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[91].entries",
+                                                        "mechanic":  "Whirlwind is a movable 10-foot-radius, 30-foot-high cylinder that vacuums loose small objects; first entry each turn prompts Dex save and bludgeoning damage, with Large-or-smaller targets additionally saved against restraint, elevation and carriage; action escape checks can hurl a freed target 3d6Ã—10 feet randomly, and termination drops carried creatures."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XGE",
+                        "name":  "Word of Radiance",
+                        "sourceFile":  "spells-xge.json",
+                        "recordLocator":  "$.spell[92]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Word of Radiance targets chosen visible creatures other than caster within 5 feet; Constitution save or radiant damage; cantrip damage increases at character levels 5, 11 and 17.",
+                        "structuredRootFields":  {
+                                                     "name":  "Word of Radiance",
+                                                     "source":  "XGE",
+                                                     "page":  171,
+                                                     "reprintedAs":  [
+                                                                         "Word of Radiance|XPHB"
+                                                                     ],
+                                                     "level":  0,
+                                                     "school":  "V",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  5
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "m":  "a holy symbol"
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "instant"
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "You utter a divine word, and burning radiance erupts from you. Each creature of your choice that you can see within range must succeed on a Constitution saving throw or take {@damage 1d6} radiant damage.",
+                                                                     "The spell\u0027s damage increases by {@damage 1d6} when you reach 5th level ({@damage 2d6}), 11th level ({@damage 3d6}), and 17th level ({@damage 4d6})."
+                                                                 ],
+                                                     "scalingLevelDice":  {
+                                                                              "label":  "radiant damage",
+                                                                              "scaling":  {
+                                                                                              "1":  "1d6",
+                                                                                              "5":  "2d6",
+                                                                                              "11":  "3d6",
+                                                                                              "17":  "4d6"
+                                                                                          }
+                                                                          },
+                                                     "damageInflict":  [
+                                                                           "radiant"
+                                                                       ],
+                                                     "savingThrow":  [
+                                                                         "constitution"
+                                                                     ],
+                                                     "miscTags":  [
+                                                                      "SCL",
+                                                                      "SGT"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "MT"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1720",
+                                                        "patternIds":  [
+                                                                           "R01",
+                                                                           "R02",
+                                                                           "R03",
+                                                                           "R05",
+                                                                           "R10",
+                                                                           "R34"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[92].entries; $.spell[92].entriesHigherLevel[0].entries[0]",
+                                                        "mechanic":  "Word of Radiance targets chosen visible creatures other than caster within 5 feet; Constitution save or radiant damage; cantrip damage increases at character levels 5, 11 and 17."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XGE",
+                        "name":  "Wrath of Nature",
+                        "sourceFile":  "spells-xge.json",
+                        "recordLocator":  "$.spell[93]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Wrath of Nature animates a 60-foot cube: enemy undergrowth is difficult terrain; trees may slash nearby enemies at caster turn start after Dex saves; caster turn-end can restrain a chosen grounded creature after Strength save, with Athletics escape; bonus action launches a loose rock via ranged spell attack for bludgeoning damage and possible prone.",
+                        "structuredRootFields":  {
+                                                     "name":  "Wrath of Nature",
+                                                     "source":  "XGE",
+                                                     "page":  171,
+                                                     "level":  5,
+                                                     "school":  "V",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  120
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "minute",
+                                                                                           "amount":  1
+                                                                                       },
+                                                                          "concentration":  true
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "You call out to the spirits of nature to rouse them against your enemies. Choose a point you can see within range. The spirits cause trees, rocks, and grasses in a 60-foot cube centered on that point to become animated until the spell ends.",
+                                                                     {
+                                                                         "type":  "entries",
+                                                                         "name":  "Grasses and Undergrowth",
+                                                                         "entries":  [
+                                                                                         "Any area of ground in the cube that is covered by grass or undergrowth is {@quickref difficult terrain||3} for your enemies."
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "type":  "entries",
+                                                                         "name":  "Trees",
+                                                                         "entries":  [
+                                                                                         "At the start of each of your turns, each of your enemies within 10 feet of any tree in the cube must succeed on a Dexterity saving throw or take {@damage 4d6} slashing damage from whipping branches."
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "type":  "entries",
+                                                                         "name":  "Roots and Vines",
+                                                                         "entries":  [
+                                                                                         "At the end of each of your turns, one creature of your choice that is on the ground in the cube must succeed on a Strength saving throw or become {@condition restrained} until the spell ends. A {@condition restrained} creature can use an action to make a Strength ({@skill Athletics}) check against your spell save DC, ending the effect on itself on a success."
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "type":  "entries",
+                                                                         "name":  "Rocks",
+                                                                         "entries":  [
+                                                                                         "As a bonus action on your turn, you can cause a loose rock in the cube to launch at a creature you can see in the cube. Make a ranged spell attack against the target. On a hit, the target takes {@damage 3d8} nonmagical bludgeoning damage, and it must succeed on a Strength saving throw or fall {@condition prone}."
+                                                                                     ]
+                                                                     }
+                                                                 ],
+                                                     "damageInflict":  [
+                                                                           "bludgeoning",
+                                                                           "slashing"
+                                                                       ],
+                                                     "conditionInflict":  [
+                                                                              "prone",
+                                                                              "restrained"
+                                                                          ],
+                                                     "spellAttack":  [
+                                                                         "R"
+                                                                     ],
+                                                     "savingThrow":  [
+                                                                         "dexterity",
+                                                                         "strength"
+                                                                     ],
+                                                     "abilityCheck":  [
+                                                                          "strength"
+                                                                      ],
+                                                     "miscTags":  [
+                                                                      "DFT",
+                                                                      "SGT",
+                                                                      "UBA"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "C",
+                                                                      "ST"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1721",
+                                                        "patternIds":  [
+                                                                           "R03",
+                                                                           "R04",
+                                                                           "R05",
+                                                                           "R07",
+                                                                           "R08",
+                                                                           "R10",
+                                                                           "R11",
+                                                                           "R13",
+                                                                           "R17",
+                                                                           "R37"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[93].entries",
+                                                        "mechanic":  "Wrath of Nature animates a 60-foot cube: enemy undergrowth is difficult terrain; trees may slash nearby enemies at caster turn start after Dex saves; caster turn-end can restrain a chosen grounded creature after Strength save, with Athletics escape; bonus action launches a loose rock via ranged spell attack for bludgeoning damage and possible prone."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XGE",
+                        "name":  "Zephyr Strike",
+                        "sourceFile":  "spells-xge.json",
+                        "recordLocator":  "$.spell[94]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Zephyr Strike prevents opportunity attacks while moving; once before expiration it grants advantage to a weapon attack and extra force damage on hit, and on hit or miss increases walking speed by 30 feet for the turn.",
+                        "structuredRootFields":  {
+                                                     "name":  "Zephyr Strike",
+                                                     "source":  "XGE",
+                                                     "page":  171,
+                                                     "level":  1,
+                                                     "school":  "T",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "bonus"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "self"
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "minute",
+                                                                                           "amount":  1
+                                                                                       },
+                                                                          "concentration":  true
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "You move like the wind. Until the spell ends, your movement doesn\u0027t provoke opportunity attacks.",
+                                                                     "Once before the spell ends, you can give yourself advantage on one weapon attack roll on your turn. That attack deals an extra {@damage 1d8} force damage on a hit. Whether you hit or miss, your walking speed increases by 30 feet until the end of that turn."
+                                                                 ],
+                                                     "damageInflict":  [
+                                                                           "force"
+                                                                       ],
+                                                     "miscTags":  [
+                                                                      "AAD",
+                                                                      "ADV"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1722",
+                                                        "patternIds":  [
+                                                                           "R08",
+                                                                           "R09",
+                                                                           "R12",
+                                                                           "R13",
+                                                                           "R17",
+                                                                           "R18",
+                                                                           "R19"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[94].entries",
+                                                        "mechanic":  "Zephyr Strike prevents opportunity attacks while moving; once before expiration it grants advantage to a weapon attack and extra force damage on hit, and on hit or miss increases walking speed by 30 feet for the turn."
+                                                    }
+                                                ]
+                    }
+                ]
+}
