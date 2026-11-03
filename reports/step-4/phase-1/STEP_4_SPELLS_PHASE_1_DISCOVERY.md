@@ -1037,3 +1037,76 @@ Three removed duplicate IDs remain outside the 992 surviving rows and retain exp
 The historical pre-Batch-07 aggregate totals of 550 and 552 remain conflicting historical claims. The current evidence-based source reclassification contributes 631 assignments; this result is not forced to either historic total and does not establish which earlier aggregate was correct. Verified Batch 07-08 assignments were preserved exactly. Current source-record analysis coverage remains 270 of 969 spells; this recovery classified existing occurrences and did not analyze additional spells. Spell-native summoning and creation rules remain in Step 4. Creature stat blocks, traits, actions, statistics, and creature-specific behavior remain Step 5 deferrals, as detailed in the creature-reference inventory. Phase 1 remains unapproved and Phase 2 has not started.
 
 Validation: all 992 ledger records and evidence locators resolve against the 13 original spell source files; occurrence and assignment IDs are unique; assignment provenance and catalog references are valid; pattern counts and crosswalk reconcile exactly; CSV inventories parse; and no Phase 1 source datasets, schemas, DTOs, APIs, or runtime files were changed.
+
+## Batch 09 - PHB spells $.spell[176] through $.spell[275]
+
+The fixed Batch 09 selection contains 100 consecutive PHB records in source order, from Heat Metal at `$.spell[176]` through Regenerate at `$.spell[275]`. Each spell's structured root fields, full nested `entries` tree, tables, branches, and higher-level text were reviewed. The batch adds 281 distinct source-backed occurrences and 785 pattern assignments. Each occurrence retains its stable ID and exact evidence locator in the occurrence ledger and batch JSON.
+
+### Pattern assignments in Batch 09
+
+| Pattern | Catalog entry | Assignments | Affected spells |
+|---|---|---:|---:|
+| R01 | Target eligibility and selection | 67 | 64 |
+| R02 | Target cardinality and per-target choice | 28 | 28 |
+| R03 | Area geometry origin and placement | 27 | 23 |
+| R04 | Spatial event trigger and frequency | 13 | 12 |
+| R05 | Saving throw gate and outcome | 48 | 35 |
+| R06 | Repeated saving throw schedule | 7 | 7 |
+| R07 | Ability or skill check against DC | 8 | 8 |
+| R08 | Attack rolls and projectile sequences | 10 | 10 |
+| R09 | Roll modifiers and resolution exceptions | 15 | 14 |
+| R10 | Damage application | 32 | 27 |
+| R11 | Condition or status application, prevention and removal | 41 | 32 |
+| R12 | Numeric modifier or benefit | 16 | 16 |
+| R13 | Movement restriction or displacement | 39 | 27 |
+| R14 | Hit point temporary hit point and recovery change | 10 | 10 |
+| R15 | Entity transformation | 12 | 9 |
+| R16 | Illusion and perceptual effect | 34 | 18 |
+| R17 | Action economy and event timing | 53 | 47 |
+| R18 | Duration concentration and persistence | 67 | 58 |
+| R19 | Termination per-target lifecycle and reapplication | 65 | 51 |
+| R20 | Material cost and consumption | 20 | 19 |
+| R21 | Upcast target-count scaling | 5 | 5 |
+| R22 | Upcast effect-magnitude scaling | 20 | 20 |
+| R23 | Upcast created-quantity scaling | 1 | 1 |
+| R25 | Summon manifestation and eligibility | 5 | 4 |
+| R26 | Summoned entity control choice and lifecycle | 8 | 4 |
+| R27 | Triggered or proxy-mediated spell delivery and target routing | 4 | 3 |
+| R28 | Damage reduction, resistance and immunity | 5 | 5 |
+| R32 | Table-driven conditional outcome | 5 | 2 |
+| R34 | Character-level effect scaling | 3 | 3 |
+| R36 | Object state and interaction | 28 | 20 |
+| R37 | Environmental field and hazard alteration | 29 | 22 |
+| R38 | Spellcasting capability restriction | 3 | 3 |
+| R39 | Magical effect suppression | 9 | 7 |
+| R41 | Creation and removal of nonliving matter | 3 | 3 |
+| R42 | Presence, location, and property detection | 6 | 4 |
+| R45 | Compelled service or task obligation | 3 | 2 |
+| R46 | Spell-mediated communication channel | 4 | 2 |
+| R47 | Barrier passage and interaction restrictions | 15 | 6 |
+| U05 | Concentration duration override | 1 | 1 |
+| U13 | Hit-point-threshold instant death | 1 | 1 |
+| U26 | Repeated daily casting creates permanent ward | 1 | 1 |
+| U32 | Legendary lore divination | 1 | 1 |
+| U33 | Delayed cumulative chance of extradimensional chest loss | 1 | 1 |
+| U34 | Soul transfer through a receptacle and host possession | 4 | 1 |
+| U35 | Delayed episodic memory alteration | 3 | 1 |
+| U36 | Negotiated planar aid and payment | 1 | 1 |
+| U37 | Stored freezing sphere with optional delayed release | 1 | 1 |
+| U38 | Trackless concealment with magical tracking exception | 1 | 1 |
+| U39 | Summoned ally receives a full experience share | 1 | 1 |
+| U40 | Raise Dead body-integrity prerequisite | 1 | 1 |
+
+### Catalog changes
+
+The catalog now has 47 reusable patterns (R01-R47), 40 unique exceptions (U01-U40), and N01, totaling 88 entries in seven mechanical families. R46 captures spell-mediated communication channels with source-specific topology, modality, direction, distance, planar and barrier limits. R47 captures selective passage and interaction restrictions imposed by a magical boundary. New bounded exceptions U32-U40 cover legendary-lore divination, the cumulative extradimensional-chest loss chance, soul transfer and host possession, delayed episodic memory alteration, negotiated planar aid/payment, stored freezing sphere release, trackless concealment with a magical-tracking exception, full experience share for a planar ally, and Raise Dead's body-integrity prerequisite. Existing patterns were reused where semantics fit; no effect is assigned solely because a source keyword resembles a catalog label.
+
+### Summoning and creature boundary
+
+Spell-native effects remain in Step 4. For Mordenkainen's Faithful Hound, the spell itself defines its attack, senses, trigger, and duration; no external fixed stat block was inferred. Phantom Steed's spell-defined mount properties, travel, tack, rider, and exit remain Step 4. Its referenced Riding Horse statistics and creature actions are deferred to Step 5. The PHB and XMM Riding Horse source versions differ in AC, Dexterity, and Hooves damage; these variants are retained as source differences, not normalized here. Magnificent Mansion's created servants, Planar Ally's selected ally, Planar Binding's existing target, Magic Jar's host, and Polymorph's selected Beast were reviewed at the spell level. Creature-specific statistics and abilities remain Step 5 dependencies. Planar Ally does not identify a fixed creature record, so entity selection remains unresolved. Maze's named Minotaur/Goristro escape references likewise depend on monster identity data while its spell-native termination rule remains in Step 4.
+
+### Cumulative reconciliation and limits
+
+Batch 09 contributes 281 occurrences and 785 assignments. Cumulative discovery now covers 370 of 969 spell records; 599 remain unexamined. The ledger contains 1,273 surviving occurrences and the mapping contains 3,149 assignments. The mapping provenance totals 2,518 `VERIFIED_FROM_BATCH_JSON` assignments and 631 `RECLASSIFIED_FROM_SOURCE` assignments. The existing 992 recovered occurrences and their 2,364 assignments were preserved before appending this batch. The crosswalk and pattern-count inventory were rebuilt from the cumulative mapping.
+
+The historical pre-Batch-07 totals of 550 versus 552 assignments and the eight unexplained occurrence-ID gaps remain unresolved; neither was used to create an assignment or occurrence. Batch 09 is discovery only. Phase 1 remains unapproved, and Phase 2 has not started. No source data, schemas, canonical datasets, DTOs, APIs, or runtime behavior were modified.
