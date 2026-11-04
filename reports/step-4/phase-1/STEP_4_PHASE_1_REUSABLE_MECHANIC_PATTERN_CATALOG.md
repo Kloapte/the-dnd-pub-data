@@ -427,3 +427,9 @@ Assignment review excluded target-count R02 from records that specify no target-
 Batch 12's final 17 records add 98 assignments to existing patterns and U58. U58 captures the XPHB Counterspell reaction/save interruption that expends the caster's action while preserving the spell slot. Its boundary excludes generic save outcomes and ongoing spell suppression. The CSV catalog and reconciled count inventory contain the definition and exact counts. Create Undead spell-native mechanics remain in Step 4; referenced XMM creature statistics, traits, actions, and behavior remain deferred to Step 5.
 
 The fixed Batch 12 selection is complete: 100 records, 100 analyzed-complete status rows, 100 occurrence clusters, and 681 assignments total across the batch. The cumulative inventory contains 1,803 occurrences and 5,301 assignments. U41 remains an unexplained gap; no IDs were renumbered. Phase 1 remains unapproved.
+
+### Batch 13 checkpoint - ordinals 1-25
+
+Batch 13 adds 159 assignments for its first 25 selected records. U59 records Dream's failed-save rest-benefit denial as a distinct outcome from awakening damage; it is applied to both XPHB Dream and the source-evidenced PHB occurrence SPM-703, whose earlier classification omitted that mechanic. U60 captures XPHB Divination's cumulative chance of receiving no answer, distinct from PHB Divination's random-reading outcome under U23. Both exceptions preserve their Step 2 dependencies and exact source evidence. No later Batch 13 ordinals are analyzed.
+
+The cumulative catalog now contains 49 reusable patterns, 59 unique exceptions (U01-U40 and U42-U60), and N01: 109 entries across seven families. After the first 25 Batch 13 records, cumulative coverage is 695 of 969 spells, with 1,828 occurrence IDs and 5,461 assignments. Batch 13 ordinals 1-25 are complete; ordinals 26-100 remain unprocessed.
