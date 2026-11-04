@@ -410,3 +410,7 @@ No catalog definitions changed. Wall of Sand, Wall of Water, Warding Wind, Water
 No catalog entry was added or redefined. These records add 172 assignments to existing patterns. Creature references and Step 5 deferrals are recorded by source locator in the supporting CSV inventories. Batch 12 has 33/100 selections persisted; the remaining 67 are outside this checkpoint. Exact pattern totals are in `spell-pattern-consolidation-counts.csv`.
 
 Batch 12 source comparison retained source-specific XPHB and PHB behavior separately. Differences in Alter Self, Animal Shapes, Animate Dead, Animate Objects, Antimagic Field and Awaken are documented in the discovery report and occurrence-level ambiguity fields. No cross-version merging or new pattern was made.
+
+### Batch 12 progress checkpoint — XPHB ordinals 34–58
+
+The 25 records reuse the existing pattern catalog; no entry or definition was added. Six mismatched provisional assignments were removed after semantic review. Source-version differences for six PHB/XPHB reprints are recorded in the discovery report and affected occurrences. Beast Sense's creature-sense dependency remains assigned to Step 5 while the spell's perception link stays Step 4. Updated pattern totals are in `spell-pattern-consolidation-counts.csv`.
