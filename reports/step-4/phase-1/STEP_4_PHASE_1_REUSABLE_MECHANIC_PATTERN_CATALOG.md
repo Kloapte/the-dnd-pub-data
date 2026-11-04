@@ -421,3 +421,9 @@ The 25 records reuse the existing pattern catalog; no entry or definition was ad
 The 25 records add 171 assignments to existing patterns; no catalog entry or definition changed. The review reuses R46 for deliberate question-and-answer contact, R25 for source-described Conjure manifestations, and existing area, timing, save, damage, lifecycle, and scaling patterns for spell-native effects. Creature statistics are not inferred where the XPHB Conjure versions cite no stat block. Clone remains a creature-data dependency because its created duplicate copies the source creature's abilities. Per-pattern occurrence and affected-spell counts are reconciled in spell-pattern-consolidation-counts.csv.
 
 Assignment review excluded target-count R02 from records that specify no target-count choice, and excluded area-geometry/command-control R03/R26 from Conjure Fey's spirit placement and teleportation. Contact Other Plane uses R46 for bounded two-way inquiry; no new pattern was required.
+
+### Batch 12 completion update — XPHB ordinals 84–100
+
+Batch 12's final 17 records add 98 assignments to existing patterns and U58. U58 captures the XPHB Counterspell reaction/save interruption that expends the caster's action while preserving the spell slot. Its boundary excludes generic save outcomes and ongoing spell suppression. The CSV catalog and reconciled count inventory contain the definition and exact counts. Create Undead spell-native mechanics remain in Step 4; referenced XMM creature statistics, traits, actions, and behavior remain deferred to Step 5.
+
+The fixed Batch 12 selection is complete: 100 records, 100 analyzed-complete status rows, 100 occurrence clusters, and 681 assignments total across the batch. The cumulative inventory contains 1,803 occurrences and 5,301 assignments. U41 remains an unexplained gap; no IDs were renumbered. Phase 1 remains unapproved.
