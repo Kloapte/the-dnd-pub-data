@@ -1,7 +1,7 @@
 {
     "batch":  13,
     "selection":  "Fixed spell-batch-13-selection.csv, ordinals 1-100; established source and inventory record order.",
-    "method":  "Manual Codex inspection of complete selected roots, structured fields, nested entry trees/tables and higher-level text. Ordinals 1-50 are persisted; ordinals 51-100 remain unexamined.",
+    "method":  "Manual Codex inspection of complete selected roots, structured fields, nested entry trees/tables and higher-level text. Ordinals 1-75 are persisted; ordinals 76-100 remain unexamined.",
     "records":  [
                     {
                         "source":  "XPHB",
@@ -4064,6 +4064,2083 @@
                                 "dependencies": "Resistance, light, melee trigger, damage and duration.",
                                 "mechanic": "fire_shield_spell_native_effect_cluster",
                                 "evidenceLocator": "$.spell[141].name; $.spell[141].source; $.spell[141].page; $.spell[141].srd52; $.spell[141].basicRules2024; $.spell[141].level; $.spell[141].school; $.spell[141].time; $.spell[141].range; $.spell[141].components; $.spell[141].duration; $.spell[141].entries[0]; $.spell[141].entries[1]; $.spell[141].entries[2]; $.spell[141].entries; $.spell[141].damageResist; $.spell[141].damageInflict; $.spell[141].miscTags"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Fire Storm",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[142]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Arrange up to ten contiguous 10-foot Cubes within 150 feet; creatures in the area save Dexterity or take 7d10 Fire (half on success). Unworn/unheld flammables start burning.",
+                        "structuredRootFields": {
+                            "name": "Fire Storm",
+                            "source": "XPHB",
+                            "page": 275,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "level": 7,
+                            "school": "V",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "feet",
+                                    "amount": 150
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true
+                            },
+                            "duration": [
+                                {
+                                    "type": "instant"
+                                }
+                            ],
+                            "entries": [
+                                "A storm of fire appears within range. The area of the storm consists of up to ten 10-foot Cubes, which you arrange as you like. Each {@variantrule Cube [Area of Effect]|XPHB|Cube} must be contiguous with at least one other {@variantrule Cube [Area of Effect]|XPHB|Cube}. Each creature in the area makes a Dexterity saving throw, taking {@damage 7d10} Fire damage on a failed save or half as much damage on a successful one.",
+                                "Flammable objects in the area that aren't being worn or carried start {@hazard burning|XPHB}."
+                            ],
+                            "damageInflict": [
+                                "fire"
+                            ],
+                            "savingThrow": [
+                                "dexterity"
+                            ],
+                            "miscTags": [
+                                "BO",
+                                "OBJ"
+                            ],
+                            "areaTags": [
+                                "C"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R02",
+                                    "R03",
+                                    "R05",
+                                    "R10",
+                                    "R36",
+                                    "R37"
+                                ],
+                                "occurrenceId": "SPM-1865",
+                                "ambiguity": "PHB cubes must be face-adjacent and plant life may be excluded; it also damages objects. XPHB requires only contiguous cubes and says unworn/unheld flammables start Burning.",
+                                "evidenceLocator": "$.spell[142].name; $.spell[142].source; $.spell[142].page; $.spell[142].srd52; $.spell[142].basicRules2024; $.spell[142].level; $.spell[142].school; $.spell[142].time[0].number; $.spell[142].time[0].unit; $.spell[142].time[0]; $.spell[142].time; $.spell[142].range.type; $.spell[142].range.distance.type; $.spell[142].range.distance.amount; $.spell[142].range.distance; $.spell[142].range; $.spell[142].components.v; $.spell[142].components.s; $.spell[142].components; $.spell[142].duration[0].type; $.spell[142].duration[0]; $.spell[142].duration; $.spell[142].entries[0]; $.spell[142].entries[1]; $.spell[142].entries; $.spell[142].damageInflict[0]; $.spell[142].damageInflict; $.spell[142].savingThrow[0]; $.spell[142].savingThrow; $.spell[142].miscTags[0]; $.spell[142].miscTags[1]; $.spell[142].miscTags; $.spell[142].areaTags[0]; $.spell[142].areaTags; $.spell[142]",
+                                "dependencies": "Cube placement, save, Fire damage, object ignition.",
+                                "mechanic": "fire_storm_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Fireball",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[143]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Choose a point within 150 feet; a 20-foot-radius Sphere deals 8d6 Fire on failed Dexterity save, half on success; unworn/unheld flammables start burning. Each slot above 3 adds 1d6.",
+                        "structuredRootFields": {
+                            "name": "Fireball",
+                            "source": "XPHB",
+                            "page": 274,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "referenceSources": [
+                                "DrDe-SD",
+                                "FFotR",
+                                "HotB",
+                                "UtHftLH"
+                            ],
+                            "level": 3,
+                            "school": "V",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "feet",
+                                    "amount": 150
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true,
+                                "m": "a ball of bat guano and sulfur"
+                            },
+                            "duration": [
+                                {
+                                    "type": "instant"
+                                }
+                            ],
+                            "entries": [
+                                "A bright streak flashes from you to a point you choose within range and then blossoms with a low roar into a fiery explosion. Each creature in a 20-foot-radius {@variantrule Sphere [Area of Effect]|XPHB|Sphere} centered on that point makes a Dexterity saving throw, taking {@damage 8d6} Fire damage on a failed save or half as much damage on a successful one.",
+                                "Flammable objects in the area that aren't being worn or carried start {@hazard burning|XPHB}."
+                            ],
+                            "entriesHigherLevel": [
+                                {
+                                    "type": "entries",
+                                    "name": "Using a Higher-Level Spell Slot",
+                                    "entries": [
+                                        "The damage increases by {@scaledamage 8d6|3-9|1d6} for each spell slot level above 3."
+                                    ]
+                                }
+                            ],
+                            "damageInflict": [
+                                "fire"
+                            ],
+                            "savingThrow": [
+                                "dexterity"
+                            ],
+                            "miscTags": [
+                                "BO",
+                                "OBJ"
+                            ],
+                            "areaTags": [
+                                "S"
+                            ],
+                            "hasFluffImages": true
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R03",
+                                    "R05",
+                                    "R10",
+                                    "R22",
+                                    "R36",
+                                    "R37"
+                                ],
+                                "occurrenceId": "SPM-1866",
+                                "ambiguity": "PHB says the fire spreads around corners; XPHB omits that rule. Other core damage and upcast progression match.",
+                                "evidenceLocator": "$.spell[143].name; $.spell[143].source; $.spell[143].page; $.spell[143].srd52; $.spell[143].basicRules2024; $.spell[143].referenceSources[0]; $.spell[143].referenceSources[1]; $.spell[143].referenceSources[2]; $.spell[143].referenceSources[3]; $.spell[143].referenceSources; $.spell[143].level; $.spell[143].school; $.spell[143].time[0].number; $.spell[143].time[0].unit; $.spell[143].time[0]; $.spell[143].time; $.spell[143].range.type; $.spell[143].range.distance.type; $.spell[143].range.distance.amount; $.spell[143].range.distance; $.spell[143].range; $.spell[143].components.v; $.spell[143].components.s; $.spell[143].components.m; $.spell[143].components; $.spell[143].duration[0].type; $.spell[143].duration[0]; $.spell[143].duration; $.spell[143].entries[0]; $.spell[143].entries[1]; $.spell[143].entries; $.spell[143].entriesHigherLevel[0].type; $.spell[143].entriesHigherLevel[0].name; $.spell[143].entriesHigherLevel[0].entries[0]; $.spell[143].entriesHigherLevel[0].entries; $.spell[143].entriesHigherLevel[0]; $.spell[143].entriesHigherLevel; $.spell[143].damageInflict[0]; $.spell[143].damageInflict; $.spell[143].savingThrow[0]; $.spell[143].savingThrow; $.spell[143].miscTags[0]; $.spell[143].miscTags[1]; $.spell[143].miscTags; $.spell[143].areaTags[0]; $.spell[143].areaTags; $.spell[143].hasFluffImages; $.spell[143]",
+                                "dependencies": "Area, save, damage, scaling, ignition.",
+                                "mechanic": "fireball_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Flame Blade",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[144]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Bonus Action creates a fiery scimitar-like blade in a free hand for 10 minutes concentration. If released it disappears and can be evoked again as a Bonus Action. A Magic action melee spell attack hits for 3d6 Fire plus spellcasting ability modifier; each higher slot adds 1d6. It sheds Bright/Dim Light.",
+                        "structuredRootFields": {
+                            "name": "Flame Blade",
+                            "source": "XPHB",
+                            "page": 275,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "level": 2,
+                            "school": "V",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "bonus"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "self"
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true,
+                                "m": "a sumac leaf"
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "minute",
+                                        "amount": 10
+                                    },
+                                    "concentration": true
+                                }
+                            ],
+                            "entries": [
+                                "You evoke a fiery blade in your free hand. The blade is similar in size and shape to a scimitar, and it lasts for the duration. If you let go of the blade, it disappears, but you can evoke it again as a {@variantrule Bonus Action|XPHB}.",
+                                "As a {@action Magic|XPHB} action, you can make a melee spell attack with the fiery blade. On a hit, the target takes Fire damage equal to {@damage 3d6} plus your spellcasting ability modifier.",
+                                "The flaming blade sheds {@variantrule Bright Light|XPHB} in a 10-foot radius and {@variantrule Dim Light|XPHB} for an additional 10 feet."
+                            ],
+                            "entriesHigherLevel": [
+                                {
+                                    "type": "entries",
+                                    "name": "Using a Higher-Level Spell Slot",
+                                    "entries": [
+                                        "The damage increases by {@scaledamage 3d6|2-9|1d6} for each spell slot level above 2."
+                                    ]
+                                }
+                            ],
+                            "damageInflict": [
+                                "fire"
+                            ],
+                            "spellAttack": [
+                                "M"
+                            ],
+                            "miscTags": [
+                                "LGT",
+                                "UA",
+                                "UBA"
+                            ],
+                            "areaTags": [
+                                "ST"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R08",
+                                    "R10",
+                                    "R17",
+                                    "R18",
+                                    "R19",
+                                    "R22",
+                                    "R36",
+                                    "R37"
+                                ],
+                                "occurrenceId": "SPM-1867",
+                                "ambiguity": "PHB attack uses an action and deals 3d6 without the ability modifier; XPHB uses Magic action and adds the modifier. PHB adds 1d6 only per two slot levels above 2; XPHB adds 1d6 per slot level.",
+                                "evidenceLocator": "$.spell[144].name; $.spell[144].source; $.spell[144].page; $.spell[144].srd52; $.spell[144].basicRules2024; $.spell[144].level; $.spell[144].school; $.spell[144].time[0].number; $.spell[144].time[0].unit; $.spell[144].time[0]; $.spell[144].time; $.spell[144].range.type; $.spell[144].range.distance.type; $.spell[144].range.distance; $.spell[144].range; $.spell[144].components.v; $.spell[144].components.s; $.spell[144].components.m; $.spell[144].components; $.spell[144].duration[0].type; $.spell[144].duration[0].duration.type; $.spell[144].duration[0].duration.amount; $.spell[144].duration[0].duration; $.spell[144].duration[0].concentration; $.spell[144].duration[0]; $.spell[144].duration; $.spell[144].entries[0]; $.spell[144].entries[1]; $.spell[144].entries[2]; $.spell[144].entries; $.spell[144].entriesHigherLevel[0].type; $.spell[144].entriesHigherLevel[0].name; $.spell[144].entriesHigherLevel[0].entries[0]; $.spell[144].entriesHigherLevel[0].entries; $.spell[144].entriesHigherLevel[0]; $.spell[144].entriesHigherLevel; $.spell[144].damageInflict[0]; $.spell[144].damageInflict; $.spell[144].spellAttack[0]; $.spell[144].spellAttack; $.spell[144].miscTags[0]; $.spell[144].miscTags[1]; $.spell[144].miscTags[2]; $.spell[144].miscTags; $.spell[144].areaTags[0]; $.spell[144].areaTags; $.spell[144]",
+                                "dependencies": "Attack, damage, action costs, conjured object lifecycle, lighting and scaling.",
+                                "mechanic": "flame_blade_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Flame Strike",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[145]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "A 10-foot-radius, 40-foot-high Cylinder deals 5d6 Fire and 5d6 Radiant, half each on successful Dexterity save. Each higher slot adds 1d6 to both damage types.",
+                        "structuredRootFields": {
+                            "name": "Flame Strike",
+                            "source": "XPHB",
+                            "page": 275,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "level": 5,
+                            "school": "V",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "feet",
+                                    "amount": 60
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true,
+                                "m": "a pinch of sulfur"
+                            },
+                            "duration": [
+                                {
+                                    "type": "instant"
+                                }
+                            ],
+                            "entries": [
+                                "A vertical column of brilliant fire roars down from above. Each creature in a 10-foot-radius, 40-foot-high {@variantrule Cylinder [Area of Effect]|XPHB|Cylinder} centered on a point within range makes a Dexterity saving throw, taking {@damage 5d6} Fire damage and {@damage 5d6} Radiant damage on a failed save or half as much damage on a successful one."
+                            ],
+                            "entriesHigherLevel": [
+                                {
+                                    "type": "entries",
+                                    "name": "Using a Higher-Level Spell Slot",
+                                    "entries": [
+                                        "The Fire damage and the Radiant damage increase by {@scaledamage 5d6|5-9|1d6} for each spell slot level above 5."
+                                    ]
+                                }
+                            ],
+                            "damageInflict": [
+                                "fire",
+                                "radiant"
+                            ],
+                            "savingThrow": [
+                                "dexterity"
+                            ],
+                            "areaTags": [
+                                "Y"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R03",
+                                    "R05",
+                                    "R10",
+                                    "R22"
+                                ],
+                                "occurrenceId": "SPM-1868",
+                                "ambiguity": "PHB base is 4d6 of each type; higher slots increase only one chosen type. XPHB base is 5d6 each and scales both.",
+                                "evidenceLocator": "$.spell[145].name; $.spell[145].source; $.spell[145].page; $.spell[145].srd52; $.spell[145].basicRules2024; $.spell[145].level; $.spell[145].school; $.spell[145].time[0].number; $.spell[145].time[0].unit; $.spell[145].time[0]; $.spell[145].time; $.spell[145].range.type; $.spell[145].range.distance.type; $.spell[145].range.distance.amount; $.spell[145].range.distance; $.spell[145].range; $.spell[145].components.v; $.spell[145].components.s; $.spell[145].components.m; $.spell[145].components; $.spell[145].duration[0].type; $.spell[145].duration[0]; $.spell[145].duration; $.spell[145].entries[0]; $.spell[145].entries; $.spell[145].entriesHigherLevel[0].type; $.spell[145].entriesHigherLevel[0].name; $.spell[145].entriesHigherLevel[0].entries[0]; $.spell[145].entriesHigherLevel[0].entries; $.spell[145].entriesHigherLevel[0]; $.spell[145].entriesHigherLevel; $.spell[145].damageInflict[0]; $.spell[145].damageInflict[1]; $.spell[145].damageInflict; $.spell[145].savingThrow[0]; $.spell[145].savingThrow; $.spell[145].areaTags[0]; $.spell[145].areaTags; $.spell[145]",
+                                "dependencies": "Cylinder geometry, save, two typed damage payloads and scaling.",
+                                "mechanic": "flame_strike_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Flaming Sphere",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[146]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Create a 5-foot-diameter fire sphere on ground in an unoccupied space within 60 feet for 1 minute concentration. A creature ending its turn within 5 feet saves Dexterity for 2d6 Fire, half on success; moving the sphere up to 30 feet as Bonus Action can force a save when it enters a creature space and stops there for the turn. It can cross barriers up to 5 feet and pits up to 10 feet, ignites flammables it touches, and sheds light. Each higher slot adds 1d6.",
+                        "structuredRootFields": {
+                            "name": "Flaming Sphere",
+                            "source": "XPHB",
+                            "page": 275,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "level": 2,
+                            "school": "V",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "feet",
+                                    "amount": 60
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true,
+                                "m": "a ball of wax"
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "minute",
+                                        "amount": 1
+                                    },
+                                    "concentration": true
+                                }
+                            ],
+                            "entries": [
+                                "You create a 5-foot-diameter sphere of fire in an unoccupied space on the ground within range. It lasts for the duration. Any creature that ends its turn within 5 feet of the sphere makes a Dexterity saving throw, taking {@damage 2d6} Fire damage on a failed save or half as much damage on a successful one.",
+                                "As a {@variantrule Bonus Action|XPHB}, you can move the sphere up to 30 feet, rolling it along the ground. If you move the sphere into a creature's space, that creature makes the save against the sphere, and the sphere stops moving for the turn.",
+                                "When you move the sphere, you can direct it over barriers up to 5 feet tall and jump it across pits up to 10 feet wide. Flammable objects that aren't being worn or carried start {@hazard burning|XPHB} if touched by the sphere, and it sheds {@variantrule Bright Light|XPHB} in a 20-foot radius and {@variantrule Dim Light|XPHB} for an additional 20 feet."
+                            ],
+                            "entriesHigherLevel": [
+                                {
+                                    "type": "entries",
+                                    "name": "Using a Higher-Level Spell Slot",
+                                    "entries": [
+                                        "The damage increases by {@scaledamage 2d6|2-9|1d6} for each spell slot level above 2."
+                                    ]
+                                }
+                            ],
+                            "damageInflict": [
+                                "fire"
+                            ],
+                            "savingThrow": [
+                                "dexterity"
+                            ],
+                            "miscTags": [
+                                "BO",
+                                "LGT",
+                                "OBJ",
+                                "UA",
+                                "UBA"
+                            ],
+                            "areaTags": [
+                                "S"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R03",
+                                    "R04",
+                                    "R05",
+                                    "R10",
+                                    "R13",
+                                    "R17",
+                                    "R18",
+                                    "R22",
+                                    "R36",
+                                    "R37"
+                                ],
+                                "occurrenceId": "SPM-1869",
+                                "ambiguity": "PHB says ram into a creature and ignite flammable objects generally; XPHB specifies entering a creature space, contact ignition, and its own wording. Higher-slot progression is otherwise parallel.",
+                                "evidenceLocator": "$.spell[146].name; $.spell[146].source; $.spell[146].page; $.spell[146].srd52; $.spell[146].basicRules2024; $.spell[146].level; $.spell[146].school; $.spell[146].time[0].number; $.spell[146].time[0].unit; $.spell[146].time[0]; $.spell[146].time; $.spell[146].range.type; $.spell[146].range.distance.type; $.spell[146].range.distance.amount; $.spell[146].range.distance; $.spell[146].range; $.spell[146].components.v; $.spell[146].components.s; $.spell[146].components.m; $.spell[146].components; $.spell[146].duration[0].type; $.spell[146].duration[0].duration.type; $.spell[146].duration[0].duration.amount; $.spell[146].duration[0].duration; $.spell[146].duration[0].concentration; $.spell[146].duration[0]; $.spell[146].duration; $.spell[146].entries[0]; $.spell[146].entries[1]; $.spell[146].entries[2]; $.spell[146].entries; $.spell[146].entriesHigherLevel[0].type; $.spell[146].entriesHigherLevel[0].name; $.spell[146].entriesHigherLevel[0].entries[0]; $.spell[146].entriesHigherLevel[0].entries; $.spell[146].entriesHigherLevel[0]; $.spell[146].entriesHigherLevel; $.spell[146].damageInflict[0]; $.spell[146].damageInflict; $.spell[146].savingThrow[0]; $.spell[146].savingThrow; $.spell[146].miscTags[0]; $.spell[146].miscTags[1]; $.spell[146].miscTags[2]; $.spell[146].miscTags[3]; $.spell[146].miscTags[4]; $.spell[146].miscTags; $.spell[146].areaTags[0]; $.spell[146].areaTags; $.spell[146]",
+                                "dependencies": "Creation/placement, area trigger, save/damage, movement, action economy, obstacle interaction, ignition/light, scaling.",
+                                "mechanic": "flaming_sphere_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Flesh to Stone",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[147]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "A visible creature saves Constitution; Constructs automatically succeed. Failure Restrains for up to 1 minute concentration; success sets Speed to 0 until caster next turn. Restrained target saves again at each turn end: three successes end spell, three failures Petrify for the duration; tallies need not be consecutive. Maintaining concentration for the full possible duration makes Petrification persist until Greater Restoration or similar magic ends it.",
+                        "structuredRootFields": {
+                            "name": "Flesh to Stone",
+                            "source": "XPHB",
+                            "page": 275,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "level": 6,
+                            "school": "T",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "feet",
+                                    "amount": 60
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true,
+                                "m": "a cockatrice feather"
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "minute",
+                                        "amount": 1
+                                    },
+                                    "concentration": true
+                                }
+                            ],
+                            "entries": [
+                                "You attempt to turn one creature that you can see within range into stone. The target makes a Constitution saving throw. On a failed save, it has the {@condition Restrained|XPHB} condition for the duration. On a successful save, its {@variantrule Speed|XPHB} is 0 until the start of your next turn. Constructs automatically succeed on the save.",
+                                "A {@condition Restrained|XPHB} target makes another Constitution saving throw at the end of each of its turns. If it successfully saves against this spell three times, the spell ends. If it fails its saves three times, it is turned to stone and has the {@condition Petrified|XPHB} condition for the duration. The successes and failures needn't be consecutive; keep track of both until the target collects three of a kind.",
+                                "If you maintain your {@status Concentration|XPHB} on this spell for the entire possible duration, the target is {@condition Petrified|XPHB} until the condition is ended by {@spell Greater Restoration|XPHB} or similar magic."
+                            ],
+                            "conditionInflict": [
+                                "petrified",
+                                "restrained"
+                            ],
+                            "savingThrow": [
+                                "constitution"
+                            ],
+                            "miscTags": [
+                                "PRM",
+                                "SGT"
+                            ],
+                            "areaTags": [
+                                "ST"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R05",
+                                    "R06",
+                                    "R09",
+                                    "R11",
+                                    "R12",
+                                    "R15",
+                                    "R18",
+                                    "R19"
+                                ],
+                                "occurrenceId": "SPM-1870",
+                                "ambiguity": "PHB requires a flesh body and XPHB instead gives Construct auto-success. XPHB adds temporary Speed 0 on initial success and omits PHB broken-body deformity and restoration wording.",
+                                "evidenceLocator": "$.spell[147].name; $.spell[147].source; $.spell[147].page; $.spell[147].srd52; $.spell[147].basicRules2024; $.spell[147].level; $.spell[147].school; $.spell[147].time[0].number; $.spell[147].time[0].unit; $.spell[147].time[0]; $.spell[147].time; $.spell[147].range.type; $.spell[147].range.distance.type; $.spell[147].range.distance.amount; $.spell[147].range.distance; $.spell[147].range; $.spell[147].components.v; $.spell[147].components.s; $.spell[147].components.m; $.spell[147].components; $.spell[147].duration[0].type; $.spell[147].duration[0].duration.type; $.spell[147].duration[0].duration.amount; $.spell[147].duration[0].duration; $.spell[147].duration[0].concentration; $.spell[147].duration[0]; $.spell[147].duration; $.spell[147].entries[0]; $.spell[147].entries[1]; $.spell[147].entries[2]; $.spell[147].entries; $.spell[147].conditionInflict[0]; $.spell[147].conditionInflict[1]; $.spell[147].conditionInflict; $.spell[147].savingThrow[0]; $.spell[147].savingThrow; $.spell[147].miscTags[0]; $.spell[147].miscTags[1]; $.spell[147].miscTags; $.spell[147].areaTags[0]; $.spell[147].areaTags; $.spell[147]",
+                                "dependencies": "Eligibility, save gates/tally, auto-success, conditions, speed, actual transformation, concentration and layered termination.",
+                                "mechanic": "flesh_to_stone_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Fly",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[148]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Touch a willing creature: gain Fly Speed 60 and Hover for 10 minutes concentration. If still aloft when the spell ends, it falls unless able to stop the fall. Each slot above 3 adds one target.",
+                        "structuredRootFields": {
+                            "name": "Fly",
+                            "source": "XPHB",
+                            "page": 276,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "referenceSources": [
+                                "UtHftLH"
+                            ],
+                            "level": 3,
+                            "school": "T",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "touch"
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true,
+                                "m": "a feather"
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "minute",
+                                        "amount": 10
+                                    },
+                                    "concentration": true
+                                }
+                            ],
+                            "entries": [
+                                "You touch a willing creature. For the duration, the target gains a {@variantrule Fly Speed|XPHB} of 60 feet and can hover. When the spell ends, the target falls if it is still aloft unless it can stop the fall."
+                            ],
+                            "entriesHigherLevel": [
+                                {
+                                    "type": "entries",
+                                    "name": "Using a Higher-Level Spell Slot",
+                                    "entries": [
+                                        "You can target one additional creature for each spell slot level above 3."
+                                    ]
+                                }
+                            ],
+                            "miscTags": [
+                                "SCT"
+                            ],
+                            "areaTags": [
+                                "ST"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R02",
+                                    "R12",
+                                    "R13",
+                                    "R18",
+                                    "R19",
+                                    "R21"
+                                ],
+                                "occurrenceId": "SPM-1871",
+                                "ambiguity": "PHB grants a 60-foot flying speed but does not expressly grant Hover; target scaling matches.",
+                                "evidenceLocator": "$.spell[148].name; $.spell[148].source; $.spell[148].page; $.spell[148].srd52; $.spell[148].basicRules2024; $.spell[148].referenceSources[0]; $.spell[148].referenceSources; $.spell[148].level; $.spell[148].school; $.spell[148].time[0].number; $.spell[148].time[0].unit; $.spell[148].time[0]; $.spell[148].time; $.spell[148].range.type; $.spell[148].range.distance.type; $.spell[148].range.distance; $.spell[148].range; $.spell[148].components.v; $.spell[148].components.s; $.spell[148].components.m; $.spell[148].components; $.spell[148].duration[0].type; $.spell[148].duration[0].duration.type; $.spell[148].duration[0].duration.amount; $.spell[148].duration[0].duration; $.spell[148].duration[0].concentration; $.spell[148].duration[0]; $.spell[148].duration; $.spell[148].entries[0]; $.spell[148].entries; $.spell[148].entriesHigherLevel[0].type; $.spell[148].entriesHigherLevel[0].name; $.spell[148].entriesHigherLevel[0].entries[0]; $.spell[148].entriesHigherLevel[0].entries; $.spell[148].entriesHigherLevel[0]; $.spell[148].entriesHigherLevel; $.spell[148].miscTags[0]; $.spell[148].miscTags; $.spell[148].areaTags[0]; $.spell[148].areaTags; $.spell[148]",
+                                "dependencies": "Willing target, speed benefit, hover, duration/fall termination and target scaling.",
+                                "mechanic": "fly_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Fog Cloud",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[149]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Create a 20-foot-radius heavily obscured Sphere within 120 feet for up to 1 hour concentration; a strong wind disperses it. Each higher slot adds 20 feet to radius.",
+                        "structuredRootFields": {
+                            "name": "Fog Cloud",
+                            "source": "XPHB",
+                            "page": 276,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "referenceSources": [
+                                "UtHftLH"
+                            ],
+                            "level": 1,
+                            "school": "C",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "feet",
+                                    "amount": 120
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "hour",
+                                        "amount": 1
+                                    },
+                                    "concentration": true
+                                }
+                            ],
+                            "entries": [
+                                "You create a 20-foot-radius {@variantrule Sphere [Area of Effect]|XPHB|Sphere} of fog centered on a point within range. The {@variantrule Sphere [Area of Effect]|XPHB|Sphere} is {@variantrule Heavily Obscured|XPHB}. It lasts for the duration or until a strong wind (such as one created by {@spell Gust of Wind|XPHB}) disperses it."
+                            ],
+                            "entriesHigherLevel": [
+                                {
+                                    "type": "entries",
+                                    "name": "Using a Higher-Level Spell Slot",
+                                    "entries": [
+                                        "The fog's radius increases by 20 feet for each spell slot level above 1."
+                                    ]
+                                }
+                            ],
+                            "miscTags": [
+                                "OBS"
+                            ],
+                            "areaTags": [
+                                "S"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R03",
+                                    "R18",
+                                    "R19",
+                                    "R22",
+                                    "R37"
+                                ],
+                                "occurrenceId": "SPM-1872",
+                                "ambiguity": "PHB fog spreads around corners and a moderate wind of at least 10 mph disperses it; XPHB says heavily obscured and strong wind.",
+                                "evidenceLocator": "$.spell[149].name; $.spell[149].source; $.spell[149].page; $.spell[149].srd52; $.spell[149].basicRules2024; $.spell[149].referenceSources[0]; $.spell[149].referenceSources; $.spell[149].level; $.spell[149].school; $.spell[149].time[0].number; $.spell[149].time[0].unit; $.spell[149].time[0]; $.spell[149].time; $.spell[149].range.type; $.spell[149].range.distance.type; $.spell[149].range.distance.amount; $.spell[149].range.distance; $.spell[149].range; $.spell[149].components.v; $.spell[149].components.s; $.spell[149].components; $.spell[149].duration[0].type; $.spell[149].duration[0].duration.type; $.spell[149].duration[0].duration.amount; $.spell[149].duration[0].duration; $.spell[149].duration[0].concentration; $.spell[149].duration[0]; $.spell[149].duration; $.spell[149].entries[0]; $.spell[149].entries; $.spell[149].entriesHigherLevel[0].type; $.spell[149].entriesHigherLevel[0].name; $.spell[149].entriesHigherLevel[0].entries[0]; $.spell[149].entriesHigherLevel[0].entries; $.spell[149].entriesHigherLevel[0]; $.spell[149].entriesHigherLevel; $.spell[149].miscTags[0]; $.spell[149].miscTags; $.spell[149].areaTags[0]; $.spell[149].areaTags; $.spell[149]",
+                                "dependencies": "Sphere geometry, obscuration, environment, wind termination and radius scaling.",
+                                "mechanic": "fog_cloud_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Forbiddance",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[150]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Ritual cast in 10 minutes with 1,000+ GP consumed ruby dust; ward up to 40,000 square feet/30 feet high for 1 day. Blocks teleport/portal entry and planar access. Choose one or more types (Aberration, Celestial, Elemental, Fey, Fiend, Undead) and Radiant or Necrotic; chosen creatures take 5d10 on first area entry per turn or turn end, unless they speak password on entering. Same-spell areas cannot overlap; casting daily in same place for 30 days makes it last until dispelled, consuming material on last cast.",
+                        "structuredRootFields": {
+                            "name": "Forbiddance",
+                            "source": "XPHB",
+                            "page": 276,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "level": 6,
+                            "school": "A",
+                            "time": [
+                                {
+                                    "number": 10,
+                                    "unit": "minute"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "touch"
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true,
+                                "m": {
+                                    "text": "ruby dust worth 1,000+ GP",
+                                    "cost": 100000
+                                }
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "day",
+                                        "amount": 1
+                                    }
+                                }
+                            ],
+                            "meta": {
+                                "ritual": true
+                            },
+                            "entries": [
+                                "You create a ward against magical travel that protects up to 40,000 square feet of floor space to a height of 30 feet above the floor. For the duration, creatures can't teleport into the area or use portals, such as those created by the {@spell Gate|XPHB} spell, to enter the area. The spell proofs the area against planar travel, and therefore prevents creatures from accessing the area by way of the Astral Plane, the Ethereal Plane, the Feywild, the Shadowfell, or the {@spell Plane Shift|XPHB} spell.",
+                                "In addition, the spell damages types of creatures that you choose when you cast it. Choose one or more of the following: Aberrations, Celestials, Elementals, Fey, Fiends, and Undead. When a creature of a chosen type enters the spell's area for the first time on a turn or ends its turn there, the creature takes {@damage 5d10} Radiant or Necrotic damage (your choice when you cast this spell).",
+                                "You can designate a password when you cast the spell. A creature that speaks the password as it enters the area takes no damage from the spell.",
+                                "The spell's area can't overlap with the area of another Forbiddance spell. If you cast {@spell Forbiddance|XPHB} every day for 30 days in the same location, the spell lasts until it is dispelled, and the Material components are consumed on the last casting."
+                            ],
+                            "damageInflict": [
+                                "necrotic",
+                                "radiant"
+                            ],
+                            "affectsCreatureType": [
+                                "aberration",
+                                "celestial",
+                                "elemental",
+                                "fey",
+                                "fiend",
+                                "undead"
+                            ],
+                            "miscTags": [
+                                "PIR",
+                                "PRM"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R03",
+                                    "R04",
+                                    "R10",
+                                    "R11",
+                                    "R13",
+                                    "R18",
+                                    "R20",
+                                    "R47",
+                                    "R49"
+                                ],
+                                "occurrenceId": "SPM-1873",
+                                "ambiguity": "XPHB adds Aberrations to the type choices and uses end-of-turn rather than start-of-turn damage timing; both have per-turn first-entry damage and password exception.",
+                                "evidenceLocator": "$.spell[150].name; $.spell[150].source; $.spell[150].page; $.spell[150].srd52; $.spell[150].basicRules2024; $.spell[150].level; $.spell[150].school; $.spell[150].time[0].number; $.spell[150].time[0].unit; $.spell[150].time[0]; $.spell[150].time; $.spell[150].range.type; $.spell[150].range.distance.type; $.spell[150].range.distance; $.spell[150].range; $.spell[150].components.v; $.spell[150].components.s; $.spell[150].components.m.text; $.spell[150].components.m.cost; $.spell[150].components.m; $.spell[150].components; $.spell[150].duration[0].type; $.spell[150].duration[0].duration.type; $.spell[150].duration[0].duration.amount; $.spell[150].duration[0].duration; $.spell[150].duration[0]; $.spell[150].duration; $.spell[150].meta.ritual; $.spell[150].meta; $.spell[150].entries[0]; $.spell[150].entries[1]; $.spell[150].entries[2]; $.spell[150].entries[3]; $.spell[150].entries; $.spell[150].damageInflict[0]; $.spell[150].damageInflict[1]; $.spell[150].damageInflict; $.spell[150].affectsCreatureType[0]; $.spell[150].affectsCreatureType[1]; $.spell[150].affectsCreatureType[2]; $.spell[150].affectsCreatureType[3]; $.spell[150].affectsCreatureType[4]; $.spell[150].affectsCreatureType[5]; $.spell[150].affectsCreatureType; $.spell[150].miscTags[0]; $.spell[150].miscTags[1]; $.spell[150].miscTags; $.spell[150]",
+                                "dependencies": "Area/protected plane, trigger cadence, type/password eligibility, damage, duration/material, planar movement barrier and repeated-cast permanence.",
+                                "mechanic": "forbiddance_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Forcecage",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[151]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Consume 1,500+ GP ruby dust to create a 1-hour concentration, immobile Invisible Cube prison within 100 feet: cage (up to 20 feet each side, narrow bars) or solid box (up to 10 feet each side, blocks matter and spells into/out). Fully enclosed fitting creatures are trapped; partial/too-large creatures are pushed outside. Nonmagical escape is barred; teleport/interplanar escape requires Charisma save, success exits, failure wastes effect. Extends into Ethereal Plane and cannot be dispelled by Dispel Magic.",
+                        "structuredRootFields": {
+                            "name": "Forcecage",
+                            "source": "XPHB",
+                            "page": 276,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "level": 7,
+                            "school": "V",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "feet",
+                                    "amount": 100
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true,
+                                "m": {
+                                    "text": "ruby dust worth 1,500+ GP, which the spell consumes",
+                                    "cost": 150000,
+                                    "consume": true
+                                }
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "hour",
+                                        "amount": 1
+                                    },
+                                    "concentration": true
+                                }
+                            ],
+                            "entries": [
+                                "An immobile, {@condition Invisible|XPHB}, {@variantrule Cube [Area of Effect]|XPHB|Cube}-shaped prison composed of magical force springs into existence around an area you choose within range. The prison can be a cage or a solid box, as you choose.",
+                                "A prison in the shape of a cage can be up to 20 feet on a side and is made from 1/2-inch diameter bars spaced 1/2 inch apart. A prison in the shape of a box can be up to 10 feet on a side, creating a solid barrier that prevents any matter from passing through it and blocking any spells cast into or out from the area.",
+                                "When you cast the spell, any creature that is completely inside the cage's area is trapped. Creatures only partially within the area, or those too large to fit inside it, are pushed away from the center of the area until they are completely outside it.",
+                                "A creature inside the cage can't leave it by nonmagical means. If the creature tries to use teleportation or interplanar travel to leave, it must first make a Charisma saving throw. On a successful save, the creature can use that magic to exit the cage. On a failed save, the creature doesn't exit the cage and wastes the spell or effect. The cage also extends into the Ethereal Plane, blocking ethereal travel.",
+                                "This spell can't be dispelled by {@spell Dispel Magic|XPHB}."
+                            ],
+                            "savingThrow": [
+                                "charisma"
+                            ],
+                            "areaTags": [
+                                "C"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R03",
+                                    "R05",
+                                    "R13",
+                                    "R18",
+                                    "R20",
+                                    "R36",
+                                    "R38",
+                                    "R39",
+                                    "R47"
+                                ],
+                                "occurrenceId": "SPM-1874",
+                                "ambiguity": "PHB cage bars are visible only via dimensions? It calls prison invisible; XPHB explicitly applies Invisible condition. Boundaries, save, material and dispel immunity are otherwise substantially similar.",
+                                "evidenceLocator": "$.spell[151].name; $.spell[151].source; $.spell[151].page; $.spell[151].srd52; $.spell[151].basicRules2024; $.spell[151].level; $.spell[151].school; $.spell[151].time[0].number; $.spell[151].time[0].unit; $.spell[151].time[0]; $.spell[151].time; $.spell[151].range.type; $.spell[151].range.distance.type; $.spell[151].range.distance.amount; $.spell[151].range.distance; $.spell[151].range; $.spell[151].components.v; $.spell[151].components.s; $.spell[151].components.m.text; $.spell[151].components.m.cost; $.spell[151].components.m.consume; $.spell[151].components.m; $.spell[151].components; $.spell[151].duration[0].type; $.spell[151].duration[0].duration.type; $.spell[151].duration[0].duration.amount; $.spell[151].duration[0].duration; $.spell[151].duration[0].concentration; $.spell[151].duration[0]; $.spell[151].duration; $.spell[151].entries[0]; $.spell[151].entries[1]; $.spell[151].entries[2]; $.spell[151].entries[3]; $.spell[151].entries[4]; $.spell[151].entries; $.spell[151].savingThrow[0]; $.spell[151].savingThrow; $.spell[151].areaTags[0]; $.spell[151].areaTags; $.spell[151]",
+                                "dependencies": "Prison geometry and placement, eligibility/push, condition, teleport save, material consumption, duration and barrier interactions.",
+                                "mechanic": "forcecage_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Foresight",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[152]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Touch willing creature for 8 hours: target has Advantage on D20 Tests and attackers have Disadvantage on attack rolls against target. Ends early if caster casts it again.",
+                        "structuredRootFields": {
+                            "name": "Foresight",
+                            "source": "XPHB",
+                            "page": 276,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "level": 9,
+                            "school": "D",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "minute"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "touch"
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true,
+                                "m": "a hummingbird feather"
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "hour",
+                                        "amount": 8
+                                    }
+                                }
+                            ],
+                            "entries": [
+                                "You touch a willing creature and bestow a limited ability to see into the immediate future. For the duration, the target has {@variantrule Advantage|XPHB} on {@variantrule D20 Test|XPHB|D20 Tests}, and other creatures have {@variantrule Disadvantage|XPHB} on attack rolls against it. The spell ends early if you cast it again."
+                            ],
+                            "miscTags": [
+                                "ADV"
+                            ],
+                            "areaTags": [
+                                "ST"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R09",
+                                    "R18",
+                                    "R19"
+                                ],
+                                "occurrenceId": "SPM-1875",
+                                "ambiguity": "PHB additionally prevents target from being Surprised; its benefits enumerate attacks/checks/saves rather than all D20 Tests.",
+                                "evidenceLocator": "$.spell[152].name; $.spell[152].source; $.spell[152].page; $.spell[152].srd52; $.spell[152].basicRules2024; $.spell[152].level; $.spell[152].school; $.spell[152].time[0].number; $.spell[152].time[0].unit; $.spell[152].time[0]; $.spell[152].time; $.spell[152].range.type; $.spell[152].range.distance.type; $.spell[152].range.distance; $.spell[152].range; $.spell[152].components.v; $.spell[152].components.s; $.spell[152].components.m; $.spell[152].components; $.spell[152].duration[0].type; $.spell[152].duration[0].duration.type; $.spell[152].duration[0].duration.amount; $.spell[152].duration[0].duration; $.spell[152].duration[0]; $.spell[152].duration; $.spell[152].entries[0]; $.spell[152].entries; $.spell[152].miscTags[0]; $.spell[152].miscTags; $.spell[152].areaTags[0]; $.spell[152].areaTags; $.spell[152]",
+                                "dependencies": "Target, advantage/disadvantage, duration and recast termination.",
+                                "mechanic": "foresight_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Fount of Moonlight",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[153]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "For 10 minutes concentration, emit Bright Light 20 feet and Dim Light 20 more, gain Radiant resistance, and deal +2d6 Radiant on melee hits. Immediately after a visible creature within 60 feet damages caster, caster may Reaction to force Constitution save; failure Blinds it until end of caster next turn.",
+                        "structuredRootFields": {
+                            "name": "Fount of Moonlight",
+                            "source": "XPHB",
+                            "page": 277,
+                            "level": 4,
+                            "school": "V",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "self"
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "minute",
+                                        "amount": 10
+                                    },
+                                    "concentration": true
+                                }
+                            ],
+                            "entries": [
+                                "A cool light wreathes your body for the duration, emitting {@variantrule Bright Light|XPHB} in a 20-foot radius and {@variantrule Dim Light|XPHB} for an additional 20 feet.",
+                                "Until the spell ends, you have {@variantrule Resistance|XPHB} to Radiant damage, and your melee attacks deal an extra {@damage 2d6} Radiant damage on a hit.",
+                                "In addition, immediately after you take damage from a creature you can see within 60 feet of yourself, you can take a {@variantrule Reaction|XPHB} to force the creature to make a Constitution saving throw. On a failed save, the creature has the {@condition Blinded|XPHB} condition until the end of your next turn."
+                            ],
+                            "damageResist": [
+                                "radiant"
+                            ],
+                            "damageInflict": [
+                                "radiant"
+                            ],
+                            "conditionInflict": [
+                                "blinded"
+                            ],
+                            "savingThrow": [
+                                "constitution"
+                            ],
+                            "miscTags": [
+                                "AAD",
+                                "LGT",
+                                "SGT"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R05",
+                                    "R10",
+                                    "R11",
+                                    "R17",
+                                    "R18",
+                                    "R28",
+                                    "R37"
+                                ],
+                                "occurrenceId": "SPM-1876",
+                                "ambiguity": "No PHB/XGE counterpart found in the source catalog; retain as XPHB-only.",
+                                "evidenceLocator": "$.spell[153].name; $.spell[153].source; $.spell[153].page; $.spell[153].level; $.spell[153].school; $.spell[153].time[0].number; $.spell[153].time[0].unit; $.spell[153].time[0]; $.spell[153].time; $.spell[153].range.type; $.spell[153].range.distance.type; $.spell[153].range.distance; $.spell[153].range; $.spell[153].components.v; $.spell[153].components.s; $.spell[153].components; $.spell[153].duration[0].type; $.spell[153].duration[0].duration.type; $.spell[153].duration[0].duration.amount; $.spell[153].duration[0].duration; $.spell[153].duration[0].concentration; $.spell[153].duration[0]; $.spell[153].duration; $.spell[153].entries[0]; $.spell[153].entries[1]; $.spell[153].entries[2]; $.spell[153].entries; $.spell[153].damageResist[0]; $.spell[153].damageResist; $.spell[153].damageInflict[0]; $.spell[153].damageInflict; $.spell[153].conditionInflict[0]; $.spell[153].conditionInflict; $.spell[153].savingThrow[0]; $.spell[153].savingThrow; $.spell[153].miscTags[0]; $.spell[153].miscTags[1]; $.spell[153].miscTags[2]; $.spell[153].miscTags; $.spell[153]",
+                                "dependencies": "Light, resistance, damage rider, reaction trigger, save and condition.",
+                                "mechanic": "fount_of_moonlight_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Freedom of Movement",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[154]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Touch willing creature for 1 hour: ignore Difficult Terrain; magic cannot reduce Speed or cause Paralyzed/Restrained; gain Swim Speed equal to Speed; spend 5 feet movement to automatically escape nonmagical restraints, including Grappled. Each slot above 4 adds one target.",
+                        "structuredRootFields": {
+                            "name": "Freedom of Movement",
+                            "source": "XPHB",
+                            "page": 277,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "level": 4,
+                            "school": "A",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "touch"
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true,
+                                "m": "a leather strap"
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "hour",
+                                        "amount": 1
+                                    }
+                                }
+                            ],
+                            "entries": [
+                                "You touch a willing creature. For the duration, the target's movement is unaffected by {@variantrule Difficult Terrain|XPHB}, and spells and other magical effects can neither reduce the target's {@variantrule Speed|XPHB} nor cause the target to have the {@condition Paralyzed|XPHB} or {@condition Restrained|XPHB} conditions. The target also has a {@variantrule Swim Speed|XPHB} equal to its {@variantrule Speed|XPHB}.",
+                                "In addition, the target can spend 5 feet of movement to automatically escape from nonmagical restraints, such as manacles or a creature imposing the {@condition Grappled|XPHB} condition on it."
+                            ],
+                            "entriesHigherLevel": [
+                                {
+                                    "type": "entries",
+                                    "name": "Using a Higher-Level Spell Slot",
+                                    "entries": [
+                                        "You can target one additional creature for each spell slot level above 4."
+                                    ]
+                                }
+                            ],
+                            "conditionImmune": [
+                                "paralyzed",
+                                "restrained"
+                            ],
+                            "miscTags": [
+                                "SCT"
+                            ],
+                            "areaTags": [
+                                "ST"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R02",
+                                    "R11",
+                                    "R12",
+                                    "R13",
+                                    "R18",
+                                    "R21"
+                                ],
+                                "occurrenceId": "SPM-1877",
+                                "ambiguity": "PHB includes no Swim Speed but says underwater movement/attacks have no penalty; XPHB replaces that clause with a Swim Speed equal to Speed.",
+                                "evidenceLocator": "$.spell[154].name; $.spell[154].source; $.spell[154].page; $.spell[154].srd52; $.spell[154].basicRules2024; $.spell[154].level; $.spell[154].school; $.spell[154].time[0].number; $.spell[154].time[0].unit; $.spell[154].time[0]; $.spell[154].time; $.spell[154].range.type; $.spell[154].range.distance.type; $.spell[154].range.distance; $.spell[154].range; $.spell[154].components.v; $.spell[154].components.s; $.spell[154].components.m; $.spell[154].components; $.spell[154].duration[0].type; $.spell[154].duration[0].duration.type; $.spell[154].duration[0].duration.amount; $.spell[154].duration[0].duration; $.spell[154].duration[0]; $.spell[154].duration; $.spell[154].entries[0]; $.spell[154].entries[1]; $.spell[154].entries; $.spell[154].entriesHigherLevel[0].type; $.spell[154].entriesHigherLevel[0].name; $.spell[154].entriesHigherLevel[0].entries[0]; $.spell[154].entriesHigherLevel[0].entries; $.spell[154].entriesHigherLevel[0]; $.spell[154].entriesHigherLevel; $.spell[154].conditionImmune[0]; $.spell[154].conditionImmune[1]; $.spell[154].conditionImmune; $.spell[154].miscTags[0]; $.spell[154].miscTags; $.spell[154].areaTags[0]; $.spell[154].areaTags; $.spell[154]",
+                                "dependencies": "Target, immunity/prevention, movement benefits, automatic escape, duration and scaling.",
+                                "mechanic": "freedom_of_movement_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Friends",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[155]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "For 1 minute concentration, target one visible creature within 10 feet; Wisdom save or Charmed. Automatic success if non-Humanoid, currently fighting caster, or spell cast on it within 24 hours. Spell ends early if target takes damage, caster attacks/deals damage/forces a save; on ending, target knows caster Charmed it.",
+                        "structuredRootFields": {
+                            "name": "Friends",
+                            "source": "XPHB",
+                            "page": 277,
+                            "level": 0,
+                            "school": "E",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "feet",
+                                    "amount": 10
+                                }
+                            },
+                            "components": {
+                                "s": true,
+                                "m": "some makeup"
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "minute",
+                                        "amount": 1
+                                    },
+                                    "concentration": true
+                                }
+                            ],
+                            "entries": [
+                                "You magically emanate a sense of friendship toward one creature you can see within range. The target must succeed on a Wisdom saving throw or have the {@condition Charmed|XPHB} condition for the duration. The target succeeds automatically if it isn't a Humanoid, if you're fighting it, or if you have cast this spell on it within the past 24 hours.",
+                                "The spell ends early if the target takes damage or if you make an attack roll, deal damage, or force anyone to make a saving throw. When the spell ends, the target knows it was {@condition Charmed|XPHB} by you."
+                            ],
+                            "conditionInflict": [
+                                "charmed"
+                            ],
+                            "savingThrow": [
+                                "wisdom"
+                            ],
+                            "affectsCreatureType": [
+                                "humanoid"
+                            ],
+                            "areaTags": [
+                                "ST"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R05",
+                                    "R11",
+                                    "R17",
+                                    "R18",
+                                    "R19"
+                                ],
+                                "occurrenceId": "SPM-1878",
+                                "ambiguity": "PHB instead grants advantage on Charisma checks against a nonhostile target and hostility/recognition on spell end; XPHB is a Charmed save effect with explicit termination events.",
+                                "evidenceLocator": "$.spell[155].name; $.spell[155].source; $.spell[155].page; $.spell[155].level; $.spell[155].school; $.spell[155].time[0].number; $.spell[155].time[0].unit; $.spell[155].time[0]; $.spell[155].time; $.spell[155].range.type; $.spell[155].range.distance.type; $.spell[155].range.distance.amount; $.spell[155].range.distance; $.spell[155].range; $.spell[155].components.s; $.spell[155].components.m; $.spell[155].components; $.spell[155].duration[0].type; $.spell[155].duration[0].duration.type; $.spell[155].duration[0].duration.amount; $.spell[155].duration[0].duration; $.spell[155].duration[0].concentration; $.spell[155].duration[0]; $.spell[155].duration; $.spell[155].entries[0]; $.spell[155].entries[1]; $.spell[155].entries; $.spell[155].conditionInflict[0]; $.spell[155].conditionInflict; $.spell[155].savingThrow[0]; $.spell[155].savingThrow; $.spell[155].affectsCreatureType[0]; $.spell[155].affectsCreatureType; $.spell[155].areaTags[0]; $.spell[155].areaTags; $.spell[155]",
+                                "dependencies": "Target/type, save and auto-success cases, charm, event termination and reapplication cooldown.",
+                                "mechanic": "friends_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Gaseous Form",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[156]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Willing touched creature and worn/carried gear transform into mist for 1 hour concentration; ends at 0 HP or if target uses Magic action. Fly Speed 10/hover only; can enter another creature space and pass narrow openings, but liquids act as solid. B/P/S resistance, Prone immunity, Advantage on Str/Dex/Con saves; cannot talk, manipulate/use/drop objects, attack, or cast spells.",
+                        "structuredRootFields": {
+                            "name": "Gaseous Form",
+                            "source": "XPHB",
+                            "page": 277,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "level": 3,
+                            "school": "T",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "touch"
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true,
+                                "m": "a bit of gauze"
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "hour",
+                                        "amount": 1
+                                    },
+                                    "concentration": true
+                                }
+                            ],
+                            "entries": [
+                                "A willing creature you touch shape-shifts, along with everything it's wearing and carrying, into a misty cloud for the duration. The spell ends on the target if it drops to 0 {@variantrule Hit Points|XPHB} or if it takes a {@action Magic|XPHB} action to end the spell on itself.",
+                                "While in this form, the target's only method of movement is a {@variantrule Fly Speed|XPHB} of 10 feet, and it can hover. The target can enter and occupy the space of another creature. The target has {@variantrule Resistance|XPHB} to Bludgeoning, Piercing, and Slashing damage; it has {@variantrule Immunity|XPHB} to the {@condition Prone|XPHB} condition; and it has {@variantrule Advantage|XPHB} on Strength, Dexterity, and Constitution saving throws. The target can pass through narrow openings, but it treats liquids as though they were solid surfaces.",
+                                "The target can't talk or manipulate objects, and any objects it was carrying or holding can't be dropped, used, or otherwise interacted with. Finally, the target can't attack or cast spells."
+                            ],
+                            "entriesHigherLevel": [
+                                {
+                                    "type": "entries",
+                                    "name": "Using a Higher-Level Spell Slot",
+                                    "entries": [
+                                        "You can target one additional creature for each spell slot level above 3."
+                                    ]
+                                }
+                            ],
+                            "conditionImmune": [
+                                "prone"
+                            ],
+                            "miscTags": [
+                                "ADV",
+                                "SCT"
+                            ],
+                            "areaTags": [
+                                "ST"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R09",
+                                    "R11",
+                                    "R12",
+                                    "R13",
+                                    "R15",
+                                    "R18",
+                                    "R19",
+                                    "R28",
+                                    "R36",
+                                    "R38"
+                                ],
+                                "occurrenceId": "SPM-1879",
+                                "ambiguity": "XPHB grants resistance to all B/P/S without PHB nonmagical qualifier, Prone immunity and self-ending Magic action. PHB excludes incorporeal targets, prevents falling even while incapacitated, and has other distinct phrasing.",
+                                "evidenceLocator": "$.spell[156].name; $.spell[156].source; $.spell[156].page; $.spell[156].srd52; $.spell[156].basicRules2024; $.spell[156].level; $.spell[156].school; $.spell[156].time[0].number; $.spell[156].time[0].unit; $.spell[156].time[0]; $.spell[156].time; $.spell[156].range.type; $.spell[156].range.distance.type; $.spell[156].range.distance; $.spell[156].range; $.spell[156].components.v; $.spell[156].components.s; $.spell[156].components.m; $.spell[156].components; $.spell[156].duration[0].type; $.spell[156].duration[0].duration.type; $.spell[156].duration[0].duration.amount; $.spell[156].duration[0].duration; $.spell[156].duration[0].concentration; $.spell[156].duration[0]; $.spell[156].duration; $.spell[156].entries[0]; $.spell[156].entries[1]; $.spell[156].entries[2]; $.spell[156].entries; $.spell[156].entriesHigherLevel[0].type; $.spell[156].entriesHigherLevel[0].name; $.spell[156].entriesHigherLevel[0].entries[0]; $.spell[156].entriesHigherLevel[0].entries; $.spell[156].entriesHigherLevel[0]; $.spell[156].entriesHigherLevel; $.spell[156].conditionImmune[0]; $.spell[156].conditionImmune; $.spell[156].miscTags[0]; $.spell[156].miscTags[1]; $.spell[156].miscTags; $.spell[156].areaTags[0]; $.spell[156].areaTags; $.spell[156]",
+                                "dependencies": "Willing target, transformation, movement/geometry, object restrictions, resistance/immunity, save modifier, spellcasting restriction and termination.",
+                                "mechanic": "gaseous_form_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Gate",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[157]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Concentration portal for 1 minute links visible unoccupied space within 60 feet to precise location on another plane; 5–20-foot diameter, any orientation; travel only through its front and destination visible. Planar rulers can prevent opening. Optionally speak exact name of a specific creature on another plane: portal opens beside it and transports it to nearest unoccupied space on caster side; caster gains no control over it.",
+                        "structuredRootFields": {
+                            "name": "Gate",
+                            "source": "XPHB",
+                            "page": 277,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "level": 9,
+                            "school": "C",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "feet",
+                                    "amount": 60
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true,
+                                "m": {
+                                    "text": "a diamond worth 5,000+ GP",
+                                    "cost": 500000
+                                }
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "minute",
+                                        "amount": 1
+                                    },
+                                    "concentration": true
+                                }
+                            ],
+                            "entries": [
+                                "You conjure a portal linking an unoccupied space you can see within range to a precise location on a different plane of existence. The portal is a circular opening, which you can make 5 to 20 feet in diameter. You can orient the portal in any direction you choose. The portal lasts for the duration, and the portal's destination is visible through it.",
+                                "The portal has a front and a back on each plane where it appears. Travel through the portal is possible only by moving through its front. Anything that does so is instantly transported to the other plane, appearing in the unoccupied space nearest to the portal.",
+                                "Deities and other planar rulers can prevent portals created by this spell from opening in their presence or anywhere within their domains.",
+                                "When you cast this spell, you can speak the name of a specific creature (a pseudonym, title, or nickname doesn't work). If that creature is on a plane other than the one you are on, the portal opens next to the named creature and transports it to the nearest unoccupied space on your side of the portal. You gain no special power over the creature, and it is free to act as the DM deems appropriate. It might leave, attack you, or help you."
+                            ],
+                            "miscTags": [
+                                "PS",
+                                "SGT",
+                                "TP"
+                            ],
+                            "hasFluffImages": true
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R03",
+                                    "R13",
+                                    "R17",
+                                    "R18",
+                                    "R20",
+                                    "U28"
+                                ],
+                                "occurrenceId": "SPM-1880",
+                                "ambiguity": "PHB says portal draws named creature through; XPHB says it transports it to near-side unoccupied space. In both versions the creature remains uncontrolled. This transports an existing creature rather than creating a creature/stat block.",
+                                "evidenceLocator": "$.spell[157].name; $.spell[157].source; $.spell[157].page; $.spell[157].srd52; $.spell[157].basicRules2024; $.spell[157].level; $.spell[157].school; $.spell[157].time[0].number; $.spell[157].time[0].unit; $.spell[157].time[0]; $.spell[157].time; $.spell[157].range.type; $.spell[157].range.distance.type; $.spell[157].range.distance.amount; $.spell[157].range.distance; $.spell[157].range; $.spell[157].components.v; $.spell[157].components.s; $.spell[157].components.m.text; $.spell[157].components.m.cost; $.spell[157].components.m; $.spell[157].components; $.spell[157].duration[0].type; $.spell[157].duration[0].duration.type; $.spell[157].duration[0].duration.amount; $.spell[157].duration[0].duration; $.spell[157].duration[0].concentration; $.spell[157].duration[0]; $.spell[157].duration; $.spell[157].entries[0]; $.spell[157].entries[1]; $.spell[157].entries[2]; $.spell[157].entries[3]; $.spell[157].entries; $.spell[157].miscTags[0]; $.spell[157].miscTags[1]; $.spell[157].miscTags[2]; $.spell[157].miscTags; $.spell[157].hasFluffImages; $.spell[157]",
+                                "dependencies": "Portal geometry, planar location, travel routing, duration, obstruction and named-entity targeting/transport.",
+                                "mechanic": "gate_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Geas",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[158]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "One-minute verbal command to visible creature within 60 feet; Wisdom save or Charmed for 30 days (auto-success if unable to understand). While Charmed, acts directly against command take 5d10 Psychic, max once/day. Any command short of certain death; suicidal command ends spell. Remove Curse, Greater Restoration, or Wish ends it. Slots 7–8 last 365 days; slot 9 until one of those ending spells.",
+                        "structuredRootFields": {
+                            "name": "Geas",
+                            "source": "XPHB",
+                            "page": 278,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "level": 5,
+                            "school": "E",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "minute"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "feet",
+                                    "amount": 60
+                                }
+                            },
+                            "components": {
+                                "v": true
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "day",
+                                        "amount": 30
+                                    }
+                                }
+                            ],
+                            "entries": [
+                                "You give a verbal command to a creature that you can see within range, ordering it to carry out some service or refrain from an action or a course of activity as you decide. The target must succeed on a Wisdom saving throw or have the {@condition Charmed|XPHB} condition for the duration. The target automatically succeeds if it can't understand your command.",
+                                "While {@condition Charmed|XPHB}, the creature takes {@damage 5d10} Psychic damage if it acts in a manner directly counter to your command. It takes this damage no more than once each day.",
+                                "You can issue any command you choose, short of an activity that would result in certain death. Should you issue a suicidal command, the spell ends.",
+                                "A {@spell Remove Curse|XPHB}, {@spell Greater Restoration|XPHB}, or {@spell Wish|XPHB} spell ends this spell."
+                            ],
+                            "entriesHigherLevel": [
+                                {
+                                    "type": "entries",
+                                    "name": "Using a Higher-Level Spell Slot",
+                                    "entries": [
+                                        "If you use a level 7 or 8 spell slot, the duration is 365 days. If you use a level 9 spell slot, the spell lasts until it is ended by one of the spells mentioned above."
+                                    ]
+                                }
+                            ],
+                            "damageInflict": [
+                                "psychic"
+                            ],
+                            "conditionInflict": [
+                                "charmed"
+                            ],
+                            "savingThrow": [
+                                "wisdom"
+                            ],
+                            "miscTags": [
+                                "PRM",
+                                "SGT"
+                            ],
+                            "areaTags": [
+                                "ST"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R05",
+                                    "R10",
+                                    "R11",
+                                    "R17",
+                                    "R18",
+                                    "R19",
+                                    "R22",
+                                    "R45"
+                                ],
+                                "occurrenceId": "SPM-1881",
+                                "ambiguity": "PHB says target is unaffected if it cannot understand and permits caster action dismissal; XPHB says automatic save success and removes that dismissal. Higher-slot duration is restated as 365 days.",
+                                "evidenceLocator": "$.spell[158].name; $.spell[158].source; $.spell[158].page; $.spell[158].srd52; $.spell[158].basicRules2024; $.spell[158].level; $.spell[158].school; $.spell[158].time[0].number; $.spell[158].time[0].unit; $.spell[158].time[0]; $.spell[158].time; $.spell[158].range.type; $.spell[158].range.distance.type; $.spell[158].range.distance.amount; $.spell[158].range.distance; $.spell[158].range; $.spell[158].components.v; $.spell[158].components; $.spell[158].duration[0].type; $.spell[158].duration[0].duration.type; $.spell[158].duration[0].duration.amount; $.spell[158].duration[0].duration; $.spell[158].duration[0]; $.spell[158].duration; $.spell[158].entries[0]; $.spell[158].entries[1]; $.spell[158].entries[2]; $.spell[158].entries[3]; $.spell[158].entries; $.spell[158].entriesHigherLevel[0].type; $.spell[158].entriesHigherLevel[0].name; $.spell[158].entriesHigherLevel[0].entries[0]; $.spell[158].entriesHigherLevel[0].entries; $.spell[158].entriesHigherLevel[0]; $.spell[158].entriesHigherLevel; $.spell[158].damageInflict[0]; $.spell[158].damageInflict; $.spell[158].conditionInflict[0]; $.spell[158].conditionInflict; $.spell[158].savingThrow[0]; $.spell[158].savingThrow; $.spell[158].miscTags[0]; $.spell[158].miscTags[1]; $.spell[158].miscTags; $.spell[158].areaTags[0]; $.spell[158].areaTags; $.spell[158]",
+                                "dependencies": "Target/comprehension, save/charm, daily contrary-action damage, command/death restriction, dispel/removal, duration scaling.",
+                                "mechanic": "geas_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Gentle Repose",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[159]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Touch corpse/remains; consumes 2 Copper Pieces and protects from decay/Undead for 10 days. Days under effect do not count against raising-dead spell time limits. Ritual casting is available.",
+                        "structuredRootFields": {
+                            "name": "Gentle Repose",
+                            "source": "XPHB",
+                            "page": 278,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "level": 2,
+                            "school": "N",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "touch"
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true,
+                                "m": {
+                                    "text": "2 Copper Pieces, which the spell consumes",
+                                    "consume": true
+                                }
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "day",
+                                        "amount": 10
+                                    }
+                                }
+                            ],
+                            "meta": {
+                                "ritual": true
+                            },
+                            "entries": [
+                                "You touch a corpse or other remains. For the duration, the target is protected from decay and can't become Undead.",
+                                "The spell also effectively extends the time limit on raising the target from the dead, since days spent under the influence of this spell don't count against the time limit of spells such as {@spell Raise Dead|XPHB}."
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R11",
+                                    "R18",
+                                    "R19",
+                                    "R20",
+                                    "R39"
+                                ],
+                                "occurrenceId": "SPM-1882",
+                                "ambiguity": "PHB has salt and copper pieces on eyes; XPHB specifies two consumed Copper Pieces. Core protection and time extension match.",
+                                "evidenceLocator": "$.spell[159].name; $.spell[159].source; $.spell[159].page; $.spell[159].srd52; $.spell[159].basicRules2024; $.spell[159].level; $.spell[159].school; $.spell[159].time[0].number; $.spell[159].time[0].unit; $.spell[159].time[0]; $.spell[159].time; $.spell[159].range.type; $.spell[159].range.distance.type; $.spell[159].range.distance; $.spell[159].range; $.spell[159].components.v; $.spell[159].components.s; $.spell[159].components.m.text; $.spell[159].components.m.consume; $.spell[159].components.m; $.spell[159].components; $.spell[159].duration[0].type; $.spell[159].duration[0].duration.type; $.spell[159].duration[0].duration.amount; $.spell[159].duration[0].duration; $.spell[159].duration[0]; $.spell[159].duration; $.spell[159].meta.ritual; $.spell[159].meta; $.spell[159].entries[0]; $.spell[159].entries[1]; $.spell[159].entries; $.spell[159]",
+                                "dependencies": "Corpse target, Undead prevention, decay/life-restoration timing, duration, ritual and consumed component.",
+                                "mechanic": "gentle_repose_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Giant Insect",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[160]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Concentration up to 10 minutes summons one chosen Giant Centipede, Spider, or Wasp into a visible unoccupied space within 60 feet. It disappears at 0 HP or spell end, is an ally, shares caster Initiative and acts immediately after, obeys verbal commands without caster action, otherwise Dodges and moves to avoid danger. Slot level supplies the stat-block spell level. Creature statistics/actions/variants are Step 5 deferrals.",
+                        "structuredRootFields": {
+                            "name": "Giant Insect",
+                            "source": "XPHB",
+                            "page": 279,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "level": 4,
+                            "school": "C",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "feet",
+                                    "amount": 60
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "minute",
+                                        "amount": 10
+                                    },
+                                    "concentration": true
+                                }
+                            ],
+                            "entries": [
+                                "You summon a giant centipede, spider, or wasp (chosen when you cast the spell). It manifests in an unoccupied space you can see within range and uses the {@creature Giant Insect|XPHB} stat block. The form you choose determines certain details in its stat block. The creature disappears when it drops to 0 {@variantrule Hit Points|XPHB} or when the spell ends.",
+                                "The creature is an ally to you and your allies. In combat, the creature shares your {@variantrule Initiative|XPHB} count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don't issue any, it takes the {@action Dodge|XPHB} action and uses its movement to avoid danger."
+                            ],
+                            "entriesHigherLevel": [
+                                {
+                                    "type": "entries",
+                                    "name": "Using a Higher-Level Spell Slot",
+                                    "entries": [
+                                        "Use the spell slot's level for the spell's level in the stat block."
+                                    ]
+                                }
+                            ],
+                            "miscTags": [
+                                "SMN"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R02",
+                                    "R17",
+                                    "R18",
+                                    "R19",
+                                    "R25",
+                                    "R26"
+                                ],
+                                "occurrenceId": "SPM-1883",
+                                "ambiguity": "PHB transforms groups of existing insects in listed quantities and has each act on caster turn; XPHB summons one, grants shared initiative after caster, and uses one level-scaled Giant Insect stat block with three forms.",
+                                "evidenceLocator": "$.spell[160].name; $.spell[160].source; $.spell[160].page; $.spell[160].srd52; $.spell[160].basicRules2024; $.spell[160].level; $.spell[160].school; $.spell[160].time[0].number; $.spell[160].time[0].unit; $.spell[160].time[0]; $.spell[160].time; $.spell[160].range.type; $.spell[160].range.distance.type; $.spell[160].range.distance.amount; $.spell[160].range.distance; $.spell[160].range; $.spell[160].components.v; $.spell[160].components.s; $.spell[160].components; $.spell[160].duration[0].type; $.spell[160].duration[0].duration.type; $.spell[160].duration[0].duration.amount; $.spell[160].duration[0].duration; $.spell[160].duration[0].concentration; $.spell[160].duration[0]; $.spell[160].duration; $.spell[160].entries[0]; $.spell[160].entries[1]; $.spell[160].entries; $.spell[160].entriesHigherLevel[0].type; $.spell[160].entriesHigherLevel[0].name; $.spell[160].entriesHigherLevel[0].entries[0]; $.spell[160].entriesHigherLevel[0].entries; $.spell[160].entriesHigherLevel[0]; $.spell[160].entriesHigherLevel; $.spell[160].miscTags[0]; $.spell[160].miscTags; $.spell[160]",
+                                "dependencies": "Summon/form choice and placement, initiative/commands/default behavior, lifecycle and slot input; Step 5 Giant Insect block and variant statistics/actions.",
+                                "mechanic": "giant_insect_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Glibness",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[161]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "For 1 hour, when making a Charisma check, may replace roll with 15; truth-detection magic indicates caster is truthful regardless of what is said.",
+                        "structuredRootFields": {
+                            "name": "Glibness",
+                            "source": "XPHB",
+                            "page": 279,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "level": 8,
+                            "school": "E",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "self"
+                                }
+                            },
+                            "components": {
+                                "v": true
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "hour",
+                                        "amount": 1
+                                    }
+                                }
+                            ],
+                            "entries": [
+                                "Until the spell ends, when you make a Charisma check, you can replace the number you roll with a 15. Additionally, no matter what you say, magic that would determine if you are telling the truth indicates that you are being truthful."
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R09",
+                                    "R18",
+                                    "U29"
+                                ],
+                                "occurrenceId": "SPM-1884",
+                                "ambiguity": "No material PHB/XGE mechanical difference identified; source records remain distinct.",
+                                "evidenceLocator": "$.spell[161].name; $.spell[161].source; $.spell[161].page; $.spell[161].srd52; $.spell[161].basicRules2024; $.spell[161].level; $.spell[161].school; $.spell[161].time[0].number; $.spell[161].time[0].unit; $.spell[161].time[0]; $.spell[161].time; $.spell[161].range.type; $.spell[161].range.distance.type; $.spell[161].range.distance; $.spell[161].range; $.spell[161].components.v; $.spell[161].components; $.spell[161].duration[0].type; $.spell[161].duration[0].duration.type; $.spell[161].duration[0].duration.amount; $.spell[161].duration[0].duration; $.spell[161].duration[0]; $.spell[161].duration; $.spell[161].entries[0]; $.spell[161].entries; $.spell[161]",
+                                "dependencies": "Check resolution substitution, magical truth detection and duration.",
+                                "mechanic": "glibness_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Globe of Invulnerability",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[162]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Immobile 10-foot Emanation barrier around caster for 1 minute concentration. Spells of level 5 or lower cast from outside cannot affect anything inside; they may target inside but have no effect, and the inside is excluded from their areas. Each slot above 6 raises blocked spell level by one.",
+                        "structuredRootFields": {
+                            "name": "Globe of Invulnerability",
+                            "source": "XPHB",
+                            "page": 279,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "level": 6,
+                            "school": "A",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "emanation",
+                                "distance": {
+                                    "type": "feet",
+                                    "amount": 10
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true,
+                                "m": "a glass bead"
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "minute",
+                                        "amount": 1
+                                    },
+                                    "concentration": true
+                                }
+                            ],
+                            "entries": [
+                                "An immobile, shimmering barrier appears in a 10-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} around you and remains for the duration.",
+                                "Any spell of level 5 or lower cast from outside the barrier can't affect anything within it. Such a spell can target creatures and objects within the barrier, but the spell has no effect on them. Similarly, the area within the barrier is excluded from areas of effect created by such spells."
+                            ],
+                            "entriesHigherLevel": [
+                                {
+                                    "type": "entries",
+                                    "name": "Using a Higher-Level Spell Slot",
+                                    "entries": [
+                                        "The barrier blocks spells of 1 level higher for each spell slot level above 6."
+                                    ]
+                                }
+                            ],
+                            "areaTags": [
+                                "S"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R03",
+                                    "R18",
+                                    "R22",
+                                    "R47"
+                                ],
+                                "occurrenceId": "SPM-1885",
+                                "ambiguity": "PHB also expressly says upcasting a low-level spell does not bypass the base barrier; XPHB states the spell-level threshold and higher-slot barrier progression without that clause.",
+                                "evidenceLocator": "$.spell[162].name; $.spell[162].source; $.spell[162].page; $.spell[162].srd52; $.spell[162].basicRules2024; $.spell[162].level; $.spell[162].school; $.spell[162].time[0].number; $.spell[162].time[0].unit; $.spell[162].time[0]; $.spell[162].time; $.spell[162].range.type; $.spell[162].range.distance.type; $.spell[162].range.distance.amount; $.spell[162].range.distance; $.spell[162].range; $.spell[162].components.v; $.spell[162].components.s; $.spell[162].components.m; $.spell[162].components; $.spell[162].duration[0].type; $.spell[162].duration[0].duration.type; $.spell[162].duration[0].duration.amount; $.spell[162].duration[0].duration; $.spell[162].duration[0].concentration; $.spell[162].duration[0]; $.spell[162].duration; $.spell[162].entries[0]; $.spell[162].entries[1]; $.spell[162].entries; $.spell[162].entriesHigherLevel[0].type; $.spell[162].entriesHigherLevel[0].name; $.spell[162].entriesHigherLevel[0].entries[0]; $.spell[162].entriesHigherLevel[0].entries; $.spell[162].entriesHigherLevel[0]; $.spell[162].entriesHigherLevel; $.spell[162].areaTags[0]; $.spell[162].areaTags; $.spell[162]",
+                                "dependencies": "Emanation geometry, duration, level-based spell blocking/area exclusion and scaling.",
+                                "mechanic": "globe_of_invulnerability_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Glyph of Warding",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[163]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "One-hour cast consumes 200+ GP diamond to permanently inscribe near-imperceptible glyph on surface or closable object within 10-foot diameter; movement >10 feet breaks it. Wisdom (Perception) vs spell DC detects it. Choose trigger/creature-type/password filters and Explosive Rune or Spell Glyph. Trigger ends glyph: rune creates 20-foot Sphere, chosen Acid/Cold/Fire/Lightning/Thunder 5d8 save Dexterity half; stored prepared spell level 3 or lower activates on triggering creature/centered on it, with hostile summons/harmful objects/traps appearing nearby and attacking. Stored concentration lasts full duration. Upcast raises rune damage by 1d8/slot and stored spell capacity to slot level.",
+                        "structuredRootFields": {
+                            "name": "Glyph of Warding",
+                            "source": "XPHB",
+                            "page": 279,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "referenceSources": [
+                                "FRAiF"
+                            ],
+                            "level": 3,
+                            "school": "A",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "hour"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "touch"
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true,
+                                "m": {
+                                    "text": "powdered diamond worth 200+ GP, which the spell consumes",
+                                    "cost": 20000,
+                                    "consume": true
+                                }
+                            },
+                            "duration": [
+                                {
+                                    "type": "permanent",
+                                    "ends": [
+                                        "dispel",
+                                        "trigger"
+                                    ]
+                                }
+                            ],
+                            "entries": [
+                                "You inscribe a glyph that later unleashes a magical effect. You inscribe it either on a surface (such as a table or a section of floor) or within an object that can be closed (such as a book or chest) to conceal the glyph. The glyph can cover an area no larger than 10 feet in diameter. If the surface or object is moved more than 10 feet from where you cast this spell, the glyph is broken, and the spell ends without being triggered.",
+                                "The glyph is nearly imperceptible and requires a successful Wisdom ({@skill Perception|XPHB}) check against your spell save DC to notice.",
+                                "When you inscribe the glyph, you set its trigger and choose whether it's an explosive rune or a spell glyph, as explained below.",
+                                {
+                                    "type": "entries",
+                                    "name": "Set the Trigger",
+                                    "entries": [
+                                        "You decide what triggers the glyph when you cast the spell. For glyphs inscribed on a surface, common triggers include touching or stepping on the glyph, removing another object covering it, or approaching within a certain distance of it. For glyphs inscribed within an object, common triggers include opening that object or seeing the glyph. Once a glyph is triggered, this spell ends.",
+                                        "You can refine the trigger so that only creatures of certain types activate it (for example, the glyph could be set to affect Aberrations). You can also set conditions for creatures that don't trigger the glyph, such as those who say a certain password."
+                                    ]
+                                },
+                                {
+                                    "type": "entries",
+                                    "name": "Explosive Rune",
+                                    "entries": [
+                                        "When triggered, the glyph erupts with magical energy in a 20-foot-radius {@variantrule Sphere [Area of Effect]|XPHB|Sphere} centered on the glyph. Each creature in the area makes a Dexterity saving throw. A creature takes {@damage 5d8} Acid, Cold, Fire, Lightning, or Thunder damage (your choice when you create the glyph) on a failed save or half as much damage on a successful one."
+                                    ]
+                                },
+                                {
+                                    "type": "entries",
+                                    "name": "Spell Glyph",
+                                    "entries": [
+                                        "You can store a prepared spell of level 3 or lower in the glyph by casting it as part of creating the glyph. The spell must target a single creature or an area. The spell being stored has no immediate effect when cast in this way.",
+                                        "When the glyph is triggered, the stored spell takes effect. If the spell has a target, it targets the creature that triggered the glyph. If the spell affects an area, the area is centered on that creature. If the spell summons {@variantrule Hostile [Attitude]|XPHB|Hostile} creatures or creates harmful objects or traps, they appear as close as possible to the intruder and attack it. If the spell requires {@status Concentration|XPHB}, it lasts until the end of its full duration."
+                                    ]
+                                }
+                            ],
+                            "entriesHigherLevel": [
+                                {
+                                    "type": "entries",
+                                    "name": "Using a Higher-Level Spell Slot",
+                                    "entries": [
+                                        "The damage of an explosive rune increases by {@scaledamage 5d8|3-9|1d8} for each spell slot level above 3. If you create a spell glyph, you can store any spell of up to the same level as the spell slot you use for the Glyph of Warding."
+                                    ]
+                                }
+                            ],
+                            "damageInflict": [
+                                "acid",
+                                "cold",
+                                "fire",
+                                "lightning",
+                                "thunder"
+                            ],
+                            "savingThrow": [
+                                "dexterity"
+                            ],
+                            "abilityCheck": [
+                                "wisdom"
+                            ],
+                            "areaTags": [
+                                "S"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R03",
+                                    "R04",
+                                    "R05",
+                                    "R07",
+                                    "R10",
+                                    "R18",
+                                    "R19",
+                                    "R20",
+                                    "R22",
+                                    "R24",
+                                    "R27",
+                                    "R36"
+                                ],
+                                "occurrenceId": "SPM-1886",
+                                "ambiguity": "PHB uses Intelligence (Investigation), has broader trigger refinements (physical traits/alignment), explosive rune spreads around corners, and allows storing spell up to slot level using a 4th-level+ slot. XPHB uses Wisdom (Perception), creature types/password filters, omits corner spread, and expresses storage capacity by the slot used. Stored summoning remains conditional; Step 5 target stats depend on stored spell.",
+                                "evidenceLocator": "$.spell[163].name; $.spell[163].source; $.spell[163].page; $.spell[163].srd52; $.spell[163].basicRules2024; $.spell[163].referenceSources[0]; $.spell[163].referenceSources; $.spell[163].level; $.spell[163].school; $.spell[163].time[0].number; $.spell[163].time[0].unit; $.spell[163].time[0]; $.spell[163].time; $.spell[163].range.type; $.spell[163].range.distance.type; $.spell[163].range.distance; $.spell[163].range; $.spell[163].components.v; $.spell[163].components.s; $.spell[163].components.m.text; $.spell[163].components.m.cost; $.spell[163].components.m.consume; $.spell[163].components.m; $.spell[163].components; $.spell[163].duration[0].type; $.spell[163].duration[0].ends[0]; $.spell[163].duration[0].ends[1]; $.spell[163].duration[0].ends; $.spell[163].duration[0]; $.spell[163].duration; $.spell[163].entries[0]; $.spell[163].entries[1]; $.spell[163].entries[2]; $.spell[163].entries[3].type; $.spell[163].entries[3].name; $.spell[163].entries[3].entries[0]; $.spell[163].entries[3].entries[1]; $.spell[163].entries[3].entries; $.spell[163].entries[3]; $.spell[163].entries[4].type; $.spell[163].entries[4].name; $.spell[163].entries[4].entries[0]; $.spell[163].entries[4].entries; $.spell[163].entries[4]; $.spell[163].entries[5].type; $.spell[163].entries[5].name; $.spell[163].entries[5].entries[0]; $.spell[163].entries[5].entries[1]; $.spell[163].entries[5].entries; $.spell[163].entries[5]; $.spell[163].entries; $.spell[163].entriesHigherLevel[0].type; $.spell[163].entriesHigherLevel[0].name; $.spell[163].entriesHigherLevel[0].entries[0]; $.spell[163].entriesHigherLevel[0].entries; $.spell[163].entriesHigherLevel[0]; $.spell[163].entriesHigherLevel; $.spell[163].damageInflict[0]; $.spell[163].damageInflict[1]; $.spell[163].damageInflict[2]; $.spell[163].damageInflict[3]; $.spell[163].damageInflict[4]; $.spell[163].damageInflict; $.spell[163].savingThrow[0]; $.spell[163].savingThrow; $.spell[163].abilityCheck[0]; $.spell[163].abilityCheck; $.spell[163].areaTags[0]; $.spell[163].areaTags; $.spell[163]",
+                                "dependencies": "Inscription/object movement, concealment check, trigger frequency/eligibility/password, area/save/damage, permanent-with-trigger lifecycle, consumed component, scalable damage/capacity, triggered stored-spell routing. Conditional summoned-creature effects depend on the stored spell; no fixed creature block is provided.",
+                                "mechanic": "glyph_of_warding_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Goodberry",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[164]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Exactly ten magical berries appear for 24 hours. A creature uses Bonus Action to eat one; each restores 1 HP and nourishes for one day. Uneaten berries disappear when spell ends.",
+                        "structuredRootFields": {
+                            "name": "Goodberry",
+                            "source": "XPHB",
+                            "page": 280,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "referenceSources": [
+                                "DrDe-SD"
+                            ],
+                            "level": 1,
+                            "school": "C",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "touch"
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true,
+                                "m": "a sprig of mistletoe"
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "hour",
+                                        "amount": 24
+                                    }
+                                }
+                            ],
+                            "entries": [
+                                "Ten berries appear in your hand and are infused with magic for the duration. A creature can take a {@variantrule Bonus Action|XPHB} to eat one berry. Eating a berry restores 1 {@variantrule Hit Points|XPHB|Hit Point}, and the berry provides enough nourishment to sustain a creature for one day.",
+                                "Uneaten berries disappear when the spell ends."
+                            ],
+                            "miscTags": [
+                                "HL"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R02",
+                                    "R12",
+                                    "R14",
+                                    "R17",
+                                    "R18",
+                                    "R19",
+                                    "R36"
+                                ],
+                                "occurrenceId": "SPM-1887",
+                                "ambiguity": "PHB says up to ten, eating uses an action, and unused berries lose potency after 24 hours; XPHB fixes ten, changes eating to Bonus Action, and berries disappear at spell end.",
+                                "evidenceLocator": "$.spell[164].name; $.spell[164].source; $.spell[164].page; $.spell[164].srd52; $.spell[164].basicRules2024; $.spell[164].referenceSources[0]; $.spell[164].referenceSources; $.spell[164].level; $.spell[164].school; $.spell[164].time[0].number; $.spell[164].time[0].unit; $.spell[164].time[0]; $.spell[164].time; $.spell[164].range.type; $.spell[164].range.distance.type; $.spell[164].range.distance; $.spell[164].range; $.spell[164].components.v; $.spell[164].components.s; $.spell[164].components.m; $.spell[164].components; $.spell[164].duration[0].type; $.spell[164].duration[0].duration.type; $.spell[164].duration[0].duration.amount; $.spell[164].duration[0].duration; $.spell[164].duration[0]; $.spell[164].duration; $.spell[164].entries[0]; $.spell[164].entries[1]; $.spell[164].entries; $.spell[164].miscTags[0]; $.spell[164].miscTags; $.spell[164]",
+                                "dependencies": "Creation/count, healing/nourishment, consumption action and per-item lifecycle.",
+                                "mechanic": "goodberry_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Grasping Vine",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[165]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Bonus Action conjures a vine in visible unoccupied space within 60 feet for 1 minute concentration. Melee spell attack against creature within 30 feet of vine: hit 4d8 Bludgeoning and pull up to 30 feet; Huge or smaller is Grappled (escape DC spell DC). Vine grapples one creature at a time; caster can release without action. Bonus Action on later turns repeats attack. Each slot above 4 increases grapple capacity by one.",
+                        "structuredRootFields": {
+                            "name": "Grasping Vine",
+                            "source": "XPHB",
+                            "page": 280,
+                            "level": 4,
+                            "school": "C",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "bonus"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "feet",
+                                    "amount": 60
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "minute",
+                                        "amount": 1
+                                    },
+                                    "concentration": true
+                                }
+                            ],
+                            "entries": [
+                                "You conjure a vine that sprouts from a surface in an unoccupied space that you can see within range. The vine lasts for the duration.",
+                                "Make a melee spell attack against a creature within 30 feet of the vine. On a hit, the target takes {@damage 4d8} Bludgeoning damage and is pulled up to 30 feet toward the vine; if the target is Huge or smaller, it has the {@condition Grappled|XPHB} condition (escape DC equal to your spell save DC). The vine can grapple only one creature at a time, and you can cause the vine to release a {@condition Grappled|XPHB} creature (no action required).",
+                                "As a {@variantrule Bonus Action|XPHB} on your later turns, you can repeat the attack against a creature within 30 feet of the vine."
+                            ],
+                            "entriesHigherLevel": [
+                                {
+                                    "type": "entries",
+                                    "name": "Using a Higher-Level Spell Slot",
+                                    "entries": [
+                                        "The number of creatures the vine can grapple increases by one for each spell slot level above 4."
+                                    ]
+                                }
+                            ],
+                            "damageInflict": [
+                                "bludgeoning"
+                            ],
+                            "conditionInflict": [
+                                "grappled"
+                            ],
+                            "spellAttack": [
+                                "M"
+                            ],
+                            "miscTags": [
+                                "FMV",
+                                "SGT",
+                                "UBA"
+                            ],
+                            "areaTags": [
+                                "ST"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R02",
+                                    "R07",
+                                    "R08",
+                                    "R10",
+                                    "R11",
+                                    "R13",
+                                    "R17",
+                                    "R18",
+                                    "R19",
+                                    "R21",
+                                    "R36",
+                                    "R37"
+                                ],
+                                "occurrenceId": "SPM-1888",
+                                "ambiguity": "PHB is a Dex-save forced-pull effect (20 feet) on casting and recurring Bonus Actions; XPHB instead makes melee spell attacks, deals damage, pulls up to 30 feet and Grapples. Boundary ambiguity: the source conjures a vine that sprouts and is directed by the spell, but does not identify it as a creature or provide a creature stat block. Keep its described actions spell-native; any Step 5 entity link remains undecided.",
+                                "evidenceLocator": "$.spell[165].name; $.spell[165].source; $.spell[165].page; $.spell[165].level; $.spell[165].school; $.spell[165].time[0].number; $.spell[165].time[0].unit; $.spell[165].time[0]; $.spell[165].time; $.spell[165].range.type; $.spell[165].range.distance.type; $.spell[165].range.distance.amount; $.spell[165].range.distance; $.spell[165].range; $.spell[165].components.v; $.spell[165].components.s; $.spell[165].components; $.spell[165].duration[0].type; $.spell[165].duration[0].duration.type; $.spell[165].duration[0].duration.amount; $.spell[165].duration[0].duration; $.spell[165].duration[0].concentration; $.spell[165].duration[0]; $.spell[165].duration; $.spell[165].entries[0]; $.spell[165].entries[1]; $.spell[165].entries[2]; $.spell[165].entries; $.spell[165].entriesHigherLevel[0].type; $.spell[165].entriesHigherLevel[0].name; $.spell[165].entriesHigherLevel[0].entries[0]; $.spell[165].entriesHigherLevel[0].entries; $.spell[165].entriesHigherLevel[0]; $.spell[165].entriesHigherLevel; $.spell[165].damageInflict[0]; $.spell[165].damageInflict; $.spell[165].conditionInflict[0]; $.spell[165].conditionInflict; $.spell[165].spellAttack[0]; $.spell[165].spellAttack; $.spell[165].miscTags[0]; $.spell[165].miscTags[1]; $.spell[165].miscTags[2]; $.spell[165].miscTags; $.spell[165].areaTags[0]; $.spell[165].areaTags; $.spell[165]",
+                                "dependencies": "Vine placement/object, targeting/capacity, attack, damage, forced movement, Grappled and escape DC, BA cadence, lifecycle and scaling.",
+                                "mechanic": "grasping_vine_spell_native_effect_cluster"
+                            }
+                        ]
+                    },
+                    {
+                        "source": "XPHB",
+                        "name": "Grease",
+                        "sourceFile": "spells-xphb.json",
+                        "recordLocator": "$.spell[166]",
+                        "analysisStatus": "ANALYZED_COMPLETE",
+                        "summary": "Nonflammable grease fills 10-foot square for 1 minute and creates Difficult Terrain. At appearance, each creature standing there saves Dexterity or falls Prone; a creature entering or ending turn there also saves or falls Prone.",
+                        "structuredRootFields": {
+                            "name": "Grease",
+                            "source": "XPHB",
+                            "page": 280,
+                            "srd52": true,
+                            "basicRules2024": true,
+                            "referenceSources": [
+                                "UtHftLH"
+                            ],
+                            "level": 1,
+                            "school": "C",
+                            "time": [
+                                {
+                                    "number": 1,
+                                    "unit": "action"
+                                }
+                            ],
+                            "range": {
+                                "type": "point",
+                                "distance": {
+                                    "type": "feet",
+                                    "amount": 60
+                                }
+                            },
+                            "components": {
+                                "v": true,
+                                "s": true,
+                                "m": "a bit of pork rind or butter"
+                            },
+                            "duration": [
+                                {
+                                    "type": "timed",
+                                    "duration": {
+                                        "type": "minute",
+                                        "amount": 1
+                                    }
+                                }
+                            ],
+                            "entries": [
+                                "Nonflammable grease covers the ground in a 10-foot square centered on a point within range and turns it into {@variantrule Difficult Terrain|XPHB} for the duration.",
+                                "When the grease appears, each creature standing in its area must succeed on a Dexterity saving throw or have the {@condition Prone|XPHB} condition. A creature that enters the area or ends its turn there must also succeed on that save or fall {@condition Prone|XPHB}."
+                            ],
+                            "conditionInflict": [
+                                "prone"
+                            ],
+                            "savingThrow": [
+                                "dexterity"
+                            ],
+                            "miscTags": [
+                                "DFT"
+                            ],
+                            "areaTags": [
+                                "Q"
+                            ]
+                        },
+                        "mechanicOccurrences": [
+                            {
+                                "patternIds": [
+                                    "R03",
+                                    "R04",
+                                    "R05",
+                                    "R11",
+                                    "R18",
+                                    "R37"
+                                ],
+                                "occurrenceId": "SPM-1889",
+                                "ambiguity": "PHB mechanics are materially the same; its text describes slick grease and uses legacy difficult-terrain link.",
+                                "evidenceLocator": "$.spell[166].name; $.spell[166].source; $.spell[166].page; $.spell[166].srd52; $.spell[166].basicRules2024; $.spell[166].referenceSources[0]; $.spell[166].referenceSources; $.spell[166].level; $.spell[166].school; $.spell[166].time[0].number; $.spell[166].time[0].unit; $.spell[166].time[0]; $.spell[166].time; $.spell[166].range.type; $.spell[166].range.distance.type; $.spell[166].range.distance.amount; $.spell[166].range.distance; $.spell[166].range; $.spell[166].components.v; $.spell[166].components.s; $.spell[166].components.m; $.spell[166].components; $.spell[166].duration[0].type; $.spell[166].duration[0].duration.type; $.spell[166].duration[0].duration.amount; $.spell[166].duration[0].duration; $.spell[166].duration[0]; $.spell[166].duration; $.spell[166].entries[0]; $.spell[166].entries[1]; $.spell[166].entries; $.spell[166].conditionInflict[0]; $.spell[166].conditionInflict; $.spell[166].savingThrow[0]; $.spell[166].savingThrow; $.spell[166].miscTags[0]; $.spell[166].miscTags; $.spell[166].areaTags[0]; $.spell[166].areaTags; $.spell[166]",
+                                "dependencies": "Square geometry, terrain, repeated area trigger/save and Prone outcome.",
+                                "mechanic": "grease_spell_native_effect_cluster"
                             }
                         ]
                     }

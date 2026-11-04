@@ -441,3 +441,8 @@ U61, a unique exception for verbal orders to a conditionally animated creature, 
 
 
 The cumulative catalog now contains 49 reusable patterns, 60 unique exceptions (U01-U40 and U42-U61), and N01: 110 entries across seven families. SPM-820 (PHB Finger of Death) retains its earlier R25/R26 assignment pending a separate legacy correction review; its source wording also describes conditional animation and permanent verbal command, which may map with U61.
+
+
+### Batch 13 checkpoint - ordinals 51-75
+
+No catalog definitions changed. The 25 source occurrences add 187 assignments across 35 existing catalog entries. R45 covers Geas's service obligation; R27 and R24 cover Glyph of Warding's trigger-mediated spell delivery and stored-spell capacity, respectively. Gate reuses U28 for planar-authority veto; Glibness reuses U29 for truth-detection magic. Giant Insect spell-native control remains R26; creature-specific stat-block scaling and actions are Step 5 deferrals. Grasping Vine remains a Step 4 spell effect with unresolved creature-entity boundary and no inferred stat block. Per-pattern counts are reconciled in `spell-pattern-consolidation-counts.csv`. Batch 13 ordinals 1-75 are persisted; ordinals 76-100 remain unexamined.
