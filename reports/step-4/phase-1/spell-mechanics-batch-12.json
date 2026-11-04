@@ -1,7 +1,7 @@
 {
     "batch":  "12",
     "selection":  "Existing spell-batch-12-selection.csv ordinals 1-8 (XGE $.spell[87]-$.spell[94])",
-    "method":  "Manual review of complete structured source roots and all nested entry text for these records. Other selected records remain uncompleted.",
+    "method":  "Manual Codex review of complete roots, nested entries, tables, higher-level text and structured fields; ordinals 1-33 persisted.",
     "records":  [
                     {
                         "source":  "XGE",
@@ -350,7 +350,7 @@
                         "sourceFile":  "spells-xge.json",
                         "recordLocator":  "$.spell[91]",
                         "analysisStatus":  "ANALYZED_COMPLETE",
-                        "summary":  "Whirlwind is a movable 10-foot-radius, 30-foot-high cylinder that vacuums loose small objects; first entry each turn prompts Dex save and bludgeoning damage, with Large-or-smaller targets additionally saved against restraint, elevation and carriage; action escape checks can hurl a freed target 3d6Ã—10 feet randomly, and termination drops carried creatures.",
+                        "summary":  "Whirlwind is a movable 10-foot-radius, 30-foot-high cylinder that vacuums loose small objects; first entry each turn prompts Dex save and bludgeoning damage, with Large-or-smaller targets additionally saved against restraint, elevation and carriage; action escape checks can hurl a freed target 3d6ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â10 feet randomly, and termination drops carried creatures.",
                         "structuredRootFields":  {
                                                      "name":  "Whirlwind",
                                                      "source":  "XGE",
@@ -396,7 +396,7 @@
                                                      "entries":  [
                                                                      "A whirlwind howls down to a point that you can see on the ground within range. The whirlwind is a 10-foot-radius, 30-foot-high cylinder centered on that point. Until the spell ends, you can use your action to move the whirlwind up to 30 feet in any direction along the ground. The whirlwind sucks up any Medium or smaller objects that aren\u0027t secured to anything and that aren\u0027t worn or carried by anyone.",
                                                                      "A creature must make a Dexterity saving throw the first time on a turn that it enters the whirlwind or that the whirlwind enters its space, including when the whirlwind first appears. A creature takes {@damage 10d6} bludgeoning damage on a failed save, or half as much damage on a successful one. In addition, a Large or smaller creature that fails the save must succeed on a Strength saving throw or become {@condition restrained} in the whirlwind until the spell ends. When a creature starts its turn {@condition restrained} by the whirlwind, the creature is pulled 5 feet higher inside it, unless the creature is at the top. A {@condition restrained} creature moves with the whirlwind and falls when the spell ends, unless the creature has some means to stay aloft.",
-                                                                     "A {@condition restrained} creature can use an action to make a Strength or Dexterity check against your spell save DC. If successful, the creature is no longer {@condition restrained} by the whirlwind and is hurled {@dice 3d6 Ãƒâ€” 10} feet away from it in a random direction."
+                                                                     "A {@condition restrained} creature can use an action to make a Strength or Dexterity check against your spell save DC. If successful, the creature is no longer {@condition restrained} by the whirlwind and is hurled {@dice 3d6 ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â 10} feet away from it in a random direction."
                                                                  ],
                                                      "damageInflict":  [
                                                                            "bludgeoning"
@@ -439,7 +439,7 @@
                                                                            "R37"
                                                                        ],
                                                         "evidenceLocator":  "$.spell[91].entries",
-                                                        "mechanic":  "Whirlwind is a movable 10-foot-radius, 30-foot-high cylinder that vacuums loose small objects; first entry each turn prompts Dex save and bludgeoning damage, with Large-or-smaller targets additionally saved against restraint, elevation and carriage; action escape checks can hurl a freed target 3d6Ã—10 feet randomly, and termination drops carried creatures."
+                                                        "mechanic":  "Whirlwind is a movable 10-foot-radius, 30-foot-high cylinder that vacuums loose small objects; first entry each turn prompts Dex save and bludgeoning damage, with Large-or-smaller targets additionally saved against restraint, elevation and carriage; action escape checks can hurl a freed target 3d6ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â10 feet randomly, and termination drops carried creatures."
                                                     }
                                                 ]
                     },
@@ -707,6 +707,2014 @@
                                                                        ],
                                                         "evidenceLocator":  "$.spell[94].entries",
                                                         "mechanic":  "Zephyr Strike prevents opportunity attacks while moving; once before expiration it grants advantage to a weapon attack and extra force damage on hit, and on hit or miss increases walking speed by 30 feet for the turn."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Acid Splash",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[0]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Point 60 feet; creatures in a 5-foot-radius sphere Dex-save or take acid damage; cantrip damage scales at character levels 5/11/17.",
+                        "structuredRootFields":  {
+                                                     "name":  "Acid Splash",
+                                                     "source":  "XPHB",
+                                                     "page":  239,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "level":  0,
+                                                     "school":  "V",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  60
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "instant"
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "You create an acidic bubble at a point within range, where it explodes in a 5-foot-radius {@variantrule Sphere [Area of Effect]|XPHB|Sphere}. Each creature in that {@variantrule Sphere [Area of Effect]|XPHB|Sphere} must succeed on a Dexterity saving throw or take {@damage 1d6} Acid damage."
+                                                                 ],
+                                                     "entriesHigherLevel":  [
+                                                                                {
+                                                                                    "type":  "entries",
+                                                                                    "name":  "Cantrip Upgrade",
+                                                                                    "entries":  [
+                                                                                                    "The damage increases by {@damage 1d6} when you reach levels 5 ({@damage 2d6}), 11 ({@damage 3d6}), and 17 ({@damage 4d6})."
+                                                                                                ]
+                                                                                }
+                                                                            ],
+                                                     "scalingLevelDice":  {
+                                                                              "label":  "Acid damage",
+                                                                              "scaling":  {
+                                                                                              "1":  "1d6",
+                                                                                              "5":  "2d6",
+                                                                                              "11":  "3d6",
+                                                                                              "17":  "4d6"
+                                                                                          }
+                                                                          },
+                                                     "damageInflict":  [
+                                                                           "acid"
+                                                                       ],
+                                                     "savingThrow":  [
+                                                                         "dexterity"
+                                                                     ],
+                                                     "miscTags":  [
+                                                                      "SCL"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "MT"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1723",
+                                                        "patternIds":  [
+                                                                           "R03",
+                                                                           "R05",
+                                                                           "R10",
+                                                                           "R34"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[0].entries[0]; $.spell[0].entriesHigherLevel[0].entries[0]",
+                                                        "mechanic":  "Point 60 feet; creatures in a 5-foot-radius sphere Dex-save or take acid damage; cantrip damage scales at character levels 5/11/17."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Aid",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[1]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Choose up to three creatures within 30 feet; current and maximum HP +5 for 8 hours; upcast adds +5 per level.",
+                        "structuredRootFields":  {
+                                                     "name":  "Aid",
+                                                     "source":  "XPHB",
+                                                     "page":  239,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "referenceSources":  [
+                                                                              "UtHftLH"
+                                                                          ],
+                                                     "level":  2,
+                                                     "school":  "A",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  30
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true,
+                                                                        "m":  "a strip of white cloth"
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "hour",
+                                                                                           "amount":  8
+                                                                                       }
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "Choose up to three creatures within range. Each target\u0027s {@variantrule Hit Points|XPHB|Hit Point} maximum and current {@variantrule Hit Points|XPHB} increase by 5 for the duration."
+                                                                 ],
+                                                     "entriesHigherLevel":  [
+                                                                                {
+                                                                                    "type":  "entries",
+                                                                                    "name":  "Using a Higher-Level Spell Slot",
+                                                                                    "entries":  [
+                                                                                                    "Each target\u0027s {@variantrule Hit Points|XPHB} increase by 5 for each spell slot level above 2."
+                                                                                                ]
+                                                                                }
+                                                                            ],
+                                                     "miscTags":  [
+                                                                      "HL"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "MT"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1724",
+                                                        "patternIds":  [
+                                                                           "R01",
+                                                                           "R02",
+                                                                           "R14",
+                                                                           "R18",
+                                                                           "R22"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[1].entries[0]; $.spell[1].entriesHigherLevel[0].entries[0]",
+                                                        "mechanic":  "Choose up to three creatures within 30 feet; current and maximum HP +5 for 8 hours; upcast adds +5 per level."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Alarm",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[2]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Ritual ward one door/window/cube; touch or entry triggers unless designated immune; audible bell 10 seconds within 60 feet or mental ping within 1 mile wakes caster; 8 hours.",
+                        "structuredRootFields":  {
+                                                     "name":  "Alarm",
+                                                     "source":  "XPHB",
+                                                     "page":  239,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "referenceSources":  [
+                                                                              "DrDe-BD"
+                                                                          ],
+                                                     "level":  1,
+                                                     "school":  "A",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "minute"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  30
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true,
+                                                                        "m":  "a bell and silver wire"
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "hour",
+                                                                                           "amount":  8
+                                                                                       }
+                                                                      }
+                                                                  ],
+                                                     "meta":  {
+                                                                  "ritual":  true
+                                                              },
+                                                     "entries":  [
+                                                                     "You set an alarm against intrusion. Choose a door, a window, or an area within range that is no larger than a 20-foot {@variantrule Cube [Area of Effect]|XPHB|Cube}. Until the spell ends, an alarm alerts you whenever a creature touches or enters the warded area. When you cast the spell, you can designate creatures that won\u0027t set off the alarm. You also choose whether the alarm is audible or mental:",
+                                                                     {
+                                                                         "type":  "list",
+                                                                         "style":  "list-hang-notitle",
+                                                                         "items":  [
+                                                                                       {
+                                                                                           "type":  "item",
+                                                                                           "name":  "Audible Alarm",
+                                                                                           "entries":  [
+                                                                                                           "The alarm produces the sound of a handbell for 10 seconds within 60 feet of the warded area."
+                                                                                                       ]
+                                                                                       },
+                                                                                       {
+                                                                                           "type":  "item",
+                                                                                           "name":  "Mental Alarm",
+                                                                                           "entries":  [
+                                                                                                           "You are alerted by a mental ping if you are within 1 mile of the warded area. This ping awakens you if you\u0027re asleep."
+                                                                                                       ]
+                                                                                       }
+                                                                                   ]
+                                                                     }
+                                                                 ],
+                                                     "areaTags":  [
+                                                                      "C"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1725",
+                                                        "patternIds":  [
+                                                                           "R01",
+                                                                           "R03",
+                                                                           "R04",
+                                                                           "R17",
+                                                                           "R18",
+                                                                           "R19",
+                                                                           "R37",
+                                                                           "R46"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[2].entries[0]; $.spell[2].entries[1].items[0].entries[0]; $.spell[2].entries[1].items[1].entries[0]",
+                                                        "mechanic":  "Ritual ward one door/window/cube; touch or entry triggers unless designated immune; audible bell 10 seconds within 60 feet or mental ping within 1 mile wakes caster; 8 hours."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Alter Self",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[3]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Self chooses aquatic adaptation, appearance change with no stat/size/basic-shape change, or natural weapons 1d6 selected damage using casting modifier; Magic action changes choice; 1-hour concentration.",
+                        "structuredRootFields":  {
+                                                     "name":  "Alter Self",
+                                                     "source":  "XPHB",
+                                                     "page":  239,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "level":  2,
+                                                     "school":  "T",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "self"
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "hour",
+                                                                                           "amount":  1
+                                                                                       },
+                                                                          "concentration":  true
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "You alter your physical form. Choose one of the following options. Its effects last for the duration, during which you can take a {@action Magic|XPHB} action to replace the option you chose with a different one.",
+                                                                     {
+                                                                         "type":  "entries",
+                                                                         "name":  "Aquatic Adaptation",
+                                                                         "entries":  [
+                                                                                         "You sprout gills and grow webs between your fingers. You can breathe underwater and gain a {@variantrule Swim Speed|XPHB} equal to your {@variantrule Speed|XPHB}."
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "type":  "entries",
+                                                                         "name":  "Change Appearance",
+                                                                         "entries":  [
+                                                                                         "You alter your appearance. You decide what you look like, including your height, weight, facial features, sound of your voice, hair length, coloration, and other distinguishing characteristics. You can make yourself appear as a member of another species, though none of your statistics change. You can\u0027t appear as a creature of a different size, and your basic shape stays the same; if you\u0027re bipedal, you can\u0027t use this spell to become quadrupedal, for instance. For the duration, you can take a {@action Magic|XPHB} action to change your appearance in this way again."
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "type":  "entries",
+                                                                         "name":  "Natural Weapons",
+                                                                         "entries":  [
+                                                                                         "You grow claws (Slashing), fangs (Piercing), horns (Piercing), or hooves (Bludgeoning). When you use your {@variantrule Unarmed Strike|XPHB} to deal damage with that new growth, it deals {@damage 1d6} damage of the type in parentheses instead of dealing the normal damage for your {@variantrule Unarmed Strike|XPHB}, and you use your spellcasting ability modifier for the attack and damage rolls rather than using Strength."
+                                                                                     ]
+                                                                     }
+                                                                 ],
+                                                     "damageInflict":  [
+                                                                           "bludgeoning",
+                                                                           "piercing",
+                                                                           "slashing"
+                                                                       ],
+                                                     "miscTags":  [
+                                                                      "UA"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1726",
+                                                        "patternIds":  [
+                                                                           "R02",
+                                                                           "R08",
+                                                                           "R10",
+                                                                           "R13",
+                                                                           "R15",
+                                                                           "R17",
+                                                                           "R18",
+                                                                           "R19"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[3].entries[0]; $.spell[3].entries[1].entries[0]; $.spell[3].entries[2].entries[0]; $.spell[3].entries[3].entries[0]",
+                                                        "mechanic":  "Self chooses aquatic adaptation, appearance change with no stat/size/basic-shape change, or natural weapons 1d6 selected damage using casting modifier; Magic action changes choice; 1-hour concentration.",
+                                                        "ambiguity":  "Compared with PHB spells-phb.json $.spell[3], XPHB spells-xphb.json $.spell[3] uses Magic action wording and removes the PHB natural-weapon proficiency and +1 magic attack/damage benefits."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Animal Friendship",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[4]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Visible Beast Wis-save or Charmed 24 hours; caster/allies damage ends; upcast adds target.",
+                        "structuredRootFields":  {
+                                                     "name":  "Animal Friendship",
+                                                     "source":  "XPHB",
+                                                     "page":  239,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "level":  1,
+                                                     "school":  "E",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  30
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true,
+                                                                        "m":  "a morsel of food"
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "hour",
+                                                                                           "amount":  24
+                                                                                       }
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "Target a Beast that you can see within range. The target must succeed on a Wisdom saving throw or have the {@condition Charmed|XPHB} condition for the duration. If you or one of your allies deals damage to the target, the spell ends."
+                                                                 ],
+                                                     "entriesHigherLevel":  [
+                                                                                {
+                                                                                    "type":  "entries",
+                                                                                    "name":  "Using a Higher-Level Spell Slot",
+                                                                                    "entries":  [
+                                                                                                    "You can target one additional Beast for each spell slot level above 1."
+                                                                                                ]
+                                                                                }
+                                                                            ],
+                                                     "conditionInflict":  [
+                                                                              "charmed"
+                                                                          ],
+                                                     "savingThrow":  [
+                                                                         "wisdom"
+                                                                     ],
+                                                     "affectsCreatureType":  [
+                                                                                 "beast"
+                                                                             ],
+                                                     "miscTags":  [
+                                                                      "SCT",
+                                                                      "SGT"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "ST"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1727",
+                                                        "patternIds":  [
+                                                                           "R01",
+                                                                           "R05",
+                                                                           "R11",
+                                                                           "R18",
+                                                                           "R19",
+                                                                           "R21"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[4].entries[0]; $.spell[4].entriesHigherLevel[0].entries[0]",
+                                                        "mechanic":  "Visible Beast Wis-save or Charmed 24 hours; caster/allies damage ends; upcast adds target."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Animal Messenger",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[5]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Tiny Beast Cha save (CR 0 auto succeeds), bears up-to-25-word message to described recipient/location, travels 25 miles/day or 50 flying, mimics message, returns if delivery fails, message lost on expiration; ritual, upcast +48 hours.",
+                        "structuredRootFields":  {
+                                                     "name":  "Animal Messenger",
+                                                     "source":  "XPHB",
+                                                     "page":  240,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "level":  2,
+                                                     "school":  "E",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  30
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true,
+                                                                        "m":  "a morsel of food"
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "hour",
+                                                                                           "amount":  24
+                                                                                       }
+                                                                      }
+                                                                  ],
+                                                     "meta":  {
+                                                                  "ritual":  true
+                                                              },
+                                                     "entries":  [
+                                                                     "A {@filter Tiny Beast|bestiary|size=T|type=beast|miscellaneous=!swarm} of your choice that you can see within range must succeed on a Charisma saving throw, or it attempts to deliver a message for you (if the target\u0027s {@variantrule Challenge Rating|XPHB} isn\u0027t 0, it automatically succeeds). You specify a location you have visited and a recipient who matches a general description, such as \"a person dressed in the uniform of the town guard\" or \"a red-haired dwarf wearing a pointed hat.\" You also communicate a message of up to twenty-five words. The Beast travels for the duration toward the specified location, covering about 25 miles per 24 hours or 50 miles if the Beast can fly.",
+                                                                     "When the Beast arrives, it delivers your message to the creature that you described, mimicking your communication. If the Beast doesn\u0027t reach its destination before the spell ends, the message is lost, and the Beast returns to where you cast the spell."
+                                                                 ],
+                                                     "entriesHigherLevel":  [
+                                                                                {
+                                                                                    "type":  "entries",
+                                                                                    "name":  "Using a Higher-Level Spell Slot",
+                                                                                    "entries":  [
+                                                                                                    "The spell\u0027s duration increases by 48 hours for each spell slot level above 2."
+                                                                                                ]
+                                                                                }
+                                                                            ],
+                                                     "savingThrow":  [
+                                                                         "charisma"
+                                                                     ],
+                                                     "affectsCreatureType":  [
+                                                                                 "beast"
+                                                                             ],
+                                                     "miscTags":  [
+                                                                      "SGT"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "ST"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1728",
+                                                        "patternIds":  [
+                                                                           "R01",
+                                                                           "R05",
+                                                                           "R17",
+                                                                           "R18",
+                                                                           "R19",
+                                                                           "R21",
+                                                                           "R27",
+                                                                           "R46"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[5].entries[0]; $.spell[5].entries[1]; $.spell[5].entriesHigherLevel[0].entries[0]",
+                                                        "mechanic":  "Tiny Beast Cha save (CR 0 auto succeeds), bears up-to-25-word message to described recipient/location, travels 25 miles/day or 50 flying, mimics message, returns if delivery fails, message lost on expiration; ritual, upcast +48 hours.",
+                                                        "dependencies":  "Step 5 Beast movement, senses, CR and flight capability; delivery procedure remains Step 4."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Animal Shapes",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[6]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Any number willing transform to chosen Large-or-smaller Beast CR 4 or lower; can retransform by Magic action. Replace statistics except listed retained traits; anatomy limits actions, no spells, gear melds; first form HP grants temp HP; target bonus-action ends.",
+                        "structuredRootFields":  {
+                                                     "name":  "Animal Shapes",
+                                                     "source":  "XPHB",
+                                                     "page":  240,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "level":  8,
+                                                     "school":  "T",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  30
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "hour",
+                                                                                           "amount":  24
+                                                                                       }
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "Choose any number of willing creatures that you can see within range. Each target shape-shifts into a Large or smaller Beast of your choice that has a {@variantrule Challenge Rating|XPHB} of 4 or lower. You can choose a different form for each target. On later turns, you can take a {@action Magic|XPHB} action to transform the targets again.",
+                                                                     "A target\u0027s game statistics are replaced by the chosen Beast\u0027s statistics, but the target retains its creature type; {@variantrule Hit Points|XPHB}; {@variantrule Hit Point Dice|XPHB}; alignment; ability to communicate; and Intelligence, Wisdom, and Charisma scores. The target\u0027s actions are limited by the Beast form\u0027s anatomy, and it can\u0027t cast spells. The target\u0027s equipment melds into the new form, and the target can\u0027t use any of that equipment while in that form.",
+                                                                     "The target gains a number of {@variantrule Temporary Hit Points|XPHB} equal to the {@variantrule Hit Points|XPHB} of the first form into which it shape-shifts. These {@variantrule Temporary Hit Points|XPHB} vanish if any remain when the spell ends. The transformation lasts for the duration or until the target ends it as a {@variantrule Bonus Action|XPHB}."
+                                                                 ],
+                                                     "miscTags":  [
+                                                                      "SGT",
+                                                                      "UA"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "MT"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1729",
+                                                        "patternIds":  [
+                                                                           "R01",
+                                                                           "R02",
+                                                                           "R14",
+                                                                           "R15",
+                                                                           "R17",
+                                                                           "R18",
+                                                                           "R19"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[6].entries[0]; $.spell[6].entries[1]; $.spell[6].entries[2]",
+                                                        "mechanic":  "Any number willing transform to chosen Large-or-smaller Beast CR 4 or lower; can retransform by Magic action. Replace statistics except listed retained traits; anatomy limits actions, no spells, gear melds; first form HP grants temp HP; target bonus-action ends.",
+                                                        "dependencies":  "Step 5 chosen Beast statistics/actions; transformation limits and retained properties remain Step 4.",
+                                                        "ambiguity":  "Compared with PHB spells-phb.json $.spell[6], XPHB spells-xphb.json $.spell[6] is not concentration, gives temp HP based on first form, preserves HP/Hit Dice/type/communication, and states target can end by Bonus Action; the source wording and lifecycle differ materially."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Animate Dead",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[7]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Eligible Small/Medium Humanoid bones/corpse become Skeleton/Zombie; bonus-action mental control within 60 feet, defaults Dodge/avoid harm and orders persist; control 24 hours, reassert up to four; upcast adds two per level from distinct corpses.",
+                        "structuredRootFields":  {
+                                                     "name":  "Animate Dead",
+                                                     "source":  "XPHB",
+                                                     "page":  240,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "referenceSources":  [
+                                                                              "DrDe-TWoO"
+                                                                          ],
+                                                     "level":  3,
+                                                     "school":  "N",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "minute"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  10
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true,
+                                                                        "m":  "a drop of blood, a piece of flesh, and a pinch of bone dust"
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "instant"
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "Choose a pile of bones or a corpse of a Medium or Small Humanoid within range. The target becomes an Undead creature: a {@creature Skeleton|XMM} if you chose bones or a {@creature Zombie|XMM} if you chose a corpse.",
+                                                                     "On each of your turns, you can take a {@variantrule Bonus Action|XPHB} to mentally command any creature you made with this spell if the creature is within 60 feet of you (if you control multiple creatures, you can command any of them at the same time, issuing the same command to each one). You decide what action the creature will take and where it will move on its next turn, or you can issue a general command, such as to guard a chamber or corridor. If you issue no commands, the creature takes the {@action Dodge|XPHB} action and moves only to avoid harm. Once given an order, the creature continues to follow it until its task is complete.",
+                                                                     "The creature is under your control for 24 hours, after which it stops obeying any command you\u0027ve given it. To maintain control of the creature for another 24 hours, you must cast this spell on the creature again before the current 24-hour period ends. This use of the spell reasserts your control over up to four creatures you have animated with this spell rather than animating a new creature."
+                                                                 ],
+                                                     "entriesHigherLevel":  [
+                                                                                {
+                                                                                    "type":  "entries",
+                                                                                    "name":  "Using a Higher-Level Spell Slot",
+                                                                                    "entries":  [
+                                                                                                    "You animate or reassert control over two additional Undead creatures for each spell slot level above 3. Each of the creatures must come from a different corpse or pile of bones."
+                                                                                                ]
+                                                                                }
+                                                                            ],
+                                                     "affectsCreatureType":  [
+                                                                                 "humanoid"
+                                                                             ],
+                                                     "miscTags":  [
+                                                                      "PRM",
+                                                                      "SMN",
+                                                                      "UA",
+                                                                      "UBA"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1730",
+                                                        "patternIds":  [
+                                                                           "R01",
+                                                                           "R02",
+                                                                           "R17",
+                                                                           "R18",
+                                                                           "R19",
+                                                                           "R23",
+                                                                           "R25",
+                                                                           "R26",
+                                                                           "R43",
+                                                                           "R44"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[7].entries[0]; $.spell[7].entries[1]; $.spell[7].entries[2]; $.spell[7].entriesHigherLevel[0].entries[0]",
+                                                        "mechanic":  "Eligible Small/Medium Humanoid bones/corpse become Skeleton/Zombie; bonus-action mental control within 60 feet, defaults Dodge/avoid harm and orders persist; control 24 hours, reassert up to four; upcast adds two per level from distinct corpses.",
+                                                        "dependencies":  "Step 5 XMM Skeleton/Zombie statistics, traits, actions and behavior; animation/control remains Step 4.",
+                                                        "ambiguity":  "Compared with PHB spells-phb.json $.spell[7], XPHB spells-xphb.json $.spell[7] names XMM stat blocks and says uncommanded creature Dodges and moves to avoid harm; PHB says it only defends itself against hostile creatures."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Animate Objects",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[8]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Eligible objects counted by size under ability-modifier cap become allied controlled Constructs acting after caster; bonus-action control within 500 feet, default Dodge/avoid harm; 0 HP reverts object with excess damage carryover; upcast scales Slam by size.",
+                        "structuredRootFields":  {
+                                                     "name":  "Animate Objects",
+                                                     "source":  "XPHB",
+                                                     "page":  240,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "level":  5,
+                                                     "school":  "T",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  120
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "minute",
+                                                                                           "amount":  1
+                                                                                       },
+                                                                          "concentration":  true
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "Objects animate at your command. Choose a number of nonmagical objects within range that aren\u0027t being worn or carried, aren\u0027t fixed to a surface, and aren\u0027t Gargantuan. The maximum number of objects is equal to your spellcasting ability modifier; for this number, a Medium or smaller target counts as one object, a Large target counts as two, and a Huge target counts as three.",
+                                                                     "Each target animates, sprouts legs, and becomes a Construct that uses the {@creature Animated Object|XPHB} stat block; this creature is under your control until the spell ends or until it is reduced to 0 {@variantrule Hit Points|XPHB}. Each creature you make with this spell is an ally to you and your allies. In combat, it shares your {@variantrule Initiative|XPHB} count and takes its turn immediately after yours.",
+                                                                     "Until the spell ends, you can take a {@variantrule Bonus Action|XPHB} to mentally command any creature you made with this spell if the creature is within 500 feet of you (if you control multiple creatures, you can command any of them at the same time, issuing the same command to each one). If you issue no commands, the creature takes the {@action Dodge|XPHB} action and moves only to avoid harm. When the creature drops to 0 {@variantrule Hit Points|XPHB}, it reverts to its object form, and any remaining damage carries over to that form."
+                                                                 ],
+                                                     "entriesHigherLevel":  [
+                                                                                {
+                                                                                    "type":  "entries",
+                                                                                    "name":  "Using a Higher-Level Spell Slot",
+                                                                                    "entries":  [
+                                                                                                    "The creature\u0027s Slam damage increases by {@damage 1d4} (Medium or smaller), {@damage 1d6} (Large), or {@damage 1d12} (Huge) for each spell slot level above 5."
+                                                                                                ]
+                                                                                }
+                                                                            ],
+                                                     "damageInflict":  [
+                                                                           "bludgeoning",
+                                                                           "piercing",
+                                                                           "slashing"
+                                                                       ],
+                                                     "miscTags":  [
+                                                                      "OBJ",
+                                                                      "SMN",
+                                                                      "UA",
+                                                                      "UBA"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "MT"
+                                                                  ],
+                                                     "hasFluffImages":  true
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1731",
+                                                        "patternIds":  [
+                                                                           "R01",
+                                                                           "R02",
+                                                                           "R14",
+                                                                           "R17",
+                                                                           "R18",
+                                                                           "R19",
+                                                                           "R23",
+                                                                           "R25",
+                                                                           "R26",
+                                                                           "R36",
+                                                                           "R43",
+                                                                           "R44",
+                                                                           "R22"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[8].entries[0]; $.spell[8].entries[1]; $.spell[8].entries[2]; $.spell[8].entriesHigherLevel[0].entries[0]",
+                                                        "mechanic":  "Eligible objects counted by size under ability-modifier cap become allied controlled Constructs acting after caster; bonus-action control within 500 feet, default Dodge/avoid harm; 0 HP reverts object with excess damage carryover; upcast scales Slam by size.",
+                                                        "dependencies":  "Step 5 XPHB Animated Object statistics, traits, Slam action and behavior; selection/control/reversion/scaling remain Step 4.",
+                                                        "ambiguity":  "Compared with PHB spells-phb.json $.spell[8], XPHB spells-xphb.json $.spell[8] adds eligibility restrictions, size-weighted count under casting-modifier cap, uses external XPHB stat block, and scales Slam damage; PHB embeds a size-stat table and scales object quantity."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Antilife Shell",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[9]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "10-foot emanation blocks non-Construct/Undead passage and reach but permits spells and ranged/reach attacks; forced pass-through by caster ends spell.",
+                        "structuredRootFields":  {
+                                                     "name":  "Antilife Shell",
+                                                     "source":  "XPHB",
+                                                     "page":  241,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "level":  5,
+                                                     "school":  "A",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "emanation",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  10
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "hour",
+                                                                                           "amount":  1
+                                                                                       },
+                                                                          "concentration":  true
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "An aura extends from you in a 10-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} for the duration. The aura prevents creatures other than Constructs and Undead from passing or reaching through it. An affected creature can cast spells or make attacks with Ranged or Reach weapons through the barrier.",
+                                                                     "If you move so that an affected creature is forced to pass through the barrier, the spell ends."
+                                                                 ],
+                                                     "affectsCreatureType":  [
+                                                                                 "aberration",
+                                                                                 "beast",
+                                                                                 "celestial",
+                                                                                 "dragon",
+                                                                                 "elemental",
+                                                                                 "fey",
+                                                                                 "fiend",
+                                                                                 "giant",
+                                                                                 "humanoid",
+                                                                                 "monstrosity",
+                                                                                 "ooze",
+                                                                                 "plant"
+                                                                             ],
+                                                     "areaTags":  [
+                                                                      "S"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1732",
+                                                        "patternIds":  [
+                                                                           "R01",
+                                                                           "R03",
+                                                                           "R13",
+                                                                           "R18",
+                                                                           "R19",
+                                                                           "R38",
+                                                                           "R47"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[9].entries[0]; $.spell[9].entries[1]",
+                                                        "mechanic":  "10-foot emanation blocks non-Construct/Undead passage and reach but permits spells and ranged/reach attacks; forced pass-through by caster ends spell."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Antimagic Field",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[10]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "10-foot aura bars magic and targeting, suppresses item properties/effects and planar travel, closes portals; ongoing durations continue while suppressed except artifacts/deities; Dispel Magic ineffective; fields do not nullify.",
+                        "structuredRootFields":  {
+                                                     "name":  "Antimagic Field",
+                                                     "source":  "XPHB",
+                                                     "page":  241,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "level":  8,
+                                                     "school":  "A",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "emanation",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  10
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true,
+                                                                        "m":  "iron filings"
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "hour",
+                                                                                           "amount":  1
+                                                                                       },
+                                                                          "concentration":  true
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "An aura of antimagic surrounds you in a 10-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation}. No one can cast spells, take {@action Magic|XPHB} actions, or create other magical effects inside the aura, and those things can\u0027t target or otherwise affect anything inside it. Magical properties of magic items don\u0027t work inside the aura or on anything inside it.",
+                                                                     "Areas of effect created by spells or other magic can\u0027t extend into the aura, and no one can teleport into or out of it or use planar travel there. Portals close temporarily while in the aura.",
+                                                                     "Ongoing spells, except those cast by an Artifact or a deity, are suppressed in the area. While an effect is suppressed, it doesn\u0027t function, but the time it spends suppressed counts against its duration.",
+                                                                     "{@spell Dispel Magic|XPHB} has no effect on the aura, and the auras created by different {@spell Antimagic Field|XPHB} spells don\u0027t nullify each other."
+                                                                 ],
+                                                     "miscTags":  [
+                                                                      "OBJ"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "S"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1733",
+                                                        "patternIds":  [
+                                                                           "R03",
+                                                                           "R18",
+                                                                           "R19",
+                                                                           "R27",
+                                                                           "R38",
+                                                                           "R39",
+                                                                           "R47"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[10].entries[0]; $.spell[10].entries[1]; $.spell[10].entries[2]; $.spell[10].entries[3]",
+                                                        "mechanic":  "10-foot aura bars magic and targeting, suppresses item properties/effects and planar travel, closes portals; ongoing durations continue while suppressed except artifacts/deities; Dispel Magic ineffective; fields do not nullify.",
+                                                        "ambiguity":  "Compared with PHB spells-phb.json $.spell[10], XPHB spells-xphb.json $.spell[10] explicitly forbids Magic actions and closes portals, while PHB explicitly says summoned/created creatures wink out and suppressed spell slots remain consumed. Preserve each source separately; whether general XPHB suppression covers the PHB cases is unresolved."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Antipathy/Sympathy",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[11]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Choose antipathy/sympathy, target and creature kind; failed Wis saves cause frightened/flee or charmed/approach; damage or distance can permit ending saves; successful save grants 1-minute immunity.",
+                        "structuredRootFields":  {
+                                                     "name":  "Antipathy/Sympathy",
+                                                     "source":  "XPHB",
+                                                     "page":  242,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "level":  8,
+                                                     "school":  "E",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "hour"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  60
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true,
+                                                                        "m":  "a mix of vinegar and honey"
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "day",
+                                                                                           "amount":  10
+                                                                                       }
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "As you cast the spell, choose whether it creates antipathy or sympathy, and target one creature or object that is Huge or smaller. Then specify a kind of creature, such as red dragons, goblins, or vampires. A creature of the chosen kind makes a Wisdom saving throw when it comes within 120 feet of the target. Your choice of antipathy or sympathy determines what happens to a creature when it fails that save:",
+                                                                     {
+                                                                         "type":  "list",
+                                                                         "style":  "list-hang-notitle",
+                                                                         "items":  [
+                                                                                       {
+                                                                                           "type":  "item",
+                                                                                           "name":  "Antipathy",
+                                                                                           "entries":  [
+                                                                                                           "The creature has the {@condition Frightened|XPHB} condition. The {@condition Frightened|XPHB} creature must use its movement on its turns to get as far away as possible from the target, moving by the safest route."
+                                                                                                       ]
+                                                                                       },
+                                                                                       {
+                                                                                           "type":  "item",
+                                                                                           "name":  "Sympathy",
+                                                                                           "entries":  [
+                                                                                                           "The creature has the {@condition Charmed|XPHB} condition. The {@condition Charmed|XPHB} creature must use its movement on its turns to get as close as possible to the target, moving by the safest route. If the creature is within 5 feet of the target, the creature can\u0027t willingly move away. If the target damages the {@condition Charmed|XPHB} creature, that creature can make a Wisdom saving throw to end the effect, as described below."
+                                                                                                       ]
+                                                                                       }
+                                                                                   ]
+                                                                     },
+                                                                     {
+                                                                         "type":  "entries",
+                                                                         "name":  "Ending the Effect",
+                                                                         "entries":  [
+                                                                                         "If the {@condition Frightened|XPHB} or {@condition Charmed|XPHB} creature ends its turn more than 120 feet away from the target, the creature makes a Wisdom saving throw. On a successful save, the creature is no longer affected by the target. A creature that successfully saves against this effect is immune to it for 1 minute, after which it can be affected again."
+                                                                                     ]
+                                                                     }
+                                                                 ],
+                                                     "conditionInflict":  [
+                                                                              "frightened",
+                                                                              "charmed"
+                                                                          ],
+                                                     "savingThrow":  [
+                                                                         "wisdom"
+                                                                     ],
+                                                     "miscTags":  [
+                                                                      "OBJ"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "ST"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1734",
+                                                        "patternIds":  [
+                                                                           "R01",
+                                                                           "R02",
+                                                                           "R05",
+                                                                           "R06",
+                                                                           "R11",
+                                                                           "R13",
+                                                                           "R18",
+                                                                           "R19"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[11].entries[0]; $.spell[11].entries[1].items[0].entries[0]; $.spell[11].entries[1].items[1].entries[0]; $.spell[11].entries[2].entries[0]",
+                                                        "mechanic":  "Choose antipathy/sympathy, target and creature kind; failed Wis saves cause frightened/flee or charmed/approach; damage or distance can permit ending saves; successful save grants 1-minute immunity."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Arcane Eye",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[12]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Invisible invulnerable eye gives omnidirectional sight and 30-foot Darkvision; bonus action moves 30 feet; barriers block except 1-inch opening; 1-hour concentration.",
+                        "structuredRootFields":  {
+                                                     "name":  "Arcane Eye",
+                                                     "source":  "XPHB",
+                                                     "page":  242,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "level":  4,
+                                                     "school":  "D",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  30
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true,
+                                                                        "m":  "a bit of bat fur"
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "hour",
+                                                                                           "amount":  1
+                                                                                       },
+                                                                          "concentration":  true
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "You create an {@condition Invisible|XPHB}, invulnerable eye within range that hovers for the duration. You mentally receive visual information from the eye, which can see in every direction. It also has {@sense Darkvision|XPHB} with a range of 30 feet.",
+                                                                     "As a {@variantrule Bonus Action|XPHB}, you can move the eye up to 30 feet in any direction. A solid barrier blocks the eye\u0027s movement, but the eye can pass through an opening as small as 1 inch in diameter."
+                                                                 ],
+                                                     "miscTags":  [
+                                                                      "UA",
+                                                                      "UBA"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1735",
+                                                        "patternIds":  [
+                                                                           "R03",
+                                                                           "R16",
+                                                                           "R17",
+                                                                           "R18",
+                                                                           "R19",
+                                                                           "R42",
+                                                                           "R47"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[12].entries[0]; $.spell[12].entries[1]",
+                                                        "mechanic":  "Invisible invulnerable eye gives omnidirectional sight and 30-foot Darkvision; bonus action moves 30 feet; barriers block except 1-inch opening; 1-hour concentration."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Arcane Gate",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[13]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Two linked portals in visible Large ground spaces (within 500 feet and 10 feet); rings block sight, one side open, transit exits other; bonus action changes facing.",
+                        "structuredRootFields":  {
+                                                     "name":  "Arcane Gate",
+                                                     "source":  "XPHB",
+                                                     "page":  242,
+                                                     "level":  6,
+                                                     "school":  "C",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  500
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "minute",
+                                                                                           "amount":  10
+                                                                                       },
+                                                                          "concentration":  true
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "You create linked teleportation portals. Choose two Large, unoccupied spaces on the ground that you can see, one space within range and the other one within 10 feet of you. A circular portal opens in each of those spaces and remains for the duration.",
+                                                                     "The portals are two-dimensional glowing rings filled with mist that blocks sight. They hover inches from the ground and are perpendicular to it.",
+                                                                     "A portal is open on only one side (you choose which). Anything entering the open side of a portal exits from the open side of the other portal as if the two were adjacent to each other. As a {@variantrule Bonus Action|XPHB}, you can change the facing of the open sides."
+                                                                 ],
+                                                     "miscTags":  [
+                                                                      "OBJ",
+                                                                      "SGT",
+                                                                      "TP",
+                                                                      "UA",
+                                                                      "UBA"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1736",
+                                                        "patternIds":  [
+                                                                           "R02",
+                                                                           "R03",
+                                                                           "R13",
+                                                                           "R17",
+                                                                           "R18",
+                                                                           "R19",
+                                                                           "R27",
+                                                                           "R47"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[13].entries[0]; $.spell[13].entries[1]; $.spell[13].entries[2]",
+                                                        "mechanic":  "Two linked portals in visible Large ground spaces (within 500 feet and 10 feet); rings block sight, one side open, transit exits other; bonus action changes facing."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Arcane Lock",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[14]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Touch closed door/window/gate/container/hatch locks permanently against nonmagical unlocking; caster/designated creatures operate; password within 5 feet unlocks 1 minute; consumes 25+ GP gold dust.",
+                        "structuredRootFields":  {
+                                                     "name":  "Arcane Lock",
+                                                     "source":  "XPHB",
+                                                     "page":  242,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "referenceSources":  [
+                                                                              "DrDe-TDoN"
+                                                                          ],
+                                                     "level":  2,
+                                                     "school":  "A",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "touch"
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true,
+                                                                        "m":  {
+                                                                                  "text":  "gold dust worth 25+ GP, which the spell consumes",
+                                                                                  "cost":  2500,
+                                                                                  "consume":  true
+                                                                              }
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "permanent",
+                                                                          "ends":  [
+                                                                                       "dispel"
+                                                                                   ]
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "You touch a closed door, window, gate, container, or hatch and magically lock it for the duration. This lock can\u0027t be unlocked by any nonmagical means. You and any creatures you designate when you cast the spell can open and close the object despite the lock. You can also set a password that, when spoken within 5 feet of the object, unlocks it for 1 minute."
+                                                                 ],
+                                                     "miscTags":  [
+                                                                      "OBJ"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1737",
+                                                        "patternIds":  [
+                                                                           "R01",
+                                                                           "R17",
+                                                                           "R18",
+                                                                           "R19",
+                                                                           "R20",
+                                                                           "R36",
+                                                                           "R47"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[14].components.m; $.spell[14].entries[0]",
+                                                        "mechanic":  "Touch closed door/window/gate/container/hatch locks permanently against nonmagical unlocking; caster/designated creatures operate; password within 5 feet unlocks 1 minute; consumes 25+ GP gold dust."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Arcane Vigor",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[15]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Bonus action spends one/two unexpended Hit Dice and restores total plus casting modifier as HP; upcast permits one extra die per level.",
+                        "structuredRootFields":  {
+                                                     "name":  "Arcane Vigor",
+                                                     "source":  "XPHB",
+                                                     "page":  242,
+                                                     "level":  2,
+                                                     "school":  "A",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "bonus"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "self"
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "instant"
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "You tap into your life force to heal yourself. Roll one or two of your unexpended {@variantrule Hit Point Dice|XPHB}, and regain a number of {@variantrule Hit Points|XPHB} equal to the roll\u0027s total plus your spellcasting ability modifier. Those dice are then expended."
+                                                                 ],
+                                                     "entriesHigherLevel":  [
+                                                                                {
+                                                                                    "type":  "entries",
+                                                                                    "name":  "Using a Higher-Level Spell Slot",
+                                                                                    "entries":  [
+                                                                                                    "The number of unexpended Hit Dice you can roll increases by one for each spell slot level above 2."
+                                                                                                ]
+                                                                                }
+                                                                            ],
+                                                     "miscTags":  [
+                                                                      "HL"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1738",
+                                                        "patternIds":  [
+                                                                           "R14",
+                                                                           "R17",
+                                                                           "R22",
+                                                                           "R29",
+                                                                           "R30"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[15].entries[0]; $.spell[15].entriesHigherLevel[0].entries[0]",
+                                                        "mechanic":  "Bonus action spends one/two unexpended Hit Dice and restores total plus casting modifier as HP; upcast permits one extra die per level."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Armor of Agathys",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[16]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Self gains 5 temp HP for 1 hour; melee hit against caster deals attacker 5 cold damage while temp HP remain; ends at zero; upcast increases both by 5 per level.",
+                        "structuredRootFields":  {
+                                                     "name":  "Armor of Agathys",
+                                                     "source":  "XPHB",
+                                                     "page":  243,
+                                                     "level":  1,
+                                                     "school":  "A",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "bonus"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "self"
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true,
+                                                                        "m":  "a shard of blue glass"
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "hour",
+                                                                                           "amount":  1
+                                                                                       }
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "Protective magical frost surrounds you. You gain 5 {@variantrule Temporary Hit Points|XPHB}. If a creature hits you with a melee attack roll before the spell ends, the creature takes 5 Cold damage. The spell ends early if you have no {@variantrule Temporary Hit Points|XPHB}."
+                                                                 ],
+                                                     "entriesHigherLevel":  [
+                                                                                {
+                                                                                    "type":  "entries",
+                                                                                    "name":  "Using a Higher-Level Spell Slot",
+                                                                                    "entries":  [
+                                                                                                    "The {@variantrule Temporary Hit Points|XPHB} and the Cold damage both increase by 5 for each spell slot level above 1."
+                                                                                                ]
+                                                                                }
+                                                                            ],
+                                                     "damageInflict":  [
+                                                                           "cold"
+                                                                       ],
+                                                     "miscTags":  [
+                                                                      "THP"
+                                                                  ],
+                                                     "hasFluffImages":  true
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1739",
+                                                        "patternIds":  [
+                                                                           "R04",
+                                                                           "R10",
+                                                                           "R14",
+                                                                           "R18",
+                                                                           "R19",
+                                                                           "R22"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[16].entries[0]; $.spell[16].entriesHigherLevel[0].entries[0]",
+                                                        "mechanic":  "Self gains 5 temp HP for 1 hour; melee hit against caster deals attacker 5 cold damage while temp HP remain; ends at zero; upcast increases both by 5 per level."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Arms of Hadar",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[17]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "10-foot emanation Strength save; failure 2d6 necrotic and no reactions until next turn; success half damage; upcast adds 1d6.",
+                        "structuredRootFields":  {
+                                                     "name":  "Arms of Hadar",
+                                                     "source":  "XPHB",
+                                                     "page":  243,
+                                                     "level":  1,
+                                                     "school":  "C",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "emanation",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  10
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "instant"
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "Invoking Hadar, you cause tendrils to erupt from yourself. Each creature in a 10-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} originating from you makes a Strength saving throw. On a failed save, a target takes {@damage 2d6} Necrotic damage and can\u0027t take Reactions until the start of its next turn. On a successful save, a target takes half as much damage only."
+                                                                 ],
+                                                     "entriesHigherLevel":  [
+                                                                                {
+                                                                                    "type":  "entries",
+                                                                                    "name":  "Using a Higher-Level Spell Slot",
+                                                                                    "entries":  [
+                                                                                                    "The damage increases by {@scaledamage 2d6|1-9|1d6} for each spell slot level above 1."
+                                                                                                ]
+                                                                                }
+                                                                            ],
+                                                     "damageInflict":  [
+                                                                           "necrotic"
+                                                                       ],
+                                                     "savingThrow":  [
+                                                                         "strength"
+                                                                     ],
+                                                     "areaTags":  [
+                                                                      "S"
+                                                                  ],
+                                                     "hasFluffImages":  true
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1740",
+                                                        "patternIds":  [
+                                                                           "R03",
+                                                                           "R05",
+                                                                           "R10",
+                                                                           "R11",
+                                                                           "R17",
+                                                                           "R22"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[17].entries[0]; $.spell[17].entriesHigherLevel[0].entries[0]",
+                                                        "mechanic":  "10-foot emanation Strength save; failure 2d6 necrotic and no reactions until next turn; success half damage; upcast adds 1d6."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Astral Projection",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[18]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Project up to eight willing astral forms; bodies unconscious, need no food/air and do not age; cord cut kills both; exiting Astral draws body/possessions to form; effects separated, either at 0 HP ends target; caster can dismiss; survivors return; costly components consumed.",
+                        "structuredRootFields":  {
+                                                     "name":  "Astral Projection",
+                                                     "source":  "XPHB",
+                                                     "page":  243,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "level":  9,
+                                                     "school":  "N",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "hour"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  10
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true,
+                                                                        "m":  {
+                                                                                  "text":  "for each of the spell\u0027s targets, one jacinth worth 1,000+ GP and one silver bar worth 100+ GP, all of which the spell consumes",
+                                                                                  "cost":  100000,
+                                                                                  "consume":  true
+                                                                              }
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "permanent",
+                                                                          "ends":  [
+                                                                                       "dispel"
+                                                                                   ]
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "You and up to eight willing creatures within range project your astral bodies into the Astral Plane (the spell ends instantly if you are already on that plane). Each target\u0027s body is left behind in a state of suspended animation; it has the {@condition Unconscious|XPHB} condition, doesn\u0027t need food or air, and doesn\u0027t age.",
+                                                                     "A target\u0027s astral form resembles its body in almost every way, replicating its game statistics and possessions. The principal difference is the addition of a silvery cord that trails from between the shoulder blades of the astral form. The cord fades from view after 1 foot. If the cord is cutÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Âwhich happens only when an effect states that it does soÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Âthe target\u0027s body and astral form both die.",
+                                                                     "A target\u0027s astral form can travel through the Astral Plane. The moment an astral form leaves that plane, the target\u0027s body and possessions travel along the silver cord, causing the target to re-enter its body on the new plane.",
+                                                                     "Any damage or other effects that apply to an astral form have no effect on the target\u0027s body and vice versa. If a target\u0027s body or astral form drops to 0 {@variantrule Hit Points|XPHB}, the spell ends for that target. The spell ends for all the targets if you take a {@action Magic|XPHB} action to dismiss it.",
+                                                                     "When the spell ends for a target who isn\u0027t dead, the target reappears in its body and exits the state of suspended animation."
+                                                                 ],
+                                                     "conditionInflict":  [
+                                                                              "unconscious"
+                                                                          ],
+                                                     "miscTags":  [
+                                                                      "PRM",
+                                                                      "PS",
+                                                                      "UA"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "MT"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1741",
+                                                        "patternIds":  [
+                                                                           "R01",
+                                                                           "R02",
+                                                                           "R14",
+                                                                           "R17",
+                                                                           "R18",
+                                                                           "R19",
+                                                                           "R20",
+                                                                           "R27",
+                                                                           "U17"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[18].components.m; $.spell[18].entries[0]; $.spell[18].entries[1]; $.spell[18].entries[2]; $.spell[18].entries[3]; $.spell[18].entries[4]",
+                                                        "mechanic":  "Project up to eight willing astral forms; bodies unconscious, need no food/air and do not age; cord cut kills both; exiting Astral draws body/possessions to form; effects separated, either at 0 HP ends target; caster can dismiss; survivors return; costly components consumed."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Augury",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[19]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Ritual omen about planned course within 30 minutes uses four-result table; changing circumstances excluded; repeated cast before long rest risks cumulative 25-percent no-answer per later casting; tokens 25+ GP.",
+                        "structuredRootFields":  {
+                                                     "name":  "Augury",
+                                                     "source":  "XPHB",
+                                                     "page":  244,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "referenceSources":  [
+                                                                              "FRAiF"
+                                                                          ],
+                                                     "level":  2,
+                                                     "school":  "D",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "minute"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "self"
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true,
+                                                                        "m":  {
+                                                                                  "text":  "specially marked sticks, bones, cards, or other divinatory tokens worth 25+ GP",
+                                                                                  "cost":  2500
+                                                                              }
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "instant"
+                                                                      }
+                                                                  ],
+                                                     "meta":  {
+                                                                  "ritual":  true
+                                                              },
+                                                     "entries":  [
+                                                                     "You receive an omen from an otherworldly entity about the results of a course of action that you plan to take within the next 30 minutes. The DM chooses the omen from the Omens table.",
+                                                                     {
+                                                                         "type":  "table",
+                                                                         "caption":  "Omens",
+                                                                         "colLabels":  [
+                                                                                           "Omen",
+                                                                                           "For Results That Will Be..."
+                                                                                       ],
+                                                                         "colStyles":  [
+                                                                                           "col-4",
+                                                                                           "col-8"
+                                                                                       ],
+                                                                         "rows":  [
+                                                                                      [
+                                                                                          "Weal",
+                                                                                          "Good"
+                                                                                      ],
+                                                                                      [
+                                                                                          "Woe",
+                                                                                          "Bad"
+                                                                                      ],
+                                                                                      [
+                                                                                          "Weal and woe",
+                                                                                          "Good and bad"
+                                                                                      ],
+                                                                                      [
+                                                                                          "Indifference",
+                                                                                          "Neither good nor bad"
+                                                                                      ]
+                                                                                  ]
+                                                                     },
+                                                                     "The spell doesn\u0027t account for circumstances, such as other spells, that might change the results.",
+                                                                     "If you cast the spell more than once before finishing a {@variantrule Long Rest|XPHB}, there is a cumulative {@chance 25|||Random reading!|Regular reading} chance for each casting after the first that you get no answer."
+                                                                 ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1742",
+                                                        "patternIds":  [
+                                                                           "R17",
+                                                                           "R18",
+                                                                           "R20",
+                                                                           "R32",
+                                                                           "U22",
+                                                                           "U23"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[19].entries[3]",
+                                                        "mechanic":  "Ritual omen about planned course within 30 minutes uses four-result table; changing circumstances excluded; repeated cast before long rest risks cumulative 25-percent no-answer per later casting; tokens 25+ GP."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Aura of Life",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[20]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "30-foot aura grants necrotic resistance, prevents HP maximum reduction, and restores 1 HP to ally starting turn at 0 HP.",
+                        "structuredRootFields":  {
+                                                     "name":  "Aura of Life",
+                                                     "source":  "XPHB",
+                                                     "page":  244,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "level":  4,
+                                                     "school":  "A",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "emanation",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  30
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "minute",
+                                                                                           "amount":  10
+                                                                                       },
+                                                                          "concentration":  true
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "An aura radiates from you in a 30-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} for the duration. While in the aura, you and your allies have {@variantrule Resistance|XPHB} to Necrotic damage, and your {@variantrule Hit Points|XPHB|Hit Point} maximums can\u0027t be reduced. If an ally with 0 {@variantrule Hit Points|XPHB} starts its turn in the aura, that ally regains 1 {@variantrule Hit Points|XPHB|Hit Point}."
+                                                                 ],
+                                                     "damageResist":  [
+                                                                          "necrotic"
+                                                                      ],
+                                                     "miscTags":  [
+                                                                      "HL"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "S"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1743",
+                                                        "patternIds":  [
+                                                                           "R03",
+                                                                           "R04",
+                                                                           "R14",
+                                                                           "R28"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[20].entries[0]",
+                                                        "mechanic":  "30-foot aura grants necrotic resistance, prevents HP maximum reduction, and restores 1 HP to ally starting turn at 0 HP."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Aura of Purity",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[21]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "30-foot aura grants poison resistance and advantage on saves to avoid/end seven listed conditions.",
+                        "structuredRootFields":  {
+                                                     "name":  "Aura of Purity",
+                                                     "source":  "XPHB",
+                                                     "page":  244,
+                                                     "level":  4,
+                                                     "school":  "A",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "emanation",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  30
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "minute",
+                                                                                           "amount":  10
+                                                                                       },
+                                                                          "concentration":  true
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "An aura radiates from you in a 30-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} for the duration. While in the aura, you and your allies have {@variantrule Resistance|XPHB} to Poison damage and {@variantrule Advantage|XPHB} on saving throws to avoid or end effects that include the {@condition Blinded|XPHB}, {@condition Charmed|XPHB}, {@condition Deafened|XPHB}, {@condition Frightened|XPHB}, {@condition Paralyzed|XPHB}, {@condition Poisoned|XPHB}, or {@condition Stunned|XPHB} condition."
+                                                                 ],
+                                                     "damageResist":  [
+                                                                          "poison"
+                                                                      ],
+                                                     "miscTags":  [
+                                                                      "ADV"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "S"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1744",
+                                                        "patternIds":  [
+                                                                           "R03",
+                                                                           "R09",
+                                                                           "R11",
+                                                                           "R28"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[21].entries[0]",
+                                                        "mechanic":  "30-foot aura grants poison resistance and advantage on saves to avoid/end seven listed conditions."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Aura of Vitality",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[22]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "30-foot aura; at creation and each caster turn start may restore 2d6 HP to one creature; 1-minute concentration.",
+                        "structuredRootFields":  {
+                                                     "name":  "Aura of Vitality",
+                                                     "source":  "XPHB",
+                                                     "page":  244,
+                                                     "level":  3,
+                                                     "school":  "A",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "emanation",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  30
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "minute",
+                                                                                           "amount":  1
+                                                                                       },
+                                                                          "concentration":  true
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "An aura radiates from you in a 30-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} for the duration. When you create the aura and at the start of each of your turns while it persists, you can restore {@dice 2d6} {@variantrule Hit Points|XPHB} to one creature in it."
+                                                                 ],
+                                                     "miscTags":  [
+                                                                      "HL"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "S"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1745",
+                                                        "patternIds":  [
+                                                                           "R02",
+                                                                           "R03",
+                                                                           "R04",
+                                                                           "R14",
+                                                                           "R17",
+                                                                           "R18"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[22].entries[0]",
+                                                        "mechanic":  "30-foot aura; at creation and each caster turn start may restore 2d6 HP to one creature; 1-minute concentration."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Awaken",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[23]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Consumes 1,000+ GP agate, 8-hour casting; eligible low-Int Beast/Plant or natural plant gains Int 10 and language; natural plant becomes creature and gains movement/senses; DM chooses stats; Charmed 30 days or until caster/allies damage, then chooses attitude.",
+                        "structuredRootFields":  {
+                                                     "name":  "Awaken",
+                                                     "source":  "XPHB",
+                                                     "page":  244,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "level":  5,
+                                                     "school":  "T",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  8,
+                                                                      "unit":  "hour"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "touch"
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true,
+                                                                        "m":  {
+                                                                                  "text":  "an agate worth 1,000+ GP, which the spell consumes",
+                                                                                  "cost":  100000,
+                                                                                  "consume":  true
+                                                                              }
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "instant"
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "You spend the casting time tracing magical pathways within a precious gemstone, and then touch the target. The target must be either a {@filter Beast|bestiary|type=beast|intelligence=[0;3]|miscellaneous=!swarm} or {@filter Plant|bestiary|type=plant|intelligence=[0;3]|miscellaneous=!swarm} creature with an Intelligence of 3 or less or a natural plant that isn\u0027t a creature. The target gains an Intelligence of 10 and the ability to speak one language you know. If the target is a natural plant, it becomes a Plant creature and gains the ability to move its limbs, roots, vines, creepers, and so forth, and it gains senses similar to a human\u0027s. The DM chooses statistics appropriate for the awakened Plant, such as the statistics for the {@creature Awakened Shrub|XMM} or {@creature Awakened Tree|XMM} in the {@book Monster Manual|XMM}.",
+                                                                     "The awakened target has the {@condition Charmed|XPHB} condition for 30 days or until you or your allies deal damage to it. When that condition ends, the awakened creature chooses its attitude toward you."
+                                                                 ],
+                                                     "conditionInflict":  [
+                                                                              "charmed"
+                                                                          ],
+                                                     "affectsCreatureType":  [
+                                                                                 "beast",
+                                                                                 "plant"
+                                                                             ],
+                                                     "miscTags":  [
+                                                                      "PRM"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "ST"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1746",
+                                                        "patternIds":  [
+                                                                           "R01",
+                                                                           "R11",
+                                                                           "R15",
+                                                                           "R18",
+                                                                           "R19",
+                                                                           "R20"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[23].components.m; $.spell[23].entries[0]; $.spell[23].entries[1]",
+                                                        "mechanic":  "Consumes 1,000+ GP agate, 8-hour casting; eligible low-Int Beast/Plant or natural plant gains Int 10 and language; natural plant becomes creature and gains movement/senses; DM chooses stats; Charmed 30 days or until caster/allies damage, then chooses attitude.",
+                                                        "dependencies":  "Step 5 XMM Awakened Shrub/Tree statistics, traits and abilities; awakening and charm remain Step 4.",
+                                                        "ambiguity":  "Compared with PHB spells-phb.json $.spell[22], XPHB spells-xphb.json $.spell[23] explicitly allows low-Int Beast or Plant creatures and natural noncreature plants; PHB says Huge-or-smaller Beast/Plant with no Intelligence or Intâ‰¤3. XPHB also lets target choose attitude after charm."
+                                                    }
+                                                ]
+                    },
+                    {
+                        "source":  "XPHB",
+                        "name":  "Bane",
+                        "sourceFile":  "spells-xphb.json",
+                        "recordLocator":  "$.spell[24]",
+                        "analysisStatus":  "ANALYZED_COMPLETE",
+                        "summary":  "Up to three visible chosen creatures Charisma-save or subtract d4 from attacks and saves; 1-minute concentration; upcast adds one target/level.",
+                        "structuredRootFields":  {
+                                                     "name":  "Bane",
+                                                     "source":  "XPHB",
+                                                     "page":  245,
+                                                     "srd52":  true,
+                                                     "basicRules2024":  true,
+                                                     "level":  1,
+                                                     "school":  "E",
+                                                     "time":  [
+                                                                  {
+                                                                      "number":  1,
+                                                                      "unit":  "action"
+                                                                  }
+                                                              ],
+                                                     "range":  {
+                                                                   "type":  "point",
+                                                                   "distance":  {
+                                                                                    "type":  "feet",
+                                                                                    "amount":  30
+                                                                                }
+                                                               },
+                                                     "components":  {
+                                                                        "v":  true,
+                                                                        "s":  true,
+                                                                        "m":  "a drop of blood"
+                                                                    },
+                                                     "duration":  [
+                                                                      {
+                                                                          "type":  "timed",
+                                                                          "duration":  {
+                                                                                           "type":  "minute",
+                                                                                           "amount":  1
+                                                                                       },
+                                                                          "concentration":  true
+                                                                      }
+                                                                  ],
+                                                     "entries":  [
+                                                                     "Up to three creatures of your choice that you can see within range must each make a Charisma saving throw. Whenever a target that fails this save makes an attack roll or a saving throw before the spell ends, the target must subtract {@dice 1d4} from the attack roll or save."
+                                                                 ],
+                                                     "entriesHigherLevel":  [
+                                                                                {
+                                                                                    "type":  "entries",
+                                                                                    "name":  "Using a Higher-Level Spell Slot",
+                                                                                    "entries":  [
+                                                                                                    "You can target one additional creature for each spell slot level above 1."
+                                                                                                ]
+                                                                                }
+                                                                            ],
+                                                     "savingThrow":  [
+                                                                         "charisma"
+                                                                     ],
+                                                     "miscTags":  [
+                                                                      "SCT",
+                                                                      "SGT"
+                                                                  ],
+                                                     "areaTags":  [
+                                                                      "MT"
+                                                                  ]
+                                                 },
+                        "mechanicOccurrences":  [
+                                                    {
+                                                        "occurrenceId":  "SPM-1747",
+                                                        "patternIds":  [
+                                                                           "R01",
+                                                                           "R02",
+                                                                           "R05",
+                                                                           "R09",
+                                                                           "R12",
+                                                                           "R18",
+                                                                           "R21"
+                                                                       ],
+                                                        "evidenceLocator":  "$.spell[24].entries[0]; $.spell[24].entriesHigherLevel[0].entries[0]",
+                                                        "mechanic":  "Up to three visible chosen creatures Charisma-save or subtract d4 from attacks and saves; 1-minute concentration; upcast adds one target/level."
                                                     }
                                                 ]
                     }

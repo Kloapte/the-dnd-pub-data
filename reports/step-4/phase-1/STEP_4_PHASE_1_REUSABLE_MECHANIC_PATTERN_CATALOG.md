@@ -404,3 +404,9 @@ The catalog now contains 49 reusable patterns, 56 unique exceptions (U01-U40 and
 ### Batch 12 partial checkpoint � XGE ordinals 1�8
 
 No catalog definitions changed. Wall of Sand, Wall of Water, Warding Wind, Watery Sphere, Whirlwind, Word of Radiance, Wrath of Nature, and Zephyr Strike add 61 assignments to existing patterns. Updated per-pattern totals are maintained in `spell-pattern-consolidation-counts.csv`. The remaining 92 Batch 12 selections are still unexamined for persisted occurrence accounting.
+
+### Batch 12 progress checkpoint � XPHB ordinals 9�33
+
+No catalog entry was added or redefined. These records add 172 assignments to existing patterns. Creature references and Step 5 deferrals are recorded by source locator in the supporting CSV inventories. Batch 12 has 33/100 selections persisted; the remaining 67 are outside this checkpoint. Exact pattern totals are in `spell-pattern-consolidation-counts.csv`.
+
+Batch 12 source comparison retained source-specific XPHB and PHB behavior separately. Differences in Alter Self, Animal Shapes, Animate Dead, Animate Objects, Antimagic Field and Awaken are documented in the discovery report and occurrence-level ambiguity fields. No cross-version merging or new pattern was made.
