@@ -162,6 +162,7 @@ The step sequence reflects the previously approved dependency analysis. This rev
 **Current status: Completed and approved (Phases 1-6; 2026-11-01).** All six phases are approved and closed. Phase 4 was approved and closed on 2026-10-30; Phase 5 was explicitly approved and closed on 2026-10-31; Phase 6 and Step 3 were explicitly approved and closed on 2026-11-01. The authoritative Phase 4 scope manifest governs conversion: 636 Items, 25 in-scope Item Properties (two source definitions documented outside this foundation), and 8 Item Masteries, for 669 canonical records. DTO round-trip and collection, ID, and exact-name API-equivalence checks passed for all 669 records. All 149 representative Item fixtures validate; all 11 negative fixtures remain invalid as intended. The full Maven suite passed: 94 tests across 14 suites, 0 failures, 0 errors. Typed DTOs cover the approved schemas, including all 17 Item use-mechanic variants, with no schema-defined Item mechanic represented by JsonNode. Documented omissions, unresolved references, accepted limitations, deferred mechanics, and Step 9 scope assignments remain in force as recorded in the phase reports. Step 4 has not begun.
 
 ### Step 4 â€” Spells
+**Current status:** Phase 1 is in progress; Batch 08 ordinals 1–100 of the preserved selection are analyzed. Phase 1 is unapproved; Phase 2 has not started.
 
 **Scope:** All in-scope spell source files under `/spells/**.json`.
 
