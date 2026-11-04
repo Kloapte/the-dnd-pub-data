@@ -411,6 +411,13 @@ No catalog entry was added or redefined. These records add 172 assignments to ex
 
 Batch 12 source comparison retained source-specific XPHB and PHB behavior separately. Differences in Alter Self, Animal Shapes, Animate Dead, Animate Objects, Antimagic Field and Awaken are documented in the discovery report and occurrence-level ambiguity fields. No cross-version merging or new pattern was made.
 
-### Batch 12 progress checkpoint � XPHB ordinals 34�58
+### Batch 12 progress checkpoint — XPHB ordinals 34–58
+
 
 The 25 records reuse the existing pattern catalog; no entry or definition was added. Six mismatched provisional assignments were removed after semantic review. Source-version differences for six PHB/XPHB reprints are recorded in the discovery report and affected occurrences. Beast Sense's creature-sense dependency remains assigned to Step 5 while the spell's perception link stays Step 4. Updated pattern totals are in `spell-pattern-consolidation-counts.csv`.
+
+### Batch 12 progress checkpoint — XPHB ordinals 59–83
+
+The 25 records add 171 assignments to existing patterns; no catalog entry or definition changed. The review reuses R46 for deliberate question-and-answer contact, R25 for source-described Conjure manifestations, and existing area, timing, save, damage, lifecycle, and scaling patterns for spell-native effects. Creature statistics are not inferred where the XPHB Conjure versions cite no stat block. Clone remains a creature-data dependency because its created duplicate copies the source creature's abilities. Per-pattern occurrence and affected-spell counts are reconciled in spell-pattern-consolidation-counts.csv.
+
+Assignment review excluded target-count R02 from records that specify no target-count choice, and excluded area-geometry/command-control R03/R26 from Conjure Fey's spirit placement and teleportation. Contact Other Plane uses R46 for bounded two-way inquiry; no new pattern was required.
