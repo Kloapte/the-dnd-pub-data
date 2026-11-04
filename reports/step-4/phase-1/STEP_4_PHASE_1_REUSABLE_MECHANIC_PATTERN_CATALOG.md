@@ -433,3 +433,11 @@ The fixed Batch 12 selection is complete: 100 records, 100 analyzed-complete sta
 Batch 13 adds 159 assignments for its first 25 selected records. U59 records Dream's failed-save rest-benefit denial as a distinct outcome from awakening damage; it is applied to both XPHB Dream and the source-evidenced PHB occurrence SPM-703, whose earlier classification omitted that mechanic. U60 captures XPHB Divination's cumulative chance of receiving no answer, distinct from PHB Divination's random-reading outcome under U23. Both exceptions preserve their Step 2 dependencies and exact source evidence. No later Batch 13 ordinals are analyzed.
 
 The cumulative catalog now contains 49 reusable patterns, 59 unique exceptions (U01-U40 and U42-U60), and N01: 109 entries across seven families. After the first 25 Batch 13 records, cumulative coverage is 695 of 969 spells, with 1,828 occurrence IDs and 5,461 assignments. Batch 13 ordinals 1-25 are complete; ordinals 26-100 remain unprocessed.
+
+
+### Batch 13 checkpoint - ordinals 26-50
+
+U61, a unique exception for verbal orders to a conditionally animated creature, was added from Finger of Death evidence. The 25 source occurrences map to 158 assignments. R06 is reused for Evard's Black Tentacles repeated save schedule; its damage occurs on a failed save, not automatically for an already-restrained creature. R04 is not used for Ensnaring Strike's weapon-hit trigger. The updated per-pattern occurrence and affected-spell totals are in `spell-pattern-consolidation-counts.csv`. Batch 13 ordinals 1-50 are persisted; ordinals 51-100 remain unexamined.
+
+
+The cumulative catalog now contains 49 reusable patterns, 60 unique exceptions (U01-U40 and U42-U61), and N01: 110 entries across seven families. SPM-820 (PHB Finger of Death) retains its earlier R25/R26 assignment pending a separate legacy correction review; its source wording also describes conditional animation and permanent verbal command, which may map with U61.
