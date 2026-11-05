@@ -1,6 +1,6 @@
 {
     "batch": 15,
-    "selection": "Fixed spell-batch-15-selection.csv, ordinals 1-99 in established status/inventory order; ordinals 1-25 analyzed in this batch.",
+    "selection": "Fixed spell-batch-15-selection.csv, ordinals 1-99 in established status/inventory order; ordinals 1-50 analyzed in this batch.",
     "method": "Manual Codex analysis of complete immutable source roots, all structured fields, nested entries/tables/lists, and spell-native mechanics. Recursive locators enumerate the exact persisted source tree; remaining selected records are unexamined.",
     "records": [
         {
@@ -2036,6 +2036,3801 @@
                     "interpretation": "Choose one creature within 15 feet with 0 HP that is not dead; it becomes Stable. Range doubles at character levels 5/11/17 to 30/60/120 feet; structured scalingLevelDice agrees."
                 }
             ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Speak with Animals",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[317]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "For the duration, the caster can comprehend and verbally communicate with Beasts. They have little to say beyond survival or companionship but can at minimum report nearby locations, monsters, and perceptions from the past day. The caster can use any skill option of the referenced Influence action with Beasts. The spell does not restate those options; their procedure depends on Step 2 rules.",
+            "structuredRootFields": {
+                "name": "Speak with Animals",
+                "source": "XPHB",
+                "page": 318,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "DrDe-BD",
+                    "UtHftLH"
+                ],
+                "level": 1,
+                "school": "D",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "self"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 10
+                        }
+                    }
+                ],
+                "meta": {
+                    "ritual": true
+                },
+                "entries": [
+                    "For the duration, you can comprehend and verbally communicate with Beasts, and you can use any of the {@action Influence|XPHB} action's skill options with them.",
+                    "Most Beasts have little to say about topics that don't pertain to survival or companionship, but at minimum, a Beast can give you information about nearby locations and monsters, including whatever it has perceived within the past day."
+                ],
+                "affectsCreatureType": [
+                    "beast"
+                ],
+                "hasFluffImages": true
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2040",
+                    "mechanic": "beast_communication",
+                    "patternIds": [
+                        "R01",
+                        "R18",
+                        "R46"
+                    ],
+                    "evidenceLocator": "$.spell[317].entries[0]; $.spell[317].entries[1]; $.spell[317].time; $.spell[317].range; $.spell[317].components; $.spell[317].duration; $.spell[317].affectsCreatureType",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "For the duration, the caster can comprehend and verbally communicate with Beasts. They have little to say beyond survival or companionship but can at minimum report nearby locations, monsters, and perceptions from the past day."
+                },
+                {
+                    "occurrenceId": "SPM-2041",
+                    "mechanic": "influence_action_with_beasts",
+                    "patternIds": [
+                        "R01",
+                        "R17"
+                    ],
+                    "evidenceLocator": "$.spell[317].entries[0]; $.spell[317].time; $.spell[317].range; $.spell[317].components; $.spell[317].duration; $.spell[317].affectsCreatureType",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "The caster can use any skill option of the referenced Influence action with Beasts. The spell does not restate those options; their procedure depends on Step 2 rules."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[317]",
+                    "$.spell[317].name",
+                    "$.spell[317].source",
+                    "$.spell[317].page",
+                    "$.spell[317].srd52",
+                    "$.spell[317].basicRules2024",
+                    "$.spell[317].referenceSources",
+                    "$.spell[317].referenceSources[0]",
+                    "$.spell[317].referenceSources[1]",
+                    "$.spell[317].level",
+                    "$.spell[317].school",
+                    "$.spell[317].time",
+                    "$.spell[317].time[0]",
+                    "$.spell[317].time[0].number",
+                    "$.spell[317].time[0].unit",
+                    "$.spell[317].range",
+                    "$.spell[317].range.type",
+                    "$.spell[317].range.distance",
+                    "$.spell[317].range.distance.type",
+                    "$.spell[317].components",
+                    "$.spell[317].components.v",
+                    "$.spell[317].components.s",
+                    "$.spell[317].duration",
+                    "$.spell[317].duration[0]",
+                    "$.spell[317].duration[0].type",
+                    "$.spell[317].duration[0].duration",
+                    "$.spell[317].duration[0].duration.type",
+                    "$.spell[317].duration[0].duration.amount",
+                    "$.spell[317].meta",
+                    "$.spell[317].meta.ritual",
+                    "$.spell[317].entries",
+                    "$.spell[317].entries[0]",
+                    "$.spell[317].entries[1]",
+                    "$.spell[317].affectsCreatureType",
+                    "$.spell[317].affectsCreatureType[0]",
+                    "$.spell[317].hasFluffImages"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "srd52",
+                    "basicRules2024",
+                    "referenceSources",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "meta",
+                    "entries",
+                    "affectsCreatureType",
+                    "hasFluffImages"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Speak with Dead",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[318]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A corpse within range that has a mouth receives a semblance of life and answers up to five questions for the duration. It knows only what it knew in life, cannot learn new information, cannot speculate, and need not be truthful; it cannot answer if it was Undead when it died. The same corpse cannot be targeted again for 10 days; this is not its soul.",
+            "structuredRootFields": {
+                "name": "Speak with Dead",
+                "source": "XPHB",
+                "page": 318,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "DrDe-ACfaS",
+                    "DrDe-BtS",
+                    "DrDe-TDoN",
+                    "DrDe-TFV"
+                ],
+                "level": 3,
+                "school": "N",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 10
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "burning incense"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 10
+                        }
+                    }
+                ],
+                "entries": [
+                    "You grant the semblance of life to a corpse of your choice within range, allowing it to answer questions you pose. The corpse must have a mouth, and this spell fails if the deceased creature was Undead when it died. The spell also fails if the corpse was the target of this spell within the past 10 days.",
+                    "Until the spell ends, you can ask the corpse up to five questions. The corpse knows only what it knew in life, including the languages it knew. Answers are usually brief, cryptic, or repetitive, and the corpse is under no compulsion to offer a truthful answer if you are antagonistic toward it or it recognizes you as an enemy. This spell doesn't return the creature's soul to its body, only its animating spirit. Thus, the corpse can't learn new information, doesn't comprehend anything that has happened since it died, and can't speculate about future events."
+                ],
+                "affectsCreatureType": [
+                    "aberration",
+                    "beast",
+                    "celestial",
+                    "construct",
+                    "dragon",
+                    "elemental",
+                    "fey",
+                    "fiend",
+                    "giant",
+                    "humanoid",
+                    "monstrosity",
+                    "ooze",
+                    "plant"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2042",
+                    "mechanic": "corpse_interrogation",
+                    "patternIds": [
+                        "R01",
+                        "R17",
+                        "R18",
+                        "R19",
+                        "U46"
+                    ],
+                    "evidenceLocator": "$.spell[318].entries[0]; $.spell[318].entries[1]; $.spell[318].time; $.spell[318].range; $.spell[318].components; $.spell[318].duration; $.spell[318].affectsCreatureType",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "A corpse within range that has a mouth receives a semblance of life and answers up to five questions for the duration. It knows only what it knew in life, cannot learn new information, cannot speculate, and need not be truthful; it cannot answer if it was Undead when it died. The same corpse cannot be targeted again for 10 days; this is not its soul."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[318]",
+                    "$.spell[318].name",
+                    "$.spell[318].source",
+                    "$.spell[318].page",
+                    "$.spell[318].srd52",
+                    "$.spell[318].basicRules2024",
+                    "$.spell[318].referenceSources",
+                    "$.spell[318].referenceSources[0]",
+                    "$.spell[318].referenceSources[1]",
+                    "$.spell[318].referenceSources[2]",
+                    "$.spell[318].referenceSources[3]",
+                    "$.spell[318].level",
+                    "$.spell[318].school",
+                    "$.spell[318].time",
+                    "$.spell[318].time[0]",
+                    "$.spell[318].time[0].number",
+                    "$.spell[318].time[0].unit",
+                    "$.spell[318].range",
+                    "$.spell[318].range.type",
+                    "$.spell[318].range.distance",
+                    "$.spell[318].range.distance.type",
+                    "$.spell[318].range.distance.amount",
+                    "$.spell[318].components",
+                    "$.spell[318].components.v",
+                    "$.spell[318].components.s",
+                    "$.spell[318].components.m",
+                    "$.spell[318].duration",
+                    "$.spell[318].duration[0]",
+                    "$.spell[318].duration[0].type",
+                    "$.spell[318].duration[0].duration",
+                    "$.spell[318].duration[0].duration.type",
+                    "$.spell[318].duration[0].duration.amount",
+                    "$.spell[318].entries",
+                    "$.spell[318].entries[0]",
+                    "$.spell[318].entries[1]",
+                    "$.spell[318].affectsCreatureType",
+                    "$.spell[318].affectsCreatureType[0]",
+                    "$.spell[318].affectsCreatureType[1]",
+                    "$.spell[318].affectsCreatureType[2]",
+                    "$.spell[318].affectsCreatureType[3]",
+                    "$.spell[318].affectsCreatureType[4]",
+                    "$.spell[318].affectsCreatureType[5]",
+                    "$.spell[318].affectsCreatureType[6]",
+                    "$.spell[318].affectsCreatureType[7]",
+                    "$.spell[318].affectsCreatureType[8]",
+                    "$.spell[318].affectsCreatureType[9]",
+                    "$.spell[318].affectsCreatureType[10]",
+                    "$.spell[318].affectsCreatureType[11]",
+                    "$.spell[318].affectsCreatureType[12]"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "srd52",
+                    "basicRules2024",
+                    "referenceSources",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "affectsCreatureType"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Speak with Plants",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[319]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Plants in the emanation gain limited sentience and animation, can communicate and perform simple tasks at the caster’s direction, and can report events in the area during the past day. They cannot uproot themselves or move about. U74 captures this combination because the source does not say the plants become creatures or are summoned; command and identity boundaries remain documented. The caster can change plant-caused Difficult Terrain to ordinary terrain, or ordinary terrain with plants into Difficult Terrain, for the spell duration. A Plant creature in the area can be communicated with as if caster and creature shared a language. The XPHB wording does not repeat the PHB sentence that this grants no magical influence.",
+            "structuredRootFields": {
+                "name": "Speak with Plants",
+                "source": "XPHB",
+                "page": 319,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 3,
+                "school": "T",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "emanation",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 30
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 10
+                        }
+                    }
+                ],
+                "entries": [
+                    "You imbue plants in an immobile 30-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} with limited sentience and animation, giving them the ability to communicate with you and follow your simple commands. You can question plants about events in the spell's area within the past day, gaining information about creatures that have passed, weather, and other circumstances.",
+                    "You can also turn {@variantrule Difficult Terrain|XPHB} caused by plant growth (such as thickets and undergrowth) into ordinary terrain that lasts for the duration. Or you can turn ordinary terrain where plants are present into {@variantrule Difficult Terrain|XPHB} that lasts for the duration.",
+                    "The spell doesn't enable plants to uproot themselves and move about, but they can move their branches, tendrils, and stalks for you.",
+                    "If a Plant creature is in the area, you can communicate with it as if you shared a common language."
+                ],
+                "affectsCreatureType": [
+                    "plant"
+                ],
+                "miscTags": [
+                    "DFT"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2043",
+                    "mechanic": "plant_communication_and_limited_animation",
+                    "patternIds": [
+                        "R01",
+                        "R15",
+                        "R37",
+                        "R46",
+                        "U74"
+                    ],
+                    "evidenceLocator": "$.spell[319].entries[0]; $.spell[319].entries[2]; $.spell[319].time; $.spell[319].range; $.spell[319].components; $.spell[319].duration; $.spell[319].miscTags; $.spell[319].affectsCreatureType",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "Plants in the emanation gain limited sentience and animation, can communicate and perform simple tasks at the caster’s direction, and can report events in the area during the past day. They cannot uproot themselves or move about. U74 captures this combination because the source does not say the plants become creatures or are summoned; command and identity boundaries remain documented."
+                },
+                {
+                    "occurrenceId": "SPM-2044",
+                    "mechanic": "plant_caused_terrain_change",
+                    "patternIds": [
+                        "R03",
+                        "R13",
+                        "R17",
+                        "R18",
+                        "R37"
+                    ],
+                    "evidenceLocator": "$.spell[319].entries[1]; $.spell[319].time; $.spell[319].range; $.spell[319].components; $.spell[319].duration; $.spell[319].miscTags; $.spell[319].affectsCreatureType",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "The caster can change plant-caused Difficult Terrain to ordinary terrain, or ordinary terrain with plants into Difficult Terrain, for the spell duration."
+                },
+                {
+                    "occurrenceId": "SPM-2045",
+                    "mechanic": "communication_with_plant_creatures",
+                    "patternIds": [
+                        "R01",
+                        "R46"
+                    ],
+                    "evidenceLocator": "$.spell[319].entries[3]; $.spell[319].time; $.spell[319].range; $.spell[319].components; $.spell[319].duration; $.spell[319].miscTags; $.spell[319].affectsCreatureType",
+                    "ambiguity": "XPHB omits PHB’s express statement that communication does not grant magical influence; effect beyond communication is not inferred.",
+                    "dependencies": "",
+                    "interpretation": "A Plant creature in the area can be communicated with as if caster and creature shared a language. The XPHB wording does not repeat the PHB sentence that this grants no magical influence."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[319]",
+                    "$.spell[319].name",
+                    "$.spell[319].source",
+                    "$.spell[319].page",
+                    "$.spell[319].srd52",
+                    "$.spell[319].basicRules2024",
+                    "$.spell[319].level",
+                    "$.spell[319].school",
+                    "$.spell[319].time",
+                    "$.spell[319].time[0]",
+                    "$.spell[319].time[0].number",
+                    "$.spell[319].time[0].unit",
+                    "$.spell[319].range",
+                    "$.spell[319].range.type",
+                    "$.spell[319].range.distance",
+                    "$.spell[319].range.distance.type",
+                    "$.spell[319].range.distance.amount",
+                    "$.spell[319].components",
+                    "$.spell[319].components.v",
+                    "$.spell[319].components.s",
+                    "$.spell[319].duration",
+                    "$.spell[319].duration[0]",
+                    "$.spell[319].duration[0].type",
+                    "$.spell[319].duration[0].duration",
+                    "$.spell[319].duration[0].duration.type",
+                    "$.spell[319].duration[0].duration.amount",
+                    "$.spell[319].entries",
+                    "$.spell[319].entries[0]",
+                    "$.spell[319].entries[1]",
+                    "$.spell[319].entries[2]",
+                    "$.spell[319].entries[3]",
+                    "$.spell[319].affectsCreatureType",
+                    "$.spell[319].affectsCreatureType[0]",
+                    "$.spell[319].miscTags",
+                    "$.spell[319].miscTags[0]"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "srd52",
+                    "basicRules2024",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "affectsCreatureType",
+                    "miscTags"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Spider Climb",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[320]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "One willing touched creature can move up, down, and across vertical surfaces and ceilings while leaving its hands free; it gains a climbing speed equal to its walking speed. Higher slots above 2 add one target per slot level.",
+            "structuredRootFields": {
+                "name": "Spider Climb",
+                "source": "XPHB",
+                "page": 319,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "DrDe-BD"
+                ],
+                "level": 2,
+                "school": "T",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "a drop of bitumen and a spider"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "Until the spell ends, one willing creature you touch gains the ability to move up, down, and across vertical surfaces and along ceilings, while leaving its hands free. The target also gains a {@variantrule Climb Speed|XPHB} equal to its {@variantrule Speed|XPHB}."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "You can target one additional creature for each spell slot level above 2."
+                        ]
+                    }
+                ],
+                "miscTags": [
+                    "SCT"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2046",
+                    "mechanic": "climbing_mobility",
+                    "patternIds": [
+                        "R01",
+                        "R02",
+                        "R12",
+                        "R13",
+                        "R18",
+                        "R21"
+                    ],
+                    "evidenceLocator": "$.spell[320].entries[0]; $.spell[320].entriesHigherLevel[0].entries[0]; $.spell[320].time; $.spell[320].range; $.spell[320].components; $.spell[320].duration; $.spell[320].entriesHigherLevel; $.spell[320].miscTags",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "One willing touched creature can move up, down, and across vertical surfaces and ceilings while leaving its hands free; it gains a climbing speed equal to its walking speed. Higher slots above 2 add one target per slot level."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[320]",
+                    "$.spell[320].name",
+                    "$.spell[320].source",
+                    "$.spell[320].page",
+                    "$.spell[320].srd52",
+                    "$.spell[320].basicRules2024",
+                    "$.spell[320].referenceSources",
+                    "$.spell[320].referenceSources[0]",
+                    "$.spell[320].level",
+                    "$.spell[320].school",
+                    "$.spell[320].time",
+                    "$.spell[320].time[0]",
+                    "$.spell[320].time[0].number",
+                    "$.spell[320].time[0].unit",
+                    "$.spell[320].range",
+                    "$.spell[320].range.type",
+                    "$.spell[320].range.distance",
+                    "$.spell[320].range.distance.type",
+                    "$.spell[320].components",
+                    "$.spell[320].components.v",
+                    "$.spell[320].components.s",
+                    "$.spell[320].components.m",
+                    "$.spell[320].duration",
+                    "$.spell[320].duration[0]",
+                    "$.spell[320].duration[0].type",
+                    "$.spell[320].duration[0].duration",
+                    "$.spell[320].duration[0].duration.type",
+                    "$.spell[320].duration[0].duration.amount",
+                    "$.spell[320].duration[0].concentration",
+                    "$.spell[320].entries",
+                    "$.spell[320].entries[0]",
+                    "$.spell[320].entriesHigherLevel",
+                    "$.spell[320].entriesHigherLevel[0]",
+                    "$.spell[320].entriesHigherLevel[0].type",
+                    "$.spell[320].entriesHigherLevel[0].name",
+                    "$.spell[320].entriesHigherLevel[0].entries",
+                    "$.spell[320].entriesHigherLevel[0].entries[0]",
+                    "$.spell[320].miscTags",
+                    "$.spell[320].miscTags[0]"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "srd52",
+                    "basicRules2024",
+                    "referenceSources",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "entriesHigherLevel",
+                    "miscTags"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Spike Growth",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[321]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Ground in a 20-foot-radius sphere sprouts hard spikes and thorns, becomes Difficult Terrain for the duration, and deals 2d4 Piercing damage for every 5 feet a creature moves into or within the area. The terrain change is camouflaged to look natural. A creature that could not see the area when the spell was cast must take a Search action and succeed on a Wisdom (Perception or Survival) check against the spell save DC to recognize the hazard before entering.",
+            "structuredRootFields": {
+                "name": "Spike Growth",
+                "source": "XPHB",
+                "page": 319,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 2,
+                "school": "T",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 150
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "seven thorns"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 10
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "The ground in a 20-foot-radius {@variantrule Sphere [Area of Effect]|XPHB|Sphere} centered on a point within range sprouts hard spikes and thorns. The area becomes {@variantrule Difficult Terrain|XPHB} for the duration. When a creature moves into or within the area, it takes {@damage 2d4} Piercing damage for every 5 feet it travels.",
+                    "The transformation of the ground is camouflaged to look natural. Any creature that can't see the area when the spell is cast must take a {@action Search|XPHB} action and succeed on a Wisdom ({@skill Perception|XPHB} or {@skill Survival|XPHB}) check against your spell save DC to recognize the terrain as hazardous before entering it."
+                ],
+                "damageInflict": [
+                    "piercing"
+                ],
+                "abilityCheck": [
+                    "wisdom"
+                ],
+                "miscTags": [
+                    "DFT"
+                ],
+                "areaTags": [
+                    "S"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2047",
+                    "mechanic": "spiked_difficult_terrain_and_movement_damage",
+                    "patternIds": [
+                        "R03",
+                        "R04",
+                        "R10",
+                        "R13",
+                        "R18"
+                    ],
+                    "evidenceLocator": "$.spell[321].entries[0]; $.spell[321].time; $.spell[321].range; $.spell[321].components; $.spell[321].duration; $.spell[321].damageInflict; $.spell[321].abilityCheck; $.spell[321].areaTags; $.spell[321].miscTags",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "Ground in a 20-foot-radius sphere sprouts hard spikes and thorns, becomes Difficult Terrain for the duration, and deals 2d4 Piercing damage for every 5 feet a creature moves into or within the area."
+                },
+                {
+                    "occurrenceId": "SPM-2048",
+                    "mechanic": "camouflage_hazard_search",
+                    "patternIds": [
+                        "R07",
+                        "R16",
+                        "R17"
+                    ],
+                    "evidenceLocator": "$.spell[321].entries[1]; $.spell[321].time; $.spell[321].range; $.spell[321].components; $.spell[321].duration; $.spell[321].damageInflict; $.spell[321].abilityCheck; $.spell[321].areaTags; $.spell[321].miscTags",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "The terrain change is camouflaged to look natural. A creature that could not see the area when the spell was cast must take a Search action and succeed on a Wisdom (Perception or Survival) check against the spell save DC to recognize the hazard before entering."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[321]",
+                    "$.spell[321].name",
+                    "$.spell[321].source",
+                    "$.spell[321].page",
+                    "$.spell[321].srd52",
+                    "$.spell[321].basicRules2024",
+                    "$.spell[321].level",
+                    "$.spell[321].school",
+                    "$.spell[321].time",
+                    "$.spell[321].time[0]",
+                    "$.spell[321].time[0].number",
+                    "$.spell[321].time[0].unit",
+                    "$.spell[321].range",
+                    "$.spell[321].range.type",
+                    "$.spell[321].range.distance",
+                    "$.spell[321].range.distance.type",
+                    "$.spell[321].range.distance.amount",
+                    "$.spell[321].components",
+                    "$.spell[321].components.v",
+                    "$.spell[321].components.s",
+                    "$.spell[321].components.m",
+                    "$.spell[321].duration",
+                    "$.spell[321].duration[0]",
+                    "$.spell[321].duration[0].type",
+                    "$.spell[321].duration[0].duration",
+                    "$.spell[321].duration[0].duration.type",
+                    "$.spell[321].duration[0].duration.amount",
+                    "$.spell[321].duration[0].concentration",
+                    "$.spell[321].entries",
+                    "$.spell[321].entries[0]",
+                    "$.spell[321].entries[1]",
+                    "$.spell[321].damageInflict",
+                    "$.spell[321].damageInflict[0]",
+                    "$.spell[321].abilityCheck",
+                    "$.spell[321].abilityCheck[0]",
+                    "$.spell[321].miscTags",
+                    "$.spell[321].miscTags[0]",
+                    "$.spell[321].areaTags",
+                    "$.spell[321].areaTags[0]"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "srd52",
+                    "basicRules2024",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "damageInflict",
+                    "abilityCheck",
+                    "miscTags",
+                    "areaTags"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Spirit Guardians",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[322]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Protective spirits surround the caster in a 15-foot emanation. The caster can designate creatures to be unaffected. When the emanation enters a creature’s space, a creature enters it, or a creature ends its turn there, that creature makes a Wisdom save (once per turn); failure halves its Speed for the duration and deals 3d8 Radiant (Good/Neutral caster) or Necrotic (Evil caster), success halves damage only. Higher slots above 3 add 1d8.",
+            "structuredRootFields": {
+                "name": "Spirit Guardians",
+                "source": "XPHB",
+                "page": 319,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "FFotR"
+                ],
+                "level": 3,
+                "school": "C",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "emanation",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 15
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "a prayer scroll"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 10
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "Protective spirits flit around you in a 15-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} for the duration. If you are good or neutral, their spectral form appears angelic or fey (your choice). If you are evil, they appear fiendish.",
+                    "When you cast this spell, you can designate creatures to be unaffected by it. Any other creature's {@variantrule Speed|XPHB} is halved in the {@variantrule Emanation [Area of Effect]|XPHB|Emanation}, and whenever the {@variantrule Emanation [Area of Effect]|XPHB|Emanation} enters a creature's space and whenever a creature enters the {@variantrule Emanation [Area of Effect]|XPHB|Emanation} or ends its turn there, the creature must make a Wisdom saving throw. On a failed save, the creature takes {@damage 3d8} Radiant damage (if you are good or neutral) or {@damage 3d8} Necrotic damage (if you are evil). On a successful save, the creature takes half as much damage. A creature makes this save only once per turn."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "The damage increases by {@scaledamage 3d8|3-9|1d8} for each spell slot level above 3."
+                        ]
+                    }
+                ],
+                "damageInflict": [
+                    "necrotic",
+                    "radiant"
+                ],
+                "savingThrow": [
+                    "wisdom"
+                ],
+                "areaTags": [
+                    "S"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2049",
+                    "mechanic": "emanation_reactive_damage_and_speed_reduction",
+                    "patternIds": [
+                        "R01",
+                        "R02",
+                        "R03",
+                        "R04",
+                        "R05",
+                        "R10",
+                        "R13",
+                        "R17",
+                        "R18",
+                        "R22"
+                    ],
+                    "evidenceLocator": "$.spell[322].entries[0]; $.spell[322].entries[1]; $.spell[322].entriesHigherLevel[0].entries[0]; $.spell[322].time; $.spell[322].range; $.spell[322].components; $.spell[322].duration; $.spell[322].entriesHigherLevel; $.spell[322].damageInflict; $.spell[322].savingThrow; $.spell[322].areaTags",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "Protective spirits surround the caster in a 15-foot emanation. The caster can designate creatures to be unaffected. When the emanation enters a creature’s space, a creature enters it, or a creature ends its turn there, that creature makes a Wisdom save (once per turn); failure halves its Speed for the duration and deals 3d8 Radiant (Good/Neutral caster) or Necrotic (Evil caster), success halves damage only. Higher slots above 3 add 1d8."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[322]",
+                    "$.spell[322].name",
+                    "$.spell[322].source",
+                    "$.spell[322].page",
+                    "$.spell[322].srd52",
+                    "$.spell[322].basicRules2024",
+                    "$.spell[322].referenceSources",
+                    "$.spell[322].referenceSources[0]",
+                    "$.spell[322].level",
+                    "$.spell[322].school",
+                    "$.spell[322].time",
+                    "$.spell[322].time[0]",
+                    "$.spell[322].time[0].number",
+                    "$.spell[322].time[0].unit",
+                    "$.spell[322].range",
+                    "$.spell[322].range.type",
+                    "$.spell[322].range.distance",
+                    "$.spell[322].range.distance.type",
+                    "$.spell[322].range.distance.amount",
+                    "$.spell[322].components",
+                    "$.spell[322].components.v",
+                    "$.spell[322].components.s",
+                    "$.spell[322].components.m",
+                    "$.spell[322].duration",
+                    "$.spell[322].duration[0]",
+                    "$.spell[322].duration[0].type",
+                    "$.spell[322].duration[0].duration",
+                    "$.spell[322].duration[0].duration.type",
+                    "$.spell[322].duration[0].duration.amount",
+                    "$.spell[322].duration[0].concentration",
+                    "$.spell[322].entries",
+                    "$.spell[322].entries[0]",
+                    "$.spell[322].entries[1]",
+                    "$.spell[322].entriesHigherLevel",
+                    "$.spell[322].entriesHigherLevel[0]",
+                    "$.spell[322].entriesHigherLevel[0].type",
+                    "$.spell[322].entriesHigherLevel[0].name",
+                    "$.spell[322].entriesHigherLevel[0].entries",
+                    "$.spell[322].entriesHigherLevel[0].entries[0]",
+                    "$.spell[322].damageInflict",
+                    "$.spell[322].damageInflict[0]",
+                    "$.spell[322].damageInflict[1]",
+                    "$.spell[322].savingThrow",
+                    "$.spell[322].savingThrow[0]",
+                    "$.spell[322].areaTags",
+                    "$.spell[322].areaTags[0]"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "srd52",
+                    "basicRules2024",
+                    "referenceSources",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "entriesHigherLevel",
+                    "damageInflict",
+                    "savingThrow",
+                    "areaTags"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Spiritual Weapon",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[323]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A floating spectral force resembling a chosen weapon appears within range and persists for 1 minute with Concentration. When cast, the caster can make a melee spell attack against a target within 5 feet of the force; a hit deals Force damage equal to 1d8 plus the spellcasting ability modifier. On later turns, a Bonus Action moves the force up to 20 feet and repeats the attack. XPHB does not state the PHB recasting termination rule. Damage increases by 1d8 for every slot level above 2.",
+            "structuredRootFields": {
+                "name": "Spiritual Weapon",
+                "source": "XPHB",
+                "page": 319,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "UtHftLH"
+                ],
+                "level": 2,
+                "school": "V",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "bonus"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 60
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "You create a floating, spectral force that resembles a weapon of your choice and lasts for the duration. The force appears within range in a space of your choice, and you can immediately make one melee spell attack against one creature within 5 feet of the force. On a hit, the target takes Force damage equal to {@damage 1d8} plus your spellcasting ability modifier.",
+                    "As a {@variantrule Bonus Action|XPHB} on your later turns, you can move the force up to 20 feet and repeat the attack against a creature within 5 feet of it."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "The damage increases by {@scaledamage 1d8|2-9|1d8} for every slot level above 2."
+                        ]
+                    }
+                ],
+                "damageInflict": [
+                    "force"
+                ],
+                "spellAttack": [
+                    "M"
+                ],
+                "miscTags": [
+                    "UBA"
+                ],
+                "areaTags": [
+                    "ST"
+                ],
+                "hasFluffImages": true
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2050",
+                    "mechanic": "spiritual_weapon_creation",
+                    "patternIds": [
+                        "R03",
+                        "R18",
+                        "R36"
+                    ],
+                    "evidenceLocator": "$.spell[323].entries[0]; $.spell[323].time; $.spell[323].range; $.spell[323].components; $.spell[323].duration; $.spell[323].entriesHigherLevel; $.spell[323].damageInflict; $.spell[323].areaTags; $.spell[323].miscTags; $.spell[323].spellAttack",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "A floating spectral force resembling a chosen weapon appears within range and persists for 1 minute with Concentration."
+                },
+                {
+                    "occurrenceId": "SPM-2051",
+                    "mechanic": "spiritual_weapon_initial_attack",
+                    "patternIds": [
+                        "R01",
+                        "R08",
+                        "R10",
+                        "R12",
+                        "R17"
+                    ],
+                    "evidenceLocator": "$.spell[323].entries[0]; $.spell[323].time; $.spell[323].range; $.spell[323].components; $.spell[323].duration; $.spell[323].entriesHigherLevel; $.spell[323].damageInflict; $.spell[323].areaTags; $.spell[323].miscTags; $.spell[323].spellAttack",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "When cast, the caster can make a melee spell attack against a target within 5 feet of the force; a hit deals Force damage equal to 1d8 plus the spellcasting ability modifier."
+                },
+                {
+                    "occurrenceId": "SPM-2052",
+                    "mechanic": "spiritual_weapon_repeated_attack",
+                    "patternIds": [
+                        "R08",
+                        "R13",
+                        "R17"
+                    ],
+                    "evidenceLocator": "$.spell[323].entries[1]; $.spell[323].time; $.spell[323].range; $.spell[323].components; $.spell[323].duration; $.spell[323].entriesHigherLevel; $.spell[323].damageInflict; $.spell[323].areaTags; $.spell[323].miscTags; $.spell[323].spellAttack",
+                    "ambiguity": "XPHB does not state that recasting ends a prior instance; do not import PHB termination text.",
+                    "dependencies": "",
+                    "interpretation": "On later turns, a Bonus Action moves the force up to 20 feet and repeats the attack. XPHB does not state the PHB recasting termination rule."
+                },
+                {
+                    "occurrenceId": "SPM-2053",
+                    "mechanic": "spiritual_weapon_upcast_damage",
+                    "patternIds": [
+                        "R22"
+                    ],
+                    "evidenceLocator": "$.spell[323].entriesHigherLevel[0].entries[0]; $.spell[323].time; $.spell[323].range; $.spell[323].components; $.spell[323].duration; $.spell[323].entriesHigherLevel; $.spell[323].damageInflict; $.spell[323].areaTags; $.spell[323].miscTags; $.spell[323].spellAttack",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "Damage increases by 1d8 for every slot level above 2."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[323]",
+                    "$.spell[323].name",
+                    "$.spell[323].source",
+                    "$.spell[323].page",
+                    "$.spell[323].srd52",
+                    "$.spell[323].basicRules2024",
+                    "$.spell[323].referenceSources",
+                    "$.spell[323].referenceSources[0]",
+                    "$.spell[323].level",
+                    "$.spell[323].school",
+                    "$.spell[323].time",
+                    "$.spell[323].time[0]",
+                    "$.spell[323].time[0].number",
+                    "$.spell[323].time[0].unit",
+                    "$.spell[323].range",
+                    "$.spell[323].range.type",
+                    "$.spell[323].range.distance",
+                    "$.spell[323].range.distance.type",
+                    "$.spell[323].range.distance.amount",
+                    "$.spell[323].components",
+                    "$.spell[323].components.v",
+                    "$.spell[323].components.s",
+                    "$.spell[323].duration",
+                    "$.spell[323].duration[0]",
+                    "$.spell[323].duration[0].type",
+                    "$.spell[323].duration[0].duration",
+                    "$.spell[323].duration[0].duration.type",
+                    "$.spell[323].duration[0].duration.amount",
+                    "$.spell[323].duration[0].concentration",
+                    "$.spell[323].entries",
+                    "$.spell[323].entries[0]",
+                    "$.spell[323].entries[1]",
+                    "$.spell[323].entriesHigherLevel",
+                    "$.spell[323].entriesHigherLevel[0]",
+                    "$.spell[323].entriesHigherLevel[0].type",
+                    "$.spell[323].entriesHigherLevel[0].name",
+                    "$.spell[323].entriesHigherLevel[0].entries",
+                    "$.spell[323].entriesHigherLevel[0].entries[0]",
+                    "$.spell[323].damageInflict",
+                    "$.spell[323].damageInflict[0]",
+                    "$.spell[323].spellAttack",
+                    "$.spell[323].spellAttack[0]",
+                    "$.spell[323].miscTags",
+                    "$.spell[323].miscTags[0]",
+                    "$.spell[323].areaTags",
+                    "$.spell[323].areaTags[0]",
+                    "$.spell[323].hasFluffImages"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "srd52",
+                    "basicRules2024",
+                    "referenceSources",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "entriesHigherLevel",
+                    "damageInflict",
+                    "spellAttack",
+                    "miscTags",
+                    "areaTags",
+                    "hasFluffImages"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Staggering Smite",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[324]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Immediately after hitting with a Melee weapon or Unarmed Strike, the target takes 4d6 Psychic damage and makes a Wisdom save; failure Stuns it until the end of the caster’s next turn. Higher slots above 4 add 1d6 Psychic damage.",
+            "structuredRootFields": {
+                "name": "Staggering Smite",
+                "source": "XPHB",
+                "page": 320,
+                "level": 4,
+                "school": "E",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "bonus",
+                        "condition": "which you take immediately after hitting a creature with a Melee weapon or an {@variantrule Unarmed Strike|XPHB}"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "self"
+                    }
+                },
+                "components": {
+                    "v": true
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "The target takes an extra {@damage 4d6} Psychic damage from the attack, and the target must succeed on a Wisdom saving throw or have the {@condition Stunned|XPHB} condition until the end of your next turn."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "The extra damage increases by {@scaledamage 4d6|4-9|1d6} for each spell slot level above 4."
+                        ]
+                    }
+                ],
+                "damageInflict": [
+                    "psychic"
+                ],
+                "conditionInflict": [
+                    "stunned"
+                ],
+                "savingThrow": [
+                    "wisdom"
+                ],
+                "miscTags": [
+                    "AAD"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2054",
+                    "mechanic": "staggering_smite_on_hit",
+                    "patternIds": [
+                        "R05",
+                        "R10",
+                        "R11",
+                        "R17",
+                        "R22"
+                    ],
+                    "evidenceLocator": "$.spell[324].entries[0]; $.spell[324].entriesHigherLevel[0].entries[0]; $.spell[324].time; $.spell[324].range; $.spell[324].components; $.spell[324].duration; $.spell[324].entriesHigherLevel; $.spell[324].damageInflict; $.spell[324].conditionInflict; $.spell[324].savingThrow; $.spell[324].miscTags",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "Immediately after hitting with a Melee weapon or Unarmed Strike, the target takes 4d6 Psychic damage and makes a Wisdom save; failure Stuns it until the end of the caster’s next turn. Higher slots above 4 add 1d6 Psychic damage."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[324]",
+                    "$.spell[324].name",
+                    "$.spell[324].source",
+                    "$.spell[324].page",
+                    "$.spell[324].level",
+                    "$.spell[324].school",
+                    "$.spell[324].time",
+                    "$.spell[324].time[0]",
+                    "$.spell[324].time[0].number",
+                    "$.spell[324].time[0].unit",
+                    "$.spell[324].time[0].condition",
+                    "$.spell[324].range",
+                    "$.spell[324].range.type",
+                    "$.spell[324].range.distance",
+                    "$.spell[324].range.distance.type",
+                    "$.spell[324].components",
+                    "$.spell[324].components.v",
+                    "$.spell[324].duration",
+                    "$.spell[324].duration[0]",
+                    "$.spell[324].duration[0].type",
+                    "$.spell[324].entries",
+                    "$.spell[324].entries[0]",
+                    "$.spell[324].entriesHigherLevel",
+                    "$.spell[324].entriesHigherLevel[0]",
+                    "$.spell[324].entriesHigherLevel[0].type",
+                    "$.spell[324].entriesHigherLevel[0].name",
+                    "$.spell[324].entriesHigherLevel[0].entries",
+                    "$.spell[324].entriesHigherLevel[0].entries[0]",
+                    "$.spell[324].damageInflict",
+                    "$.spell[324].damageInflict[0]",
+                    "$.spell[324].conditionInflict",
+                    "$.spell[324].conditionInflict[0]",
+                    "$.spell[324].savingThrow",
+                    "$.spell[324].savingThrow[0]",
+                    "$.spell[324].miscTags",
+                    "$.spell[324].miscTags[0]"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "entriesHigherLevel",
+                    "damageInflict",
+                    "conditionInflict",
+                    "savingThrow",
+                    "miscTags"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Starry Wisp",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[325]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A ranged spell attack against one creature or object within range deals Radiant damage on a hit; a hit creature emits Dim Light in a 10-foot radius until the end of the caster’s next turn and cannot benefit from Invisible. Cantrip damage scales at character levels 5, 11, and 17.",
+            "structuredRootFields": {
+                "name": "Starry Wisp",
+                "source": "XPHB",
+                "page": 320,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 0,
+                "school": "V",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 60
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "You launch a mote of light at one creature or object within range. Make a ranged spell attack against the target. On a hit, the target takes {@damage 1d8} Radiant damage, and until the end of your next turn, it emits {@variantrule Dim Light|XPHB} in a 10-foot radius and can't benefit from the {@condition Invisible|XPHB} condition."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Cantrip Upgrade",
+                        "entries": [
+                            "The damage increases by {@damage 1d8} when you reach levels 5 ({@damage 2d8}), 11 ({@damage 3d8}), and 17 ({@damage 4d8})."
+                        ]
+                    }
+                ],
+                "scalingLevelDice": {
+                    "label": "Radiant damage",
+                    "scaling": {
+                        "1": "1d8",
+                        "5": "2d8",
+                        "11": "3d8",
+                        "17": "4d8"
+                    }
+                },
+                "damageInflict": [
+                    "radiant"
+                ],
+                "spellAttack": [
+                    "R"
+                ],
+                "miscTags": [
+                    "LGT",
+                    "OBJ",
+                    "SCL"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2055",
+                    "mechanic": "starry_wisp_attack_and_mark",
+                    "patternIds": [
+                        "R01",
+                        "R08",
+                        "R10",
+                        "R11",
+                        "R17",
+                        "R34",
+                        "R37"
+                    ],
+                    "evidenceLocator": "$.spell[325].entries[0]; $.spell[325].entriesHigherLevel[0].entries[0]; $.spell[325].time; $.spell[325].range; $.spell[325].components; $.spell[325].duration; $.spell[325].entriesHigherLevel; $.spell[325].damageInflict; $.spell[325].areaTags; $.spell[325].miscTags; $.spell[325].scalingLevelDice; $.spell[325].spellAttack",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "A ranged spell attack against one creature or object within range deals Radiant damage on a hit; a hit creature emits Dim Light in a 10-foot radius until the end of the caster’s next turn and cannot benefit from Invisible. Cantrip damage scales at character levels 5, 11, and 17."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[325]",
+                    "$.spell[325].name",
+                    "$.spell[325].source",
+                    "$.spell[325].page",
+                    "$.spell[325].srd52",
+                    "$.spell[325].basicRules2024",
+                    "$.spell[325].level",
+                    "$.spell[325].school",
+                    "$.spell[325].time",
+                    "$.spell[325].time[0]",
+                    "$.spell[325].time[0].number",
+                    "$.spell[325].time[0].unit",
+                    "$.spell[325].range",
+                    "$.spell[325].range.type",
+                    "$.spell[325].range.distance",
+                    "$.spell[325].range.distance.type",
+                    "$.spell[325].range.distance.amount",
+                    "$.spell[325].components",
+                    "$.spell[325].components.v",
+                    "$.spell[325].components.s",
+                    "$.spell[325].duration",
+                    "$.spell[325].duration[0]",
+                    "$.spell[325].duration[0].type",
+                    "$.spell[325].entries",
+                    "$.spell[325].entries[0]",
+                    "$.spell[325].entriesHigherLevel",
+                    "$.spell[325].entriesHigherLevel[0]",
+                    "$.spell[325].entriesHigherLevel[0].type",
+                    "$.spell[325].entriesHigherLevel[0].name",
+                    "$.spell[325].entriesHigherLevel[0].entries",
+                    "$.spell[325].entriesHigherLevel[0].entries[0]",
+                    "$.spell[325].scalingLevelDice",
+                    "$.spell[325].scalingLevelDice.label",
+                    "$.spell[325].scalingLevelDice.scaling",
+                    "$.spell[325].scalingLevelDice.scaling.1",
+                    "$.spell[325].scalingLevelDice.scaling.5",
+                    "$.spell[325].scalingLevelDice.scaling.11",
+                    "$.spell[325].scalingLevelDice.scaling.17",
+                    "$.spell[325].damageInflict",
+                    "$.spell[325].damageInflict[0]",
+                    "$.spell[325].spellAttack",
+                    "$.spell[325].spellAttack[0]",
+                    "$.spell[325].miscTags",
+                    "$.spell[325].miscTags[0]",
+                    "$.spell[325].miscTags[1]",
+                    "$.spell[325].miscTags[2]",
+                    "$.spell[325].areaTags",
+                    "$.spell[325].areaTags[0]"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "srd52",
+                    "basicRules2024",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "entriesHigherLevel",
+                    "scalingLevelDice",
+                    "damageInflict",
+                    "spellAttack",
+                    "miscTags",
+                    "areaTags"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Steel Wind Strike",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[326]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Using the casting weapon, choose up to five creatures the caster can see within 30 feet; make a melee spell attack against each, dealing 6d10 Force on a hit. Afterward teleport to an unoccupied visible space within 5 feet of one of the targets. The material weapon is not stated to be consumed.",
+            "structuredRootFields": {
+                "name": "Steel Wind Strike",
+                "source": "XPHB",
+                "page": 320,
+                "level": 5,
+                "school": "C",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 30
+                    }
+                },
+                "components": {
+                    "s": true,
+                    "m": {
+                        "text": "a Melee weapon worth 1+ SP",
+                        "cost": 10
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "You flourish the weapon used in the casting and then vanish to strike like the wind. Choose up to five creatures you can see within range. Make a melee spell attack against each target. On a hit, a target takes {@damage 6d10} Force damage.",
+                    "You then teleport to an unoccupied space you can see within 5 feet of one of the targets."
+                ],
+                "damageInflict": [
+                    "force"
+                ],
+                "spellAttack": [
+                    "M"
+                ],
+                "miscTags": [
+                    "SGT",
+                    "TP"
+                ],
+                "areaTags": [
+                    "MT"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2056",
+                    "mechanic": "steel_wind_strike_sequence",
+                    "patternIds": [
+                        "R01",
+                        "R02",
+                        "R08",
+                        "R10",
+                        "R13",
+                        "R17",
+                        "R20"
+                    ],
+                    "evidenceLocator": "$.spell[326].entries[0]; $.spell[326].entries[1]; $.spell[326].time; $.spell[326].range; $.spell[326].components; $.spell[326].duration; $.spell[326].damageInflict; $.spell[326].areaTags; $.spell[326].miscTags; $.spell[326].spellAttack",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "Using the casting weapon, choose up to five creatures the caster can see within 30 feet; make a melee spell attack against each, dealing 6d10 Force on a hit. Afterward teleport to an unoccupied visible space within 5 feet of one of the targets. The material weapon is not stated to be consumed."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[326]",
+                    "$.spell[326].name",
+                    "$.spell[326].source",
+                    "$.spell[326].page",
+                    "$.spell[326].level",
+                    "$.spell[326].school",
+                    "$.spell[326].time",
+                    "$.spell[326].time[0]",
+                    "$.spell[326].time[0].number",
+                    "$.spell[326].time[0].unit",
+                    "$.spell[326].range",
+                    "$.spell[326].range.type",
+                    "$.spell[326].range.distance",
+                    "$.spell[326].range.distance.type",
+                    "$.spell[326].range.distance.amount",
+                    "$.spell[326].components",
+                    "$.spell[326].components.s",
+                    "$.spell[326].components.m",
+                    "$.spell[326].components.m.text",
+                    "$.spell[326].components.m.cost",
+                    "$.spell[326].duration",
+                    "$.spell[326].duration[0]",
+                    "$.spell[326].duration[0].type",
+                    "$.spell[326].entries",
+                    "$.spell[326].entries[0]",
+                    "$.spell[326].entries[1]",
+                    "$.spell[326].damageInflict",
+                    "$.spell[326].damageInflict[0]",
+                    "$.spell[326].spellAttack",
+                    "$.spell[326].spellAttack[0]",
+                    "$.spell[326].miscTags",
+                    "$.spell[326].miscTags[0]",
+                    "$.spell[326].miscTags[1]",
+                    "$.spell[326].areaTags",
+                    "$.spell[326].areaTags[0]"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "damageInflict",
+                    "spellAttack",
+                    "miscTags",
+                    "areaTags"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Stinking Cloud",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[327]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A 20-foot-radius Sphere of yellow gas is Heavily Obscured and lingers for the duration or until a strong wind disperses it. Each creature that starts its turn in the Sphere makes a Constitution save or is Poisoned until the end of that turn; while Poisoned this way, it cannot take an action or Bonus Action.",
+            "structuredRootFields": {
+                "name": "Stinking Cloud",
+                "source": "XPHB",
+                "page": 321,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "DrDe-BD",
+                    "DrDe-TFV",
+                    "UtHftLH"
+                ],
+                "level": 3,
+                "school": "C",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 90
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "a rotten egg"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "You create a 20-foot-radius {@variantrule Sphere [Area of Effect]|XPHB|Sphere} of yellow, nauseating gas centered on a point within range. The cloud is {@variantrule Heavily Obscured|XPHB}. The cloud lingers in the air for the duration or until a strong wind (such as the one created by {@spell Gust of Wind|XPHB}) disperses it.",
+                    "Each creature that starts its turn in the {@variantrule Sphere [Area of Effect]|XPHB|Sphere} must succeed on a Constitution saving throw or have the {@condition Poisoned|XPHB} condition until the end of the current turn. While {@condition Poisoned|XPHB} in this way, the creature can't take an action or a {@variantrule Bonus Action|XPHB}."
+                ],
+                "conditionInflict": [
+                    "poisoned"
+                ],
+                "savingThrow": [
+                    "constitution"
+                ],
+                "miscTags": [
+                    "OBS"
+                ],
+                "areaTags": [
+                    "S"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2057",
+                    "mechanic": "stinking_cloud_persistent_field",
+                    "patternIds": [
+                        "R03",
+                        "R18",
+                        "R19",
+                        "R37"
+                    ],
+                    "evidenceLocator": "$.spell[327].entries[0]; $.spell[327].time; $.spell[327].range; $.spell[327].components; $.spell[327].duration; $.spell[327].conditionInflict; $.spell[327].savingThrow; $.spell[327].areaTags; $.spell[327].miscTags",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "A 20-foot-radius Sphere of yellow gas is Heavily Obscured and lingers for the duration or until a strong wind disperses it."
+                },
+                {
+                    "occurrenceId": "SPM-2058",
+                    "mechanic": "stinking_cloud_turn_start_save",
+                    "patternIds": [
+                        "R04",
+                        "R05",
+                        "R11",
+                        "R17"
+                    ],
+                    "evidenceLocator": "$.spell[327].entries[1]; $.spell[327].time; $.spell[327].range; $.spell[327].components; $.spell[327].duration; $.spell[327].conditionInflict; $.spell[327].savingThrow; $.spell[327].areaTags; $.spell[327].miscTags",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "Each creature that starts its turn in the Sphere makes a Constitution save or is Poisoned until the end of that turn; while Poisoned this way, it cannot take an action or Bonus Action."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[327]",
+                    "$.spell[327].name",
+                    "$.spell[327].source",
+                    "$.spell[327].page",
+                    "$.spell[327].srd52",
+                    "$.spell[327].basicRules2024",
+                    "$.spell[327].referenceSources",
+                    "$.spell[327].referenceSources[0]",
+                    "$.spell[327].referenceSources[1]",
+                    "$.spell[327].referenceSources[2]",
+                    "$.spell[327].level",
+                    "$.spell[327].school",
+                    "$.spell[327].time",
+                    "$.spell[327].time[0]",
+                    "$.spell[327].time[0].number",
+                    "$.spell[327].time[0].unit",
+                    "$.spell[327].range",
+                    "$.spell[327].range.type",
+                    "$.spell[327].range.distance",
+                    "$.spell[327].range.distance.type",
+                    "$.spell[327].range.distance.amount",
+                    "$.spell[327].components",
+                    "$.spell[327].components.v",
+                    "$.spell[327].components.s",
+                    "$.spell[327].components.m",
+                    "$.spell[327].duration",
+                    "$.spell[327].duration[0]",
+                    "$.spell[327].duration[0].type",
+                    "$.spell[327].duration[0].duration",
+                    "$.spell[327].duration[0].duration.type",
+                    "$.spell[327].duration[0].duration.amount",
+                    "$.spell[327].duration[0].concentration",
+                    "$.spell[327].entries",
+                    "$.spell[327].entries[0]",
+                    "$.spell[327].entries[1]",
+                    "$.spell[327].conditionInflict",
+                    "$.spell[327].conditionInflict[0]",
+                    "$.spell[327].savingThrow",
+                    "$.spell[327].savingThrow[0]",
+                    "$.spell[327].miscTags",
+                    "$.spell[327].miscTags[0]",
+                    "$.spell[327].areaTags",
+                    "$.spell[327].areaTags[0]"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "srd52",
+                    "basicRules2024",
+                    "referenceSources",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "conditionInflict",
+                    "savingThrow",
+                    "miscTags",
+                    "areaTags"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Stone Shape",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[328]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Touch alters a Medium-or-smaller stone object or a stone section no more than 5 feet in any dimension into any form, including a passage or door. Up to two hinges or a latch may be included, but fine mechanical detail is impossible.",
+            "structuredRootFields": {
+                "name": "Stone Shape",
+                "source": "XPHB",
+                "page": 321,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 4,
+                "school": "T",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "soft clay"
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "You touch a stone object of Medium size or smaller or a section of stone no more than 5 feet in any dimension and form it into any shape you like. For example, you could shape a large rock into a weapon, statue, or coffer, or you could make a small passage through a wall that is 5 feet thick. You could also shape a stone door or its frame to seal the door shut. The object you create can have up to two hinges and a latch, but finer mechanical detail isn't possible."
+                ],
+                "miscTags": [
+                    "OBJ"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2059",
+                    "mechanic": "stone_shape_object_alteration",
+                    "patternIds": [
+                        "R01",
+                        "R36",
+                        "R41"
+                    ],
+                    "evidenceLocator": "$.spell[328].entries[0]; $.spell[328].time; $.spell[328].range; $.spell[328].components; $.spell[328].duration; $.spell[328].miscTags",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "Touch alters a Medium-or-smaller stone object or a stone section no more than 5 feet in any dimension into any form, including a passage or door. Up to two hinges or a latch may be included, but fine mechanical detail is impossible."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[328]",
+                    "$.spell[328].name",
+                    "$.spell[328].source",
+                    "$.spell[328].page",
+                    "$.spell[328].srd52",
+                    "$.spell[328].basicRules2024",
+                    "$.spell[328].level",
+                    "$.spell[328].school",
+                    "$.spell[328].time",
+                    "$.spell[328].time[0]",
+                    "$.spell[328].time[0].number",
+                    "$.spell[328].time[0].unit",
+                    "$.spell[328].range",
+                    "$.spell[328].range.type",
+                    "$.spell[328].range.distance",
+                    "$.spell[328].range.distance.type",
+                    "$.spell[328].components",
+                    "$.spell[328].components.v",
+                    "$.spell[328].components.s",
+                    "$.spell[328].components.m",
+                    "$.spell[328].duration",
+                    "$.spell[328].duration[0]",
+                    "$.spell[328].duration[0].type",
+                    "$.spell[328].entries",
+                    "$.spell[328].entries[0]",
+                    "$.spell[328].miscTags",
+                    "$.spell[328].miscTags[0]"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "srd52",
+                    "basicRules2024",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "miscTags"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Stoneskin",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[329]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "One willing touched creature gains Resistance to Bludgeoning, Piercing, and Slashing damage for up to 1 hour with Concentration. The 100+ GP diamond dust component is consumed. XPHB does not limit the resistance to nonmagical damage.",
+            "structuredRootFields": {
+                "name": "Stoneskin",
+                "source": "XPHB",
+                "page": 321,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 4,
+                "school": "T",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "diamond dust worth 100+ GP, which the spell consumes",
+                        "cost": 10000,
+                        "consume": true
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "Until the spell ends, one willing creature you touch has {@variantrule Resistance|XPHB} to Bludgeoning, Piercing, and Slashing damage."
+                ],
+                "damageResist": [
+                    "bludgeoning",
+                    "piercing",
+                    "slashing"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2060",
+                    "mechanic": "stoneskin_resistance",
+                    "patternIds": [
+                        "R01",
+                        "R18",
+                        "R20",
+                        "R28"
+                    ],
+                    "evidenceLocator": "$.spell[329].entries[0]; $.spell[329].time; $.spell[329].range; $.spell[329].components; $.spell[329].duration; $.spell[329].areaTags; $.spell[329].damageResist",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "One willing touched creature gains Resistance to Bludgeoning, Piercing, and Slashing damage for up to 1 hour with Concentration. The 100+ GP diamond dust component is consumed. XPHB does not limit the resistance to nonmagical damage."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[329]",
+                    "$.spell[329].name",
+                    "$.spell[329].source",
+                    "$.spell[329].page",
+                    "$.spell[329].srd52",
+                    "$.spell[329].basicRules2024",
+                    "$.spell[329].level",
+                    "$.spell[329].school",
+                    "$.spell[329].time",
+                    "$.spell[329].time[0]",
+                    "$.spell[329].time[0].number",
+                    "$.spell[329].time[0].unit",
+                    "$.spell[329].range",
+                    "$.spell[329].range.type",
+                    "$.spell[329].range.distance",
+                    "$.spell[329].range.distance.type",
+                    "$.spell[329].components",
+                    "$.spell[329].components.v",
+                    "$.spell[329].components.s",
+                    "$.spell[329].components.m",
+                    "$.spell[329].components.m.text",
+                    "$.spell[329].components.m.cost",
+                    "$.spell[329].components.m.consume",
+                    "$.spell[329].duration",
+                    "$.spell[329].duration[0]",
+                    "$.spell[329].duration[0].type",
+                    "$.spell[329].duration[0].duration",
+                    "$.spell[329].duration[0].duration.type",
+                    "$.spell[329].duration[0].duration.amount",
+                    "$.spell[329].duration[0].concentration",
+                    "$.spell[329].entries",
+                    "$.spell[329].entries[0]",
+                    "$.spell[329].damageResist",
+                    "$.spell[329].damageResist[0]",
+                    "$.spell[329].damageResist[1]",
+                    "$.spell[329].damageResist[2]",
+                    "$.spell[329].areaTags",
+                    "$.spell[329].areaTags[0]"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "srd52",
+                    "basicRules2024",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "damageResist",
+                    "areaTags"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Storm of Vengeance",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[330]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A 300-foot-radius storm forms at a point within 1 mile and lasts up to 1 minute with Concentration. On appearance, creatures make Constitution saves or take 2d6 Thunder and become Deafened for the duration. At the start of later caster turns, a fixed sequence applies: turn 2 acid rain deals 4d6 Acid to creatures and objects; turn 3 six lightning bolts target six distinct creatures or objects, each making Dexterity saves against 10d6 Lightning (half on success); turn 4 hail deals 2d6 Bludgeoning to creatures; turns 5–10 deal 1d6 Cold to creatures and create Difficult Terrain, Heavy Obscurement, and conditions that prevent ranged weapon attacks. Preserve sequence as U45.",
+            "structuredRootFields": {
+                "name": "Storm of Vengeance",
+                "source": "XPHB",
+                "page": 321,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 9,
+                "school": "C",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "miles",
+                        "amount": 1
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "A churning storm cloud forms for the duration, centered on a point within range and spreading to a radius of 300 feet. Each creature under the cloud when it appears must succeed on a Constitution saving throw or take {@damage 2d6} Thunder damage and have the {@condition Deafened|XPHB} condition for the duration.",
+                    "At the start of each of your later turns, the storm produces different effects, as detailed below.",
+                    {
+                        "type": "entries",
+                        "name": "Turn 2",
+                        "entries": [
+                            "Acidic rain falls. Each creature and object under the cloud takes {@damage 4d6} Acid damage."
+                        ]
+                    },
+                    {
+                        "type": "entries",
+                        "name": "Turn 3",
+                        "entries": [
+                            "You call six bolts of lightning from the cloud to strike six different creatures or objects beneath it. Each target makes a Dexterity saving throw, taking {@damage 10d6} Lightning damage on a failed save or half as much damage on a successful one."
+                        ]
+                    },
+                    {
+                        "type": "entries",
+                        "name": "Turn 4",
+                        "entries": [
+                            "Hailstones rain down. Each creature under the cloud takes {@damage 2d6} Bludgeoning damage."
+                        ]
+                    },
+                    {
+                        "type": "entries",
+                        "name": "Turns 5-10",
+                        "entries": [
+                            "Gusts and freezing rain assail the area under the cloud. Each creature there takes {@damage 1d6} Cold damage. Until the spell ends, the area is {@variantrule Difficult Terrain|XPHB} and {@variantrule Heavily Obscured|XPHB}, ranged attacks with weapons are impossible there, and strong wind blows through the area."
+                        ]
+                    }
+                ],
+                "damageInflict": [
+                    "acid",
+                    "bludgeoning",
+                    "cold",
+                    "lightning",
+                    "thunder"
+                ],
+                "conditionInflict": [
+                    "deafened"
+                ],
+                "savingThrow": [
+                    "constitution",
+                    "dexterity"
+                ],
+                "miscTags": [
+                    "DFT",
+                    "OBJ",
+                    "OBS"
+                ],
+                "areaTags": [
+                    "Y"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2061",
+                    "mechanic": "storm_of_vengeance_round_sequence",
+                    "patternIds": [
+                        "R03",
+                        "R04",
+                        "R05",
+                        "R10",
+                        "R11",
+                        "R13",
+                        "R17",
+                        "R18",
+                        "R36",
+                        "R37",
+                        "U45"
+                    ],
+                    "evidenceLocator": "$.spell[330].entries[0]; $.spell[330].entries[1]; $.spell[330].entries[2]; $.spell[330].entries[3]; $.spell[330].entries[4]; $.spell[330].entries[5]; $.spell[330].time; $.spell[330].range; $.spell[330].components; $.spell[330].duration; $.spell[330].damageInflict; $.spell[330].conditionInflict; $.spell[330].savingThrow; $.spell[330].areaTags; $.spell[330].miscTags",
+                    "ambiguity": "PHB and XPHB differ in range, radius, initial Deafened duration, turn-2 Acid dice/object scope, and turn-5–10 effects; PHB height-ceiling wording is absent in XPHB.",
+                    "dependencies": "",
+                    "interpretation": "A 300-foot-radius storm forms at a point within 1 mile and lasts up to 1 minute with Concentration. On appearance, creatures make Constitution saves or take 2d6 Thunder and become Deafened for the duration. At the start of later caster turns, a fixed sequence applies: turn 2 acid rain deals 4d6 Acid to creatures and objects; turn 3 six lightning bolts target six distinct creatures or objects, each making Dexterity saves against 10d6 Lightning (half on success); turn 4 hail deals 2d6 Bludgeoning to creatures; turns 5–10 deal 1d6 Cold to creatures and create Difficult Terrain, Heavy Obscurement, and conditions that prevent ranged weapon attacks. Preserve sequence as U45."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[330]",
+                    "$.spell[330].name",
+                    "$.spell[330].source",
+                    "$.spell[330].page",
+                    "$.spell[330].srd52",
+                    "$.spell[330].basicRules2024",
+                    "$.spell[330].level",
+                    "$.spell[330].school",
+                    "$.spell[330].time",
+                    "$.spell[330].time[0]",
+                    "$.spell[330].time[0].number",
+                    "$.spell[330].time[0].unit",
+                    "$.spell[330].range",
+                    "$.spell[330].range.type",
+                    "$.spell[330].range.distance",
+                    "$.spell[330].range.distance.type",
+                    "$.spell[330].range.distance.amount",
+                    "$.spell[330].components",
+                    "$.spell[330].components.v",
+                    "$.spell[330].components.s",
+                    "$.spell[330].duration",
+                    "$.spell[330].duration[0]",
+                    "$.spell[330].duration[0].type",
+                    "$.spell[330].duration[0].duration",
+                    "$.spell[330].duration[0].duration.type",
+                    "$.spell[330].duration[0].duration.amount",
+                    "$.spell[330].duration[0].concentration",
+                    "$.spell[330].entries",
+                    "$.spell[330].entries[0]",
+                    "$.spell[330].entries[1]",
+                    "$.spell[330].entries[2]",
+                    "$.spell[330].entries[2].type",
+                    "$.spell[330].entries[2].name",
+                    "$.spell[330].entries[2].entries",
+                    "$.spell[330].entries[2].entries[0]",
+                    "$.spell[330].entries[3]",
+                    "$.spell[330].entries[3].type",
+                    "$.spell[330].entries[3].name",
+                    "$.spell[330].entries[3].entries",
+                    "$.spell[330].entries[3].entries[0]",
+                    "$.spell[330].entries[4]",
+                    "$.spell[330].entries[4].type",
+                    "$.spell[330].entries[4].name",
+                    "$.spell[330].entries[4].entries",
+                    "$.spell[330].entries[4].entries[0]",
+                    "$.spell[330].entries[5]",
+                    "$.spell[330].entries[5].type",
+                    "$.spell[330].entries[5].name",
+                    "$.spell[330].entries[5].entries",
+                    "$.spell[330].entries[5].entries[0]",
+                    "$.spell[330].damageInflict",
+                    "$.spell[330].damageInflict[0]",
+                    "$.spell[330].damageInflict[1]",
+                    "$.spell[330].damageInflict[2]",
+                    "$.spell[330].damageInflict[3]",
+                    "$.spell[330].damageInflict[4]",
+                    "$.spell[330].conditionInflict",
+                    "$.spell[330].conditionInflict[0]",
+                    "$.spell[330].savingThrow",
+                    "$.spell[330].savingThrow[0]",
+                    "$.spell[330].savingThrow[1]",
+                    "$.spell[330].miscTags",
+                    "$.spell[330].miscTags[0]",
+                    "$.spell[330].miscTags[1]",
+                    "$.spell[330].miscTags[2]",
+                    "$.spell[330].areaTags",
+                    "$.spell[330].areaTags[0]"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "srd52",
+                    "basicRules2024",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "damageInflict",
+                    "conditionInflict",
+                    "savingThrow",
+                    "miscTags",
+                    "areaTags"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Suggestion",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[331]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A creature within 30 feet that can be seen, heard, and understood makes a Wisdom save against a course of activity described in no more than 25 words that is achievable and not obviously harmful to it or its allies. Failure Charmed it and it pursues the course to the best of its ability for up to 8 hours. The effect ends when the caster or an ally deals damage to it, the activity completes, or the duration expires.",
+            "structuredRootFields": {
+                "name": "Suggestion",
+                "source": "XPHB",
+                "page": 321,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "UtHftLH"
+                ],
+                "level": 2,
+                "school": "E",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 30
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "m": "a drop of honey"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 8
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "You suggest a course of activity—described in no more than 25 words—to one creature you can see within range that can hear and understand you. The suggestion must sound achievable and not involve anything that would obviously deal damage to the target or its allies. For example, you could say, \"Fetch the key to the cult's treasure vault, and give the key to me.\" Or you could say, \"Stop fighting, leave this library peacefully, and don't return.\"",
+                    "The target must succeed on a Wisdom saving throw or have the {@condition Charmed|XPHB} condition for the duration or until you or your allies deal damage to the target. The {@condition Charmed|XPHB} target pursues the suggestion to the best of its ability. The suggested activity can continue for the entire duration, but if the suggested activity can be completed in a shorter time, the spell ends for the target upon completing it."
+                ],
+                "conditionInflict": [
+                    "charmed"
+                ],
+                "savingThrow": [
+                    "wisdom"
+                ],
+                "miscTags": [
+                    "SGT"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2062",
+                    "mechanic": "suggestion_charmed_course",
+                    "patternIds": [
+                        "R01",
+                        "R05",
+                        "R11",
+                        "R17",
+                        "R18",
+                        "R19",
+                        "U48"
+                    ],
+                    "evidenceLocator": "$.spell[331].entries[0]; $.spell[331].entries[1]; $.spell[331].time; $.spell[331].range; $.spell[331].components; $.spell[331].duration; $.spell[331].conditionInflict; $.spell[331].savingThrow; $.spell[331].areaTags; $.spell[331].miscTags",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "A creature within 30 feet that can be seen, heard, and understood makes a Wisdom save against a course of activity described in no more than 25 words that is achievable and not obviously harmful to it or its allies. Failure Charmed it and it pursues the course to the best of its ability for up to 8 hours. The effect ends when the caster or an ally deals damage to it, the activity completes, or the duration expires."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[331]",
+                    "$.spell[331].name",
+                    "$.spell[331].source",
+                    "$.spell[331].page",
+                    "$.spell[331].srd52",
+                    "$.spell[331].basicRules2024",
+                    "$.spell[331].referenceSources",
+                    "$.spell[331].referenceSources[0]",
+                    "$.spell[331].level",
+                    "$.spell[331].school",
+                    "$.spell[331].time",
+                    "$.spell[331].time[0]",
+                    "$.spell[331].time[0].number",
+                    "$.spell[331].time[0].unit",
+                    "$.spell[331].range",
+                    "$.spell[331].range.type",
+                    "$.spell[331].range.distance",
+                    "$.spell[331].range.distance.type",
+                    "$.spell[331].range.distance.amount",
+                    "$.spell[331].components",
+                    "$.spell[331].components.v",
+                    "$.spell[331].components.m",
+                    "$.spell[331].duration",
+                    "$.spell[331].duration[0]",
+                    "$.spell[331].duration[0].type",
+                    "$.spell[331].duration[0].duration",
+                    "$.spell[331].duration[0].duration.type",
+                    "$.spell[331].duration[0].duration.amount",
+                    "$.spell[331].duration[0].concentration",
+                    "$.spell[331].entries",
+                    "$.spell[331].entries[0]",
+                    "$.spell[331].entries[1]",
+                    "$.spell[331].conditionInflict",
+                    "$.spell[331].conditionInflict[0]",
+                    "$.spell[331].savingThrow",
+                    "$.spell[331].savingThrow[0]",
+                    "$.spell[331].miscTags",
+                    "$.spell[331].miscTags[0]",
+                    "$.spell[331].areaTags",
+                    "$.spell[331].areaTags[0]"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "srd52",
+                    "basicRules2024",
+                    "referenceSources",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "conditionInflict",
+                    "savingThrow",
+                    "miscTags",
+                    "areaTags"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Summon Aberration",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[332]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A pickled tentacle and eyeball in a platinum-inlaid vial worth 400+ GP are the listed material components; source metadata does not mark them consumed. An Aberration spirit of chosen Beholderkin, Mind Flayer, or Slaad kind manifests in a visible unoccupied space within 90 feet for up to 1 hour with Concentration; it disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input.",
+            "structuredRootFields": {
+                "name": "Summon Aberration",
+                "source": "XPHB",
+                "page": 322,
+                "level": 4,
+                "school": "C",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 90
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "a pickled tentacle and an eyeball in a platinum-inlaid vial worth 400+ GP",
+                        "cost": 40000
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "You call forth an aberrant spirit. It manifests in an unoccupied space that you can see within range and uses the {@creature Aberrant Spirit|XPHB} stat block. When you cast the spell, choose Beholderkin, Mind Flayer, or Slaad. The creature resembles an Aberration of that kind, which determines certain details in its stat block. The creature disappears when it drops to 0 {@variantrule Hit Points|XPHB} or when the spell ends.",
+                    "The creature is an ally to you and your allies. In combat, it shares your {@variantrule Initiative|XPHB} count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don't issue any, it takes the {@action Dodge|XPHB} action and uses its movement to avoid danger."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "Use the spell slot's level for the spell's level in the stat block."
+                        ]
+                    }
+                ],
+                "miscTags": [
+                    "SGT",
+                    "SMN"
+                ],
+                "hasFluffImages": true
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2063",
+                    "mechanic": "summon_aberrant_spirit",
+                    "patternIds": [
+                        "R01",
+                        "R17",
+                        "R20",
+                        "R25",
+                        "R26"
+                    ],
+                    "evidenceLocator": "$.spell[332].entries[0]; $.spell[332].entries[1]; $.spell[332].entriesHigherLevel[0].entries[0]; $.spell[332].time; $.spell[332].range; $.spell[332].components; $.spell[332].duration; $.spell[332].entriesHigherLevel; $.spell[332].miscTags",
+                    "ambiguity": "Creature statistics and behavior are in the referenced XPHB stat block and deferred to Step 5; spell-native procedure remains analyzed.",
+                    "dependencies": "Step 5 XPHB monster record; all creature statistics, traits, actions, variant behavior, and spell-level stat formulas deferred.",
+                    "interpretation": "A pickled tentacle and eyeball in a platinum-inlaid vial worth 400+ GP are the listed material components; source metadata does not mark them consumed. An Aberration spirit of chosen Beholderkin, Mind Flayer, or Slaad kind manifests in a visible unoccupied space within 90 feet for up to 1 hour with Concentration; it disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[332]",
+                    "$.spell[332].name",
+                    "$.spell[332].source",
+                    "$.spell[332].page",
+                    "$.spell[332].level",
+                    "$.spell[332].school",
+                    "$.spell[332].time",
+                    "$.spell[332].time[0]",
+                    "$.spell[332].time[0].number",
+                    "$.spell[332].time[0].unit",
+                    "$.spell[332].range",
+                    "$.spell[332].range.type",
+                    "$.spell[332].range.distance",
+                    "$.spell[332].range.distance.type",
+                    "$.spell[332].range.distance.amount",
+                    "$.spell[332].components",
+                    "$.spell[332].components.v",
+                    "$.spell[332].components.s",
+                    "$.spell[332].components.m",
+                    "$.spell[332].components.m.text",
+                    "$.spell[332].components.m.cost",
+                    "$.spell[332].duration",
+                    "$.spell[332].duration[0]",
+                    "$.spell[332].duration[0].type",
+                    "$.spell[332].duration[0].duration",
+                    "$.spell[332].duration[0].duration.type",
+                    "$.spell[332].duration[0].duration.amount",
+                    "$.spell[332].duration[0].concentration",
+                    "$.spell[332].entries",
+                    "$.spell[332].entries[0]",
+                    "$.spell[332].entries[1]",
+                    "$.spell[332].entriesHigherLevel",
+                    "$.spell[332].entriesHigherLevel[0]",
+                    "$.spell[332].entriesHigherLevel[0].type",
+                    "$.spell[332].entriesHigherLevel[0].name",
+                    "$.spell[332].entriesHigherLevel[0].entries",
+                    "$.spell[332].entriesHigherLevel[0].entries[0]",
+                    "$.spell[332].miscTags",
+                    "$.spell[332].miscTags[0]",
+                    "$.spell[332].miscTags[1]",
+                    "$.spell[332].hasFluffImages"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "entriesHigherLevel",
+                    "miscTags",
+                    "hasFluffImages"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Summon Beast",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[333]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A feather, tuft of fur, and fish tail inside a gilded acorn worth 200+ GP are the listed material components; source metadata does not mark them consumed. Choose Air, Land, or Water and an animal native to that environment. The spirit manifests in a visible unoccupied space within 90 feet for up to 1 hour with Concentration; it disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input.",
+            "structuredRootFields": {
+                "name": "Summon Beast",
+                "source": "XPHB",
+                "page": 322,
+                "referenceSources": [
+                    "FRAiF"
+                ],
+                "level": 2,
+                "school": "C",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 90
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "a feather, tuft of fur, and fish tail inside a gilded acorn worth 200+ GP",
+                        "cost": 20000
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "You call forth a bestial spirit. It manifests in an unoccupied space that you can see within range and uses the {@creature Bestial Spirit|XPHB} stat block. When you cast the spell, choose an environment: Air, Land, or Water. The creature resembles an animal of your choice that is native to the chosen environment, which determines certain details in its stat block. The creature disappears when it drops to 0 {@variantrule Hit Points|XPHB} or when the spell ends.",
+                    "The creature is an ally to you and your allies. In combat, the creature shares your {@variantrule Initiative|XPHB} count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don't issue any, it takes the {@action Dodge|XPHB} action and uses its movement to avoid danger."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "Use the spell slot's level for the spell's level in the stat block."
+                        ]
+                    }
+                ],
+                "miscTags": [
+                    "SGT",
+                    "SMN"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2064",
+                    "mechanic": "summon_beast_spirit",
+                    "patternIds": [
+                        "R01",
+                        "R17",
+                        "R20",
+                        "R25",
+                        "R26"
+                    ],
+                    "evidenceLocator": "$.spell[333].entries[0]; $.spell[333].entries[1]; $.spell[333].entriesHigherLevel[0].entries[0]; $.spell[333].time; $.spell[333].range; $.spell[333].components; $.spell[333].duration; $.spell[333].entriesHigherLevel; $.spell[333].miscTags",
+                    "ambiguity": "Creature statistics and behavior are in the referenced XPHB stat block and deferred to Step 5; spell-native procedure remains analyzed.",
+                    "dependencies": "Step 5 XPHB monster record; all creature statistics, traits, actions, variant behavior, and spell-level stat formulas deferred.",
+                    "interpretation": "A feather, tuft of fur, and fish tail inside a gilded acorn worth 200+ GP are the listed material components; source metadata does not mark them consumed. Choose Air, Land, or Water and an animal native to that environment. The spirit manifests in a visible unoccupied space within 90 feet for up to 1 hour with Concentration; it disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[333]",
+                    "$.spell[333].name",
+                    "$.spell[333].source",
+                    "$.spell[333].page",
+                    "$.spell[333].referenceSources",
+                    "$.spell[333].referenceSources[0]",
+                    "$.spell[333].level",
+                    "$.spell[333].school",
+                    "$.spell[333].time",
+                    "$.spell[333].time[0]",
+                    "$.spell[333].time[0].number",
+                    "$.spell[333].time[0].unit",
+                    "$.spell[333].range",
+                    "$.spell[333].range.type",
+                    "$.spell[333].range.distance",
+                    "$.spell[333].range.distance.type",
+                    "$.spell[333].range.distance.amount",
+                    "$.spell[333].components",
+                    "$.spell[333].components.v",
+                    "$.spell[333].components.s",
+                    "$.spell[333].components.m",
+                    "$.spell[333].components.m.text",
+                    "$.spell[333].components.m.cost",
+                    "$.spell[333].duration",
+                    "$.spell[333].duration[0]",
+                    "$.spell[333].duration[0].type",
+                    "$.spell[333].duration[0].duration",
+                    "$.spell[333].duration[0].duration.type",
+                    "$.spell[333].duration[0].duration.amount",
+                    "$.spell[333].duration[0].concentration",
+                    "$.spell[333].entries",
+                    "$.spell[333].entries[0]",
+                    "$.spell[333].entries[1]",
+                    "$.spell[333].entriesHigherLevel",
+                    "$.spell[333].entriesHigherLevel[0]",
+                    "$.spell[333].entriesHigherLevel[0].type",
+                    "$.spell[333].entriesHigherLevel[0].name",
+                    "$.spell[333].entriesHigherLevel[0].entries",
+                    "$.spell[333].entriesHigherLevel[0].entries[0]",
+                    "$.spell[333].miscTags",
+                    "$.spell[333].miscTags[0]",
+                    "$.spell[333].miscTags[1]"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "referenceSources",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "entriesHigherLevel",
+                    "miscTags"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Summon Celestial",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[334]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A reliquary worth 500+ GP is the listed material component; source metadata does not mark it consumed. An angelic Celestial spirit in Avenger or Defender form manifests in a visible unoccupied space within 90 feet for up to 1 hour with Concentration; it disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input.",
+            "structuredRootFields": {
+                "name": "Summon Celestial",
+                "source": "XPHB",
+                "page": 323,
+                "referenceSources": [
+                    "UtHftLH"
+                ],
+                "level": 5,
+                "school": "C",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 90
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "a reliquary worth 500+ GP",
+                        "cost": 50000
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "You call forth a Celestial spirit. It manifests in an angelic form in an unoccupied space that you can see within range and uses the {@creature Celestial Spirit|XPHB} stat block. When you cast the spell, choose Avenger or Defender. Your choice determines certain details in its stat block. The creature disappears when it drops to 0 {@variantrule Hit Points|XPHB} or when the spell ends.",
+                    "The creature is an ally to you and your allies. In combat, the creature shares your {@variantrule Initiative|XPHB} count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don't issue any, it takes the {@action Dodge|XPHB} action and uses its movement to avoid danger."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "Use the spell slot's level for the spell's level in the stat block."
+                        ]
+                    }
+                ],
+                "miscTags": [
+                    "SGT",
+                    "SMN"
+                ],
+                "hasFluffImages": true
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2065",
+                    "mechanic": "summon_celestial_spirit",
+                    "patternIds": [
+                        "R01",
+                        "R17",
+                        "R20",
+                        "R25",
+                        "R26"
+                    ],
+                    "evidenceLocator": "$.spell[334].entries[0]; $.spell[334].entries[1]; $.spell[334].entriesHigherLevel[0].entries[0]; $.spell[334].time; $.spell[334].range; $.spell[334].components; $.spell[334].duration; $.spell[334].entriesHigherLevel; $.spell[334].miscTags",
+                    "ambiguity": "Creature statistics and behavior are in the referenced XPHB stat block and deferred to Step 5; spell-native procedure remains analyzed.",
+                    "dependencies": "Step 5 XPHB monster record; all creature statistics, traits, actions, variant behavior, and spell-level stat formulas deferred.",
+                    "interpretation": "A reliquary worth 500+ GP is the listed material component; source metadata does not mark it consumed. An angelic Celestial spirit in Avenger or Defender form manifests in a visible unoccupied space within 90 feet for up to 1 hour with Concentration; it disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[334]",
+                    "$.spell[334].name",
+                    "$.spell[334].source",
+                    "$.spell[334].page",
+                    "$.spell[334].referenceSources",
+                    "$.spell[334].referenceSources[0]",
+                    "$.spell[334].level",
+                    "$.spell[334].school",
+                    "$.spell[334].time",
+                    "$.spell[334].time[0]",
+                    "$.spell[334].time[0].number",
+                    "$.spell[334].time[0].unit",
+                    "$.spell[334].range",
+                    "$.spell[334].range.type",
+                    "$.spell[334].range.distance",
+                    "$.spell[334].range.distance.type",
+                    "$.spell[334].range.distance.amount",
+                    "$.spell[334].components",
+                    "$.spell[334].components.v",
+                    "$.spell[334].components.s",
+                    "$.spell[334].components.m",
+                    "$.spell[334].components.m.text",
+                    "$.spell[334].components.m.cost",
+                    "$.spell[334].duration",
+                    "$.spell[334].duration[0]",
+                    "$.spell[334].duration[0].type",
+                    "$.spell[334].duration[0].duration",
+                    "$.spell[334].duration[0].duration.type",
+                    "$.spell[334].duration[0].duration.amount",
+                    "$.spell[334].duration[0].concentration",
+                    "$.spell[334].entries",
+                    "$.spell[334].entries[0]",
+                    "$.spell[334].entries[1]",
+                    "$.spell[334].entriesHigherLevel",
+                    "$.spell[334].entriesHigherLevel[0]",
+                    "$.spell[334].entriesHigherLevel[0].type",
+                    "$.spell[334].entriesHigherLevel[0].name",
+                    "$.spell[334].entriesHigherLevel[0].entries",
+                    "$.spell[334].entriesHigherLevel[0].entries[0]",
+                    "$.spell[334].miscTags",
+                    "$.spell[334].miscTags[0]",
+                    "$.spell[334].miscTags[1]",
+                    "$.spell[334].hasFluffImages"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "referenceSources",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "entriesHigherLevel",
+                    "miscTags",
+                    "hasFluffImages"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Summon Construct",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[335]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A lockbox worth 400+ GP is the listed material component; source metadata does not mark it consumed. Choose Clay, Metal, or Stone; the spirit resembles an animate statue whose appearance the caster determines. It manifests in an unoccupied space within 90 feet, lasts up to 1 hour with Concentration, and disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input.",
+            "structuredRootFields": {
+                "name": "Summon Construct",
+                "source": "XPHB",
+                "page": 324,
+                "level": 4,
+                "school": "C",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 90
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "a lockbox worth 400+ GP",
+                        "cost": 40000
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "You call forth the spirit of a Construct. It manifests in an unoccupied space that you can see within range and uses the {@creature Construct Spirit|XPHB} stat block. When you cast the spell, choose a material: Clay, Metal, or Stone. The creature resembles an animate statue (you determine the appearance) made of the chosen material, which determines certain details in its stat block. The creature disappears when it drops to 0 {@variantrule Hit Points|XPHB} or when the spell ends.",
+                    "The creature is an ally to you and your allies. In combat, the creature shares your {@variantrule Initiative|XPHB} count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don't issue any, it takes the {@action Dodge|XPHB} action and uses its movement to avoid danger."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "Use the spell slot's level for the spell's level in the stat block."
+                        ]
+                    }
+                ],
+                "miscTags": [
+                    "SGT",
+                    "SMN"
+                ],
+                "hasFluffImages": true
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2066",
+                    "mechanic": "summon_construct_spirit",
+                    "patternIds": [
+                        "R01",
+                        "R17",
+                        "R20",
+                        "R25",
+                        "R26"
+                    ],
+                    "evidenceLocator": "$.spell[335].entries[0]; $.spell[335].entries[1]; $.spell[335].entriesHigherLevel[0].entries[0]; $.spell[335].time; $.spell[335].range; $.spell[335].components; $.spell[335].duration; $.spell[335].entriesHigherLevel; $.spell[335].miscTags",
+                    "ambiguity": "Creature statistics and behavior are in the referenced XPHB stat block and deferred to Step 5; spell-native procedure remains analyzed.",
+                    "dependencies": "Step 5 XPHB monster record; all creature statistics, traits, actions, variant behavior, and spell-level stat formulas deferred.",
+                    "interpretation": "A lockbox worth 400+ GP is the listed material component; source metadata does not mark it consumed. Choose Clay, Metal, or Stone; the spirit resembles an animate statue whose appearance the caster determines. It manifests in an unoccupied space within 90 feet, lasts up to 1 hour with Concentration, and disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[335]",
+                    "$.spell[335].name",
+                    "$.spell[335].source",
+                    "$.spell[335].page",
+                    "$.spell[335].level",
+                    "$.spell[335].school",
+                    "$.spell[335].time",
+                    "$.spell[335].time[0]",
+                    "$.spell[335].time[0].number",
+                    "$.spell[335].time[0].unit",
+                    "$.spell[335].range",
+                    "$.spell[335].range.type",
+                    "$.spell[335].range.distance",
+                    "$.spell[335].range.distance.type",
+                    "$.spell[335].range.distance.amount",
+                    "$.spell[335].components",
+                    "$.spell[335].components.v",
+                    "$.spell[335].components.s",
+                    "$.spell[335].components.m",
+                    "$.spell[335].components.m.text",
+                    "$.spell[335].components.m.cost",
+                    "$.spell[335].duration",
+                    "$.spell[335].duration[0]",
+                    "$.spell[335].duration[0].type",
+                    "$.spell[335].duration[0].duration",
+                    "$.spell[335].duration[0].duration.type",
+                    "$.spell[335].duration[0].duration.amount",
+                    "$.spell[335].duration[0].concentration",
+                    "$.spell[335].entries",
+                    "$.spell[335].entries[0]",
+                    "$.spell[335].entries[1]",
+                    "$.spell[335].entriesHigherLevel",
+                    "$.spell[335].entriesHigherLevel[0]",
+                    "$.spell[335].entriesHigherLevel[0].type",
+                    "$.spell[335].entriesHigherLevel[0].name",
+                    "$.spell[335].entriesHigherLevel[0].entries",
+                    "$.spell[335].entriesHigherLevel[0].entries[0]",
+                    "$.spell[335].miscTags",
+                    "$.spell[335].miscTags[0]",
+                    "$.spell[335].miscTags[1]",
+                    "$.spell[335].hasFluffImages"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "entriesHigherLevel",
+                    "miscTags",
+                    "hasFluffImages"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Summon Dragon",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[336]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "An object with a dragon image engraved on it worth 500+ GP is the listed material component; source metadata does not mark it consumed. A Dragon spirit manifests in a visible unoccupied space within range for up to 1 hour with Concentration and disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input. The XPHB spell does not specify a dragon family choice.",
+            "structuredRootFields": {
+                "name": "Summon Dragon",
+                "source": "XPHB",
+                "page": 324,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 5,
+                "school": "C",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 60
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "an object with the image of a dragon engraved on it worth 500+ GP",
+                        "cost": 50000
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "You call forth a Dragon spirit. It manifests in an unoccupied space that you can see within range and uses the {@creature Draconic Spirit|XPHB} stat block. The creature disappears when it drops to 0 {@variantrule Hit Points|XPHB} or when the spell ends.",
+                    "The creature is an ally to you and your allies. In combat, the creature shares your {@variantrule Initiative|XPHB} count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don't issue any, it takes the {@action Dodge|XPHB} action and uses its movement to avoid danger."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "Use the spell slot's level for the spell's level in the stat block."
+                        ]
+                    }
+                ],
+                "miscTags": [
+                    "SGT",
+                    "SMN"
+                ],
+                "hasFluffImages": true
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2067",
+                    "mechanic": "summon_dragon_spirit",
+                    "patternIds": [
+                        "R01",
+                        "R17",
+                        "R20",
+                        "R25",
+                        "R26"
+                    ],
+                    "evidenceLocator": "$.spell[336].entries[0]; $.spell[336].entries[1]; $.spell[336].entriesHigherLevel[0].entries[0]; $.spell[336].time; $.spell[336].range; $.spell[336].components; $.spell[336].duration; $.spell[336].entriesHigherLevel; $.spell[336].miscTags",
+                    "ambiguity": "Creature statistics and behavior are in the referenced XPHB stat block and deferred to Step 5; spell-native procedure remains analyzed.",
+                    "dependencies": "Step 5 XPHB monster record; all creature statistics, traits, actions, variant behavior, and spell-level stat formulas deferred.",
+                    "interpretation": "An object with a dragon image engraved on it worth 500+ GP is the listed material component; source metadata does not mark it consumed. A Dragon spirit manifests in a visible unoccupied space within range for up to 1 hour with Concentration and disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input. The XPHB spell does not specify a dragon family choice."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[336]",
+                    "$.spell[336].name",
+                    "$.spell[336].source",
+                    "$.spell[336].page",
+                    "$.spell[336].srd52",
+                    "$.spell[336].basicRules2024",
+                    "$.spell[336].level",
+                    "$.spell[336].school",
+                    "$.spell[336].time",
+                    "$.spell[336].time[0]",
+                    "$.spell[336].time[0].number",
+                    "$.spell[336].time[0].unit",
+                    "$.spell[336].range",
+                    "$.spell[336].range.type",
+                    "$.spell[336].range.distance",
+                    "$.spell[336].range.distance.type",
+                    "$.spell[336].range.distance.amount",
+                    "$.spell[336].components",
+                    "$.spell[336].components.v",
+                    "$.spell[336].components.s",
+                    "$.spell[336].components.m",
+                    "$.spell[336].components.m.text",
+                    "$.spell[336].components.m.cost",
+                    "$.spell[336].duration",
+                    "$.spell[336].duration[0]",
+                    "$.spell[336].duration[0].type",
+                    "$.spell[336].duration[0].duration",
+                    "$.spell[336].duration[0].duration.type",
+                    "$.spell[336].duration[0].duration.amount",
+                    "$.spell[336].duration[0].concentration",
+                    "$.spell[336].entries",
+                    "$.spell[336].entries[0]",
+                    "$.spell[336].entries[1]",
+                    "$.spell[336].entriesHigherLevel",
+                    "$.spell[336].entriesHigherLevel[0]",
+                    "$.spell[336].entriesHigherLevel[0].type",
+                    "$.spell[336].entriesHigherLevel[0].name",
+                    "$.spell[336].entriesHigherLevel[0].entries",
+                    "$.spell[336].entriesHigherLevel[0].entries[0]",
+                    "$.spell[336].miscTags",
+                    "$.spell[336].miscTags[0]",
+                    "$.spell[336].miscTags[1]",
+                    "$.spell[336].hasFluffImages"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "srd52",
+                    "basicRules2024",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "entriesHigherLevel",
+                    "miscTags",
+                    "hasFluffImages"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Summon Elemental",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[337]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Air, a pebble, ash, and water inside a gold-inlaid vial worth 400+ GP are the listed material components; source metadata does not mark them consumed. Choose Air, Earth, Fire, or Water. The spirit manifests in a visible unoccupied space within 90 feet for up to 1 hour with Concentration; it disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input.",
+            "structuredRootFields": {
+                "name": "Summon Elemental",
+                "source": "XPHB",
+                "page": 325,
+                "level": 4,
+                "school": "C",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 90
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "air, a pebble, ash, and water inside a gold-inlaid vial worth 400+ GP",
+                        "cost": 40000
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "You call forth an Elemental spirit. It manifests in an unoccupied space that you can see within range and uses the {@creature Elemental Spirit|XPHB} stat block. When you cast the spell, choose an element: Air, Earth, Fire, or Water. The creature resembles a bipedal form wreathed in the chosen element, which determines certain details in its stat block. The creature disappears when it drops to 0 {@variantrule Hit Points|XPHB} or when the spell ends.",
+                    "The creature is an ally to you and your allies. In combat, the creature shares your {@variantrule Initiative|XPHB} count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don't issue any, it takes the {@action Dodge|XPHB} action and uses its movement to avoid danger."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "Use the spell slot's level for the spell's level in the stat block."
+                        ]
+                    }
+                ],
+                "miscTags": [
+                    "SGT",
+                    "SMN"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2068",
+                    "mechanic": "summon_elemental_spirit",
+                    "patternIds": [
+                        "R01",
+                        "R17",
+                        "R20",
+                        "R25",
+                        "R26"
+                    ],
+                    "evidenceLocator": "$.spell[337].entries[0]; $.spell[337].entries[1]; $.spell[337].entriesHigherLevel[0].entries[0]; $.spell[337].time; $.spell[337].range; $.spell[337].components; $.spell[337].duration; $.spell[337].entriesHigherLevel; $.spell[337].miscTags",
+                    "ambiguity": "Creature statistics and behavior are in the referenced XPHB stat block and deferred to Step 5; spell-native procedure remains analyzed.",
+                    "dependencies": "Step 5 XPHB monster record; all creature statistics, traits, actions, variant behavior, and spell-level stat formulas deferred.",
+                    "interpretation": "Air, a pebble, ash, and water inside a gold-inlaid vial worth 400+ GP are the listed material components; source metadata does not mark them consumed. Choose Air, Earth, Fire, or Water. The spirit manifests in a visible unoccupied space within 90 feet for up to 1 hour with Concentration; it disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[337]",
+                    "$.spell[337].name",
+                    "$.spell[337].source",
+                    "$.spell[337].page",
+                    "$.spell[337].level",
+                    "$.spell[337].school",
+                    "$.spell[337].time",
+                    "$.spell[337].time[0]",
+                    "$.spell[337].time[0].number",
+                    "$.spell[337].time[0].unit",
+                    "$.spell[337].range",
+                    "$.spell[337].range.type",
+                    "$.spell[337].range.distance",
+                    "$.spell[337].range.distance.type",
+                    "$.spell[337].range.distance.amount",
+                    "$.spell[337].components",
+                    "$.spell[337].components.v",
+                    "$.spell[337].components.s",
+                    "$.spell[337].components.m",
+                    "$.spell[337].components.m.text",
+                    "$.spell[337].components.m.cost",
+                    "$.spell[337].duration",
+                    "$.spell[337].duration[0]",
+                    "$.spell[337].duration[0].type",
+                    "$.spell[337].duration[0].duration",
+                    "$.spell[337].duration[0].duration.type",
+                    "$.spell[337].duration[0].duration.amount",
+                    "$.spell[337].duration[0].concentration",
+                    "$.spell[337].entries",
+                    "$.spell[337].entries[0]",
+                    "$.spell[337].entries[1]",
+                    "$.spell[337].entriesHigherLevel",
+                    "$.spell[337].entriesHigherLevel[0]",
+                    "$.spell[337].entriesHigherLevel[0].type",
+                    "$.spell[337].entriesHigherLevel[0].name",
+                    "$.spell[337].entriesHigherLevel[0].entries",
+                    "$.spell[337].entriesHigherLevel[0].entries[0]",
+                    "$.spell[337].miscTags",
+                    "$.spell[337].miscTags[0]",
+                    "$.spell[337].miscTags[1]"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "entriesHigherLevel",
+                    "miscTags"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Summon Fey",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[338]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A gilded flower worth 300+ GP is the listed material component; source metadata does not mark it consumed. A Small Fey spirit in a chosen Fuming, Mirthful, or Tricksy mood manifests in a visible unoccupied space within 90 feet for up to 1 hour with Concentration; it disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input.",
+            "structuredRootFields": {
+                "name": "Summon Fey",
+                "source": "XPHB",
+                "page": 326,
+                "level": 3,
+                "school": "C",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 90
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "a gilded flower worth 300+ GP",
+                        "cost": 30000
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "You call forth a Fey spirit. It manifests in an unoccupied space that you can see within range and uses the {@creature Fey Spirit|XPHB} stat block. When you cast the spell, choose a mood: Fuming, Mirthful, or Tricksy. The creature resembles a Fey creature of your choice marked by the chosen mood, which determines certain details in its stat block. The creature disappears when it drops to 0 {@variantrule Hit Points|XPHB} or when the spell ends.",
+                    "The creature is an ally to you and your allies. In combat, the creature shares your {@variantrule Initiative|XPHB} count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don't issue any, it takes the {@action Dodge|XPHB} action and uses its movement to avoid danger."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "Use the spell slot's level for the spell's level in the stat block."
+                        ]
+                    }
+                ],
+                "miscTags": [
+                    "SGT",
+                    "SMN"
+                ],
+                "hasFluffImages": true
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2069",
+                    "mechanic": "summon_fey_spirit",
+                    "patternIds": [
+                        "R01",
+                        "R17",
+                        "R20",
+                        "R25",
+                        "R26"
+                    ],
+                    "evidenceLocator": "$.spell[338].entries[0]; $.spell[338].entries[1]; $.spell[338].entriesHigherLevel[0].entries[0]; $.spell[338].time; $.spell[338].range; $.spell[338].components; $.spell[338].duration; $.spell[338].entriesHigherLevel; $.spell[338].miscTags",
+                    "ambiguity": "Creature statistics and behavior are in the referenced XPHB stat block and deferred to Step 5; spell-native procedure remains analyzed.",
+                    "dependencies": "Step 5 XPHB monster record; all creature statistics, traits, actions, variant behavior, and spell-level stat formulas deferred.",
+                    "interpretation": "A gilded flower worth 300+ GP is the listed material component; source metadata does not mark it consumed. A Small Fey spirit in a chosen Fuming, Mirthful, or Tricksy mood manifests in a visible unoccupied space within 90 feet for up to 1 hour with Concentration; it disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[338]",
+                    "$.spell[338].name",
+                    "$.spell[338].source",
+                    "$.spell[338].page",
+                    "$.spell[338].level",
+                    "$.spell[338].school",
+                    "$.spell[338].time",
+                    "$.spell[338].time[0]",
+                    "$.spell[338].time[0].number",
+                    "$.spell[338].time[0].unit",
+                    "$.spell[338].range",
+                    "$.spell[338].range.type",
+                    "$.spell[338].range.distance",
+                    "$.spell[338].range.distance.type",
+                    "$.spell[338].range.distance.amount",
+                    "$.spell[338].components",
+                    "$.spell[338].components.v",
+                    "$.spell[338].components.s",
+                    "$.spell[338].components.m",
+                    "$.spell[338].components.m.text",
+                    "$.spell[338].components.m.cost",
+                    "$.spell[338].duration",
+                    "$.spell[338].duration[0]",
+                    "$.spell[338].duration[0].type",
+                    "$.spell[338].duration[0].duration",
+                    "$.spell[338].duration[0].duration.type",
+                    "$.spell[338].duration[0].duration.amount",
+                    "$.spell[338].duration[0].concentration",
+                    "$.spell[338].entries",
+                    "$.spell[338].entries[0]",
+                    "$.spell[338].entries[1]",
+                    "$.spell[338].entriesHigherLevel",
+                    "$.spell[338].entriesHigherLevel[0]",
+                    "$.spell[338].entriesHigherLevel[0].type",
+                    "$.spell[338].entriesHigherLevel[0].name",
+                    "$.spell[338].entriesHigherLevel[0].entries",
+                    "$.spell[338].entriesHigherLevel[0].entries[0]",
+                    "$.spell[338].miscTags",
+                    "$.spell[338].miscTags[0]",
+                    "$.spell[338].miscTags[1]",
+                    "$.spell[338].hasFluffImages"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "entriesHigherLevel",
+                    "miscTags",
+                    "hasFluffImages"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Summon Fiend",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[339]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A bloody vial worth 600+ GP is the listed material component; source metadata does not mark it consumed. A Demon, Devil, or Yugoloth Fiend spirit manifests in a visible unoccupied space within 90 feet for up to 1 hour with Concentration; it disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input.",
+            "structuredRootFields": {
+                "name": "Summon Fiend",
+                "source": "XPHB",
+                "page": 326,
+                "level": 6,
+                "school": "C",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 90
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "a bloody vial worth 600+ GP",
+                        "cost": 60000
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "You call forth a fiendish spirit. It manifests in an unoccupied space that you can see within range and uses the {@creature Fiendish Spirit|XPHB} stat block. When you cast the spell, choose Demon, Devil, or Yugoloth. The creature resembles a Fiend of the chosen type, which determines certain details in its stat block. The creature disappears when it drops to 0 {@variantrule Hit Points|XPHB} or when the spell ends.",
+                    "The creature is an ally to you and your allies. In combat, the creature shares your {@variantrule Initiative|XPHB} count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don't issue any, it takes the {@action Dodge|XPHB} action and uses its movement to avoid danger."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "Use the spell slot's level for the spell's level in the stat block."
+                        ]
+                    }
+                ],
+                "miscTags": [
+                    "SGT",
+                    "SMN"
+                ],
+                "hasFluffImages": true
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2070",
+                    "mechanic": "summon_fiend_spirit",
+                    "patternIds": [
+                        "R01",
+                        "R17",
+                        "R20",
+                        "R25",
+                        "R26"
+                    ],
+                    "evidenceLocator": "$.spell[339].entries[0]; $.spell[339].entries[1]; $.spell[339].entriesHigherLevel[0].entries[0]; $.spell[339].time; $.spell[339].range; $.spell[339].components; $.spell[339].duration; $.spell[339].entriesHigherLevel; $.spell[339].miscTags",
+                    "ambiguity": "Creature statistics and behavior are in the referenced XPHB stat block and deferred to Step 5; spell-native procedure remains analyzed.",
+                    "dependencies": "Step 5 XPHB monster record; all creature statistics, traits, actions, variant behavior, and spell-level stat formulas deferred.",
+                    "interpretation": "A bloody vial worth 600+ GP is the listed material component; source metadata does not mark it consumed. A Demon, Devil, or Yugoloth Fiend spirit manifests in a visible unoccupied space within 90 feet for up to 1 hour with Concentration; it disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[339]",
+                    "$.spell[339].name",
+                    "$.spell[339].source",
+                    "$.spell[339].page",
+                    "$.spell[339].level",
+                    "$.spell[339].school",
+                    "$.spell[339].time",
+                    "$.spell[339].time[0]",
+                    "$.spell[339].time[0].number",
+                    "$.spell[339].time[0].unit",
+                    "$.spell[339].range",
+                    "$.spell[339].range.type",
+                    "$.spell[339].range.distance",
+                    "$.spell[339].range.distance.type",
+                    "$.spell[339].range.distance.amount",
+                    "$.spell[339].components",
+                    "$.spell[339].components.v",
+                    "$.spell[339].components.s",
+                    "$.spell[339].components.m",
+                    "$.spell[339].components.m.text",
+                    "$.spell[339].components.m.cost",
+                    "$.spell[339].duration",
+                    "$.spell[339].duration[0]",
+                    "$.spell[339].duration[0].type",
+                    "$.spell[339].duration[0].duration",
+                    "$.spell[339].duration[0].duration.type",
+                    "$.spell[339].duration[0].duration.amount",
+                    "$.spell[339].duration[0].concentration",
+                    "$.spell[339].entries",
+                    "$.spell[339].entries[0]",
+                    "$.spell[339].entries[1]",
+                    "$.spell[339].entriesHigherLevel",
+                    "$.spell[339].entriesHigherLevel[0]",
+                    "$.spell[339].entriesHigherLevel[0].type",
+                    "$.spell[339].entriesHigherLevel[0].name",
+                    "$.spell[339].entriesHigherLevel[0].entries",
+                    "$.spell[339].entriesHigherLevel[0].entries[0]",
+                    "$.spell[339].miscTags",
+                    "$.spell[339].miscTags[0]",
+                    "$.spell[339].miscTags[1]",
+                    "$.spell[339].hasFluffImages"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "entriesHigherLevel",
+                    "miscTags",
+                    "hasFluffImages"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Summon Undead",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[340]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A gilded skull worth 300+ GP is the listed material component; source metadata does not mark it consumed. A Ghostly, Putrid, or Skeletal Undead spirit manifests in a visible unoccupied space within 90 feet for up to 1 hour with Concentration; it disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input.",
+            "structuredRootFields": {
+                "name": "Summon Undead",
+                "source": "XPHB",
+                "page": 328,
+                "level": 3,
+                "school": "N",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 90
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "a gilded skull worth 300+ GP",
+                        "cost": 30000
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "You call forth an Undead spirit. It manifests in an unoccupied space that you can see within range and uses the {@creature Undead Spirit|XPHB} stat block. When you cast the spell, choose the creature's form: Ghostly, Putrid, or Skeletal. The spirit resembles an Undead creature with the chosen form, which determines certain details in its stat block. The creature disappears when it drops to 0 {@variantrule Hit Points|XPHB} or when the spell ends.",
+                    "The creature is an ally to you and your allies. In combat, the creature shares your {@variantrule Initiative|XPHB} count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don't issue any, it takes the {@action Dodge|XPHB} action and uses its movement to avoid danger."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "Use the spell slot's level for the spell's level in the stat block."
+                        ]
+                    }
+                ],
+                "miscTags": [
+                    "SGT",
+                    "SMN"
+                ],
+                "hasFluffImages": true
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2071",
+                    "mechanic": "summon_undead_spirit",
+                    "patternIds": [
+                        "R01",
+                        "R17",
+                        "R20",
+                        "R25",
+                        "R26"
+                    ],
+                    "evidenceLocator": "$.spell[340].entries[0]; $.spell[340].entries[1]; $.spell[340].entriesHigherLevel[0].entries[0]; $.spell[340].time; $.spell[340].range; $.spell[340].components; $.spell[340].duration; $.spell[340].entriesHigherLevel; $.spell[340].miscTags",
+                    "ambiguity": "Creature statistics and behavior are in the referenced XPHB stat block and deferred to Step 5; spell-native procedure remains analyzed.",
+                    "dependencies": "Step 5 XPHB monster record; all creature statistics, traits, actions, variant behavior, and spell-level stat formulas deferred.",
+                    "interpretation": "A gilded skull worth 300+ GP is the listed material component; source metadata does not mark it consumed. A Ghostly, Putrid, or Skeletal Undead spirit manifests in a visible unoccupied space within 90 feet for up to 1 hour with Concentration; it disappears at 0 HP or spell end. It is an ally, shares initiative and acts immediately after the caster, obeys verbal commands without an action, otherwise Dodges and uses its movement to avoid danger. Slot level supplies the spell-level statistic input."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[340]",
+                    "$.spell[340].name",
+                    "$.spell[340].source",
+                    "$.spell[340].page",
+                    "$.spell[340].level",
+                    "$.spell[340].school",
+                    "$.spell[340].time",
+                    "$.spell[340].time[0]",
+                    "$.spell[340].time[0].number",
+                    "$.spell[340].time[0].unit",
+                    "$.spell[340].range",
+                    "$.spell[340].range.type",
+                    "$.spell[340].range.distance",
+                    "$.spell[340].range.distance.type",
+                    "$.spell[340].range.distance.amount",
+                    "$.spell[340].components",
+                    "$.spell[340].components.v",
+                    "$.spell[340].components.s",
+                    "$.spell[340].components.m",
+                    "$.spell[340].components.m.text",
+                    "$.spell[340].components.m.cost",
+                    "$.spell[340].duration",
+                    "$.spell[340].duration[0]",
+                    "$.spell[340].duration[0].type",
+                    "$.spell[340].duration[0].duration",
+                    "$.spell[340].duration[0].duration.type",
+                    "$.spell[340].duration[0].duration.amount",
+                    "$.spell[340].duration[0].concentration",
+                    "$.spell[340].entries",
+                    "$.spell[340].entries[0]",
+                    "$.spell[340].entries[1]",
+                    "$.spell[340].entriesHigherLevel",
+                    "$.spell[340].entriesHigherLevel[0]",
+                    "$.spell[340].entriesHigherLevel[0].type",
+                    "$.spell[340].entriesHigherLevel[0].name",
+                    "$.spell[340].entriesHigherLevel[0].entries",
+                    "$.spell[340].entriesHigherLevel[0].entries[0]",
+                    "$.spell[340].miscTags",
+                    "$.spell[340].miscTags[0]",
+                    "$.spell[340].miscTags[1]",
+                    "$.spell[340].hasFluffImages"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "entriesHigherLevel",
+                    "miscTags",
+                    "hasFluffImages"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
+        },
+        {
+            "source": "XPHB",
+            "name": "Sunbeam",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[341]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A 5-foot-wide, 60-foot-long line prompts Constitution saves; failure deals 6d8 Radiant and Blinds until the start of the caster’s next turn, while success halves damage only. Until the spell ends, the caster can take a Magic action to create a new line of radiance. For the duration, a mote of brilliant radiance shines above the caster, shedding Bright Light in a 30-foot radius and Dim Light for an additional 30 feet; the light is sunlight.",
+            "structuredRootFields": {
+                "name": "Sunbeam",
+                "source": "XPHB",
+                "page": 329,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 6,
+                "school": "V",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "line",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 60
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "a magnifying glass"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "You launch a sunbeam in a 5-foot-wide, 60-foot-long {@variantrule Line [Area of Effect]|XPHB|Line}. Each creature in the {@variantrule Line [Area of Effect]|XPHB|Line} makes a Constitution saving throw. On a failed save, a creature takes {@damage 6d8} Radiant damage and has the {@condition Blinded|XPHB} condition until the start of your next turn. On a successful save, it takes half as much damage only.",
+                    "Until the spell ends, you can take a {@action Magic|XPHB} action to create a new {@variantrule Line [Area of Effect]|XPHB|Line} of radiance.",
+                    "For the duration, a mote of brilliant radiance shines above you. It sheds {@variantrule Bright Light|XPHB} in a 30-foot radius and {@variantrule Dim Light|XPHB} for an additional 30 feet. This light is sunlight."
+                ],
+                "damageInflict": [
+                    "radiant"
+                ],
+                "conditionInflict": [
+                    "blinded"
+                ],
+                "savingThrow": [
+                    "constitution"
+                ],
+                "miscTags": [
+                    "LGTS",
+                    "UA"
+                ],
+                "areaTags": [
+                    "L"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2072",
+                    "mechanic": "sunbeam_line_damage_and_blinding",
+                    "patternIds": [
+                        "R03",
+                        "R05",
+                        "R10",
+                        "R11"
+                    ],
+                    "evidenceLocator": "$.spell[341].entries[0]; $.spell[341].time; $.spell[341].range; $.spell[341].components; $.spell[341].duration; $.spell[341].damageInflict; $.spell[341].conditionInflict; $.spell[341].savingThrow; $.spell[341].areaTags; $.spell[341].miscTags",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "A 5-foot-wide, 60-foot-long line prompts Constitution saves; failure deals 6d8 Radiant and Blinds until the start of the caster’s next turn, while success halves damage only."
+                },
+                {
+                    "occurrenceId": "SPM-2073",
+                    "mechanic": "sunbeam_repeated_magic_action",
+                    "patternIds": [
+                        "R17",
+                        "R18"
+                    ],
+                    "evidenceLocator": "$.spell[341].entries[1]; $.spell[341].time; $.spell[341].range; $.spell[341].components; $.spell[341].duration; $.spell[341].damageInflict; $.spell[341].conditionInflict; $.spell[341].savingThrow; $.spell[341].areaTags; $.spell[341].miscTags",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "Until the spell ends, the caster can take a Magic action to create a new line of radiance."
+                },
+                {
+                    "occurrenceId": "SPM-2074",
+                    "mechanic": "sunlight_mote",
+                    "patternIds": [
+                        "R03",
+                        "R18",
+                        "R37"
+                    ],
+                    "evidenceLocator": "$.spell[341].entries[2]; $.spell[341].time; $.spell[341].range; $.spell[341].components; $.spell[341].duration; $.spell[341].damageInflict; $.spell[341].conditionInflict; $.spell[341].savingThrow; $.spell[341].areaTags; $.spell[341].miscTags",
+                    "ambiguity": "",
+                    "dependencies": "",
+                    "interpretation": "For the duration, a mote of brilliant radiance shines above the caster, shedding Bright Light in a 30-foot radius and Dim Light for an additional 30 feet; the light is sunlight."
+                }
+            ],
+            "sourceStructureReview": {
+                "recursiveSourceLocators": [
+                    "$.spell[341]",
+                    "$.spell[341].name",
+                    "$.spell[341].source",
+                    "$.spell[341].page",
+                    "$.spell[341].srd52",
+                    "$.spell[341].basicRules2024",
+                    "$.spell[341].level",
+                    "$.spell[341].school",
+                    "$.spell[341].time",
+                    "$.spell[341].time[0]",
+                    "$.spell[341].time[0].number",
+                    "$.spell[341].time[0].unit",
+                    "$.spell[341].range",
+                    "$.spell[341].range.type",
+                    "$.spell[341].range.distance",
+                    "$.spell[341].range.distance.type",
+                    "$.spell[341].range.distance.amount",
+                    "$.spell[341].components",
+                    "$.spell[341].components.v",
+                    "$.spell[341].components.s",
+                    "$.spell[341].components.m",
+                    "$.spell[341].duration",
+                    "$.spell[341].duration[0]",
+                    "$.spell[341].duration[0].type",
+                    "$.spell[341].duration[0].duration",
+                    "$.spell[341].duration[0].duration.type",
+                    "$.spell[341].duration[0].duration.amount",
+                    "$.spell[341].duration[0].concentration",
+                    "$.spell[341].entries",
+                    "$.spell[341].entries[0]",
+                    "$.spell[341].entries[1]",
+                    "$.spell[341].entries[2]",
+                    "$.spell[341].damageInflict",
+                    "$.spell[341].damageInflict[0]",
+                    "$.spell[341].conditionInflict",
+                    "$.spell[341].conditionInflict[0]",
+                    "$.spell[341].savingThrow",
+                    "$.spell[341].savingThrow[0]",
+                    "$.spell[341].miscTags",
+                    "$.spell[341].miscTags[0]",
+                    "$.spell[341].miscTags[1]",
+                    "$.spell[341].areaTags",
+                    "$.spell[341].areaTags[0]"
+                ],
+                "rootFieldNames": [
+                    "name",
+                    "source",
+                    "page",
+                    "srd52",
+                    "basicRules2024",
+                    "level",
+                    "school",
+                    "time",
+                    "range",
+                    "components",
+                    "duration",
+                    "entries",
+                    "damageInflict",
+                    "conditionInflict",
+                    "savingThrow",
+                    "miscTags",
+                    "areaTags"
+                ],
+                "completeEntriesReviewed": true,
+                "completeEntriesHigherLevelReviewed": true
+            }
         }
     ]
 }

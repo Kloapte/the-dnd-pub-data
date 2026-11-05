@@ -495,3 +495,44 @@ Simulacrum creates a creature copy of a caster-selected Beast or Humanoid and ap
 ### U73 - Temporary immunity to a specifically named spell
 
 Shield grants no-damage protection from Magic Missile for its reaction duration. This source-specific immunity is distinct from resistance or immunity to a general damage type under R28. Source: XPHB $.spell[304].time[0] and $.spell[304].entries[0].
+
+
+## Batch 15 ordinal 26–50 count refresh
+
+No reusable pattern definition or ID changed. The catalog now contains 126 entries across seven families: 52 reusable R-patterns, 73 unique U-patterns (U01–U40 and U42–U74), and N01. U74 is the source-backed plant animation/task-direction exception; U41 remains absent. The consolidated occurrence-count inventory was regenerated from the complete occurrence mapping: cumulative reconciliation is 2063 occurrences and 6950 assignments. This segment adds 35 occurrences and 164 assignments; the per-pattern assignment contributions are:
+
+| Pattern | New assignments |
+| --- | ---: |
+| R01 | 22 |
+| R02 | 3 |
+| R03 | 8 |
+| R04 | 4 |
+| R05 | 6 |
+| R07 | 1 |
+| R08 | 4 |
+| R10 | 8 |
+| R11 | 6 |
+| R12 | 2 |
+| R13 | 7 |
+| R15 | 1 |
+| R16 | 1 |
+| R17 | 23 |
+| R18 | 13 |
+| R19 | 3 |
+| R20 | 11 |
+| R21 | 1 |
+| R22 | 3 |
+| R25 | 9 |
+| R26 | 9 |
+| R28 | 1 |
+| R34 | 1 |
+| R36 | 3 |
+| R37 | 6 |
+| R41 | 1 |
+| R46 | 3 |
+| U45 | 1 |
+| U46 | 1 |
+| U48 | 1 |
+| U74 | 1 |
+
+See spell-pattern-consolidation-counts.csv for cumulative occurrences and affected source-qualified spell counts. Phase 1 remains in progress and unapproved.
