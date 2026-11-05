@@ -582,3 +582,16 @@ The catalog now contains 127 entries across seven families: 52 reusable R-patter
 | U75 | 1 |
 
 Cumulative pattern counts and source-qualified affected-spell totals are in spell-pattern-consolidation-counts.csv. Phase 1 remains in progress and unapproved.
+
+
+## Batch 15 ordinal 76-99 catalog additions and count refresh
+
+| ID | Pattern | Definition | Dependency |
+| --- | --- | --- | --- |
+| U76 | Eligibility-gated feat replacement | Replace one selected feat with another eligible feat; remove former benefits, grant new benefits, and preserve the prerequisite exclusion. | Step 8 feat/feature identity and eligibility. |
+| U77 | Recent event die-roll redo with chosen result | Reroll one die roll from the last round, choose Advantage or Disadvantage, then choose the original or new result. | Step 2 roll history and reroll resolution. |
+| U78 | Prepared sanctuary teleportation | Teleport a bounded group to a previously prepared sanctuary; use nearest unoccupied space and no effect if none was prepared. | Step 2 prepared destinations and spatial occupancy. |
+| U79 | Save-gated truthful-speech compulsion with awareness | A failed save prevents deliberate lies while targets remain aware/evasive and caster knows save outcomes. | Step 2 speech and Charisma saves. |
+| U80 | Bounded spell or magical-effect immunity grant | Grant temporary immunity to one selected spell or magical effect, distinct from damage-type or spell-damage immunity. | Step 2 magical effects and spell interactions. |
+
+The catalog now contains 132 entries across seven families: 52 reusable R-patterns, 79 unique U-patterns (U41 remains absent), and N01. This segment adds 74 occurrences and 229 assignments; cumulative reconciliation is 2217 surviving occurrences and 7417 assignments. Cumulative pattern counts and source-qualified affected-spell totals are in spell-pattern-consolidation-counts.csv. The full 969-spell status inventory has 969 complete records and 0 remaining. Phase 1 remains in progress and unapproved.
