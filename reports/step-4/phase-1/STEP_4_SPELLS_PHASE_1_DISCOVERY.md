@@ -1397,3 +1397,14 @@ Cumulative coverage is 745 of 969 spells complete. The ledger contains 1,878 sur
 
 
 Boundary review: XPHB Grasping Vine conjures a directed plant effect with attack and grapple mechanics but supplies no creature identity or stat block. The spell-native behavior is retained in Step 4; whether the vine is a creature-domain entity for Step 5 linking remains explicitly unresolved in both creature-reference inventories.
+
+
+## Batch 13 completion checkpoint - ordinals 76-100
+
+The final 25 fixed records are complete: XPHB `$.spell[167]`-`$.spell[191]` (Greater Invisibility through Hypnotic Pattern). Full source roots and recursively enumerated nested entries, tables and lists are persisted in `spell-mechanics-batch-13.json`; SPM-1890-SPM-1914 carry exact locators. This slice adds 183 assignments to existing patterns. No catalog definitions or exceptions were added. U26 is reused for Guards and Wards repeated-casting permanence.
+
+Material PHB/XPHB differences include Greater Invisibility's target/equipment wording; Guardian of Faith's start-turn trigger; Guards and Wards' ward tilings, exclusions, dispelling and 365-day permanence; Guidance's repeated skill-check bonus; Gust of Wind's save cadence; Hail of Thorns' immediate-hit timing; Hallow's removed extra-effect save and changed type/effect choices; Harm's HP-maximum floor and unspecified reduction duration; Haste's end state/action options; Heal's condition and creature eligibility; Healing Word's dice and eligibility; Heroes' Feast's disease/Wisdom-save benefits and poison resistance; Heroism's THP expiry; Hex and Hunter's Mark trigger/damage and slot-duration differences; Hold Monster's Undead restriction and clustered-target rule; Holy Aura's aura timing/blinding duration; and Hallucinatory Terrain's Study-action test. Other same-name records were compared and source identities retained.
+
+Guardian of Faith is a spell-defined spectral guardian with no external stat block, traits or independent action sequence to defer. Guards and Wards' named spell effects remain spell-native references. Hunger of Hadar's gateway/tentacles are area-effect prose and do not identify a summoned creature. The earlier Grasping Vine creature-entity boundary and Find Familiar CR 0 Beast candidate set remain unresolved.
+
+Batch 13 is complete at 100/100 selected records. Cumulative coverage is 770 of 969 spells complete; 199 remain. The ledger contains 1,903 occurrences and the mapping contains 5,989 assignments. All prior occurrence IDs, assignments and provenance were preserved. Phase 1 remains in progress and unapproved; Phase 2 has not started. U41, R48/U40 and R49/U26, SPM-820, historical 550/552 and unexplained legacy ID gaps remain open.
