@@ -462,3 +462,13 @@ The first 25 records in the fixed Batch 14 selection reuse existing catalog entr
 R50, **Automatic hit outcome**, separates Magic Missile's no-attack-roll/no-save strikes from attack-roll pattern R08; projectile quantity, target allocation and damage remain separately classified. U62 records Mage Hand's bounded spectral proxy; U63 Mind Blank's compound mental/remote-observation ward; U64 Mirror Image's hit-triggered, die-based duplicate redirection; and U65 Mislead's sensory projection through an illusory double. Each is limited to source-defined behavior and does not imply creature statistics. The 25 records add 140 assignments after three evidence-backed overassignments were removed; the updated cumulative pattern counts are in the CSV inventory.
 
 At Batch 14 ordinal 50, the catalog has 50 reusable patterns, 64 unique exceptions (U01-U40 and U42-U65), and N01, for 115 entries across seven families. Cumulative occurrence and assignment totals are 1,953 and 6,274. U41 remains an unexplained gap; no catalog IDs were renumbered. Phase 1 remains in progress and unapproved.
+
+## Additions through Batch 14 ordinal 75
+
+| ID | Family | Reusable pattern | Boundary |
+| --- | --- | --- | --- |
+| R51 | F3 | Divination targeting and remote-sensing ward | Record whether the ward blocks targetability, sensor passage/appearance, or remote perception; these are related but distinct effects. |
+| R52 | F3 | Tracking and trace concealment | Preserve physical trace suppression, tracking limits and whether magical tracking is explicitly allowed or addressed. Do not infer a magical-tracking exception from silence. |
+| U66 | F7 | Creature-type masking and object false-aura illusion | A perceived/type-treatment illusion and object aura misrepresentation; it does not transform the creature or object. Source-defined repeated-casting permanence remains a parameter. |
+
+Batch 14 adds assignments to R51, R52 and U66. R52 is intentionally not consolidated with U38 while U38's express magical-tracking exception is absent from the XPHB Pass without Trace text. U66 remains distinct from R15 because Mask changes how magical effects treat the target without changing actual form/type. R51 applies only to supported Divination ward effects; it does not absorb all Private Sanctum property choices.
