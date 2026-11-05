@@ -536,3 +536,49 @@ No reusable pattern definition or ID changed. The catalog now contains 126 entri
 | U74 | 1 |
 
 See spell-pattern-consolidation-counts.csv for cumulative occurrences and affected source-qualified spell counts. Phase 1 remains in progress and unapproved.
+
+
+## Batch 15 ordinal 51–75 count refresh
+
+The catalog now contains 127 entries across seven families: 52 reusable R-patterns, 74 unique U-patterns (including U74 and new U75; U41 remains absent), and N01. U75 records object-to-creature transformation with expiring caster control, distinct from summoning and selected-creature copying. This segment adds 80 occurrences and 238 assignments; cumulative reconciliation is 2143 occurrences and 7188 assignments. New assignment counts by pattern:
+
+| Pattern | New assignments |
+| --- | ---: |
+| R01 | 18 |
+| R02 | 6 |
+| R03 | 13 |
+| R04 | 2 |
+| R05 | 18 |
+| R06 | 3 |
+| R07 | 1 |
+| R08 | 3 |
+| R09 | 4 |
+| R10 | 11 |
+| R11 | 12 |
+| R12 | 5 |
+| R13 | 14 |
+| R14 | 3 |
+| R15 | 7 |
+| R16 | 1 |
+| R17 | 14 |
+| R18 | 19 |
+| R19 | 21 |
+| R20 | 7 |
+| R21 | 1 |
+| R22 | 2 |
+| R27 | 2 |
+| R32 | 5 |
+| R34 | 4 |
+| R36 | 15 |
+| R37 | 9 |
+| R39 | 1 |
+| R41 | 3 |
+| R42 | 4 |
+| R46 | 3 |
+| R48 | 2 |
+| R49 | 1 |
+| U49 | 2 |
+| U67 | 1 |
+| U75 | 1 |
+
+Cumulative pattern counts and source-qualified affected-spell totals are in spell-pattern-consolidation-counts.csv. Phase 1 remains in progress and unapproved.
