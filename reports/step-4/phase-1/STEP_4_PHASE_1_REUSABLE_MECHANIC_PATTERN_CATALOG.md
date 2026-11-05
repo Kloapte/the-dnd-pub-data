@@ -482,3 +482,16 @@ Batch 14 adds assignments to R51, R52 and U66. R52 is intentionally not consolid
 | U70 | F7 | Timed body-part regeneration | Keep timed regrowth distinct from revival-time body-part restoration (R48). |
 
 R28 was clarified to accept fixed or rolled damage reduction because XPHB Resistance reduces one eligible damage instance by 1d4. R48 and U40 remain separate pending the documented consolidation decision. R32 applies to Prismatic Spray's random ray table; it was not extended to the nonrandom ordered Prismatic Wall layer sequence, which uses U68.
+
+### U71 - Ability-modifier-capped exploding damage dice
+
+Sorcerous Burst has a source-defined recursive maximum-result trigger: each damage d8 showing 8 permits an additional d8, with the number of added dice capped by the spellcasting ability modifier. The effect is not ordinary upcast or character-level scaling; the per-cast ability-modifier cap is part of this unique exception. Source: XPHB $.spell[315].entries[1].
+
+
+### U72 - Creature-copy creation from a selected source stat block
+
+Simulacrum creates a creature copy of a caster-selected Beast or Humanoid and applies source-defined copied-stat, Construct, control, rest/progression, repair, and lifecycle rules. Keep these spell-native procedures in Step 4; defer the copied source stat block and creature-specific traits/actions to Step 5. Source: XPHB $.spell[311].entries[0..3].
+
+### U73 - Temporary immunity to a specifically named spell
+
+Shield grants no-damage protection from Magic Missile for its reaction duration. This source-specific immunity is distinct from resistance or immunity to a general damage type under R28. Source: XPHB $.spell[304].time[0] and $.spell[304].entries[0].
