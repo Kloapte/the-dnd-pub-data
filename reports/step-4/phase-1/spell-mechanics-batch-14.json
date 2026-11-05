@@ -1,0 +1,1989 @@
+{
+    "batch": 14,
+    "selection": "Fixed spell-batch-14-selection.csv, ordinals 1-100; established source and inventory record order.",
+    "method": "Manual Codex inspection of complete selected source roots, structured fields, nested entries/tables/lists and higher-level text. Ordinals 1-25 are fully persisted; ordinals 26-100 remain unexamined.",
+    "records": [
+        {
+            "source": "XPHB",
+            "name": "Ice Knife",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[192]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Make a ranged spell attack against one creature; on hit deal 1d10 piercing. Whether the attack hits or misses, the shard explodes: the target and creatures within 5 feet make Dexterity saves against 2d6 cold damage, half on success. Slots above 1st add 1d6 to the explosion.",
+            "structuredRootFields": {
+                "name": "Ice Knife",
+                "source": "XPHB",
+                "page": 287,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 1,
+                "school": "C",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 60
+                    }
+                },
+                "components": {
+                    "s": true,
+                    "m": "a drop of water or a piece of ice"
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "You create a shard of ice and fling it at one creature within range. Make a ranged spell attack against the target. On a hit, the target takes {@damage 1d10} Piercing damage. Hit or miss, the shard then explodes. The target and each creature within 5 feet of it must succeed on a Dexterity saving throw or take {@damage 2d6} Cold damage."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "The Cold damage increases by {@scaledamage 2d6|1-9|1d6} for each spell slot level above 1."
+                        ]
+                    }
+                ],
+                "damageInflict": [
+                    "cold",
+                    "piercing"
+                ],
+                "spellAttack": [
+                    "R"
+                ],
+                "savingThrow": [
+                    "dexterity"
+                ],
+                "areaTags": [
+                    "ST"
+                ],
+                "hasFluffImages": true
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R03",
+                        "R05",
+                        "R10",
+                        "R22"
+                    ],
+                    "interpretation": "Make a ranged spell attack against one creature; on hit deal 1d10 piercing. Whether the attack hits or misses, the shard explodes: the target and creatures within 5 feet make Dexterity saves against 2d6 cold damage, half on success. Slots above 1st add 1d6 to the explosion.",
+                    "occurrenceId": "SPM-1915",
+                    "ambiguity": "XGE Ice Knife is an exact earlier reprint and XPHB marks it reprintedAs XGE; PHB/XGE attack-and-explosion wording is substantively equivalent.",
+                    "evidenceLocator": "$.spell[192].time; $.spell[192].range; $.spell[192].components; $.spell[192].duration; $.spell[192].entries[0]; $.spell[192].entriesHigherLevel[0].entries[0]; $.spell[192].damageInflict; $.spell[192].savingThrow; $.spell[192].spellAttack; $.spell[192].areaTags",
+                    "dependencies": "Step 2 attack-roll outcomes, Dexterity saves, damage, area geometry, and slot scaling.",
+                    "mechanic": "ice_knife_attack_and_explosion"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Ice Storm",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[193]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A 20-foot-radius, 40-foot-high Cylinder deals 2d10 bludgeoning plus 4d6 cold on a failed Dexterity save, half on success; it creates difficult terrain until the end of the casters next turn. Slots above 4th add 1d10 bludgeoning only.",
+            "structuredRootFields": {
+                "name": "Ice Storm",
+                "source": "XPHB",
+                "page": 287,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 4,
+                "school": "V",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 300
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "a mitten"
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "Hail falls in a 20-foot-radius, 40-foot-high {@variantrule Cylinder [Area of Effect]|XPHB|Cylinder} centered on a point within range. Each creature in the {@variantrule Cylinder [Area of Effect]|XPHB|Cylinder} makes a Dexterity saving throw. A creature takes {@damage 2d10} Bludgeoning damage and {@damage 4d6} Cold damage on a failed save or half as much damage on a successful one.",
+                    "Hailstones turn ground in the {@variantrule Cylinder [Area of Effect]|XPHB|Cylinder} into {@variantrule Difficult Terrain|XPHB} until the end of your next turn."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "The Bludgeoning damage increases by {@scaledamage 2d8|4-9|1d10} for each spell slot level above 4."
+                        ]
+                    }
+                ],
+                "damageInflict": [
+                    "bludgeoning",
+                    "cold"
+                ],
+                "savingThrow": [
+                    "dexterity"
+                ],
+                "miscTags": [
+                    "DFT"
+                ],
+                "areaTags": [
+                    "Y"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R03",
+                        "R05",
+                        "R10",
+                        "R18",
+                        "R22",
+                        "R37"
+                    ],
+                    "interpretation": "A 20-foot-radius, 40-foot-high Cylinder deals 2d10 bludgeoning plus 4d6 cold on a failed Dexterity save, half on success; it creates difficult terrain until the end of the casters next turn. Slots above 4th add 1d10 bludgeoning only.",
+                    "occurrenceId": "SPM-1916",
+                    "ambiguity": "PHB uses different material component wording; damage, terrain duration, and upcast progression align.",
+                    "evidenceLocator": "$.spell[193].time; $.spell[193].range; $.spell[193].components; $.spell[193].duration; $.spell[193].entries[0]; $.spell[193].entriesHigherLevel[0].entries[0]; $.spell[193].damageInflict; $.spell[193].savingThrow; $.spell[193].areaTags",
+                    "dependencies": "Step 2 saves, typed damage, area geometry, terrain state, turn timing, and slot scaling.",
+                    "mechanic": "ice_storm_area_damage_and_terrain"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Identify",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[194]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "During a one-minute casting, touch an object throughout to learn magical properties, use, attunement, charges, ongoing spells and names, or the spell that created it; alternatively touch a creature throughout to learn its current spells. Ritual; pearl is not consumed.",
+            "structuredRootFields": {
+                "name": "Identify",
+                "source": "XPHB",
+                "page": 287,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "DrDe-DotSC",
+                    "DrDe-TDoN",
+                    "FRAiF"
+                ],
+                "level": 1,
+                "school": "D",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "minute"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "a pearl worth 100+ GP",
+                        "cost": 10000
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "meta": {
+                    "ritual": true
+                },
+                "entries": [
+                    "You touch an object throughout the spell's casting. If the object is a magic item or some other magical object, you learn its properties and how to use them, whether it requires {@variantrule Attunement|XPHB}, and how many charges it has, if any. You learn whether any ongoing spells are affecting the item and what they are. If the item was created by a spell, you learn that spell's name.",
+                    "If you instead touch a creature throughout the casting, you learn which ongoing spells, if any, are currently affecting it."
+                ],
+                "miscTags": [
+                    "OBJ"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R17",
+                        "R20",
+                        "R36",
+                        "R42"
+                    ],
+                    "interpretation": "During a one-minute casting, touch an object throughout to learn magical properties, use, attunement, charges, ongoing spells and names, or the spell that created it; alternatively touch a creature throughout to learn its current spells. Ritual; pearl is not consumed.",
+                    "occurrenceId": "SPM-1917",
+                    "ambiguity": "PHB names an owl feather in addition to the pearl; XPHB material text names only the pearl. Touch-throughout requirement remains source prose.",
+                    "evidenceLocator": "$.spell[194].time; $.spell[194].range; $.spell[194].components; $.spell[194].duration; $.spell[194].entries[0]; $.spell[194].miscTags",
+                    "dependencies": "Step 2 ritual casting, object/item properties and attunement, ongoing magical effects, and magical-property detection.",
+                    "mechanic": "identify_object_and_creature_magic"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Illusory Script",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[195]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Write on suitable material; designated readers perceive the writing as the casters hand and intended meaning while others see unintelligible writing. Caster may instead alter apparent handwriting, language, or meaning, but the language must be known. Dispel removes the illusion and original writing; Truesight reads the hidden message. Ink worth 10+ GP is consumed; duration 10 days; ritual.",
+            "structuredRootFields": {
+                "name": "Illusory Script",
+                "source": "XPHB",
+                "page": 288,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 1,
+                "school": "I",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "minute"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "s": true,
+                    "m": {
+                        "text": "ink worth 10+ GP, which the spell consumes",
+                        "cost": 1000,
+                        "consume": true
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "day",
+                            "amount": 10
+                        }
+                    }
+                ],
+                "meta": {
+                    "ritual": true
+                },
+                "entries": [
+                    "You write on parchment, paper, or another suitable material and imbue it with an illusion that lasts for the duration. To you and any creatures you designate when you cast the spell, the writing appears normal, seems to be written in your hand, and conveys whatever meaning you intended when you wrote the text. To all others, the writing appears as if it were written in an unknown or magical script that is unintelligible. Alternatively, the illusion can alter the meaning, handwriting, and language of the text, though the language must be one you know.",
+                    "If the spell is dispelled, the original script and the illusion both disappear.",
+                    "A creature that has {@sense Truesight|XPHB} can read the hidden message."
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R16",
+                        "R19",
+                        "R20"
+                    ],
+                    "interpretation": "Write on suitable material; designated readers perceive the writing as the casters hand and intended meaning while others see unintelligible writing. Caster may instead alter apparent handwriting, language, or meaning, but the language must be known. Dispel removes the illusion and original writing; Truesight reads the hidden message. Ink worth 10+ GP is consumed; duration 10 days; ritual.",
+                    "occurrenceId": "SPM-1918",
+                    "ambiguity": "PHB specifies lead-based ink; XPHB component text says specially prepared ink. Both state 10+ GP consumed.",
+                    "evidenceLocator": "$.spell[195].time; $.spell[195].range; $.spell[195].components; $.spell[195].duration; $.spell[195].entries[0]",
+                    "dependencies": "Step 2 reader perception, language knowledge, dispelling, Truesight, and material consumption.",
+                    "mechanic": "illusory_script_reader_dependent_message"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Imprisonment",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[196]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A visible creature makes a Wisdom save; success prevents imprisonment and grants immunity to this spell for 24 hours. Failure imprisons it in one of five chosen forms (burial, chaining, hedged prison, minimus containment, or slumber), each with distinct movement, perception, teleportation, or consciousness consequences. Prison is permanent until specified dispelling; creature cannot breathe, eat, drink, or age; divination cannot locate/perceive it and it cannot teleport. Caster specifies an observable ending trigger agreed by DM likely within 10 years. Dispel Magic only ends it when cast at 9th level on prison/component.",
+            "structuredRootFields": {
+                "name": "Imprisonment",
+                "source": "XPHB",
+                "page": 288,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 9,
+                "school": "A",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "minute"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 30
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "a statuette of the target worth 5,000+ GP",
+                        "cost": 500000
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "permanent",
+                        "ends": [
+                            "dispel"
+                        ]
+                    }
+                ],
+                "entries": [
+                    "You create a magical restraint to hold a creature that you can see within range. The target must make a Wisdom saving throw. On a successful save, the target is unaffected, and it is immune to this spell for the next 24 hours. On a failed save, the target is imprisoned. While imprisoned, the target doesn't need to breathe, eat, or drink, and it doesn't age. Divination spells can't locate or perceive the imprisoned target, and the target can't teleport.",
+                    "Until the spell ends, the target is also affected by one of the following effects of your choice:",
+                    {
+                        "type": "list",
+                        "style": "list-hang-notitle",
+                        "items": [
+                            {
+                                "type": "item",
+                                "name": "Burial",
+                                "entries": [
+                                    "The target is entombed beneath the earth in a hollow globe of magical force that is just large enough to contain the target. Nothing can pass into or out of the globe."
+                                ]
+                            },
+                            {
+                                "type": "item",
+                                "name": "Chaining",
+                                "entries": [
+                                    "Chains firmly rooted in the ground hold the target in place. The target has the {@condition Restrained|XPHB} condition and can't be moved by any means."
+                                ]
+                            },
+                            {
+                                "type": "item",
+                                "name": "Hedged Prison",
+                                "entries": [
+                                    "The target is trapped in a demiplane that is warded against teleportation and planar travel. The demiplane is your choice of a labyrinth, a cage, a tower, or the like."
+                                ]
+                            },
+                            {
+                                "type": "item",
+                                "name": "Minimus Containment",
+                                "entries": [
+                                    "The target becomes 1 inch tall and is trapped inside an indestructible gemstone or a similar object. Light can pass through the gemstone (allowing the target to see out and other creatures to see in), but nothing else can pass through by any means."
+                                ]
+                            },
+                            {
+                                "type": "item",
+                                "name": "Slumber",
+                                "entries": [
+                                    "The target has the {@condition Unconscious|XPHB} condition and can't be awoken."
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "entries",
+                        "name": "Ending the Spell",
+                        "entries": [
+                            "When you cast the spell, specify a trigger that will end it. The trigger can be as simple or as elaborate as you choose, but the DM must agree that it has a high likelihood of happening within the next decade. The trigger must be an observable action, such as someone making a particular offering at the temple of your god, saving your true love, or defeating a specific monster.",
+                            "A {@spell Dispel Magic|XPHB} spell can end the spell only if it is cast with a level 9 spell slot, targeting either the prison or the component used to create it."
+                        ]
+                    }
+                ],
+                "conditionInflict": [
+                    "restrained",
+                    "unconscious"
+                ],
+                "savingThrow": [
+                    "wisdom"
+                ],
+                "miscTags": [
+                    "SGT"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R02",
+                        "R05",
+                        "R11",
+                        "R13",
+                        "R18",
+                        "R19",
+                        "R20",
+                        "R39",
+                        "R47"
+                    ],
+                    "interpretation": "A visible creature makes a Wisdom save; success prevents imprisonment and grants immunity to this spell for 24 hours. Failure imprisons it in one of five chosen forms (burial, chaining, hedged prison, minimus containment, or slumber), each with distinct movement, perception, teleportation, or consciousness consequences. Prison is permanent until specified dispelling; creature cannot breathe, eat, drink, or age; divination cannot locate/perceive it and it cannot teleport. Caster specifies an observable ending trigger agreed by DM likely within 10 years. Dispel Magic only ends it when cast at 9th level on prison/component.",
+                    "occurrenceId": "SPM-1919",
+                    "ambiguity": "Compared with PHB Imprisonment: XPHB consolidates five form-specific material components into one likeness statuette; adds 24-hour immunity after success and a DM-agreed observable trigger likely within 10 years; changes historical component cost formula and removes freeing the prior captive by reusing component. Capture sources specified details per option; exact PHB formulation is not folded into XPHB.",
+                    "evidenceLocator": "$.spell[196].time; $.spell[196].range; $.spell[196].components; $.spell[196].duration; $.spell[196].entries[0]; $.spell[196].entries[1]; $.spell[196].entries[2]; $.spell[196].entries[3]; $.spell[196].savingThrow; $.spell[196].miscTags",
+                    "dependencies": "Step 2 save, immunity, conditions, movement/teleportation, perception/divination, breathing/aging, dispelling, and event termination; Step 3 statuette/object component identity.",
+                    "mechanic": "imprisonment_save_and_selected_form"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Incendiary Cloud",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[197]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A 20-foot-radius Sphere is Heavily Obscured and disperses in strong wind. On appearance, when cloud moves into a creatures space, when a creature enters, and at turn end, it makes a Dexterity save (once per turn) against 10d8 fire, half on success. At each caster turn start, cloud moves 10 feet in a chosen direction; concentration up to 1 minute.",
+            "structuredRootFields": {
+                "name": "Incendiary Cloud",
+                "source": "XPHB",
+                "page": 288,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 8,
+                "school": "C",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 150
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "A swirling cloud of embers and smoke fills a 20-foot-radius {@variantrule Sphere [Area of Effect]|XPHB|Sphere} centered on a point within range. The cloud's area is {@variantrule Heavily Obscured|XPHB}. It lasts for the duration or until a strong wind (like that created by {@spell Gust of Wind|XPHB}) disperses it.",
+                    "When the cloud appears, each creature in it makes a Dexterity saving throw, taking {@damage 10d8} Fire damage on a failed save or half as much damage on a successful one. A creature must also make this save when the {@variantrule Sphere [Area of Effect]|XPHB|Sphere} moves into its space and when it enters the {@variantrule Sphere [Area of Effect]|XPHB|Sphere} or ends its turn there. A creature makes this save only once per turn.",
+                    "The cloud moves 10 feet away from you in a direction you choose at the start of each of your turns."
+                ],
+                "damageInflict": [
+                    "fire"
+                ],
+                "savingThrow": [
+                    "dexterity"
+                ],
+                "miscTags": [
+                    "OBS"
+                ],
+                "areaTags": [
+                    "S"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R03",
+                        "R04",
+                        "R05",
+                        "R10",
+                        "R13",
+                        "R17",
+                        "R18",
+                        "R37"
+                    ],
+                    "interpretation": "A 20-foot-radius Sphere is Heavily Obscured and disperses in strong wind. On appearance, when cloud moves into a creatures space, when a creature enters, and at turn end, it makes a Dexterity save (once per turn) against 10d8 fire, half on success. At each caster turn start, cloud moves 10 feet in a chosen direction; concentration up to 1 minute.",
+                    "occurrenceId": "SPM-1920",
+                    "ambiguity": "PHB says the cloud spreads around corners and its trigger wording does not separately say cloud movement into a space; XPHB explicitly includes that trigger.",
+                    "evidenceLocator": "$.spell[197].time; $.spell[197].range; $.spell[197].components; $.spell[197].duration; $.spell[197].entries[0]; $.spell[197].entries[1]; $.spell[197].damageInflict; $.spell[197].savingThrow; $.spell[197].areaTags; $.spell[197].miscTags",
+                    "dependencies": "Step 2 area geometry, repeated event cadence, saves, damage, movement, visibility, and wind/environment rules.",
+                    "mechanic": "incendiary_cloud_moving_repeated_hazard"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Inflict Wounds",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[198]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A creature touched makes a Constitution save against 2d10 necrotic damage, half on success. Slots above 1st add 1d10.",
+            "structuredRootFields": {
+                "name": "Inflict Wounds",
+                "source": "XPHB",
+                "page": 288,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 1,
+                "school": "N",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "A creature you touch makes a Constitution saving throw, taking {@damage 2d10} Necrotic damage on a failed save or half as much damage on a successful one."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "The damage increases by {@scaledamage 2d10|1-9|1d10} for each spell slot level above 1."
+                        ]
+                    }
+                ],
+                "damageInflict": [
+                    "necrotic"
+                ],
+                "savingThrow": [
+                    "constitution"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R05",
+                        "R10",
+                        "R22"
+                    ],
+                    "interpretation": "A creature touched makes a Constitution save against 2d10 necrotic damage, half on success. Slots above 1st add 1d10.",
+                    "occurrenceId": "SPM-1921",
+                    "ambiguity": "PHB version instead uses a melee spell attack for 3d10 necrotic and scales +1d10 per slot; XPHB changes both resolution gate and base damage.",
+                    "evidenceLocator": "$.spell[198].time; $.spell[198].range; $.spell[198].components; $.spell[198].duration; $.spell[198].entries[0]; $.spell[198].entriesHigherLevel[0].entries[0]; $.spell[198].damageInflict; $.spell[198].savingThrow",
+                    "dependencies": "Step 2 touch targeting, Constitution save, typed damage, and slot scaling.",
+                    "mechanic": "inflict_wounds_save_damage"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Insect Plague",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[199]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A 20-foot-radius Sphere of locusts is lightly obscured and difficult terrain for up to 10 minutes concentration. On appearance and when a creature first enters on a turn or ends its turn, it makes a Constitution save against 4d10 piercing damage, half on success, at most once per turn. Slots above 5th add 1d10.",
+            "structuredRootFields": {
+                "name": "Insect Plague",
+                "source": "XPHB",
+                "page": 289,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 5,
+                "school": "C",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 300
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "a locust"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 10
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "Swarming locusts fill a 20-foot-radius {@variantrule Sphere [Area of Effect]|XPHB|Sphere} centered on a point you choose within range. The {@variantrule Sphere [Area of Effect]|XPHB|Sphere} remains for the duration, and its area is {@variantrule Lightly Obscured|XPHB} and {@variantrule Difficult Terrain|XPHB}.",
+                    "When the swarm appears, each creature in it makes a Constitution saving throw, taking {@damage 4d10} Piercing damage on a failed save or half as much damage on a successful one. A creature also makes this save when it enters the spell's area for the first time on a turn or ends its turn there. A creature makes this save only once per turn."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "The damage increases by {@scaledamage 4d10|5-9|1d10} for each spell slot level above 5."
+                        ]
+                    }
+                ],
+                "damageInflict": [
+                    "piercing"
+                ],
+                "savingThrow": [
+                    "constitution"
+                ],
+                "miscTags": [
+                    "DFT",
+                    "OBS"
+                ],
+                "areaTags": [
+                    "S"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R03",
+                        "R04",
+                        "R05",
+                        "R10",
+                        "R18",
+                        "R22",
+                        "R37"
+                    ],
+                    "interpretation": "A 20-foot-radius Sphere of locusts is lightly obscured and difficult terrain for up to 10 minutes concentration. On appearance and when a creature first enters on a turn or ends its turn, it makes a Constitution save against 4d10 piercing damage, half on success, at most once per turn. Slots above 5th add 1d10.",
+                    "occurrenceId": "SPM-1922",
+                    "ambiguity": "PHB says the sphere spreads around corners; XPHB omits that clause. Swarming locust description does not itself establish independently acting summoned creatures; retain as area effect absent stat-block evidence.",
+                    "evidenceLocator": "$.spell[199].time; $.spell[199].range; $.spell[199].components; $.spell[199].duration; $.spell[199].entries[0]; $.spell[199].entries[1]; $.spell[199].entriesHigherLevel[0].entries[0]; $.spell[199].damageInflict; $.spell[199].savingThrow; $.spell[199].areaTags; $.spell[199].miscTags",
+                    "dependencies": "Step 2 area geometry, terrain, obscuration, event cadence, saves, typed damage, and scaling. Locusts are described as spell-area hazard; no independent creature stat block or actions are supplied; no monster record dependency established.",
+                    "mechanic": "insect_plague_persistent_swarm_hazard"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Invisibility",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[200]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A touched creature becomes Invisible for up to 1 hour concentration; effect ends immediately after target makes an attack roll, deals damage, or casts a spell. Each slot above 2nd adds one target.",
+            "structuredRootFields": {
+                "name": "Invisibility",
+                "source": "XPHB",
+                "page": 289,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "DrDe-TDoN",
+                    "DrDe-TFV",
+                    "UtHftLH"
+                ],
+                "level": 2,
+                "school": "I",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "an eyelash in gum arabic"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "A creature you touch has the {@condition Invisible|XPHB} condition until the spell ends. The spell ends early immediately after the target makes an attack roll, deals damage, or casts a spell."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "You can target one additional creature for each spell slot level above 2."
+                        ]
+                    }
+                ],
+                "conditionInflict": [
+                    "invisible"
+                ],
+                "miscTags": [
+                    "SCT"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R11",
+                        "R17",
+                        "R18",
+                        "R19",
+                        "R21"
+                    ],
+                    "interpretation": "A touched creature becomes Invisible for up to 1 hour concentration; effect ends immediately after target makes an attack roll, deals damage, or casts a spell. Each slot above 2nd adds one target.",
+                    "occurrenceId": "SPM-1923",
+                    "ambiguity": "PHB also expressly extends invisibility to objects worn/carried by target; XPHB names creature target only and adds dealing damage as a break condition.",
+                    "evidenceLocator": "$.spell[200].time; $.spell[200].range; $.spell[200].components; $.spell[200].duration; $.spell[200].entries[0]; $.spell[200].entriesHigherLevel[0].entries[0]; $.spell[200].conditionInflict; $.spell[200].miscTags",
+                    "dependencies": "Step 2 Invisible condition, attack/damage/casting events, concentration, and target-count scaling.",
+                    "mechanic": "invisibility_target_state_and_break_conditions"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Jallarzi's Storm of Radiance",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[201]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A 10-foot-radius, 40-foot-high Cylinder causes Blinded and Deafened and prevents casting spells with Verbal components while within it. On appearance and when a creature first enters on a turn or ends its turn, once per turn, it makes a Constitution save against 2d10 radiant plus 2d10 thunder damage, half on success. Slots above 5th add 1d10 to each damage type.",
+            "structuredRootFields": {
+                "name": "Jallarzi's Storm of Radiance",
+                "source": "XPHB",
+                "page": 289,
+                "level": 5,
+                "school": "V",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 120
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "a pinch of phosphorus"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "You unleash a storm of flashing light and raging thunder in a 10-foot-radius, 40-foot-high {@variantrule Cylinder [Area of Effect]|XPHB|Cylinder} centered on a point you can see within range. While in this area, creatures have the {@condition Blinded|XPHB} and {@condition Deafened|XPHB} conditions, and they can't cast spells with a Verbal component.",
+                    "When the storm appears, each creature in it makes a Constitution saving throw, taking {@damage 2d10} Radiant damage and {@damage 2d10} Thunder damage on a failed save or half as much damage on a successful one. A creature also makes this save when it enters the spell's area for the first time on a turn or ends its turn there. A creature makes this save only once per turn."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "The Radiant and Thunder damage increase by {@scaledamage 2d10|5-9|1d10} for each spell slot level above 5."
+                        ]
+                    }
+                ],
+                "damageInflict": [
+                    "radiant",
+                    "thunder"
+                ],
+                "conditionInflict": [
+                    "blinded",
+                    "deafened"
+                ],
+                "savingThrow": [
+                    "constitution"
+                ],
+                "miscTags": [
+                    "SGT"
+                ],
+                "areaTags": [
+                    "Y"
+                ],
+                "hasFluffImages": true
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R03",
+                        "R04",
+                        "R05",
+                        "R10",
+                        "R11",
+                        "R17",
+                        "R18",
+                        "R22",
+                        "R38"
+                    ],
+                    "interpretation": "A 10-foot-radius, 40-foot-high Cylinder causes Blinded and Deafened and prevents casting spells with Verbal components while within it. On appearance and when a creature first enters on a turn or ends its turn, once per turn, it makes a Constitution save against 2d10 radiant plus 2d10 thunder damage, half on success. Slots above 5th add 1d10 to each damage type.",
+                    "occurrenceId": "SPM-1924",
+                    "ambiguity": "XPHB-only in reviewed catalog; no PHB counterpart established in this selection.",
+                    "evidenceLocator": "$.spell[201].time; $.spell[201].range; $.spell[201].components; $.spell[201].duration; $.spell[201].entries[0]; $.spell[201].entries[1]; $.spell[201].entriesHigherLevel[0].entries[0]; $.spell[201].damageInflict; $.spell[201].savingThrow; $.spell[201].conditionInflict; $.spell[201].areaTags; $.spell[201].miscTags",
+                    "dependencies": "Step 2 area geometry, repeated triggers, conditions, spellcasting component restriction, saves, typed damage, and scaling.",
+                    "mechanic": "storm_of_radiance_repeated_area_disruption"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Jump",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[202]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Touch a willing creature; once on each of its turns for 1 minute it can jump up to 30 feet by spending 10 feet of movement. Each slot above 1st adds a target; no concentration.",
+            "structuredRootFields": {
+                "name": "Jump",
+                "source": "XPHB",
+                "page": 290,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "UtHftLH"
+                ],
+                "level": 1,
+                "school": "T",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "bonus"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "a grasshopper's hind leg"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 1
+                        }
+                    }
+                ],
+                "entries": [
+                    "You touch a willing creature. Once on each of its turns until the spell ends, that creature can jump up to 30 feet by spending 10 feet of movement."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "You can target one additional creature for each spell slot level above 1."
+                        ]
+                    }
+                ],
+                "miscTags": [
+                    "SCT"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R12",
+                        "R13",
+                        "R17",
+                        "R18",
+                        "R21"
+                    ],
+                    "interpretation": "Touch a willing creature; once on each of its turns for 1 minute it can jump up to 30 feet by spending 10 feet of movement. Each slot above 1st adds a target; no concentration.",
+                    "occurrenceId": "SPM-1925",
+                    "ambiguity": "PHB Jump takes an action and triples jump distance; XPHB is a Bonus Action with one 30-foot jump per turn by spending 10 feet movement.",
+                    "evidenceLocator": "$.spell[202].time; $.spell[202].range; $.spell[202].components; $.spell[202].duration; $.spell[202].entries[0]; $.spell[202].entriesHigherLevel[0].entries[0]; $.spell[202].miscTags",
+                    "dependencies": "Step 2 willing-target eligibility, movement budget, turn frequency, and upcast target count.",
+                    "mechanic": "jump_once_per_turn_movement_budget"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Knock",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[203]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Choose a visible object preventing access: mundane lock/stuck/barred state becomes unlocked/unstuck/unbarred, but only one lock is affected if multiple. Arcane Lock is suppressed for 10 minutes. A loud knock is audible up to 300 feet; object opens/closes if applicable.",
+            "structuredRootFields": {
+                "name": "Knock",
+                "source": "XPHB",
+                "page": 290,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "DrDe-BD",
+                    "DrDe-FWtVC",
+                    "DrDe-TDoN"
+                ],
+                "level": 2,
+                "school": "T",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 60
+                    }
+                },
+                "components": {
+                    "v": true
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "Choose an object that you can see within range. The object can be a door, a box, a chest, a set of manacles, a padlock, or another object that contains a mundane or magical means that prevents access.",
+                    "A target that is held shut by a mundane lock or that is stuck or barred becomes unlocked, unstuck, or unbarred. If the object has multiple locks, only one of them is unlocked.",
+                    "If the target is held shut by {@spell Arcane Lock|XPHB}, that spell is suppressed for 10 minutes, during which time the target can be opened and closed.",
+                    "When you cast the spell, a loud knock, audible up to 300 feet away, emanates from the target."
+                ],
+                "miscTags": [
+                    "OBJ",
+                    "SGT"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R17",
+                        "R18",
+                        "R36",
+                        "R37",
+                        "R39"
+                    ],
+                    "interpretation": "Choose a visible object preventing access: mundane lock/stuck/barred state becomes unlocked/unstuck/unbarred, but only one lock is affected if multiple. Arcane Lock is suppressed for 10 minutes. A loud knock is audible up to 300 feet; object opens/closes if applicable.",
+                    "occurrenceId": "SPM-1926",
+                    "ambiguity": "PHB and XPHB mechanics align; XPHB presents the spell as a Magic action.",
+                    "evidenceLocator": "$.spell[203].time; $.spell[203].range; $.spell[203].components; $.spell[203].duration; $.spell[203].entries[0]; $.spell[203].miscTags",
+                    "dependencies": "Step 2 object access/lock states, magical suppression, audible sound range, and action timing.",
+                    "mechanic": "knock_object_access_and_arcane_lock_suppression"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Legend Lore",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[204]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Name or describe a famous person, place, or object and receive a brief accurate account of significant lore; detail depends on existing knowledge and may be poetic/figurative. If subject is not genuinely famous, spell yields no lore (XPHB gives a sad-trombone cue). Costly incense and ivory-strip materials are consumed; 10-minute casting.",
+            "structuredRootFields": {
+                "name": "Legend Lore",
+                "source": "XPHB",
+                "page": 290,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 5,
+                "school": "D",
+                "time": [
+                    {
+                        "number": 10,
+                        "unit": "minute"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "self"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "incense worth 250+ GP, which the spell consumes, and four ivory strips worth 50+ GP each",
+                        "cost": 25000,
+                        "consume": true
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "Name or describe a famous person, place, or object. The spell brings to your mind a brief summary of the significant lore about that famous thing, as described by the DM.",
+                    "The lore might consist of important details, amusing revelations, or even secret lore that has never been widely known. The more information you already know about the thing, the more precise and detailed the information you receive is. That information is accurate but might be couched in figurative language or poetry, as determined by the DM.",
+                    "If the famous thing you chose isn't actually famous, you hear sad musical notes played on a trombone, and the spell fails."
+                ],
+                "miscTags": [
+                    "OBJ"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "U32"
+                    ],
+                    "interpretation": "Name or describe a famous person, place, or object and receive a brief accurate account of significant lore; detail depends on existing knowledge and may be poetic/figurative. If subject is not genuinely famous, spell yields no lore (XPHB gives a sad-trombone cue). Costly incense and ivory-strip materials are consumed; 10-minute casting.",
+                    "occurrenceId": "SPM-1927",
+                    "ambiguity": "PHB says no information for a subject lacking legendary importance; XPHB supplies an explicit nonmechanical sad-trombone cue when not famous. U32 captures bounded lore result, not the cue.",
+                    "evidenceLocator": "$.spell[204].time; $.spell[204].range; $.spell[204].components; $.spell[204].duration; $.spell[204].entries[0]; $.spell[204].miscTags",
+                    "dependencies": "Step 2 divination result, source-defined fame/knowledge criteria, and consumed costly components.",
+                    "mechanic": "legend_lore_divination"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Leomund's Secret Chest",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[205]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Hide one specified rare chest and contents (up to 12 cubic feet nonliving material) on Ethereal Plane; caster uses tiny replica as a Magic action to recall it to unoccupied ground within 5 feet or return it. Spell can be ended by recasting, dispelling, or cumulative chance after 60 days; on end, an Ethereal chest remains there for recovery. Chest and replica have costly unconsumed material requirements.",
+            "structuredRootFields": {
+                "name": "Leomund's Secret Chest",
+                "source": "XPHB",
+                "page": 290,
+                "srd52": "Secret Chest",
+                "basicRules2024": true,
+                "level": 4,
+                "school": "C",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "a chest, 3 feet by 2 feet by 2 feet, constructed from rare materials worth 5,000+ GP, and a Tiny replica of the chest made from the same materials worth 50+ GP",
+                        "cost": 500000
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "permanent",
+                        "ends": [
+                            "dispel"
+                        ]
+                    }
+                ],
+                "entries": [
+                    "You hide a chest and all its contents on the Ethereal Plane. You must touch the chest and the miniature replica that serve as Material components for the spell. The chest can contain up to 12 cubic feet of nonliving material (3 feet by 2 feet by 2 feet).",
+                    "While the chest remains on the Ethereal Plane, you can take a {@action Magic|XPHB} action and touch the replica to recall the chest. It appears in an unoccupied space on the ground within 5 feet of you. You can send the chest back to the Ethereal Plane by taking a {@action Magic|XPHB} action to touch the chest and the replica.",
+                    "After 60 days, there is a cumulative {@chance 5|||Effect ends!|Effect continues} chance at the end of each day that the spell ends. The spell also ends if you cast this spell again or if the Tiny replica chest is destroyed. If the spell ends and the larger chest is on the Ethereal Plane, the chest remains there for you or someone else to find."
+                ],
+                "miscTags": [
+                    "OBJ",
+                    "PRM",
+                    "UA"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R13",
+                        "R17",
+                        "R18",
+                        "R19",
+                        "R20",
+                        "R36",
+                        "U33"
+                    ],
+                    "interpretation": "Hide one specified rare chest and contents (up to 12 cubic feet nonliving material) on Ethereal Plane; caster uses tiny replica as a Magic action to recall it to unoccupied ground within 5 feet or return it. Spell can be ended by recasting, dispelling, or cumulative chance after 60 days; on end, an Ethereal chest remains there for recovery. Chest and replica have costly unconsumed material requirements.",
+                    "occurrenceId": "SPM-1928",
+                    "ambiguity": "The “cumulative 5 percent chance” wording does not specify a probability procedure; preserve without deriving cumulative odds. PHB permits ending by Action but says chest left Ethereal after spell ends is irretrievably lost; XPHB instead says it remains there to be found.",
+                    "evidenceLocator": "$.spell[205].time; $.spell[205].range; $.spell[205].components; $.spell[205].duration; $.spell[205].entries[0]; $.spell[205].entries[1]; $.spell[205].entries[2]; $.spell[205].miscTags",
+                    "dependencies": "Step 2 extradimensional location, action timing, lifecycle/probability, Ethereal Plane, and placement; Step 3 chest/replica identity, size, contents, and costs.",
+                    "mechanic": "secret_chest_extradimensional_storage_lifecycle"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Leomund's Tiny Hut",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[206]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A stationary 10-foot Emanation springs around caster for 8 hours; casting fails unless it fully encapsulates all creatures in the area. Creatures/objects inside at casting pass freely; all others are barred. Spells of level 3 or lower cannot be cast through and effects cannot extend into it. Interior stays comfortable/dry; caster chooses Dim Light or Darkness without action, color, and opacity (opaque outside, transparent inside). Ends if caster leaves or recasts; ritual.",
+            "structuredRootFields": {
+                "name": "Leomund's Tiny Hut",
+                "source": "XPHB",
+                "page": 291,
+                "srd52": "Tiny Hut",
+                "basicRules2024": true,
+                "level": 3,
+                "school": "V",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "minute"
+                    }
+                ],
+                "range": {
+                    "type": "emanation",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 10
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "a crystal bead"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 8
+                        }
+                    }
+                ],
+                "meta": {
+                    "ritual": true
+                },
+                "entries": [
+                    "A 10-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} springs into existence around you and remains stationary for the duration. The spell fails when you cast it if the {@variantrule Emanation [Area of Effect]|XPHB|Emanation} isn't big enough to fully encapsulate all creatures in its area.",
+                    "Creatures and objects within the {@variantrule Emanation [Area of Effect]|XPHB|Emanation} when you cast the spell can move through it freely. All other creatures and objects are barred from passing through it. Spells of level 3 or lower can't be cast through it, and the effects of such spells can't extend into it.",
+                    "The atmosphere inside the {@variantrule Emanation [Area of Effect]|XPHB|Emanation} is comfortable and dry, regardless of the weather outside. Until the spell ends, you can command the interior to have {@variantrule Dim Light|XPHB} or {@variantrule Darkness|XPHB} (no action required). The {@variantrule Emanation [Area of Effect]|XPHB|Emanation} is opaque from the outside and of any color you choose, but it's transparent from the inside.",
+                    "The spell ends early if you leave the {@variantrule Emanation [Area of Effect]|XPHB|Emanation} or if you cast it again."
+                ],
+                "miscTags": [
+                    "LGT"
+                ],
+                "areaTags": [
+                    "S"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R02",
+                        "R03",
+                        "R17",
+                        "R18",
+                        "R19",
+                        "R37",
+                        "R38",
+                        "R47"
+                    ],
+                    "interpretation": "A stationary 10-foot Emanation springs around caster for 8 hours; casting fails unless it fully encapsulates all creatures in the area. Creatures/objects inside at casting pass freely; all others are barred. Spells of level 3 or lower cannot be cast through and effects cannot extend into it. Interior stays comfortable/dry; caster chooses Dim Light or Darkness without action, color, and opacity (opaque outside, transparent inside). Ends if caster leaves or recasts; ritual.",
+                    "occurrenceId": "SPM-1929",
+                    "ambiguity": "PHB uses an immobile dome with capacity caster plus nine Medium-or-smaller creatures; XPHB uses an Emanation and fails if not large enough to encapsulate occupants, without the numeric nine limit; spell/effect barrier only applies to spells level 3 or lower in XPHB.",
+                    "evidenceLocator": "$.spell[206].time; $.spell[206].range; $.spell[206].components; $.spell[206].duration; $.spell[206].entries[0]; $.spell[206].entries[1]; $.spell[206].entries[2]; $.spell[206].entries[3]; $.spell[206].miscTags; $.spell[206].areaTags",
+                    "dependencies": "Step 2 area geometry, boundary permeability, spellcasting/effect restrictions, interior environment/light, ritual and lifecycle.",
+                    "mechanic": "tiny_hut_stationary_boundary_and_interior_controls"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Lesser Restoration",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[207]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Touch a creature and end one of Blinded, Deafened, Paralyzed, or Poisoned; XPHB casting time is Bonus Action.",
+            "structuredRootFields": {
+                "name": "Lesser Restoration",
+                "source": "XPHB",
+                "page": 291,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "UtHftLH"
+                ],
+                "level": 2,
+                "school": "A",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "bonus"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "You touch a creature and end one condition on it: {@condition Blinded|XPHB}, {@condition Deafened|XPHB}, {@condition Paralyzed|XPHB}, or {@condition Poisoned|XPHB}."
+                ],
+                "areaTags": [
+                    "ST"
+                ],
+                "hasFluffImages": true
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R11",
+                        "R17"
+                    ],
+                    "interpretation": "Touch a creature and end one of Blinded, Deafened, Paralyzed, or Poisoned; XPHB casting time is Bonus Action.",
+                    "occurrenceId": "SPM-1930",
+                    "ambiguity": "PHB uses an Action and additionally permits ending one disease; XPHB removes the disease option.",
+                    "evidenceLocator": "$.spell[207].time; $.spell[207].range; $.spell[207].components; $.spell[207].duration; $.spell[207].entries[0]",
+                    "dependencies": "Step 2 condition removal and Bonus Action economy.",
+                    "mechanic": "lesser_restoration_condition_removal"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Levitate",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[208]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "One visible creature or loose object of casters choice rises vertically up to 20 feet and is suspended; object limit 500 pounds. Unwilling creature makes Constitution save to resist. Target can move only by pushing/pulling a fixed object within reach as if climbing; caster can change its altitude by up to 20 feet on caster turn, using Magic action if target is another creature. At end, aloft target floats gently down.",
+            "structuredRootFields": {
+                "name": "Levitate",
+                "source": "XPHB",
+                "page": 291,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 2,
+                "school": "T",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 60
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "a metal spring"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 10
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "One creature or loose object of your choice that you can see within range rises vertically up to 20 feet and remains suspended there for the duration. The spell can levitate an object that weighs up to 500 pounds. An unwilling creature that succeeds on a Constitution saving throw is unaffected.",
+                    "The target can move only by pushing or pulling against a fixed object or surface within reach (such as a wall or a ceiling), which allows it to move as if it were climbing. You can change the target's altitude by up to 20 feet in either direction on your turn. If you are the target, you can move up or down as part of your move. Otherwise, you can take a {@action Magic|XPHB} action to move the target, which must remain within the spell's range.",
+                    "When the spell ends, the target floats gently to the ground if it is still aloft."
+                ],
+                "savingThrow": [
+                    "constitution"
+                ],
+                "miscTags": [
+                    "OBJ",
+                    "SGT",
+                    "UA"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R05",
+                        "R12",
+                        "R13",
+                        "R17",
+                        "R18",
+                        "R19",
+                        "R36"
+                    ],
+                    "interpretation": "One visible creature or loose object of casters choice rises vertically up to 20 feet and is suspended; object limit 500 pounds. Unwilling creature makes Constitution save to resist. Target can move only by pushing/pulling a fixed object within reach as if climbing; caster can change its altitude by up to 20 feet on caster turn, using Magic action if target is another creature. At end, aloft target floats gently down.",
+                    "occurrenceId": "SPM-1931",
+                    "ambiguity": "PHB specifies caster action rather than Magic action for moving another target; source differentiates self-target movement from another creature.",
+                    "evidenceLocator": "$.spell[208].time; $.spell[208].range; $.spell[208].components; $.spell[208].duration; $.spell[208].entries[0]; $.spell[208].savingThrow; $.spell[208].miscTags",
+                    "dependencies": "Step 2 target eligibility, Constitution save, movement/altitude, object weight/state, action timing, and termination.",
+                    "mechanic": "levitate_target_or_object_vertical_control"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Light",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[209]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Touch one Large-or-smaller object not worn or carried by someone else; it emits chosen-color Bright Light 20 feet and Dim Light 20 more. Opaque cover blocks light. Ends on recasting; XPHB specifies cantrip casting time and no separate dismissal.",
+            "structuredRootFields": {
+                "name": "Light",
+                "source": "XPHB",
+                "page": 292,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "UtHftLH"
+                ],
+                "level": 0,
+                "school": "V",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "m": "a firefly or phosphorescent moss"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        }
+                    }
+                ],
+                "entries": [
+                    "You touch one Large or smaller object that isn't being worn or carried by someone else. Until the spell ends, the object sheds {@variantrule Bright Light|XPHB} in a 20-foot radius and {@variantrule Dim Light|XPHB} for an additional 20 feet. The light can be colored as you like.",
+                    "Covering the object with something opaque blocks the light. The spell ends if you cast it again."
+                ],
+                "miscTags": [
+                    "LGT",
+                    "OBJ"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R16",
+                        "R17",
+                        "R18",
+                        "R19",
+                        "R36",
+                        "R37"
+                    ],
+                    "interpretation": "Touch one Large-or-smaller object not worn or carried by someone else; it emits chosen-color Bright Light 20 feet and Dim Light 20 more. Opaque cover blocks light. Ends on recasting; XPHB specifies cantrip casting time and no separate dismissal.",
+                    "occurrenceId": "SPM-1932",
+                    "ambiguity": "PHB allows an object up to 10 feet in any dimension, allows a hostile holder a Dexterity save, and allows dismissal as an action; XPHB uses Large-or-smaller and excludes items worn/carried by someone else, without save/dismiss clause.",
+                    "evidenceLocator": "$.spell[209].time; $.spell[209].range; $.spell[209].components; $.spell[209].duration; $.spell[209].entries[0]; $.spell[209].entries[1]; $.spell[209].miscTags",
+                    "dependencies": "Step 2 object size/ownership, illumination, cover/visibility, and recasting replacement.",
+                    "mechanic": "light_object_illumination_and_replacement"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Lightning Arrow",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[210]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Immediately after hitting or missing with a ranged weapon attack, transform the weapon/ammunition into a lightning bolt; replace normal attack damage/effects with 4d8 lightning to target on hit or half on miss, plus 2d8 lightning to creatures within 10 feet on failed Dexterity saves (half on success). Weapon/ammunition returns to normal. Slots above 3rd add 1d8 to both damage amounts.",
+            "structuredRootFields": {
+                "name": "Lightning Arrow",
+                "source": "XPHB",
+                "page": 292,
+                "level": 3,
+                "school": "T",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "bonus",
+                        "condition": "which you take immediately after hitting or missing a target with a ranged attack using a weapon"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "self"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "As your attack hits or misses the target, the weapon or ammunition you're using transforms into a lightning bolt. Instead of taking any damage or other effects from the attack, the target takes {@damage 4d8} Lightning damage on a hit or half as much damage on a miss. Each creature within 10 feet of the target then makes a Dexterity saving throw, taking {@damage 2d8} Lightning damage on a failed save or half as much damage on a successful one.",
+                    "The weapon or ammunition then returns to its normal form."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "The damage for both effects of the spell increases by {@scaledamage 4d8;2d8|3-9|1d8} for each spell slot level above 3."
+                        ]
+                    }
+                ],
+                "damageInflict": [
+                    "lightning"
+                ],
+                "savingThrow": [
+                    "dexterity"
+                ],
+                "areaTags": [
+                    "S"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R04",
+                        "R05",
+                        "R08",
+                        "R10",
+                        "R15",
+                        "R17",
+                        "R19",
+                        "R22"
+                    ],
+                    "interpretation": "Immediately after hitting or missing with a ranged weapon attack, transform the weapon/ammunition into a lightning bolt; replace normal attack damage/effects with 4d8 lightning to target on hit or half on miss, plus 2d8 lightning to creatures within 10 feet on failed Dexterity saves (half on success). Weapon/ammunition returns to normal. Slots above 3rd add 1d8 to both damage amounts.",
+                    "occurrenceId": "SPM-1933",
+                    "ambiguity": "PHB stores the spell with concentration up to 1 minute until next ranged weapon attack; XPHB only permits immediate casting after a hit or miss and replaces attack effects.",
+                    "evidenceLocator": "$.spell[210].time; $.spell[210].range; $.spell[210].components; $.spell[210].duration; $.spell[210].entries[0]; $.spell[210].entries[1]; $.spell[210].entriesHigherLevel[0].entries[0]; $.spell[210].damageInflict; $.spell[210].savingThrow; $.spell[210].areaTags",
+                    "dependencies": "Step 2 attack outcome, triggered spell timing, transformation, target routing, area, saves, damage, and scaling; Step 3 weapon/ammunition reference.",
+                    "mechanic": "lightning_arrow_attack_replacement_and_splash"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Lightning Bolt",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[211]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "A 100-foot-long, 5-foot-wide Line in chosen direction deals 8d6 lightning, Dexterity save half; uncarried flammable objects ignite. Each slot above 3rd adds 1d6.",
+            "structuredRootFields": {
+                "name": "Lightning Bolt",
+                "source": "XPHB",
+                "page": 292,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "DrDe-SD",
+                    "UtHftLH"
+                ],
+                "level": 3,
+                "school": "V",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "line",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 100
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "a bit of fur and a crystal rod"
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "A stroke of lightning forming a 100-foot-long, 5-foot-wide {@variantrule Line [Area of Effect]|XPHB|Line} blasts out from you in a direction you choose. Each creature in the {@variantrule Line [Area of Effect]|XPHB|Line} makes a Dexterity saving throw, taking {@damage 8d6} Lightning damage on a failed save or half as much damage on a successful one."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "The damage increases by {@scaledamage 8d6|3-9|1d6} for each spell slot level above 3."
+                        ]
+                    }
+                ],
+                "damageInflict": [
+                    "lightning"
+                ],
+                "savingThrow": [
+                    "dexterity"
+                ],
+                "miscTags": [
+                    "OBJ"
+                ],
+                "areaTags": [
+                    "L"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R03",
+                        "R05",
+                        "R10",
+                        "R22",
+                        "R36",
+                        "R37"
+                    ],
+                    "interpretation": "A 100-foot-long, 5-foot-wide Line in chosen direction deals 8d6 lightning, Dexterity save half; uncarried flammable objects ignite. Each slot above 3rd adds 1d6.",
+                    "occurrenceId": "SPM-1934",
+                    "ambiguity": "PHB and XPHB core damage and ignition mechanics align.",
+                    "evidenceLocator": "$.spell[211].time; $.spell[211].range; $.spell[211].components; $.spell[211].duration; $.spell[211].entries[0]; $.spell[211].entriesHigherLevel[0].entries[0]; $.spell[211].damageInflict; $.spell[211].savingThrow; $.spell[211].areaTags; $.spell[211].miscTags",
+                    "dependencies": "Step 2 area geometry, saves, typed damage, fire ignition, carried-object state, and scaling.",
+                    "mechanic": "lightning_bolt_line_damage_and_ignition"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Locate Animals or Plants",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[212]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Name or describe a specific kind of Beast, Plant creature, or nonmagical plant; learn direction and distance to the closest one within 5 miles. Ritual; instantaneous result.",
+            "structuredRootFields": {
+                "name": "Locate Animals or Plants",
+                "source": "XPHB",
+                "page": 292,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 2,
+                "school": "D",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "self"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "fur from a bloodhound"
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "meta": {
+                    "ritual": true
+                },
+                "entries": [
+                    "Describe or name a specific kind of Beast, Plant creature, or nonmagical plant. You learn the direction and distance to the closest creature or plant of that kind within 5 miles, if any are present."
+                ],
+                "affectsCreatureType": [
+                    "beast",
+                    "plant"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R42"
+                    ],
+                    "interpretation": "Name or describe a specific kind of Beast, Plant creature, or nonmagical plant; learn direction and distance to the closest one within 5 miles. Ritual; instantaneous result.",
+                    "occurrenceId": "SPM-1935",
+                    "ambiguity": "PHB says “beast or plant”; XPHB explicitly says “Beast, Plant creature, or nonmagical plant,” which may distinguish creature type from ordinary plant; retain wording distinction.",
+                    "evidenceLocator": "$.spell[212].time; $.spell[212].range; $.spell[212].components; $.spell[212].duration; $.spell[212].entries[0]",
+                    "dependencies": "Step 2 creature/plant categories, kind matching, detection, direction, distance, and ritual casting.",
+                    "mechanic": "locate_named_kind_within_radius"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Locate Creature",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[213]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "For 1 hour concentration, sense direction to a familiar/known creature within 1,000 feet and direction of movement. Can seek a specific creature seen up close (within 30 feet) at least once or nearest creature of described kind. Cannot locate while target is in another form; any thickness of lead blocks direct path.",
+            "structuredRootFields": {
+                "name": "Locate Creature",
+                "source": "XPHB",
+                "page": 292,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 4,
+                "school": "D",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "self"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "fur from a bloodhound"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "Describe or name a creature that is familiar to you. You sense the direction to the creature's location if that creature is within 1,000 feet of you. If the creature is moving, you know the direction of its movement.",
+                    "The spell can locate a specific creature known to you or the nearest creature of a specific kind (such as a human or a unicorn) if you have seen such a creature up close—within 30 feet—at least once. If the creature you described or named is in a different form, such as under the effects of a {@spell Flesh to Stone|XPHB} or {@spell Polymorph|XPHB} spell, this spell doesn't locate the creature.",
+                    "This spell can't locate a creature if any thickness of lead blocks a direct path between you and the creature."
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R42",
+                        "R37"
+                    ],
+                    "interpretation": "For 1 hour concentration, sense direction to a familiar/known creature within 1,000 feet and direction of movement. Can seek a specific creature seen up close (within 30 feet) at least once or nearest creature of described kind. Cannot locate while target is in another form; any thickness of lead blocks direct path.",
+                    "occurrenceId": "SPM-1936",
+                    "ambiguity": "PHB specifies running water at least 10 feet wide blocks; XPHB substitutes any thickness of lead. Do not combine the version-specific barriers.",
+                    "evidenceLocator": "$.spell[213].time; $.spell[213].range; $.spell[213].components; $.spell[213].duration; $.spell[213].entries[0]",
+                    "dependencies": "Step 2 detection/range, familiarity and prior-seeing criteria, form change, movement direction, and lead barrier.",
+                    "mechanic": "locate_familiar_creature_with_form_and_barrier_limits"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Locate Object",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[214]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "For 10 minutes concentration, sense direction/location and movement direction of a familiar object within 1,000 feet. Seek an object seen within 30 feet at least once or nearest object of a kind; any thickness of lead blocks direct path.",
+            "structuredRootFields": {
+                "name": "Locate Object",
+                "source": "XPHB",
+                "page": 293,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "FRAiF"
+                ],
+                "level": 2,
+                "school": "D",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "self"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "a forked twig"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 10
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "Describe or name an object that is familiar to you. You sense the direction to the object's location if that object is within 1,000 feet of you. If the object is in motion, you know the direction of its movement.",
+                    "The spell can locate a specific object known to you if you have seen it up close—within 30 feet—at least once. Alternatively, the spell can locate the nearest object of a particular kind, such as a certain kind of apparel, jewelry, furniture, tool, or weapon.",
+                    "This spell can't locate an object if any thickness of lead blocks a direct path between you and the object."
+                ],
+                "miscTags": [
+                    "OBJ"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R36",
+                        "R37",
+                        "R42"
+                    ],
+                    "interpretation": "For 10 minutes concentration, sense direction/location and movement direction of a familiar object within 1,000 feet. Seek an object seen within 30 feet at least once or nearest object of a kind; any thickness of lead blocks direct path.",
+                    "occurrenceId": "SPM-1937",
+                    "ambiguity": "PHB says a thin sheet of lead blocks; XPHB says any thickness of lead.",
+                    "evidenceLocator": "$.spell[214].time; $.spell[214].range; $.spell[214].components; $.spell[214].duration; $.spell[214].entries[0]; $.spell[214].miscTags",
+                    "dependencies": "Step 2 object identity/familiarity, detection, range/direction, and lead barrier.",
+                    "mechanic": "locate_object_with_familiarity_and_lead_limit"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Longstrider",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[215]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Touch a creature; its Speed increases by 10 feet for 1 hour. Each slot above 1st adds one target.",
+            "structuredRootFields": {
+                "name": "Longstrider",
+                "source": "XPHB",
+                "page": 293,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "UtHftLH"
+                ],
+                "level": 1,
+                "school": "T",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "a pinch of dirt"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        }
+                    }
+                ],
+                "entries": [
+                    "You touch a creature. The target's {@variantrule Speed|XPHB} increases by 10 feet until the spell ends."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "You can target one additional creature for each spell slot level above 1."
+                        ]
+                    }
+                ],
+                "miscTags": [
+                    "SCT"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R12",
+                        "R18",
+                        "R21"
+                    ],
+                    "interpretation": "Touch a creature; its Speed increases by 10 feet for 1 hour. Each slot above 1st adds one target.",
+                    "occurrenceId": "SPM-1938",
+                    "ambiguity": "PHB and XPHB mechanics align.",
+                    "evidenceLocator": "$.spell[215].time; $.spell[215].range; $.spell[215].components; $.spell[215].duration; $.spell[215].entries[0]; $.spell[215].entriesHigherLevel[0].entries[0]; $.spell[215].miscTags",
+                    "dependencies": "Step 2 target selection, Speed modifier, duration, and target-count scaling.",
+                    "mechanic": "longstrider_speed_increase_and_target_scaling"
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Mage Armor",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[216]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Touch a willing creature not wearing armor; its base AC becomes 13 + Dexterity modifier for 8 hours, ending early if it dons armor. PHB also permits caster dismissal as an action.",
+            "structuredRootFields": {
+                "name": "Mage Armor",
+                "source": "XPHB",
+                "page": 293,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "DrDe-TDoN",
+                    "UtHftLH"
+                ],
+                "level": 1,
+                "school": "A",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "a piece of cured leather"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 8
+                        }
+                    }
+                ],
+                "entries": [
+                    "You touch a willing creature who isn't wearing armor. Until the spell ends, the target's base AC becomes 13 plus its Dexterity modifier. The spell ends early if the target dons armor."
+                ],
+                "miscTags": [
+                    "MAC"
+                ],
+                "areaTags": [
+                    "ST"
+                ],
+                "hasFluffImages": true
+            },
+            "mechanicOccurrences": [
+                {
+                    "patternIds": [
+                        "R01",
+                        "R12",
+                        "R18",
+                        "R19"
+                    ],
+                    "interpretation": "Touch a willing creature not wearing armor; its base AC becomes 13 + Dexterity modifier for 8 hours, ending early if it dons armor. PHB also permits caster dismissal as an action.",
+                    "occurrenceId": "SPM-1939",
+                    "ambiguity": "PHB includes voluntary Action dismissal; XPHB entry states only armor-donning early termination.",
+                    "evidenceLocator": "$.spell[216].time; $.spell[216].range; $.spell[216].components; $.spell[216].duration; $.spell[216].entries[0]; $.spell[216].miscTags",
+                    "dependencies": "Step 2 willing-target eligibility, armor state, base AC and Dexterity modifier, duration, and dismissal.",
+                    "mechanic": "mage_armor_base_ac_and_eligibility"
+                }
+            ]
+        }
+    ]
+}

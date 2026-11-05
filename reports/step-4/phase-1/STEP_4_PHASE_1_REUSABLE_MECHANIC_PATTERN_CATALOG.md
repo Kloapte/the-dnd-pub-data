@@ -451,3 +451,7 @@ No catalog definitions changed. The 25 source occurrences add 187 assignments ac
 ### Batch 13 completion - ordinals 76-100
 
 The final 25 source occurrences add 183 assignments across 32 existing catalog entries; no pattern or exception definition changed. U26 is reused for Guards and Wards repeated-casting permanence. Hallow uses existing condition, barrier, environmental, resistance/vulnerability and communication concepts. Guardian of Faith's spell-defined appearance/trigger remain Step 4 with no inferred monster block. Counts and affected-spell totals are reconciled in `spell-pattern-consolidation-counts.csv`. Batch 13 is complete; Phase 1 remains unapproved.
+
+### Batch 14 checkpoint - ordinals 1-25
+
+The first 25 records in the fixed Batch 14 selection reuse existing catalog entries; no pattern or exception definition changed. They add 145 assignments across the existing patterns. U32 captures Legend Lore's bounded legendary-lore result, and U33 captures Secret Chest's delayed cumulative-loss procedure. Insect Plague is classified as a spell-native area hazard rather than creature summoning; no creature statistics or behavior are inferred. Updated per-pattern occurrence and affected-spell counts are in `spell-pattern-consolidation-counts.csv`. Batch 14 ordinals 26-100 remain unexamined.
