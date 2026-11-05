@@ -472,3 +472,13 @@ At Batch 14 ordinal 50, the catalog has 50 reusable patterns, 64 unique exceptio
 | U66 | F7 | Creature-type masking and object false-aura illusion | A perceived/type-treatment illusion and object aura misrepresentation; it does not transform the creature or object. Source-defined repeated-casting permanence remains a parameter. |
 
 Batch 14 adds assignments to R51, R52 and U66. R52 is intentionally not consolidated with U38 while U38's express magical-tracking exception is absent from the XPHB Pass without Trace text. U66 remains distinct from R15 because Mask changes how magical effects treat the target without changing actual form/type. R51 applies only to supported Divination ward effects; it does not absorb all Private Sanctum property choices.
+## Additions through Batch 14 completion
+
+| ID | Family | Pattern | Boundary |
+| --- | --- | --- | --- |
+| U67 | F7 | Bounded minor-magic option menu and concurrent effect cap | Preserve Prestidigitation's distinct option payloads and the cap on simultaneous noninstantaneous effects. |
+| U68 | F7 | Ordered seven-layer prismatic barrier | Preserve ordered traversal, distinct per-layer payload and crossing rules, and each layer's destruction conditions. |
+| U69 | F7 | Triggered scripted illusion with dormant reactivation | Keep the local sensory trigger, bounded performance, recognition interaction, and 10-minute dormant cycle. |
+| U70 | F7 | Timed body-part regeneration | Keep timed regrowth distinct from revival-time body-part restoration (R48). |
+
+R28 was clarified to accept fixed or rolled damage reduction because XPHB Resistance reduces one eligible damage instance by 1d4. R48 and U40 remain separate pending the documented consolidation decision. R32 applies to Prismatic Spray's random ray table; it was not extended to the nonrandom ordered Prismatic Wall layer sequence, which uses U68.

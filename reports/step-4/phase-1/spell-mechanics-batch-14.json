@@ -1,7 +1,7 @@
 {
     "batch": 14,
     "selection": "Fixed spell-batch-14-selection.csv, ordinals 1-100; established source and inventory record order.",
-    "method": "Manual Codex inspection of complete selected source roots, structured fields, nested entries/tables/lists and higher-level text. Ordinals 1-75 persisted; 76-100 remain unexamined.",
+    "method": "Manual Codex inspection of complete selected source roots, structured fields, nested entries/tables/lists and higher-level text. All 100 fixed Batch 14 ordinals are fully persisted; no records outside the selection were analyzed.",
     "records": [
         {
             "source": "XPHB",
@@ -1165,7 +1165,7 @@
                     ],
                     "interpretation": "Hide one specified rare chest and contents (up to 12 cubic feet nonliving material) on Ethereal Plane; caster uses tiny replica as a Magic action to recall it to unoccupied ground within 5 feet or return it. Spell can be ended by recasting, dispelling, or cumulative chance after 60 days; on end, an Ethereal chest remains there for recovery. Chest and replica have costly unconsumed material requirements.",
                     "occurrenceId": "SPM-1928",
-                    "ambiguity": "The Ã¢â‚¬Å“cumulative 5 percent chanceÃ¢â‚¬Â wording does not specify a probability procedure; preserve without deriving cumulative odds. PHB permits ending by Action but says chest left Ethereal after spell ends is irretrievably lost; XPHB instead says it remains there to be found.",
+                    "ambiguity": "The “cumulative 5 percent chance” wording does not specify a probability procedure; preserve without deriving cumulative odds. PHB permits ending by Action but says chest left Ethereal after spell ends is irretrievably lost; XPHB instead says it remains there to be found.",
                     "evidenceLocator": "$.spell[205].time; $.spell[205].range; $.spell[205].components; $.spell[205].duration; $.spell[205].entries[0]; $.spell[205].entries[1]; $.spell[205].entries[2]; $.spell[205].miscTags",
                     "dependencies": "Step 2 extradimensional location, action timing, lifecycle/probability, Ethereal Plane, and placement; Step 3 chest/replica identity, size, contents, and costs.",
                     "mechanic": "secret_chest_extradimensional_storage_lifecycle"
@@ -1690,7 +1690,7 @@
                     ],
                     "interpretation": "Name or describe a specific kind of Beast, Plant creature, or nonmagical plant; learn direction and distance to the closest one within 5 miles. Ritual; instantaneous result.",
                     "occurrenceId": "SPM-1935",
-                    "ambiguity": "PHB says Ã¢â‚¬Å“beast or plantÃ¢â‚¬Â; XPHB explicitly says Ã¢â‚¬Å“Beast, Plant creature, or nonmagical plant,Ã¢â‚¬Â which may distinguish creature type from ordinary plant; retain wording distinction.",
+                    "ambiguity": "PHB says “beast or plant”; XPHB explicitly says “Beast, Plant creature, or nonmagical plant,” which may distinguish creature type from ordinary plant; retain wording distinction.",
                     "evidenceLocator": "$.spell[212].time; $.spell[212].range; $.spell[212].components; $.spell[212].duration; $.spell[212].entries[0]",
                     "dependencies": "Step 2 creature/plant categories, kind matching, detection, direction, distance, and ritual casting.",
                     "mechanic": "locate_named_kind_within_radius"
@@ -1741,7 +1741,7 @@
                 ],
                 "entries": [
                     "Describe or name a creature that is familiar to you. You sense the direction to the creature's location if that creature is within 1,000 feet of you. If the creature is moving, you know the direction of its movement.",
-                    "The spell can locate a specific creature known to you or the nearest creature of a specific kind (such as a human or a unicorn) if you have seen such a creature up closeÃ¢â‚¬â€within 30 feetÃ¢â‚¬â€at least once. If the creature you described or named is in a different form, such as under the effects of a {@spell Flesh to Stone|XPHB} or {@spell Polymorph|XPHB} spell, this spell doesn't locate the creature.",
+                    "The spell can locate a specific creature known to you or the nearest creature of a specific kind (such as a human or a unicorn) if you have seen such a creature up close—within 30 feet—at least once. If the creature you described or named is in a different form, such as under the effects of a {@spell Flesh to Stone|XPHB} or {@spell Polymorph|XPHB} spell, this spell doesn't locate the creature.",
                     "This spell can't locate a creature if any thickness of lead blocks a direct path between you and the creature."
                 ]
             },
@@ -1808,7 +1808,7 @@
                 ],
                 "entries": [
                     "Describe or name an object that is familiar to you. You sense the direction to the object's location if that object is within 1,000 feet of you. If the object is in motion, you know the direction of its movement.",
-                    "The spell can locate a specific object known to you if you have seen it up closeÃ¢â‚¬â€within 30 feetÃ¢â‚¬â€at least once. Alternatively, the spell can locate the nearest object of a particular kind, such as a certain kind of apparel, jewelry, furniture, tool, or weapon.",
+                    "The spell can locate a specific object known to you if you have seen it up close—within 30 feet—at least once. Alternatively, the spell can locate the nearest object of a particular kind, such as a certain kind of apparel, jewelry, furniture, tool, or weapon.",
                     "This spell can't locate an object if any thickness of lead blocks a direct path between you and the object."
                 ],
                 "miscTags": [
@@ -2384,7 +2384,7 @@
                     "ritual": true
                 },
                 "entries": [
-                    "You implant a message within an object in rangeÃ¢â‚¬â€a message that is uttered when a trigger condition is met. Choose an object that you can see and that isn't being worn or carried by another creature. Then speak the message, which must be 25 words or fewer, though it can be delivered over as long as 10 minutes. Finally, determine the circumstance that will trigger the spell to deliver your message.",
+                    "You implant a message within an object in range—a message that is uttered when a trigger condition is met. Choose an object that you can see and that isn't being worn or carried by another creature. Then speak the message, which must be 25 words or fewer, though it can be delivered over as long as 10 minutes. Finally, determine the circumstance that will trigger the spell to deliver your message.",
                     "When that trigger occurs, a magical mouth appears on the object and recites the message in your voice and at the same volume you spoke. If the object you chose has a mouth or something that looks like a mouth (for example, the mouth of a statue), the magical mouth appears there, so the words appear to come from the object's mouth. When you cast this spell, you can have the spell end after it delivers its message, or it can remain and repeat its message whenever the trigger occurs.",
                     "The trigger can be as general or as detailed as you like, though it must be based on visual or audible conditions that occur within 30 feet of the object. For example, you could instruct the mouth to speak when any creature moves within 30 feet of the object or when a silver bell rings within 30 feet of it."
                 ],
@@ -2419,7 +2419,7 @@
             "sourceFile": "spells-xphb.json",
             "recordLocator": "$.spell[222]",
             "analysisStatus": "ANALYZED_COMPLETE",
-            "summary": "Touch a nonmagical weapon; for 1 hour it becomes a magic weapon with +1 to attack and damage rolls. Recasting ends the effect early. A slot of level 3Ã¢â‚¬â€œ5 changes the bonus to +2; level 6+ changes it to +3.",
+            "summary": "Touch a nonmagical weapon; for 1 hour it becomes a magic weapon with +1 to attack and damage rolls. Recasting ends the effect early. A slot of level 3–5 changes the bonus to +2; level 6+ changes it to +3.",
             "structuredRootFields": {
                 "name": "Magic Weapon",
                 "source": "XPHB",
@@ -2479,9 +2479,9 @@
                         "R22"
                     ],
                     "evidenceLocator": "$.spell[222].time; $.spell[222].range; $.spell[222].components; $.spell[222].duration; $.spell[222].entries[0]; $.spell[222].entriesHigherLevel[0].entries[0]",
-                    "ambiguity": "PHB requires concentration and sets +2 at slot 4Ã¢â‚¬â€œ5; XPHB removes concentration and sets +2 at slot 3Ã¢â‚¬â€œ5. The +3 threshold remains level 6.",
+                    "ambiguity": "PHB requires concentration and sets +2 at slot 4–5; XPHB removes concentration and sets +2 at slot 3–5. The +3 threshold remains level 6.",
                     "dependencies": "Step 2 weapon magical state and attack/damage modifiers, duration and recasting termination; Step 3 weapon identity/reference.",
-                    "interpretation": "Touch a nonmagical weapon; for 1 hour it becomes a magic weapon with +1 to attack and damage rolls. Recasting ends the effect early. A slot of level 3Ã¢â‚¬â€œ5 changes the bonus to +2; level 6+ changes it to +3."
+                    "interpretation": "Touch a nonmagical weapon; for 1 hour it becomes a magic weapon with +1 to attack and damage rolls. Recasting ends the effect early. A slot of level 3–5 changes the bonus to +2; level 6+ changes it to +3."
                 }
             ]
         },
@@ -2824,7 +2824,7 @@
                     }
                 ],
                 "entries": [
-                    "You suggest a course of activityÃ¢â‚¬â€described in no more than 25 wordsÃ¢â‚¬â€to twelve or fewer creatures you can see within range that can hear and understand you. The suggestion must sound achievable and not involve anything that would obviously deal damage to any of the targets or their allies. For example, you could say, \"Walk to the village down that road, and help the villagers there harvest crops until sunset.\" Or you could say, \"Now is not the time for violence. Drop your weapons, and dance! Stop in an hour.\"",
+                    "You suggest a course of activity—described in no more than 25 words—to twelve or fewer creatures you can see within range that can hear and understand you. The suggestion must sound achievable and not involve anything that would obviously deal damage to any of the targets or their allies. For example, you could say, \"Walk to the village down that road, and help the villagers there harvest crops until sunset.\" Or you could say, \"Now is not the time for violence. Drop your weapons, and dance! Stop in an hour.\"",
                     "Each target must succeed on a Wisdom saving throw or have the {@condition Charmed|XPHB} condition for the duration or until you or your allies deal damage to the target. Each {@condition Charmed|XPHB} target pursues the suggestion to the best of its ability. The suggested activity can continue for the entire duration, but if the suggested activity can be completed in a shorter time, the spell ends for a target upon completing it."
                 ],
                 "entriesHigherLevel": [
@@ -3354,7 +3354,7 @@
                     }
                 ],
                 "entries": [
-                    "Until the spell ends, one willing creature you touch has {@variantrule Immunity|XPHB} to Psychic damage and the {@condition Charmed|XPHB} condition. The target is also unaffected by anything that would sense its emotions or alignment, read its thoughts, or magically detect its location, and no spellÃ¢â‚¬â€not even {@spell Wish|XPHB}Ã¢â‚¬â€can gather information about the target, observe it remotely, or control its mind."
+                    "Until the spell ends, one willing creature you touch has {@variantrule Immunity|XPHB} to Psychic damage and the {@condition Charmed|XPHB} condition. The target is also unaffected by anything that would sense its emotions or alignment, read its thoughts, or magically detect its location, and no spell—not even {@spell Wish|XPHB}—can gather information about the target, observe it remotely, or control its mind."
                 ],
                 "damageImmune": [
                     "psychic"
@@ -3613,7 +3613,7 @@
                         "type": "entries",
                         "name": "Image",
                         "entries": [
-                            "If you create an image of an objectÃ¢â‚¬â€such as a chair, muddy footprints, or a small chestÃ¢â‚¬â€it must be no larger than a 5-foot {@variantrule Cube [Area of Effect]|XPHB|Cube}. The image can't create sound, light, smell, or any other sensory effect. Physical interaction with the image reveals it to be an illusion, since things can pass through it."
+                            "If you create an image of an object—such as a chair, muddy footprints, or a small chest—it must be no larger than a 5-foot {@variantrule Cube [Area of Effect]|XPHB|Cube}. The image can't create sound, light, smell, or any other sensory effect. Physical interaction with the image reveals it to be an illusion, since things can pass through it."
                         ]
                     }
                 ],
@@ -5939,6 +5939,2131 @@
                     "ambiguity": "PHB Touch, excludes Undead/Constructs, omits Poisoned removal.",
                     "dependencies": "Step 2 healing/conditions/reaction.",
                     "interpretation": "One visible target within 60 feet restores all HP; removes Charmed/Frightened/Paralyzed/Poisoned/Stunned. Prone target may Reaction stand."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Power Word Kill",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[267]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "One visible creature with 100 HP or fewer dies; otherwise takes 12d12 Psychic.",
+            "structuredRootFields": {
+                "name": "Power Word Kill",
+                "source": "XPHB",
+                "page": 306,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 9,
+                "school": "E",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 60
+                    }
+                },
+                "components": {
+                    "v": true
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "You compel one creature you can see within range to die. If the target has 100 {@variantrule Hit Points|XPHB} or fewer, it dies. Otherwise, it takes {@damage 12d12} Psychic damage."
+                ],
+                "damageInflict": [
+                    "psychic"
+                ],
+                "miscTags": [
+                    "SGT"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-1990",
+                    "mechanic": "power_word_kill",
+                    "patternIds": [
+                        "R01",
+                        "R10",
+                        "R14",
+                        "U13"
+                    ],
+                    "evidenceLocator": "$.spell[267]; $.spell[267].name; $.spell[267].source; $.spell[267].page; $.spell[267].srd52; $.spell[267].basicRules2024; $.spell[267].level; $.spell[267].school; $.spell[267].time; $.spell[267].time[0]; $.spell[267].time[0].number; $.spell[267].time[0].unit; $.spell[267].range; $.spell[267].range.type; $.spell[267].range.distance; $.spell[267].range.distance.type; $.spell[267].range.distance.amount; $.spell[267].components; $.spell[267].components.v; $.spell[267].duration; $.spell[267].duration[0]; $.spell[267].duration[0].type; $.spell[267].entries; $.spell[267].entries[0]; $.spell[267].damageInflict; $.spell[267].damageInflict[0]; $.spell[267].miscTags; $.spell[267].miscTags[0]; $.spell[267].areaTags; $.spell[267].areaTags[0]",
+                    "ambiguity": "PHB uses the same threshold but the over-threshold target suffers no effect; XPHB deals 12d12 Psychic.",
+                    "dependencies": "Step 2 HP threshold and death; no save or attack roll.",
+                    "interpretation": "One visible creature with 100 HP or fewer dies; otherwise takes 12d12 Psychic."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Power Word Stun",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[268]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "One visible creature: at 150 HP or fewer it is Stunned and repeats Con saves at each turn end; above 150 HP its Speed is 0 until start of caster next turn.",
+            "structuredRootFields": {
+                "name": "Power Word Stun",
+                "source": "XPHB",
+                "page": 306,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 8,
+                "school": "E",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 60
+                    }
+                },
+                "components": {
+                    "v": true
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "You overwhelm the mind of one creature you can see within range. If the target has 150 {@variantrule Hit Points|XPHB} or fewer, it has the {@condition Stunned|XPHB} condition. Otherwise, its {@variantrule Speed|XPHB} is 0 until the start of your next turn.",
+                    "The {@condition Stunned|XPHB} target makes a Constitution saving throw at the end of each of its turns, ending the condition on itself on a success."
+                ],
+                "conditionInflict": [
+                    "stunned"
+                ],
+                "savingThrow": [
+                    "constitution"
+                ],
+                "miscTags": [
+                    "SGT"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-1991",
+                    "mechanic": "power_word_stun",
+                    "patternIds": [
+                        "R01",
+                        "R05",
+                        "R06",
+                        "R11",
+                        "R12",
+                        "R17"
+                    ],
+                    "evidenceLocator": "$.spell[268]; $.spell[268].name; $.spell[268].source; $.spell[268].page; $.spell[268].srd52; $.spell[268].basicRules2024; $.spell[268].level; $.spell[268].school; $.spell[268].time; $.spell[268].time[0]; $.spell[268].time[0].number; $.spell[268].time[0].unit; $.spell[268].range; $.spell[268].range.type; $.spell[268].range.distance; $.spell[268].range.distance.type; $.spell[268].range.distance.amount; $.spell[268].components; $.spell[268].components.v; $.spell[268].duration; $.spell[268].duration[0]; $.spell[268].duration[0].type; $.spell[268].entries; $.spell[268].entries[0]; $.spell[268].entries[1]; $.spell[268].conditionInflict; $.spell[268].conditionInflict[0]; $.spell[268].savingThrow; $.spell[268].savingThrow[0]; $.spell[268].miscTags; $.spell[268].miscTags[0]; $.spell[268].areaTags; $.spell[268].areaTags[0]",
+                    "ambiguity": "PHB over-threshold target is unaffected; XPHB Speed becomes 0.",
+                    "dependencies": "Step 2 HP threshold, Stunned, saves, turn timing, and Speed.",
+                    "interpretation": "One visible creature: at 150 HP or fewer it is Stunned and repeats Con saves at each turn end; above 150 HP its Speed is 0 until start of caster next turn."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Prayer of Healing",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[269]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Up to five chosen creatures remaining within range for the full 10-minute casting gain Short Rest benefits and heal 2d8; cannot benefit again until finishing Long Rest. Upcast adds 1d8 per slot level.",
+            "structuredRootFields": {
+                "name": "Prayer of Healing",
+                "source": "XPHB",
+                "page": 307,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "UtHftLH"
+                ],
+                "level": 2,
+                "school": "A",
+                "time": [
+                    {
+                        "number": 10,
+                        "unit": "minute"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 30
+                    }
+                },
+                "components": {
+                    "v": true
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "Up to five creatures of your choice who remain within range for the spell's entire casting gain the benefits of a {@variantrule Short Rest|XPHB} and also regain {@dice 2d8} {@variantrule Hit Points|XPHB}. A creature can't be affected by this spell again until that creature finishes a {@variantrule Long Rest|XPHB}."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "The healing increases by {@scaledice 2d8|2-9|1d8} for each spell slot level above 2."
+                        ]
+                    }
+                ],
+                "miscTags": [
+                    "HL"
+                ],
+                "areaTags": [
+                    "MT"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-1992",
+                    "mechanic": "prayer_of_healing",
+                    "patternIds": [
+                        "R01",
+                        "R02",
+                        "R14",
+                        "R18",
+                        "R19",
+                        "R22",
+                        "U08"
+                    ],
+                    "evidenceLocator": "$.spell[269]; $.spell[269].name; $.spell[269].source; $.spell[269].page; $.spell[269].srd52; $.spell[269].basicRules2024; $.spell[269].referenceSources; $.spell[269].referenceSources[0]; $.spell[269].level; $.spell[269].school; $.spell[269].time; $.spell[269].time[0]; $.spell[269].time[0].number; $.spell[269].time[0].unit; $.spell[269].range; $.spell[269].range.type; $.spell[269].range.distance; $.spell[269].range.distance.type; $.spell[269].range.distance.amount; $.spell[269].components; $.spell[269].components.v; $.spell[269].duration; $.spell[269].duration[0]; $.spell[269].duration[0].type; $.spell[269].entries; $.spell[269].entries[0]; $.spell[269].entriesHigherLevel; $.spell[269].entriesHigherLevel[0]; $.spell[269].entriesHigherLevel[0].type; $.spell[269].entriesHigherLevel[0].name; $.spell[269].entriesHigherLevel[0].entries; $.spell[269].entriesHigherLevel[0].entries[0]; $.spell[269].miscTags; $.spell[269].miscTags[0]; $.spell[269].areaTags; $.spell[269].areaTags[0]",
+                    "ambiguity": "PHB heals up to six visible targets for 2d8 plus modifier, excludes Undead/Constructs, and gives no Short Rest benefit or reapplication lockout.",
+                    "dependencies": "Step 2 Short Rest benefits, healing, rest timing, targets and recovery.",
+                    "interpretation": "Up to five chosen creatures remaining within range for the full 10-minute casting gain Short Rest benefits and heal 2d8; cannot benefit again until finishing Long Rest. Upcast adds 1d8 per slot level."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Prestidigitation",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[270]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Choose among six minor magical modes: harmless sensory effect; light/snuff a small fire; clean/soil <=1 cubic foot; chill/warm/flavor <=1 cubic foot for 1 hour; create a mark for 1 hour; or create hand-sized nonmagical trinket/illusion until next turn, no damage/value. Up to three non-instantaneous effects coexist.",
+            "structuredRootFields": {
+                "name": "Prestidigitation",
+                "source": "XPHB",
+                "page": 307,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "UtHftLH"
+                ],
+                "level": 0,
+                "school": "T",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 10
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        }
+                    }
+                ],
+                "entries": [
+                    "You create a magical effect within range. Choose the effect from the options below. If you cast this spell multiple times, you can have up to three of its non-instantaneous effects active at a time.",
+                    {
+                        "type": "entries",
+                        "name": "Sensory Effect",
+                        "entries": [
+                            "You create an instantaneous, harmless sensory effect, such as a shower of sparks, a puff of wind, faint musical notes, or an odd odor."
+                        ]
+                    },
+                    {
+                        "type": "entries",
+                        "name": "Fire Play",
+                        "entries": [
+                            "You instantaneously light or snuff out a candle, a torch, or a small campfire."
+                        ]
+                    },
+                    {
+                        "type": "entries",
+                        "name": "Clean or Soil",
+                        "entries": [
+                            "You instantaneously clean or soil an object no larger than 1 cubic foot."
+                        ]
+                    },
+                    {
+                        "type": "entries",
+                        "name": "Minor Sensation",
+                        "entries": [
+                            "You chill, warm, or flavor up to 1 cubic foot of nonliving material for 1 hour."
+                        ]
+                    },
+                    {
+                        "type": "entries",
+                        "name": "Magic Mark",
+                        "entries": [
+                            "You make a color, a small mark, or a symbol appear on an object or a surface for 1 hour."
+                        ]
+                    },
+                    {
+                        "type": "entries",
+                        "name": "Minor Creation",
+                        "entries": [
+                            "You create a nonmagical trinket or an illusory image that can fit in your hand. It lasts until the end of your next turn. A trinket can deal no damage and has no monetary worth."
+                        ]
+                    }
+                ],
+                "miscTags": [
+                    "BO",
+                    "OBJ"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-1993",
+                    "mechanic": "prestidigitation",
+                    "patternIds": [
+                        "R02",
+                        "R16",
+                        "R17",
+                        "R18",
+                        "R19",
+                        "R36",
+                        "R37",
+                        "R41",
+                        "U67"
+                    ],
+                    "evidenceLocator": "$.spell[270]; $.spell[270].name; $.spell[270].source; $.spell[270].page; $.spell[270].srd52; $.spell[270].basicRules2024; $.spell[270].referenceSources; $.spell[270].referenceSources[0]; $.spell[270].level; $.spell[270].school; $.spell[270].time; $.spell[270].time[0]; $.spell[270].time[0].number; $.spell[270].time[0].unit; $.spell[270].range; $.spell[270].range.type; $.spell[270].range.distance; $.spell[270].range.distance.type; $.spell[270].range.distance.amount; $.spell[270].components; $.spell[270].components.v; $.spell[270].components.s; $.spell[270].duration; $.spell[270].duration[0]; $.spell[270].duration[0].type; $.spell[270].duration[0].duration; $.spell[270].duration[0].duration.type; $.spell[270].duration[0].duration.amount; $.spell[270].entries; $.spell[270].entries[0]; $.spell[270].entries[1]; $.spell[270].entries[1].type; $.spell[270].entries[1].name; $.spell[270].entries[1].entries; $.spell[270].entries[1].entries[0]; $.spell[270].entries[2]; $.spell[270].entries[2].type; $.spell[270].entries[2].name; $.spell[270].entries[2].entries; $.spell[270].entries[2].entries[0]; $.spell[270].entries[3]; $.spell[270].entries[3].type; $.spell[270].entries[3].name; $.spell[270].entries[3].entries; $.spell[270].entries[3].entries[0]; $.spell[270].entries[4]; $.spell[270].entries[4].type; $.spell[270].entries[4].name; $.spell[270].entries[4].entries; $.spell[270].entries[4].entries[0]; $.spell[270].entries[5]; $.spell[270].entries[5].type; $.spell[270].entries[5].name; $.spell[270].entries[5].entries; $.spell[270].entries[5].entries[0]; $.spell[270].entries[6]; $.spell[270].entries[6].type; $.spell[270].entries[6].name; $.spell[270].entries[6].entries; $.spell[270].entries[6].entries[0]; $.spell[270].miscTags; $.spell[270].miscTags[0]; $.spell[270].miscTags[1]",
+                    "ambiguity": "PHB also permits action dismissal of a persistent effect; XPHB omits it and explicitly tags the effect menu.",
+                    "dependencies": "Step 2 object state, fire/light, minor matter creation and effect duration/recasting.",
+                    "interpretation": "Choose among six minor magical modes: harmless sensory effect; light/snuff a small fire; clean/soil <=1 cubic foot; chill/warm/flavor <=1 cubic foot for 1 hour; create a mark for 1 hour; or create hand-sized nonmagical trinket/illusion until next turn, no damage/value. Up to three non-instantaneous effects coexist."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Prismatic Spray",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[271]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Eight rays target a 60-foot Cone; each creature Dex saves and independently rolls d8 table. Rays 1-5 deal 12d6 type-specific damage, half on save. Indigo failure Restrains; end-turn Con saves, three successes end, three failures Petrify until freed. Violet failure Blinds then next caster turn Wis save; failure ends blindness and teleports to DM-chosen plane. Special result strikes with two rays; roll twice, reroll 8.",
+            "structuredRootFields": {
+                "name": "Prismatic Spray",
+                "source": "XPHB",
+                "page": 307,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 7,
+                "school": "V",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "cone",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 60
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "Eight rays of light flash from you in a 60-foot {@variantrule Cone [Area of Effect]|XPHB|Cone}. Each creature in the {@variantrule Cone [Area of Effect]|XPHB|Cone} makes a Dexterity saving throw. For each target, roll {@dice 1d8} to determine which color ray affects it, consulting the Prismatic Rays table.",
+                    {
+                        "type": "table",
+                        "caption": "Prismatic Rays",
+                        "colLabels": [
+                            "1d8",
+                            "Ray"
+                        ],
+                        "colStyles": [
+                            "col-2 text-center",
+                            "col-10"
+                        ],
+                        "rows": [
+                            [
+                                "1",
+                                "{@b Red.} {@i Failed Save:} {@damage 12d6} Fire damage. {@i Successful Save:} Half as much damage."
+                            ],
+                            [
+                                "2",
+                                "{@b Orange.} {@i Failed Save:} {@damage 12d6} Acid damage. {@i Successful Save:} Half as much damage."
+                            ],
+                            [
+                                "3",
+                                "{@b Yellow.} {@i Failed Save:} {@damage 12d6} Lightning damage. {@i Successful Save:} Half as much damage."
+                            ],
+                            [
+                                "4",
+                                "{@b Green.} {@i Failed Save:} {@damage 12d6} Poison damage. {@i Successful Save:} Half as much damage."
+                            ],
+                            [
+                                "5",
+                                "{@b Blue.} {@i Failed Save:} {@damage 12d6} Cold damage. {@i Successful Save:} Half as much damage."
+                            ],
+                            [
+                                "6",
+                                "{@b Indigo.} {@i Failed Save:} The target has the {@condition Restrained|XPHB} condition and makes a Constitution saving throw at the end of each of its turns. If it successfully saves three times, the condition ends. If it fails three times, it has the {@condition Petrified|XPHB} condition until it is freed by an effect like the {@spell Greater Restoration|XPHB} spell. The successes and failures needn't be consecutive; keep track of both until the target collects three of a kind."
+                            ],
+                            [
+                                "7",
+                                "{@b Violet.} {@i Failed Save:} The target has the {@condition Blinded|XPHB} condition and makes a Wisdom saving throw at the start of your next turn. On a successful save, the condition ends. On a failed save, the condition ends, and the creature teleports to another plane of existence (DM's choice)."
+                            ],
+                            [
+                                "8",
+                                "{@b Special.} The target is struck by two rays. Roll twice, rerolling any 8."
+                            ]
+                        ]
+                    }
+                ],
+                "damageInflict": [
+                    "acid",
+                    "cold",
+                    "fire",
+                    "lightning",
+                    "poison"
+                ],
+                "conditionInflict": [
+                    "blinded",
+                    "petrified",
+                    "restrained"
+                ],
+                "savingThrow": [
+                    "dexterity",
+                    "constitution",
+                    "wisdom"
+                ],
+                "miscTags": [
+                    "PRM"
+                ],
+                "areaTags": [
+                    "N"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-1994",
+                    "mechanic": "prismatic_spray",
+                    "patternIds": [
+                        "R01",
+                        "R02",
+                        "R03",
+                        "R05",
+                        "R06",
+                        "R10",
+                        "R11",
+                        "R13",
+                        "R17",
+                        "R32"
+                    ],
+                    "evidenceLocator": "$.spell[271]; $.spell[271].name; $.spell[271].source; $.spell[271].page; $.spell[271].srd52; $.spell[271].basicRules2024; $.spell[271].level; $.spell[271].school; $.spell[271].time; $.spell[271].time[0]; $.spell[271].time[0].number; $.spell[271].time[0].unit; $.spell[271].range; $.spell[271].range.type; $.spell[271].range.distance; $.spell[271].range.distance.type; $.spell[271].range.distance.amount; $.spell[271].components; $.spell[271].components.v; $.spell[271].components.s; $.spell[271].duration; $.spell[271].duration[0]; $.spell[271].duration[0].type; $.spell[271].entries; $.spell[271].entries[0]; $.spell[271].entries[1]; $.spell[271].entries[1].type; $.spell[271].entries[1].caption; $.spell[271].entries[1].colLabels; $.spell[271].entries[1].colLabels[0]; $.spell[271].entries[1].colLabels[1]; $.spell[271].entries[1].colStyles; $.spell[271].entries[1].colStyles[0]; $.spell[271].entries[1].colStyles[1]; $.spell[271].entries[1].rows; $.spell[271].entries[1].rows[0]; $.spell[271].entries[1].rows[0][0]; $.spell[271].entries[1].rows[0][1]; $.spell[271].entries[1].rows[1]; $.spell[271].entries[1].rows[1][0]; $.spell[271].entries[1].rows[1][1]; $.spell[271].entries[1].rows[2]; $.spell[271].entries[1].rows[2][0]; $.spell[271].entries[1].rows[2][1]; $.spell[271].entries[1].rows[3]; $.spell[271].entries[1].rows[3][0]; $.spell[271].entries[1].rows[3][1]; $.spell[271].entries[1].rows[4]; $.spell[271].entries[1].rows[4][0]; $.spell[271].entries[1].rows[4][1]; $.spell[271].entries[1].rows[5]; $.spell[271].entries[1].rows[5][0]; $.spell[271].entries[1].rows[5][1]; $.spell[271].entries[1].rows[6]; $.spell[271].entries[1].rows[6][0]; $.spell[271].entries[1].rows[6][1]; $.spell[271].entries[1].rows[7]; $.spell[271].entries[1].rows[7][0]; $.spell[271].entries[1].rows[7][1]; $.spell[271].damageInflict; $.spell[271].damageInflict[0]; $.spell[271].damageInflict[1]; $.spell[271].damageInflict[2]; $.spell[271].damageInflict[3]; $.spell[271].damageInflict[4]; $.spell[271].conditionInflict; $.spell[271].conditionInflict[0]; $.spell[271].conditionInflict[1]; $.spell[271].conditionInflict[2]; $.spell[271].savingThrow; $.spell[271].savingThrow[0]; $.spell[271].savingThrow[1]; $.spell[271].savingThrow[2]; $.spell[271].miscTags; $.spell[271].miscTags[0]; $.spell[271].areaTags; $.spell[271].areaTags[0]",
+                    "ambiguity": "PHB damage is 10d6; indigo three failures permanently turns target to stone; special result text instructs additional rolls differently; violet wording differs.",
+                    "dependencies": "Step 2 area, saves, random table outcomes, damage, conditions, repeated saves and planar displacement.",
+                    "interpretation": "Eight rays target a 60-foot Cone; each creature Dex saves and independently rolls d8 table. Rays 1-5 deal 12d6 type-specific damage, half on save. Indigo failure Restrains; end-turn Con saves, three successes end, three failures Petrify until freed. Violet failure Blinds then next caster turn Wis save; failure ends blindness and teleports to DM-chosen plane. Special result strikes with two rays; roll twice, reroll 8."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Prismatic Wall",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[272]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Create opaque vertical wall up to 90x30x1 inch or globe up to 30 feet; occupied placement ends spell without effect. Lasts 10 minutes, sheds bright/dim light. Designated creatures pass safely; others seeing it within 20 feet or starting turn there Con save or Blinded 1 minute. Seven ordered layers apply Dex-save table effects as reached/passed; layer destruction is ordered with distinct damage/wind/spell/light criteria. Red/Orange/Yell/Green/Blue deal 12d6 type damage half on save; red/ orange block nonmagical/magical ranged attacks; green blocks passage; indigo restrains with cumulative Con-save/petrify outcome and bars spells; violet blinds then may plane-shift. Antimagic Field has no effect; Dispel Magic only affects violet.",
+            "structuredRootFields": {
+                "name": "Prismatic Wall",
+                "source": "XPHB",
+                "page": 308,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 9,
+                "school": "A",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 60
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 10
+                        }
+                    }
+                ],
+                "entries": [
+                    "A shimmering, multicolored plane of light forms a vertical opaque wall—up to 90 feet long, 30 feet high, and 1 inch thick—centered on a point within range. Alternatively, you shape the wall into a globe up to 30 feet in diameter centered on a point within range. The wall lasts for the duration. If you position the wall in a space occupied by a creature, the spell ends instantly without effect.",
+                    "The wall sheds {@variantrule Bright Light|XPHB} within 100 feet and {@variantrule Dim Light|XPHB} for an additional 100 feet. You and creatures you designate when you cast the spell can pass through and be near the wall without harm. If another creature that can see the wall moves within 20 feet of it or starts its turn there, the creature must succeed on a Constitution saving throw or have the {@condition Blinded|XPHB} condition for 1 minute.",
+                    "The wall consists of seven layers, each with a different color. When a creature reaches into or passes through the wall, it does so one layer at a time through all the layers. Each layer forces the creature to make a Dexterity saving throw or be affected by that layer's properties as described in the Prismatic Layers table.",
+                    "The wall, which has AC 10, can be destroyed one layer at a time, in order from red to violet, by means specific to each layer. If a layer is destroyed, it is gone for the duration. {@spell Antimagic Field|XPHB} has no effect on the wall, and {@spell Dispel Magic|XPHB} can affect only the violet layer.",
+                    {
+                        "type": "table",
+                        "caption": "Prismatic Layers",
+                        "colLabels": [
+                            "Order",
+                            "Effects"
+                        ],
+                        "colStyles": [
+                            "col-2 text-center",
+                            "col-10"
+                        ],
+                        "rows": [
+                            [
+                                "1",
+                                "{@b Red.} {@i Failed Save:} {@damage 12d6} Fire damage. {@i Successful Save:} Half as much damage. {@i Additional Effects}: Nonmagical ranged attacks can't pass through this layer, which is destroyed if it takes at least 25 Cold damage."
+                            ],
+                            [
+                                "2",
+                                "{@b Orange.} {@i Failed Save:} {@damage 12d6} Acid damage. {@i Successful Save:} Half as much damage. {@i Additional Effects:} Magical ranged attacks can't pass through this layer, which is destroyed by a strong wind (such as the one created by {@spell Gust of Wind|XPHB})."
+                            ],
+                            [
+                                "3",
+                                "{@b Yellow.} {@i Failed Save:} {@damage 12d6} Lightning damage. {@i Successful Save:} Half as much damage. {@i Additional Effects:} The layer is destroyed if it takes at least 60 Force damage."
+                            ],
+                            [
+                                "4",
+                                "{@b Green.} {@i Failed Save:} {@damage 12d6} Poison damage. {@i Successful Save:} Half as much damage. {@i Additional Effects:} A {@spell Passwall|XPHB} spell, or another spell of equal or greater level that can open a portal on a solid surface, destroys this layer."
+                            ],
+                            [
+                                "5",
+                                "{@b Blue.} {@i Failed Save:} {@damage 12d6} Cold damage. {@i Successful Save:} Half as much damage. {@i Additional Effects:} The layer is destroyed if it takes at least 25 Fire damage."
+                            ],
+                            [
+                                "6",
+                                "{@b Indigo.} {@i Failed Save:} The target has the {@condition Restrained|XPHB} condition and makes a Constitution saving throw at the end of each of its turns. If it successfully saves three times, the condition ends. If it fails three times, it has the {@condition Petrified|XPHB} condition until it is freed by an effect like the {@spell Greater Restoration|XPHB} spell. The successes and failures needn't be consecutive; keep track of both until the target collects three of a kind. {@i Additional Effects:} Spells can't be cast through this layer, which is destroyed by {@variantrule Bright Light|XPHB} shed by the {@spell Daylight|XPHB} spell."
+                            ],
+                            [
+                                "7",
+                                "{@b Violet.} {@i Failed Save:} The target has the {@condition Blinded|XPHB} condition and makes a Wisdom saving throw at the start of your next turn. On a successful save, the condition ends. On a failed save, the condition ends, and the creature teleports to another plane of existence (DM's choice). {@i Additional Effects:} This layer is destroyed by {@spell Dispel Magic|XPHB}."
+                            ]
+                        ]
+                    }
+                ],
+                "damageInflict": [
+                    "acid",
+                    "cold",
+                    "fire",
+                    "force",
+                    "lightning",
+                    "poison"
+                ],
+                "conditionInflict": [
+                    "blinded",
+                    "petrified",
+                    "restrained"
+                ],
+                "savingThrow": [
+                    "constitution",
+                    "dexterity",
+                    "wisdom"
+                ],
+                "miscTags": [
+                    "LGT",
+                    "PRM"
+                ],
+                "areaTags": [
+                    "W"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-1995",
+                    "mechanic": "prismatic_wall",
+                    "patternIds": [
+                        "R01",
+                        "R03",
+                        "R04",
+                        "R05",
+                        "R06",
+                        "R10",
+                        "R11",
+                        "R13",
+                        "R17",
+                        "R18",
+                        "R32",
+                        "R36",
+                        "R37",
+                        "R38",
+                        "R39",
+                        "R47",
+                        "U68"
+                    ],
+                    "evidenceLocator": "$.spell[272]; $.spell[272].name; $.spell[272].source; $.spell[272].page; $.spell[272].srd52; $.spell[272].basicRules2024; $.spell[272].level; $.spell[272].school; $.spell[272].time; $.spell[272].time[0]; $.spell[272].time[0].number; $.spell[272].time[0].unit; $.spell[272].range; $.spell[272].range.type; $.spell[272].range.distance; $.spell[272].range.distance.type; $.spell[272].range.distance.amount; $.spell[272].components; $.spell[272].components.v; $.spell[272].components.s; $.spell[272].duration; $.spell[272].duration[0]; $.spell[272].duration[0].type; $.spell[272].duration[0].duration; $.spell[272].duration[0].duration.type; $.spell[272].duration[0].duration.amount; $.spell[272].entries; $.spell[272].entries[0]; $.spell[272].entries[1]; $.spell[272].entries[2]; $.spell[272].entries[3]; $.spell[272].entries[4]; $.spell[272].entries[4].type; $.spell[272].entries[4].caption; $.spell[272].entries[4].colLabels; $.spell[272].entries[4].colLabels[0]; $.spell[272].entries[4].colLabels[1]; $.spell[272].entries[4].colStyles; $.spell[272].entries[4].colStyles[0]; $.spell[272].entries[4].colStyles[1]; $.spell[272].entries[4].rows; $.spell[272].entries[4].rows[0]; $.spell[272].entries[4].rows[0][0]; $.spell[272].entries[4].rows[0][1]; $.spell[272].entries[4].rows[1]; $.spell[272].entries[4].rows[1][0]; $.spell[272].entries[4].rows[1][1]; $.spell[272].entries[4].rows[2]; $.spell[272].entries[4].rows[2][0]; $.spell[272].entries[4].rows[2][1]; $.spell[272].entries[4].rows[3]; $.spell[272].entries[4].rows[3][0]; $.spell[272].entries[4].rows[3][1]; $.spell[272].entries[4].rows[4]; $.spell[272].entries[4].rows[4][0]; $.spell[272].entries[4].rows[4][1]; $.spell[272].entries[4].rows[5]; $.spell[272].entries[4].rows[5][0]; $.spell[272].entries[4].rows[5][1]; $.spell[272].entries[4].rows[6]; $.spell[272].entries[4].rows[6][0]; $.spell[272].entries[4].rows[6][1]; $.spell[272].damageInflict; $.spell[272].damageInflict[0]; $.spell[272].damageInflict[1]; $.spell[272].damageInflict[2]; $.spell[272].damageInflict[3]; $.spell[272].damageInflict[4]; $.spell[272].damageInflict[5]; $.spell[272].conditionInflict; $.spell[272].conditionInflict[0]; $.spell[272].conditionInflict[1]; $.spell[272].conditionInflict[2]; $.spell[272].savingThrow; $.spell[272].savingThrow[0]; $.spell[272].savingThrow[1]; $.spell[272].savingThrow[2]; $.spell[272].miscTags; $.spell[272].miscTags[0]; $.spell[272].miscTags[1]; $.spell[272].areaTags; $.spell[272].areaTags[0]",
+                    "ambiguity": "PHB damage layers deal 10d6; occupied placement wastes spell/action; failed violet save teleports and removes blindness; retain detailed layer/source wording.",
+                    "dependencies": "Step 2 area/barriers, attack/spell passage, saves, damage, conditions, layer destruction, light and spell suppression.",
+                    "interpretation": "Create opaque vertical wall up to 90x30x1 inch or globe up to 30 feet; occupied placement ends spell without effect. Lasts 10 minutes, sheds bright/dim light. Designated creatures pass safely; others seeing it within 20 feet or starting turn there Con save or Blinded 1 minute. Seven ordered layers apply Dex-save table effects as reached/passed; layer destruction is ordered with distinct damage/wind/spell/light criteria. Red/Orange/Yell/Green/Blue deal 12d6 type damage half on save; red/ orange block nonmagical/magical ranged attacks; green blocks passage; indigo restrains with cumulative Con-save/petrify outcome and bars spells; violet blinds then may plane-shift. Antimagic Field has no effect; Dispel Magic only affects violet."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Produce Flame",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[273]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Bonus Action creates hand flame for 10 minutes; emits light but no heat and ignites nothing. Later Magic Action hurls it up to 60 feet as ranged spell attack for 1d8 Fire; character levels 5/11/17 increase to 2d8/3d8/4d8.",
+            "structuredRootFields": {
+                "name": "Produce Flame",
+                "source": "XPHB",
+                "page": 308,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 0,
+                "school": "C",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "bonus"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "self"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 10
+                        }
+                    }
+                ],
+                "entries": [
+                    "A flickering flame appears in your hand and remains there for the duration. While there, the flame emits no heat and ignites nothing, and it sheds {@variantrule Bright Light|XPHB} in a 20-foot radius and {@variantrule Dim Light|XPHB} for an additional 20 feet. The spell ends if you cast it again.",
+                    "Until the spell ends, you can take a {@action Magic|XPHB} action to hurl fire at a creature or an object within 60 feet of you. Make a ranged spell attack. On a hit, the target takes {@damage 1d8} Fire damage."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Cantrip Upgrade",
+                        "entries": [
+                            "The damage increases by {@damage 1d8} when you reach levels 5 ({@damage 2d8}), 11 ({@damage 3d8}), and 17 ({@damage 4d8})."
+                        ]
+                    }
+                ],
+                "scalingLevelDice": {
+                    "label": "Fire damage",
+                    "scaling": {
+                        "1": "1d8",
+                        "5": "2d8",
+                        "11": "3d8",
+                        "17": "4d8"
+                    }
+                },
+                "damageInflict": [
+                    "fire"
+                ],
+                "spellAttack": [
+                    "R"
+                ],
+                "miscTags": [
+                    "LGT",
+                    "OBJ",
+                    "SCL",
+                    "UA"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-1996",
+                    "mechanic": "produce_flame",
+                    "patternIds": [
+                        "R01",
+                        "R08",
+                        "R10",
+                        "R12",
+                        "R17",
+                        "R18",
+                        "R19",
+                        "R34",
+                        "R37"
+                    ],
+                    "evidenceLocator": "$.spell[273]; $.spell[273].name; $.spell[273].source; $.spell[273].page; $.spell[273].srd52; $.spell[273].basicRules2024; $.spell[273].level; $.spell[273].school; $.spell[273].time; $.spell[273].time[0]; $.spell[273].time[0].number; $.spell[273].time[0].unit; $.spell[273].range; $.spell[273].range.type; $.spell[273].range.distance; $.spell[273].range.distance.type; $.spell[273].components; $.spell[273].components.v; $.spell[273].components.s; $.spell[273].duration; $.spell[273].duration[0]; $.spell[273].duration[0].type; $.spell[273].duration[0].duration; $.spell[273].duration[0].duration.type; $.spell[273].duration[0].duration.amount; $.spell[273].entries; $.spell[273].entries[0]; $.spell[273].entries[1]; $.spell[273].entriesHigherLevel; $.spell[273].entriesHigherLevel[0]; $.spell[273].entriesHigherLevel[0].type; $.spell[273].entriesHigherLevel[0].name; $.spell[273].entriesHigherLevel[0].entries; $.spell[273].entriesHigherLevel[0].entries[0]; $.spell[273].scalingLevelDice; $.spell[273].scalingLevelDice.label; $.spell[273].scalingLevelDice.scaling; $.spell[273].scalingLevelDice.scaling.1; $.spell[273].scalingLevelDice.scaling.5; $.spell[273].scalingLevelDice.scaling.11; $.spell[273].scalingLevelDice.scaling.17; $.spell[273].damageInflict; $.spell[273].damageInflict[0]; $.spell[273].spellAttack; $.spell[273].spellAttack[0]; $.spell[273].miscTags; $.spell[273].miscTags[0]; $.spell[273].miscTags[1]; $.spell[273].miscTags[2]; $.spell[273].miscTags[3]; $.spell[273].areaTags; $.spell[273].areaTags[0]",
+                    "ambiguity": "PHB casts as Action, hurls at 30 feet using Action, may attack on cast, and flame ends on attack or Action dismissal; XPHB uses Bonus Action/Magic Action and 60 feet.",
+                    "dependencies": "Step 2 light, attack, damage and character-level scaling.",
+                    "interpretation": "Bonus Action creates hand flame for 10 minutes; emits light but no heat and ignites nothing. Later Magic Action hurls it up to 60 feet as ranged spell attack for 1d8 Fire; character levels 5/11/17 increase to 2d8/3d8/4d8."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Programmed Illusion",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[274]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Create imperceptible scripted illusion <=30-foot Cube, performance <=5 minutes; activate on visual/audible trigger within 30 feet. After performance vanishes and is dormant 10 minutes before reactivation. Physical interaction passes through; Study plus Int (Investigation) vs DC identifies it and grants see-through/hollow sound. Permanent until dispelled; 25gp jade dust component.",
+            "structuredRootFields": {
+                "name": "Programmed Illusion",
+                "source": "XPHB",
+                "page": 309,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 6,
+                "school": "I",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 120
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "jade dust worth 25+ GP",
+                        "cost": 2500
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "permanent",
+                        "ends": [
+                            "dispel"
+                        ]
+                    }
+                ],
+                "entries": [
+                    "You create an illusion of an object, a creature, or some other visible phenomenon within range that activates when a specific trigger occurs. The illusion is imperceptible until then. It must be no larger than a 30-foot {@variantrule Cube [Area of Effect]|XPHB|Cube}, and you decide when you cast the spell how the illusion behaves and what sounds it makes. This scripted performance can last up to 5 minutes.",
+                    "When the trigger you specify occurs, the illusion springs into existence and performs in the manner you described. Once the illusion finishes performing, it disappears and remains dormant for 10 minutes, after which the illusion can be activated again.",
+                    "The trigger can be as general or as detailed as you like, though it must be based on visual or audible phenomena that occur within 30 feet of the area. For example, you could create an illusion of yourself to appear and warn off others who attempt to open a trapped door.",
+                    "Physical interaction with the image reveals it to be illusory, since things can pass through it. A creature that takes the {@action Study|XPHB} action to examine the image can determine that it is an illusion with a successful Intelligence ({@skill Investigation|XPHB}) check against your spell save DC. If a creature discerns the illusion for what it is, the creature can see through the image, and any noise it makes sounds hollow to the creature."
+                ],
+                "abilityCheck": [
+                    "intelligence"
+                ],
+                "hasFluffImages": true
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-1997",
+                    "mechanic": "programmed_illusion",
+                    "patternIds": [
+                        "R01",
+                        "R03",
+                        "R04",
+                        "R07",
+                        "R16",
+                        "R17",
+                        "R18",
+                        "R19",
+                        "R20",
+                        "U69"
+                    ],
+                    "evidenceLocator": "$.spell[274]; $.spell[274].name; $.spell[274].source; $.spell[274].page; $.spell[274].srd52; $.spell[274].basicRules2024; $.spell[274].level; $.spell[274].school; $.spell[274].time; $.spell[274].time[0]; $.spell[274].time[0].number; $.spell[274].time[0].unit; $.spell[274].range; $.spell[274].range.type; $.spell[274].range.distance; $.spell[274].range.distance.type; $.spell[274].range.distance.amount; $.spell[274].components; $.spell[274].components.v; $.spell[274].components.s; $.spell[274].components.m; $.spell[274].components.m.text; $.spell[274].components.m.cost; $.spell[274].duration; $.spell[274].duration[0]; $.spell[274].duration[0].type; $.spell[274].duration[0].ends; $.spell[274].duration[0].ends[0]; $.spell[274].entries; $.spell[274].entries[0]; $.spell[274].entries[1]; $.spell[274].entries[2]; $.spell[274].entries[3]; $.spell[274].abilityCheck; $.spell[274].abilityCheck[0]; $.spell[274].hasFluffImages",
+                    "ambiguity": "PHB trigger can be visual/audible condition; XPHB states trigger must be visual or audible phenomena in the 30-foot boundary and uses Study action wording.",
+                    "dependencies": "Step 2 illusion, trigger/area, Investigation, action timing and repeat activation.",
+                    "interpretation": "Create imperceptible scripted illusion <=30-foot Cube, performance <=5 minutes; activate on visual/audible trigger within 30 feet. After performance vanishes and is dormant 10 minutes before reactivation. Physical interaction passes through; Study plus Int (Investigation) vs DC identifies it and grants see-through/hollow sound. Permanent until dispelled; 25gp jade dust component."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Project Image",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[275]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Create intangible illusory copy at previously seen location within 500 miles, across obstacles, for 24-hour concentration. Damage to copy ends spell. Caster sees/hears through its senses; Magic Action moves it 60 feet and controls behavior. Study/Investigation reveals illusion. 5gp statuette component.",
+            "structuredRootFields": {
+                "name": "Project Image",
+                "source": "XPHB",
+                "page": 309,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 7,
+                "school": "I",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "miles",
+                        "amount": 500
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "a statuette of yourself worth 5+ GP",
+                        "cost": 500
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "day",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "You create an illusory copy of yourself that lasts for the duration. The copy can appear at any location within range that you have seen before, regardless of intervening obstacles. The illusion looks and sounds like you, but it is intangible. If the illusion takes any damage, it disappears, and the spell ends.",
+                    "You can see through the illusion's eyes and hear through its ears as if you were in its space. As a {@action Magic|XPHB} action, you can move it up to 60 feet and make it gesture, speak, and behave in whatever way you choose. It mimics your mannerisms perfectly.",
+                    "Physical interaction with the image reveals it to be illusory, since things can pass through it. A creature that takes the {@action Study|XPHB} action to examine the image can determine that it is an illusion with a successful Intelligence ({@skill Investigation|XPHB}) check against your spell save DC. If a creature discerns the illusion for what it is, the creature can see through the image, and any noise it makes sounds hollow to the creature."
+                ],
+                "abilityCheck": [
+                    "intelligence"
+                ],
+                "miscTags": [
+                    "SGT",
+                    "UA"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-1998",
+                    "mechanic": "project_image",
+                    "patternIds": [
+                        "R01",
+                        "R07",
+                        "R13",
+                        "R16",
+                        "R17",
+                        "R18",
+                        "R19",
+                        "R20"
+                    ],
+                    "evidenceLocator": "$.spell[275]; $.spell[275].name; $.spell[275].source; $.spell[275].page; $.spell[275].srd52; $.spell[275].basicRules2024; $.spell[275].level; $.spell[275].school; $.spell[275].time; $.spell[275].time[0]; $.spell[275].time[0].number; $.spell[275].time[0].unit; $.spell[275].range; $.spell[275].range.type; $.spell[275].range.distance; $.spell[275].range.distance.type; $.spell[275].range.distance.amount; $.spell[275].components; $.spell[275].components.v; $.spell[275].components.s; $.spell[275].components.m; $.spell[275].components.m.text; $.spell[275].components.m.cost; $.spell[275].duration; $.spell[275].duration[0]; $.spell[275].duration[0].type; $.spell[275].duration[0].duration; $.spell[275].duration[0].duration.type; $.spell[275].duration[0].duration.amount; $.spell[275].duration[0].concentration; $.spell[275].entries; $.spell[275].entries[0]; $.spell[275].entries[1]; $.spell[275].entries[2]; $.spell[275].abilityCheck; $.spell[275].abilityCheck[0]; $.spell[275].miscTags; $.spell[275].miscTags[0]; $.spell[275].miscTags[1]",
+                    "ambiguity": "PHB moves copy up to twice Speed with Action and has Bonus Action sensory switching plus caster Blinded/Deafened while using copy senses; XPHB removes switching and uses fixed 60-foot Magic Action.",
+                    "dependencies": "Step 2 illusion, sensory perspective, remote placement/movement, action, Study check and termination.",
+                    "interpretation": "Create intangible illusory copy at previously seen location within 500 miles, across obstacles, for 24-hour concentration. Damage to copy ends spell. Caster sees/hears through its senses; Magic Action moves it 60 feet and controls behavior. Study/Investigation reveals illusion. 5gp statuette component."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Protection from Energy",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[276]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Willing touched creature gains Resistance to chosen Acid, Cold, Fire, Lightning or Thunder damage for 1-hour concentration.",
+            "structuredRootFields": {
+                "name": "Protection from Energy",
+                "source": "XPHB",
+                "page": 309,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 3,
+                "school": "A",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "For the duration, the willing creature you touch has {@variantrule Resistance|XPHB} to one damage type of your choice: Acid, Cold, Fire, Lightning, or Thunder."
+                ],
+                "damageResist": [
+                    "acid",
+                    "cold",
+                    "fire",
+                    "lightning",
+                    "thunder"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-1999",
+                    "mechanic": "protection_from_energy",
+                    "patternIds": [
+                        "R01",
+                        "R18",
+                        "R28"
+                    ],
+                    "evidenceLocator": "$.spell[276]; $.spell[276].name; $.spell[276].source; $.spell[276].page; $.spell[276].srd52; $.spell[276].basicRules2024; $.spell[276].level; $.spell[276].school; $.spell[276].time; $.spell[276].time[0]; $.spell[276].time[0].number; $.spell[276].time[0].unit; $.spell[276].range; $.spell[276].range.type; $.spell[276].range.distance; $.spell[276].range.distance.type; $.spell[276].components; $.spell[276].components.v; $.spell[276].components.s; $.spell[276].duration; $.spell[276].duration[0]; $.spell[276].duration[0].type; $.spell[276].duration[0].duration; $.spell[276].duration[0].duration.type; $.spell[276].duration[0].duration.amount; $.spell[276].duration[0].concentration; $.spell[276].entries; $.spell[276].entries[0]; $.spell[276].damageResist; $.spell[276].damageResist[0]; $.spell[276].damageResist[1]; $.spell[276].damageResist[2]; $.spell[276].damageResist[3]; $.spell[276].damageResist[4]; $.spell[276].areaTags; $.spell[276].areaTags[0]",
+                    "ambiguity": "PHB mechanics align.",
+                    "dependencies": "Step 2 damage resistance and target eligibility.",
+                    "interpretation": "Willing touched creature gains Resistance to chosen Acid, Cold, Fire, Lightning or Thunder damage for 1-hour concentration."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Protection from Evil and Good",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[277]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Willing touched creature protected 10 minutes against Aberrations, Celestials, Elementals, Fey, Fiends and Undead: those types have Disadvantage on attacks; cannot possess or impose Charmed/Frightened. If already possessed/Charmed/Frightened by them, target has Advantage on new save. Consumes 25gp Holy Water.",
+            "structuredRootFields": {
+                "name": "Protection from Evil and Good",
+                "source": "XPHB",
+                "page": 309,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "DrDe-TDoN"
+                ],
+                "level": 1,
+                "school": "A",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "a flask of Holy Water worth 25+ GP, which the spell consumes",
+                        "cost": 2500,
+                        "consume": true
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 10
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "Until the spell ends, one willing creature you touch is protected against creatures that are Aberrations, Celestials, Elementals, Fey, Fiends, or Undead. The protection grants several benefits. Creatures of those types have {@variantrule Disadvantage|XPHB} on attack rolls against the target. The target also can't be possessed by or gain the {@condition Charmed|XPHB} or {@condition Frightened|XPHB} conditions from them. If the target is already possessed, {@condition Charmed|XPHB}, or {@condition Frightened|XPHB} by such a creature, the target has {@variantrule Advantage|XPHB} on any new saving throw against the relevant effect."
+                ],
+                "affectsCreatureType": [
+                    "aberration",
+                    "celestial",
+                    "elemental",
+                    "fey",
+                    "fiend",
+                    "undead"
+                ],
+                "miscTags": [
+                    "ADV"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2000",
+                    "mechanic": "protection_from_evil_and_good",
+                    "patternIds": [
+                        "R01",
+                        "R09",
+                        "R11",
+                        "R18",
+                        "R20"
+                    ],
+                    "evidenceLocator": "$.spell[277]; $.spell[277].name; $.spell[277].source; $.spell[277].page; $.spell[277].srd52; $.spell[277].basicRules2024; $.spell[277].referenceSources; $.spell[277].referenceSources[0]; $.spell[277].level; $.spell[277].school; $.spell[277].time; $.spell[277].time[0]; $.spell[277].time[0].number; $.spell[277].time[0].unit; $.spell[277].range; $.spell[277].range.type; $.spell[277].range.distance; $.spell[277].range.distance.type; $.spell[277].components; $.spell[277].components.v; $.spell[277].components.s; $.spell[277].components.m; $.spell[277].components.m.text; $.spell[277].components.m.cost; $.spell[277].components.m.consume; $.spell[277].duration; $.spell[277].duration[0]; $.spell[277].duration[0].type; $.spell[277].duration[0].duration; $.spell[277].duration[0].duration.type; $.spell[277].duration[0].duration.amount; $.spell[277].duration[0].concentration; $.spell[277].entries; $.spell[277].entries[0]; $.spell[277].affectsCreatureType; $.spell[277].affectsCreatureType[0]; $.spell[277].affectsCreatureType[1]; $.spell[277].affectsCreatureType[2]; $.spell[277].affectsCreatureType[3]; $.spell[277].affectsCreatureType[4]; $.spell[277].affectsCreatureType[5]; $.spell[277].miscTags; $.spell[277].miscTags[0]; $.spell[277].areaTags; $.spell[277].areaTags[0]",
+                    "ambiguity": "PHB includes comparable protections; XPHB source specifies consumed Holy Water worth 25gp.",
+                    "dependencies": "Step 2 eligible creature types, roll modifiers, possession/conditions and material consumption.",
+                    "interpretation": "Willing touched creature protected 10 minutes against Aberrations, Celestials, Elementals, Fey, Fiends and Undead: those types have Disadvantage on attacks; cannot possess or impose Charmed/Frightened. If already possessed/Charmed/Frightened by them, target has Advantage on new save. Consumes 25gp Holy Water."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Protection from Poison",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[278]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Touch ends Poisoned condition; for 1 hour target has Advantage on saves to avoid/end Poisoned and Resistance to Poison damage.",
+            "structuredRootFields": {
+                "name": "Protection from Poison",
+                "source": "XPHB",
+                "page": 310,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "UtHftLH"
+                ],
+                "level": 2,
+                "school": "A",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        }
+                    }
+                ],
+                "entries": [
+                    "You touch a creature and end the {@condition Poisoned|XPHB} condition on it. For the duration, the target has {@variantrule Advantage|XPHB} on saving throws to avoid or end the {@condition Poisoned|XPHB} condition, and it has {@variantrule Resistance|XPHB} to Poison damage."
+                ],
+                "damageResist": [
+                    "poison"
+                ],
+                "miscTags": [
+                    "ADV"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2001",
+                    "mechanic": "protection_from_poison",
+                    "patternIds": [
+                        "R01",
+                        "R09",
+                        "R11",
+                        "R18",
+                        "R28"
+                    ],
+                    "evidenceLocator": "$.spell[278]; $.spell[278].name; $.spell[278].source; $.spell[278].page; $.spell[278].srd52; $.spell[278].basicRules2024; $.spell[278].referenceSources; $.spell[278].referenceSources[0]; $.spell[278].level; $.spell[278].school; $.spell[278].time; $.spell[278].time[0]; $.spell[278].time[0].number; $.spell[278].time[0].unit; $.spell[278].range; $.spell[278].range.type; $.spell[278].range.distance; $.spell[278].range.distance.type; $.spell[278].components; $.spell[278].components.v; $.spell[278].components.s; $.spell[278].duration; $.spell[278].duration[0]; $.spell[278].duration[0].type; $.spell[278].duration[0].duration; $.spell[278].duration[0].duration.type; $.spell[278].duration[0].duration.amount; $.spell[278].entries; $.spell[278].entries[0]; $.spell[278].damageResist; $.spell[278].damageResist[0]; $.spell[278].miscTags; $.spell[278].miscTags[0]; $.spell[278].areaTags; $.spell[278].areaTags[0]",
+                    "ambiguity": "PHB instead neutralizes one poison afflicting the target (known or random if multiple); shared duration benefits otherwise align.",
+                    "dependencies": "Step 2 condition removal/prevention, saving throw modifier and resistance.",
+                    "interpretation": "Touch ends Poisoned condition; for 1 hour target has Advantage on saves to avoid/end Poisoned and Resistance to Poison damage."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Purify Food and Drink",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[279]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Ritual removes poison and rot from nonmagical food/drink in 5-foot-radius Sphere within 10 feet.",
+            "structuredRootFields": {
+                "name": "Purify Food and Drink",
+                "source": "XPHB",
+                "page": 310,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 1,
+                "school": "T",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 10
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "meta": {
+                    "ritual": true
+                },
+                "entries": [
+                    "You remove poison and rot from nonmagical food and drink in a 5-foot-radius {@variantrule Sphere [Area of Effect]|XPHB|Sphere} centered on a point within range."
+                ],
+                "areaTags": [
+                    "S"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2002",
+                    "mechanic": "purify_food_and_drink",
+                    "patternIds": [
+                        "R01",
+                        "R03",
+                        "R36",
+                        "R41"
+                    ],
+                    "evidenceLocator": "$.spell[279]; $.spell[279].name; $.spell[279].source; $.spell[279].page; $.spell[279].srd52; $.spell[279].basicRules2024; $.spell[279].level; $.spell[279].school; $.spell[279].time; $.spell[279].time[0]; $.spell[279].time[0].number; $.spell[279].time[0].unit; $.spell[279].range; $.spell[279].range.type; $.spell[279].range.distance; $.spell[279].range.distance.type; $.spell[279].range.distance.amount; $.spell[279].components; $.spell[279].components.v; $.spell[279].components.s; $.spell[279].duration; $.spell[279].duration[0]; $.spell[279].duration[0].type; $.spell[279].meta; $.spell[279].meta.ritual; $.spell[279].entries; $.spell[279].entries[0]; $.spell[279].areaTags; $.spell[279].areaTags[0]",
+                    "ambiguity": "PHB removes poison and disease; XPHB says poison and rot.",
+                    "dependencies": "Step 2 area and food/object purification.",
+                    "interpretation": "Ritual removes poison and rot from nonmagical food/drink in 5-foot-radius Sphere within 10 feet."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Raise Dead",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[280]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Touch revives eligible non-Undead creature dead <=10 days with 1 HP, neutralizes poisons present at death, closes mortal wounds but does not restore parts; fails if survival-essential part absent. Target takes -4 D20 Test penalty, reduced by 1 after each Long Rest. Consumes 500gp diamond, 1-hour casting.",
+            "structuredRootFields": {
+                "name": "Raise Dead",
+                "source": "XPHB",
+                "page": 310,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 5,
+                "school": "N",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "hour"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "a diamond worth 500+ GP, which the spell consumes",
+                        "cost": 50000,
+                        "consume": true
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "With a touch, you revive a dead creature if it has been dead no longer than 10 days and it wasn't Undead when it died.",
+                    "The creature returns to life with 1 {@variantrule Hit Points|XPHB|Hit Point}. This spell also neutralizes any poisons that affected the creature at the time of death.",
+                    "This spell closes all mortal wounds, but it doesn't restore missing body parts. If the creature is lacking body parts or organs integral for its survival—its head, for instance—the spell automatically fails.",
+                    "Coming back from the dead is an ordeal. The target takes a -4 penalty to {@variantrule D20 Test|XPHB|D20 Tests}. Every time the target finishes a {@variantrule Long Rest|XPHB}, the penalty is reduced by 1 until it becomes 0."
+                ],
+                "affectsCreatureType": [
+                    "aberration",
+                    "beast",
+                    "celestial",
+                    "construct",
+                    "dragon",
+                    "elemental",
+                    "fey",
+                    "fiend",
+                    "giant",
+                    "humanoid",
+                    "monstrosity",
+                    "ooze",
+                    "plant"
+                ],
+                "miscTags": [
+                    "HL"
+                ],
+                "hasFluffImages": true
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2003",
+                    "mechanic": "raise_dead",
+                    "patternIds": [
+                        "R01",
+                        "R11",
+                        "R12",
+                        "R14",
+                        "R17",
+                        "R19",
+                        "R20",
+                        "U40"
+                    ],
+                    "evidenceLocator": "$.spell[280]; $.spell[280].name; $.spell[280].source; $.spell[280].page; $.spell[280].srd52; $.spell[280].basicRules2024; $.spell[280].level; $.spell[280].school; $.spell[280].time; $.spell[280].time[0]; $.spell[280].time[0].number; $.spell[280].time[0].unit; $.spell[280].range; $.spell[280].range.type; $.spell[280].range.distance; $.spell[280].range.distance.type; $.spell[280].components; $.spell[280].components.v; $.spell[280].components.s; $.spell[280].components.m; $.spell[280].components.m.text; $.spell[280].components.m.cost; $.spell[280].components.m.consume; $.spell[280].duration; $.spell[280].duration[0]; $.spell[280].duration[0].type; $.spell[280].entries; $.spell[280].entries[0]; $.spell[280].entries[1]; $.spell[280].entries[2]; $.spell[280].entries[3]; $.spell[280].affectsCreatureType; $.spell[280].affectsCreatureType[0]; $.spell[280].affectsCreatureType[1]; $.spell[280].affectsCreatureType[2]; $.spell[280].affectsCreatureType[3]; $.spell[280].affectsCreatureType[4]; $.spell[280].affectsCreatureType[5]; $.spell[280].affectsCreatureType[6]; $.spell[280].affectsCreatureType[7]; $.spell[280].affectsCreatureType[8]; $.spell[280].affectsCreatureType[9]; $.spell[280].affectsCreatureType[10]; $.spell[280].affectsCreatureType[11]; $.spell[280].affectsCreatureType[12]; $.spell[280].miscTags; $.spell[280].miscTags[0]; $.spell[280].hasFluffImages",
+                    "ambiguity": "PHB also requires soul free/willing, cures nonmagical disease, excludes undead revival explicitly; same body-part limitation. Preserve open R48/U40 consolidation; classify this source to existing U40.",
+                    "dependencies": "Step 2 death, HP, poison, D20 modifier and Long Rest; Step 5 anatomy/identity dependency; U40 body-integrity exception retained.",
+                    "interpretation": "Touch revives eligible non-Undead creature dead <=10 days with 1 HP, neutralizes poisons present at death, closes mortal wounds but does not restore parts; fails if survival-essential part absent. Target takes -4 D20 Test penalty, reduced by 1 after each Long Rest. Consumes 500gp diamond, 1-hour casting."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Rary's Telepathic Bond",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[281]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Ritual links up to eight willing creatures within 30 feet, if each can communicate in a language; they can communicate telepathically regardless of shared language over any distance, but not across planes, for 1 hour.",
+            "structuredRootFields": {
+                "name": "Rary's Telepathic Bond",
+                "source": "XPHB",
+                "page": 311,
+                "srd52": "Telepathic Bond",
+                "basicRules2024": true,
+                "level": 5,
+                "school": "D",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 30
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "two eggs"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        }
+                    }
+                ],
+                "meta": {
+                    "ritual": true
+                },
+                "entries": [
+                    "You forge a telepathic link among up to eight willing creatures of your choice within range, psychically linking each creature to all the others for the duration. Creatures that can't communicate in any languages aren't affected by this spell.",
+                    "Until the spell ends, the targets can communicate telepathically through the bond whether or not they share a language. The communication is possible over any distance, though it can't extend to other planes of existence."
+                ],
+                "areaTags": [
+                    "MT"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2004",
+                    "mechanic": "rary_s_telepathic_bond",
+                    "patternIds": [
+                        "R01",
+                        "R02",
+                        "R18",
+                        "R46"
+                    ],
+                    "evidenceLocator": "$.spell[281]; $.spell[281].name; $.spell[281].source; $.spell[281].page; $.spell[281].srd52; $.spell[281].basicRules2024; $.spell[281].level; $.spell[281].school; $.spell[281].time; $.spell[281].time[0]; $.spell[281].time[0].number; $.spell[281].time[0].unit; $.spell[281].range; $.spell[281].range.type; $.spell[281].range.distance; $.spell[281].range.distance.type; $.spell[281].range.distance.amount; $.spell[281].components; $.spell[281].components.v; $.spell[281].components.s; $.spell[281].components.m; $.spell[281].duration; $.spell[281].duration[0]; $.spell[281].duration[0].type; $.spell[281].duration[0].duration; $.spell[281].duration[0].duration.type; $.spell[281].duration[0].duration.amount; $.spell[281].meta; $.spell[281].meta.ritual; $.spell[281].entries; $.spell[281].entries[0]; $.spell[281].entries[1]; $.spell[281].areaTags; $.spell[281].areaTags[0]",
+                    "ambiguity": "PHB excludes creatures with Intelligence <=2 rather than those unable to communicate in any language.",
+                    "dependencies": "Step 2 target cardinality, languages, telepathic communication and plane boundaries.",
+                    "interpretation": "Ritual links up to eight willing creatures within 30 feet, if each can communicate in a language; they can communicate telepathically regardless of shared language over any distance, but not across planes, for 1 hour."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Ray of Enfeeblement",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[282]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Con save: success gives Disadvantage on target next attack until start of caster next turn. Failure imposes Disadvantage on Strength-based D20 Tests and subtracts 1d8 from all damage rolls for concentration up to 1 minute; target repeats save end of each turn, success ends.",
+            "structuredRootFields": {
+                "name": "Ray of Enfeeblement",
+                "source": "XPHB",
+                "page": 311,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 2,
+                "school": "N",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 60
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "A beam of enervating energy shoots from you toward a creature within range. The target must make a Constitution saving throw. On a successful save, the target has {@variantrule Disadvantage|XPHB} on the next attack roll it makes until the start of your next turn.",
+                    "On a failed save, the target has {@variantrule Disadvantage|XPHB} on Strength-based {@variantrule D20 Test|XPHB|D20 Tests} for the duration. During that time, it also subtracts {@dice 1d8} from all its damage rolls. The target repeats the save at the end of each of its turns, ending the spell on a success."
+                ],
+                "savingThrow": [
+                    "constitution"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2005",
+                    "mechanic": "ray_of_enfeeblement",
+                    "patternIds": [
+                        "R01",
+                        "R05",
+                        "R06",
+                        "R09",
+                        "R10",
+                        "R12",
+                        "R18",
+                        "R19"
+                    ],
+                    "evidenceLocator": "$.spell[282]; $.spell[282].name; $.spell[282].source; $.spell[282].page; $.spell[282].srd52; $.spell[282].basicRules2024; $.spell[282].level; $.spell[282].school; $.spell[282].time; $.spell[282].time[0]; $.spell[282].time[0].number; $.spell[282].time[0].unit; $.spell[282].range; $.spell[282].range.type; $.spell[282].range.distance; $.spell[282].range.distance.type; $.spell[282].range.distance.amount; $.spell[282].components; $.spell[282].components.v; $.spell[282].components.s; $.spell[282].duration; $.spell[282].duration[0]; $.spell[282].duration[0].type; $.spell[282].duration[0].duration; $.spell[282].duration[0].duration.type; $.spell[282].duration[0].duration.amount; $.spell[282].duration[0].concentration; $.spell[282].entries; $.spell[282].entries[0]; $.spell[282].entries[1]; $.spell[282].savingThrow; $.spell[282].savingThrow[0]; $.spell[282].areaTags; $.spell[282].areaTags[0]",
+                    "ambiguity": "PHB uses ranged spell attack; hit halves damage of Strength-based weapon attacks, with repeated save; XPHB save branches differ.",
+                    "dependencies": "Step 2 Con save, attack/test modifiers, damage reduction and repeated-save lifecycle.",
+                    "interpretation": "Con save: success gives Disadvantage on target next attack until start of caster next turn. Failure imposes Disadvantage on Strength-based D20 Tests and subtracts 1d8 from all damage rolls for concentration up to 1 minute; target repeats save end of each turn, success ends."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Ray of Frost",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[283]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Ranged spell attack within 60 feet; hit deals 1d8 Cold and reduces Speed 10 feet until start of next turn. Character levels 5/11/17 scale damage to 2d8/3d8/4d8.",
+            "structuredRootFields": {
+                "name": "Ray of Frost",
+                "source": "XPHB",
+                "page": 311,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "UtHftLH"
+                ],
+                "level": 0,
+                "school": "V",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 60
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "A frigid beam of blue-white light streaks toward a creature within range. Make a ranged spell attack against the target. On a hit, it takes {@damage 1d8} Cold damage, and its {@variantrule Speed|XPHB} is reduced by 10 feet until the start of your next turn."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Cantrip Upgrade",
+                        "entries": [
+                            "The damage increases by {@damage 1d8} when you reach levels 5 ({@damage 2d8}), 11 ({@damage 3d8}), and 17 ({@damage 4d8})."
+                        ]
+                    }
+                ],
+                "scalingLevelDice": {
+                    "label": "Cold damage",
+                    "scaling": {
+                        "1": "1d8",
+                        "5": "2d8",
+                        "11": "3d8",
+                        "17": "4d8"
+                    }
+                },
+                "damageInflict": [
+                    "cold"
+                ],
+                "spellAttack": [
+                    "R"
+                ],
+                "miscTags": [
+                    "SCL"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2006",
+                    "mechanic": "ray_of_frost",
+                    "patternIds": [
+                        "R01",
+                        "R08",
+                        "R10",
+                        "R12",
+                        "R17",
+                        "R34"
+                    ],
+                    "evidenceLocator": "$.spell[283]; $.spell[283].name; $.spell[283].source; $.spell[283].page; $.spell[283].srd52; $.spell[283].basicRules2024; $.spell[283].referenceSources; $.spell[283].referenceSources[0]; $.spell[283].level; $.spell[283].school; $.spell[283].time; $.spell[283].time[0]; $.spell[283].time[0].number; $.spell[283].time[0].unit; $.spell[283].range; $.spell[283].range.type; $.spell[283].range.distance; $.spell[283].range.distance.type; $.spell[283].range.distance.amount; $.spell[283].components; $.spell[283].components.v; $.spell[283].components.s; $.spell[283].duration; $.spell[283].duration[0]; $.spell[283].duration[0].type; $.spell[283].entries; $.spell[283].entries[0]; $.spell[283].entriesHigherLevel; $.spell[283].entriesHigherLevel[0]; $.spell[283].entriesHigherLevel[0].type; $.spell[283].entriesHigherLevel[0].name; $.spell[283].entriesHigherLevel[0].entries; $.spell[283].entriesHigherLevel[0].entries[0]; $.spell[283].scalingLevelDice; $.spell[283].scalingLevelDice.label; $.spell[283].scalingLevelDice.scaling; $.spell[283].scalingLevelDice.scaling.1; $.spell[283].scalingLevelDice.scaling.5; $.spell[283].scalingLevelDice.scaling.11; $.spell[283].scalingLevelDice.scaling.17; $.spell[283].damageInflict; $.spell[283].damageInflict[0]; $.spell[283].spellAttack; $.spell[283].spellAttack[0]; $.spell[283].miscTags; $.spell[283].miscTags[0]; $.spell[283].areaTags; $.spell[283].areaTags[0]",
+                    "ambiguity": "PHB mechanics align in range, damage and Speed reduction.",
+                    "dependencies": "Step 2 attack, damage, movement modifier and character-level scaling.",
+                    "interpretation": "Ranged spell attack within 60 feet; hit deals 1d8 Cold and reduces Speed 10 feet until start of next turn. Character levels 5/11/17 scale damage to 2d8/3d8/4d8."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Ray of Sickness",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[284]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Ranged spell attack within 60 feet; hit deals 2d8 Poison and Poisoned through end of next turn. Upcast +1d8 damage per slot level.",
+            "structuredRootFields": {
+                "name": "Ray of Sickness",
+                "source": "XPHB",
+                "page": 311,
+                "srd52": true,
+                "basicRules2024": true,
+                "referenceSources": [
+                    "UtHftLH"
+                ],
+                "level": 1,
+                "school": "N",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 60
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "You shoot a greenish ray at a creature within range. Make a ranged spell attack against the target. On a hit, the target takes {@damage 2d8} Poison damage and has the {@condition Poisoned|XPHB} condition until the end of your next turn."
+                ],
+                "entriesHigherLevel": [
+                    {
+                        "type": "entries",
+                        "name": "Using a Higher-Level Spell Slot",
+                        "entries": [
+                            "The damage increases by {@scaledamage 2d8|1-9|1d8} for each spell slot level above 1."
+                        ]
+                    }
+                ],
+                "damageInflict": [
+                    "poison"
+                ],
+                "conditionInflict": [
+                    "poisoned"
+                ],
+                "spellAttack": [
+                    "R"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2007",
+                    "mechanic": "ray_of_sickness",
+                    "patternIds": [
+                        "R01",
+                        "R08",
+                        "R10",
+                        "R11",
+                        "R22"
+                    ],
+                    "evidenceLocator": "$.spell[284]; $.spell[284].name; $.spell[284].source; $.spell[284].page; $.spell[284].srd52; $.spell[284].basicRules2024; $.spell[284].referenceSources; $.spell[284].referenceSources[0]; $.spell[284].level; $.spell[284].school; $.spell[284].time; $.spell[284].time[0]; $.spell[284].time[0].number; $.spell[284].time[0].unit; $.spell[284].range; $.spell[284].range.type; $.spell[284].range.distance; $.spell[284].range.distance.type; $.spell[284].range.distance.amount; $.spell[284].components; $.spell[284].components.v; $.spell[284].components.s; $.spell[284].duration; $.spell[284].duration[0]; $.spell[284].duration[0].type; $.spell[284].entries; $.spell[284].entries[0]; $.spell[284].entriesHigherLevel; $.spell[284].entriesHigherLevel[0]; $.spell[284].entriesHigherLevel[0].type; $.spell[284].entriesHigherLevel[0].name; $.spell[284].entriesHigherLevel[0].entries; $.spell[284].entriesHigherLevel[0].entries[0]; $.spell[284].damageInflict; $.spell[284].damageInflict[0]; $.spell[284].conditionInflict; $.spell[284].conditionInflict[0]; $.spell[284].spellAttack; $.spell[284].spellAttack[0]; $.spell[284].areaTags; $.spell[284].areaTags[0]",
+                    "ambiguity": "PHB requires Con save after hit to impose Poisoned and has no stated upcast damage scaling.",
+                    "dependencies": "Step 2 attack, damage, condition and slot scaling.",
+                    "interpretation": "Ranged spell attack within 60 feet; hit deals 2d8 Poison and Poisoned through end of next turn. Upcast +1d8 damage per slot level."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Regenerate",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[285]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Touched creature heals 4d8+15 immediately, then 1 HP at start of each turn for 1 hour; severed body parts regrow after 2 minutes.",
+            "structuredRootFields": {
+                "name": "Regenerate",
+                "source": "XPHB",
+                "page": 311,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 7,
+                "school": "T",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "minute"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "a prayer wheel"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "hour",
+                            "amount": 1
+                        }
+                    }
+                ],
+                "entries": [
+                    "A creature you touch regains {@dice 4d8 + 15} {@variantrule Hit Points|XPHB}. For the duration, the target regains 1 {@variantrule Hit Points|XPHB|Hit Point} at the start of each of its turns, and any severed body parts regrow after 2 minutes."
+                ],
+                "miscTags": [
+                    "HL"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2008",
+                    "mechanic": "regenerate",
+                    "patternIds": [
+                        "R01",
+                        "R14",
+                        "R17",
+                        "R18",
+                        "U70"
+                    ],
+                    "evidenceLocator": "$.spell[285]; $.spell[285].name; $.spell[285].source; $.spell[285].page; $.spell[285].srd52; $.spell[285].basicRules2024; $.spell[285].level; $.spell[285].school; $.spell[285].time; $.spell[285].time[0]; $.spell[285].time[0].number; $.spell[285].time[0].unit; $.spell[285].range; $.spell[285].range.type; $.spell[285].range.distance; $.spell[285].range.distance.type; $.spell[285].components; $.spell[285].components.v; $.spell[285].components.s; $.spell[285].components.m; $.spell[285].duration; $.spell[285].duration[0]; $.spell[285].duration[0].type; $.spell[285].duration[0].duration; $.spell[285].duration[0].duration.type; $.spell[285].duration[0].duration.amount; $.spell[285].entries; $.spell[285].entries[0]; $.spell[285].miscTags; $.spell[285].miscTags[0]; $.spell[285].areaTags; $.spell[285].areaTags[0]",
+                    "ambiguity": "PHB also allows instant knitting if caster holds the severed part to stump; XPHB only states regrowth after 2 minutes.",
+                    "dependencies": "Step 2 healing and turn timing; source-defined body-part regrowth is not revival body-part restoration.",
+                    "interpretation": "Touched creature heals 4d8+15 immediately, then 1 HP at start of each turn for 1 hour; severed body parts regrow after 2 minutes."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Reincarnate",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[286]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Touch dead Humanoid/piece dead <=10 days; forms new body and calls soul. Roll d10 species table or DM chooses another playable species; target chooses species options, recalls life, retains former capabilities except old species traits replaced by new species traits. Consumes 1000gp rare oils and 1-hour casting.",
+            "structuredRootFields": {
+                "name": "Reincarnate",
+                "source": "XPHB",
+                "page": 311,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 5,
+                "school": "N",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "hour"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "rare oils worth 1,000+ GP, which the spell consumes",
+                        "cost": 100000,
+                        "consume": true
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "You touch a dead Humanoid or a piece of one. If the creature has been dead no longer than 10 days, the spell forms a new body for it and calls the soul to enter that body. Roll {@dice 1d10} and consult the table below to determine the body's species, or the DM chooses another playable species.",
+                    {
+                        "type": "table",
+                        "colLabels": [
+                            "1d10",
+                            "Species"
+                        ],
+                        "colStyles": [
+                            "col-2 text-center",
+                            "col-10"
+                        ],
+                        "rows": [
+                            [
+                                "1",
+                                "{@race Aasimar|XPHB}"
+                            ],
+                            [
+                                "2",
+                                "{@race Dragonborn|XPHB}"
+                            ],
+                            [
+                                "3",
+                                "{@race Dwarf|XPHB}"
+                            ],
+                            [
+                                "4",
+                                "{@race Elf|XPHB}"
+                            ],
+                            [
+                                "5",
+                                "{@race Gnome|XPHB}"
+                            ],
+                            [
+                                "6",
+                                "{@race Goliath|XPHB}"
+                            ],
+                            [
+                                "7",
+                                "{@race Halfling|XPHB}"
+                            ],
+                            [
+                                "8",
+                                "{@race Human|XPHB}"
+                            ],
+                            [
+                                "9",
+                                "{@race Orc|XPHB}"
+                            ],
+                            [
+                                "10",
+                                "{@race Tiefling|XPHB}"
+                            ]
+                        ]
+                    },
+                    "The reincarnated creature makes any choices that a species' description offers, and the creature recalls its former life. It retains the capabilities it had in its original form, except it loses the traits of its previous species and gains the traits of its new one."
+                ],
+                "affectsCreatureType": [
+                    "humanoid"
+                ],
+                "miscTags": [
+                    "HL",
+                    "RO"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2009",
+                    "mechanic": "reincarnate",
+                    "patternIds": [
+                        "R01",
+                        "R15",
+                        "R20",
+                        "R32"
+                    ],
+                    "evidenceLocator": "$.spell[286]; $.spell[286].name; $.spell[286].source; $.spell[286].page; $.spell[286].srd52; $.spell[286].basicRules2024; $.spell[286].level; $.spell[286].school; $.spell[286].time; $.spell[286].time[0]; $.spell[286].time[0].number; $.spell[286].time[0].unit; $.spell[286].range; $.spell[286].range.type; $.spell[286].range.distance; $.spell[286].range.distance.type; $.spell[286].components; $.spell[286].components.v; $.spell[286].components.s; $.spell[286].components.m; $.spell[286].components.m.text; $.spell[286].components.m.cost; $.spell[286].components.m.consume; $.spell[286].duration; $.spell[286].duration[0]; $.spell[286].duration[0].type; $.spell[286].entries; $.spell[286].entries[0]; $.spell[286].entries[1]; $.spell[286].entries[1].type; $.spell[286].entries[1].colLabels; $.spell[286].entries[1].colLabels[0]; $.spell[286].entries[1].colLabels[1]; $.spell[286].entries[1].colStyles; $.spell[286].entries[1].colStyles[0]; $.spell[286].entries[1].colStyles[1]; $.spell[286].entries[1].rows; $.spell[286].entries[1].rows[0]; $.spell[286].entries[1].rows[0][0]; $.spell[286].entries[1].rows[0][1]; $.spell[286].entries[1].rows[1]; $.spell[286].entries[1].rows[1][0]; $.spell[286].entries[1].rows[1][1]; $.spell[286].entries[1].rows[2]; $.spell[286].entries[1].rows[2][0]; $.spell[286].entries[1].rows[2][1]; $.spell[286].entries[1].rows[3]; $.spell[286].entries[1].rows[3][0]; $.spell[286].entries[1].rows[3][1]; $.spell[286].entries[1].rows[4]; $.spell[286].entries[1].rows[4][0]; $.spell[286].entries[1].rows[4][1]; $.spell[286].entries[1].rows[5]; $.spell[286].entries[1].rows[5][0]; $.spell[286].entries[1].rows[5][1]; $.spell[286].entries[1].rows[6]; $.spell[286].entries[1].rows[6][0]; $.spell[286].entries[1].rows[6][1]; $.spell[286].entries[1].rows[7]; $.spell[286].entries[1].rows[7][0]; $.spell[286].entries[1].rows[7][1]; $.spell[286].entries[1].rows[8]; $.spell[286].entries[1].rows[8][0]; $.spell[286].entries[1].rows[8][1]; $.spell[286].entries[1].rows[9]; $.spell[286].entries[1].rows[9][0]; $.spell[286].entries[1].rows[9][1]; $.spell[286].entries[2]; $.spell[286].affectsCreatureType; $.spell[286].affectsCreatureType[0]; $.spell[286].miscTags; $.spell[286].miscTags[0]; $.spell[286].miscTags[1]",
+                    "ambiguity": "PHB expressly requires free/willing soul, forms adult body, uses d100 race table; XPHB uses d10 species table and omits free/willing statement. Do not infer missing gate.",
+                    "dependencies": "Step 8 playable species/traits and Step 5 creature identity/statistics; spell-native revival, body creation and table choice stay Step 4.",
+                    "interpretation": "Touch dead Humanoid/piece dead <=10 days; forms new body and calls soul. Roll d10 species table or DM chooses another playable species; target chooses species options, recalls life, retains former capabilities except old species traits replaced by new species traits. Consumes 1000gp rare oils and 1-hour casting."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Remove Curse",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[287]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Touch ends all curses on one creature/object. A cursed magic item remains cursed, but owner attunement ends so item can be removed/discarded.",
+            "structuredRootFields": {
+                "name": "Remove Curse",
+                "source": "XPHB",
+                "page": 312,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 3,
+                "school": "A",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "At your touch, all curses affecting one creature or object end. If the object is a cursed magic item, its curse remains, but the spell breaks its owner's {@variantrule Attunement|XPHB} to the object so it can be removed or discarded."
+                ],
+                "miscTags": [
+                    "OBJ"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2010",
+                    "mechanic": "remove_curse",
+                    "patternIds": [
+                        "R01",
+                        "R11",
+                        "R36"
+                    ],
+                    "evidenceLocator": "$.spell[287]; $.spell[287].name; $.spell[287].source; $.spell[287].page; $.spell[287].srd52; $.spell[287].basicRules2024; $.spell[287].level; $.spell[287].school; $.spell[287].time; $.spell[287].time[0]; $.spell[287].time[0].number; $.spell[287].time[0].unit; $.spell[287].range; $.spell[287].range.type; $.spell[287].range.distance; $.spell[287].range.distance.type; $.spell[287].components; $.spell[287].components.v; $.spell[287].components.s; $.spell[287].duration; $.spell[287].duration[0]; $.spell[287].duration[0].type; $.spell[287].entries; $.spell[287].entries[0]; $.spell[287].miscTags; $.spell[287].miscTags[0]; $.spell[287].areaTags; $.spell[287].areaTags[0]",
+                    "ambiguity": "PHB counterpart aligns.",
+                    "dependencies": "Step 2 curse/status and Step 3 item attunement/object interaction.",
+                    "interpretation": "Touch ends all curses on one creature/object. A cursed magic item remains cursed, but owner attunement ends so item can be removed/discarded."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Resistance",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[288]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Willing touched creature chooses one of Acid, Bludgeoning, Cold, Fire, Lightning, Necrotic, Piercing, Poison, Radiant, Slashing or Thunder. Until spell ends, when taking that damage, reduce total by 1d4; at most once per turn.",
+            "structuredRootFields": {
+                "name": "Resistance",
+                "source": "XPHB",
+                "page": 312,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 0,
+                "school": "A",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "You touch a willing creature and choose a damage type: Acid, Bludgeoning, Cold, Fire, Lightning, Necrotic, Piercing, Poison, Radiant, Slashing, or Thunder. When the creature takes damage of the chosen type before the spell ends, the creature reduces the total damage taken by {@dice 1d4}. A creature can benefit from this spell only once per turn."
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2011",
+                    "mechanic": "resistance",
+                    "patternIds": [
+                        "R01",
+                        "R17",
+                        "R18",
+                        "R19",
+                        "R28"
+                    ],
+                    "evidenceLocator": "$.spell[288]; $.spell[288].name; $.spell[288].source; $.spell[288].page; $.spell[288].srd52; $.spell[288].basicRules2024; $.spell[288].level; $.spell[288].school; $.spell[288].time; $.spell[288].time[0]; $.spell[288].time[0].number; $.spell[288].time[0].unit; $.spell[288].range; $.spell[288].range.type; $.spell[288].range.distance; $.spell[288].range.distance.type; $.spell[288].components; $.spell[288].components.v; $.spell[288].components.s; $.spell[288].duration; $.spell[288].duration[0]; $.spell[288].duration[0].type; $.spell[288].duration[0].duration; $.spell[288].duration[0].duration.type; $.spell[288].duration[0].duration.amount; $.spell[288].duration[0].concentration; $.spell[288].entries; $.spell[288].entries[0]; $.spell[288].areaTags; $.spell[288].areaTags[0]",
+                    "ambiguity": "PHB Resistance instead grants once-only d4 bonus to a saving throw and then ends; XPHB is a new damage-reduction effect.",
+                    "dependencies": "Step 2 damage resolution, damage-type choice, duration and per-turn cap.",
+                    "interpretation": "Willing touched creature chooses one of Acid, Bludgeoning, Cold, Fire, Lightning, Necrotic, Piercing, Poison, Radiant, Slashing or Thunder. Until spell ends, when taking that damage, reduce total by 1d4; at most once per turn."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Resurrection",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[289]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Touch revives eligible creature dead <=100 years, not old age/Undead, soul free/willing, with all HP; neutralizes poison, closes wounds and restores missing parts. Target takes -4 D20 Test penalty reduced after each Long Rest. If target dead >=365 days, caster cannot cast spells and has Disadvantage on D20 Tests until Long Rest. Consumes 1000gp diamond and takes 1 hour to cast.",
+            "structuredRootFields": {
+                "name": "Resurrection",
+                "source": "XPHB",
+                "page": 312,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 7,
+                "school": "N",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "hour"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "a diamond worth 1,000+ GP, which the spell consumes",
+                        "cost": 100000,
+                        "consume": true
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "With a touch, you revive a dead creature that has been dead for no more than a century, didn't die of old age, and wasn't Undead when it died.",
+                    "The creature returns to life with all its {@variantrule Hit Points|XPHB}. This spell also neutralizes any poisons that affected the creature at the time of death. This spell closes all mortal wounds and restores any missing body parts.",
+                    "Coming back from the dead is an ordeal. The target takes a -4 penalty to {@variantrule D20 Test|XPHB|D20 Tests}. Every time the target finishes a {@variantrule Long Rest|XPHB}, the penalty is reduced by 1 until it becomes 0.",
+                    "Casting this spell to revive a creature that has been dead for 365 days or longer taxes you. Until you finish a {@variantrule Long Rest|XPHB}, you can't cast spells again, and you have {@variantrule Disadvantage|XPHB} on {@variantrule D20 Test|XPHB|D20 Tests}."
+                ],
+                "affectsCreatureType": [
+                    "aberration",
+                    "beast",
+                    "celestial",
+                    "construct",
+                    "dragon",
+                    "elemental",
+                    "fey",
+                    "fiend",
+                    "giant",
+                    "humanoid",
+                    "monstrosity",
+                    "ooze",
+                    "plant"
+                ],
+                "miscTags": [
+                    "HL"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2012",
+                    "mechanic": "resurrection",
+                    "patternIds": [
+                        "R01",
+                        "R11",
+                        "R12",
+                        "R14",
+                        "R17",
+                        "R19",
+                        "R20",
+                        "R38",
+                        "R48"
+                    ],
+                    "evidenceLocator": "$.spell[289]; $.spell[289].name; $.spell[289].source; $.spell[289].page; $.spell[289].srd52; $.spell[289].basicRules2024; $.spell[289].level; $.spell[289].school; $.spell[289].time; $.spell[289].time[0]; $.spell[289].time[0].number; $.spell[289].time[0].unit; $.spell[289].range; $.spell[289].range.type; $.spell[289].range.distance; $.spell[289].range.distance.type; $.spell[289].components; $.spell[289].components.v; $.spell[289].components.s; $.spell[289].components.m; $.spell[289].components.m.text; $.spell[289].components.m.cost; $.spell[289].components.m.consume; $.spell[289].duration; $.spell[289].duration[0]; $.spell[289].duration[0].type; $.spell[289].entries; $.spell[289].entries[0]; $.spell[289].entries[1]; $.spell[289].entries[2]; $.spell[289].entries[3]; $.spell[289].affectsCreatureType; $.spell[289].affectsCreatureType[0]; $.spell[289].affectsCreatureType[1]; $.spell[289].affectsCreatureType[2]; $.spell[289].affectsCreatureType[3]; $.spell[289].affectsCreatureType[4]; $.spell[289].affectsCreatureType[5]; $.spell[289].affectsCreatureType[6]; $.spell[289].affectsCreatureType[7]; $.spell[289].affectsCreatureType[8]; $.spell[289].affectsCreatureType[9]; $.spell[289].affectsCreatureType[10]; $.spell[289].affectsCreatureType[11]; $.spell[289].affectsCreatureType[12]; $.spell[289].miscTags; $.spell[289].miscTags[0]",
+                    "ambiguity": "PHB broadly aligns but uses separate attack/check/save penalty wording, one-year boundary, and current Undead eligibility; XPHB says 365 days or longer and checks whether the creature was Undead when it died.",
+                    "dependencies": "Step 2 revival, healing, poison, penalties, rest schedule and caster casting restriction; Step 5 creature identity/anatomy.",
+                    "interpretation": "Touch revives eligible creature dead <=100 years, not old age/Undead, soul free/willing, with all HP; neutralizes poison, closes wounds and restores missing parts. Target takes -4 D20 Test penalty reduced after each Long Rest. If target dead >=365 days, caster cannot cast spells and has Disadvantage on D20 Tests until Long Rest. Consumes 1000gp diamond and takes 1 hour to cast."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Reverse Gravity",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[290]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Reverse gravity in 50-foot-radius, 100-foot-high Cylinder within 100 feet for 1-minute concentration. Unanchored creatures/objects fall upward; Dex save to grab reachable fixed object. Strike overhead surfaces normally; reaching top without impact hovers; spell end causes downward fall.",
+            "structuredRootFields": {
+                "name": "Reverse Gravity",
+                "source": "XPHB",
+                "page": 312,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 7,
+                "school": "T",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "feet",
+                        "amount": 100
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": "a lodestone and iron filings"
+                },
+                "duration": [
+                    {
+                        "type": "timed",
+                        "duration": {
+                            "type": "minute",
+                            "amount": 1
+                        },
+                        "concentration": true
+                    }
+                ],
+                "entries": [
+                    "This spell reverses gravity in a 50-foot-radius, 100-foot high {@variantrule Cylinder [Area of Effect]|XPHB|Cylinder} centered on a point within range. All creatures and objects in that area that aren't anchored to the ground fall upward and reach the top of the {@variantrule Cylinder [Area of Effect]|XPHB|Cylinder}. A creature can make a Dexterity saving throw to grab a fixed object it can reach, thus avoiding the fall upward.",
+                    "If a ceiling or an anchored object is encountered in this upward fall, creatures and objects strike it just as they would during a downward fall. If an affected creature or object reaches the {@variantrule Cylinder [Area of Effect]|XPHB|Cylinder}'s top without striking anything, it hovers there for the duration. When the spell ends, affected objects and creatures fall downward."
+                ],
+                "savingThrow": [
+                    "dexterity"
+                ],
+                "miscTags": [
+                    "OBJ"
+                ],
+                "areaTags": [
+                    "Y"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2013",
+                    "mechanic": "reverse_gravity",
+                    "patternIds": [
+                        "R01",
+                        "R03",
+                        "R05",
+                        "R13",
+                        "R17",
+                        "R18",
+                        "R36",
+                        "R37"
+                    ],
+                    "evidenceLocator": "$.spell[290]; $.spell[290].name; $.spell[290].source; $.spell[290].page; $.spell[290].srd52; $.spell[290].basicRules2024; $.spell[290].level; $.spell[290].school; $.spell[290].time; $.spell[290].time[0]; $.spell[290].time[0].number; $.spell[290].time[0].unit; $.spell[290].range; $.spell[290].range.type; $.spell[290].range.distance; $.spell[290].range.distance.type; $.spell[290].range.distance.amount; $.spell[290].components; $.spell[290].components.v; $.spell[290].components.s; $.spell[290].components.m; $.spell[290].duration; $.spell[290].duration[0]; $.spell[290].duration[0].type; $.spell[290].duration[0].duration; $.spell[290].duration[0].duration.type; $.spell[290].duration[0].duration.amount; $.spell[290].duration[0].concentration; $.spell[290].entries; $.spell[290].entries[0]; $.spell[290].entries[1]; $.spell[290].savingThrow; $.spell[290].savingThrow[0]; $.spell[290].miscTags; $.spell[290].miscTags[0]; $.spell[290].areaTags; $.spell[290].areaTags[0]",
+                    "ambiguity": "PHB broadly aligns; XPHB states upward movement reaches top on cast and objects/creatures hover there.",
+                    "dependencies": "Step 2 Cylinder, save, forced movement, object interactions, gravity/environment and concentration termination.",
+                    "interpretation": "Reverse gravity in 50-foot-radius, 100-foot-high Cylinder within 100 feet for 1-minute concentration. Unanchored creatures/objects fall upward; Dex save to grab reachable fixed object. Strike overhead surfaces normally; reaching top without impact hovers; spell end causes downward fall."
+                }
+            ]
+        },
+        {
+            "source": "XPHB",
+            "name": "Revivify",
+            "sourceFile": "spells-xphb.json",
+            "recordLocator": "$.spell[291]",
+            "analysisStatus": "ANALYZED_COMPLETE",
+            "summary": "Touch creature dead <=1 minute; returns with 1 HP. Cannot revive death from old age and does not restore missing body parts. Consumes 300gp diamond.",
+            "structuredRootFields": {
+                "name": "Revivify",
+                "source": "XPHB",
+                "page": 312,
+                "srd52": true,
+                "basicRules2024": true,
+                "level": 3,
+                "school": "N",
+                "time": [
+                    {
+                        "number": 1,
+                        "unit": "action"
+                    }
+                ],
+                "range": {
+                    "type": "point",
+                    "distance": {
+                        "type": "touch"
+                    }
+                },
+                "components": {
+                    "v": true,
+                    "s": true,
+                    "m": {
+                        "text": "a diamond worth 300+ GP, which the spell consumes",
+                        "cost": 30000,
+                        "consume": true
+                    }
+                },
+                "duration": [
+                    {
+                        "type": "instant"
+                    }
+                ],
+                "entries": [
+                    "You touch a creature that has died within the last minute. That creature revives with 1 {@variantrule Hit Points|XPHB|Hit Point}. This spell can't revive a creature that has died of old age, nor does it restore any missing body parts."
+                ],
+                "miscTags": [
+                    "HL"
+                ],
+                "areaTags": [
+                    "ST"
+                ]
+            },
+            "mechanicOccurrences": [
+                {
+                    "occurrenceId": "SPM-2014",
+                    "mechanic": "revivify",
+                    "patternIds": [
+                        "R01",
+                        "R14",
+                        "R19",
+                        "R20",
+                        "R48"
+                    ],
+                    "evidenceLocator": "$.spell[291]; $.spell[291].name; $.spell[291].source; $.spell[291].page; $.spell[291].srd52; $.spell[291].basicRules2024; $.spell[291].level; $.spell[291].school; $.spell[291].time; $.spell[291].time[0]; $.spell[291].time[0].number; $.spell[291].time[0].unit; $.spell[291].range; $.spell[291].range.type; $.spell[291].range.distance; $.spell[291].range.distance.type; $.spell[291].components; $.spell[291].components.v; $.spell[291].components.s; $.spell[291].components.m; $.spell[291].components.m.text; $.spell[291].components.m.cost; $.spell[291].components.m.consume; $.spell[291].duration; $.spell[291].duration[0]; $.spell[291].duration[0].type; $.spell[291].entries; $.spell[291].entries[0]; $.spell[291].miscTags; $.spell[291].miscTags[0]; $.spell[291].areaTags; $.spell[291].areaTags[0]",
+                    "ambiguity": "PHB counterpart aligns.",
+                    "dependencies": "Step 2 revival timing and HP; body-part boundary; Step 5 target identity if resolved later.",
+                    "interpretation": "Touch creature dead <=1 minute; returns with 1 HP. Cannot revive death from old age and does not restore missing body parts. Consumes 300gp diamond."
                 }
             ]
         }
