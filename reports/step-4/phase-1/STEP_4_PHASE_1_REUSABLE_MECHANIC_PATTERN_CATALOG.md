@@ -455,3 +455,10 @@ The final 25 source occurrences add 183 assignments across 32 existing catalog e
 ### Batch 14 checkpoint - ordinals 1-25
 
 The first 25 records in the fixed Batch 14 selection reuse existing catalog entries; no pattern or exception definition changed. They add 145 assignments across the existing patterns. U32 captures Legend Lore's bounded legendary-lore result, and U33 captures Secret Chest's delayed cumulative-loss procedure. Insect Plague is classified as a spell-native area hazard rather than creature summoning; no creature statistics or behavior are inferred. Updated per-pattern occurrence and affected-spell counts are in `spell-pattern-consolidation-counts.csv`. Batch 14 ordinals 26-100 remain unexamined.
+
+
+### Batch 14 checkpoint - ordinals 26-50
+
+R50, **Automatic hit outcome**, separates Magic Missile's no-attack-roll/no-save strikes from attack-roll pattern R08; projectile quantity, target allocation and damage remain separately classified. U62 records Mage Hand's bounded spectral proxy; U63 Mind Blank's compound mental/remote-observation ward; U64 Mirror Image's hit-triggered, die-based duplicate redirection; and U65 Mislead's sensory projection through an illusory double. Each is limited to source-defined behavior and does not imply creature statistics. The 25 records add 140 assignments after three evidence-backed overassignments were removed; the updated cumulative pattern counts are in the CSV inventory.
+
+At Batch 14 ordinal 50, the catalog has 50 reusable patterns, 64 unique exceptions (U01-U40 and U42-U65), and N01, for 115 entries across seven families. Cumulative occurrence and assignment totals are 1,953 and 6,274. U41 remains an unexplained gap; no catalog IDs were renumbered. Phase 1 remains in progress and unapproved.
