@@ -3990,7 +3990,7 @@
                                           {
                                               "occurrenceId":  "SPM-1121",
                                               "pattern":  "major_image_upcast_concentration_override",
-                                              "consolidatedPatterns":  "U05;R18",
+                                              "consolidatedPatterns":  "R18",
                                               "locator":  "$.spell[216].entriesHigherLevel[0].entries[0]; $.spell[216].duration[0]",
                                               "mechanic":  "At 6th-level slot or higher, illusion lasts until dispelled and does not require concentration.",
                                               "basis":  "Higher-level prose",

@@ -594,4 +594,9 @@ Cumulative pattern counts and source-qualified affected-spell totals are in spel
 | U79 | Save-gated truthful-speech compulsion with awareness | A failed save prevents deliberate lies while targets remain aware/evasive and caster knows save outcomes. | Step 2 speech and Charisma saves. |
 | U80 | Bounded spell or magical-effect immunity grant | Grant temporary immunity to one selected spell or magical effect, distinct from damage-type or spell-damage immunity. | Step 2 magical effects and spell interactions. |
 
-The catalog now contains 132 entries across seven families: 52 reusable R-patterns, 79 unique U-patterns (U41 remains absent), and N01. This segment adds 74 occurrences and 229 assignments; cumulative reconciliation is 2217 surviving occurrences and 7417 assignments. Cumulative pattern counts and source-qualified affected-spell totals are in spell-pattern-consolidation-counts.csv. The full 969-spell status inventory has 969 complete records and 0 remaining. Phase 1 remains in progress and unapproved.
+The catalog now contains 132 entries across seven families: 52 reusable R-patterns, 79 unique U-patterns (U41 remains absent), and N01. This segment adds 74 occurrences and 229 assignments; Batch 15 added 74 occurrences and 229 assignments; after the approved targeted corrections (net minus 2 assignments), cumulative reconciliation is 2217 surviving occurrences and 7415 assignments. Cumulative pattern counts and source-qualified affected-spell totals are in spell-pattern-consolidation-counts.csv. The full 969-spell status inventory has 969 complete records and 0 remaining. Phase 1 remains in progress and unapproved.
+
+
+## Approved targeted classification correction update
+
+U05 is limited to stored-spell post-activation concentration/duration overrides. SPM-1742 and SPM-1780 use U60 for the cumulative no-answer outcome; U23 remains for random-reading risk. PHB Finger of Death SPM-820 maps to R17, R44, and U61, preserving the permanent control duration; XPHB SPM-1862 remains unchanged. Counts now reconcile to 2217 occurrences and 7415 assignments; the catalog remains at 132 entries across seven families.

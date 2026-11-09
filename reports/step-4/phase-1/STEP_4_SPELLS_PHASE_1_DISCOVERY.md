@@ -1507,4 +1507,9 @@ Material XPHB/PHB differences include Vicious Mockery's visible-or-audible targe
 
 Open questions retained: Wish's open-ended effect remains dependent on DM adjudication; Word of Recall does not explain how a prepared sanctuary is recognized as the same location. Warding Bond has a structured material cost of 5000 while its prose values each ring at 50+ GP; the relation between the structured value and pair remains unresolved. U41 remains absent and the catalog consolidation questions remain unresolved.
 
-Cumulative reconciliation: 2217 surviving occurrence rows, 7417 assignments, and 969/969 spell records complete. Batch 15 is complete for all 99 selected records. Full-source inventory reconciliation is reported by the all-source status inventory; no records outside Batch 15 were analyzed. Phase 1 remains in progress and unapproved.
+Cumulative reconciliation: 2217 surviving occurrence rows, 7415 assignments, and 969/969 spell records complete. Batch 15 is complete for all 99 selected records. Full-source inventory reconciliation is reported by the all-source status inventory; no records outside Batch 15 were analyzed. Phase 1 remains in progress and unapproved.
+
+
+## Approved targeted classification corrections
+
+U05 remains assigned to SPM-038 and SPM-925 with R18; it was removed from SPM-428 and SPM-1121. Its catalog definition now limits it to stored-spell post-activation concentration/duration overrides, excluding ordinary upcast duration changes. U23 remains on PHB Divination SPM-672 for random-reading risk; XPHB Augury SPM-1742 and Commune SPM-1780 now use U60 for no-answer risk, as does XPHB Divination SPM-1828. PHB Finger of Death SPM-820 now maps to R17, R44, and U61, preserving its start-of-turn animation and permanent verbal-order control; XPHB SPM-1862 remains unchanged and its source does not state the control duration. Occurrence IDs and source evidence are unchanged. These corrections reduce assignments by two; final totals are 969 completed spells, 2217 occurrences, and 7415 assignments. Catalog membership remains 52 reusable patterns, 79 unique exceptions, and N01 (132 entries across seven families).

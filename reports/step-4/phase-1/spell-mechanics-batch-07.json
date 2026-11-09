@@ -4890,7 +4890,7 @@
                                           {
                                               "occurrenceId":  "SPM-428",
                                               "pattern":  "upcast_curse_duration_modes",
-                                              "consolidatedPatterns":  "R18;U05",
+                                              "consolidatedPatterns":  "R18",
                                               "locator":  "$.spell[29].entriesHigherLevel[0].entries[0]",
                                               "mechanic":  "Slot 4+: concentration up to 10 minutes; slot 5+: 8 hours without concentration; slot 7+: 24 hours; slot 9: until dispelled.",
                                               "basis":  "Structured fields and/or source prose",

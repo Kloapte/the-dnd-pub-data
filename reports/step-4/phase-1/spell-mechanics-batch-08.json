@@ -3180,7 +3180,7 @@
                                           },
                                           {
                                               "pattern":  "humanoid_kill_creates_commanded_zombie",
-                                              "consolidatedPatterns":  "R25;R26;R19",
+                                              "consolidatedPatterns":  "R17;R44;U61",
                                               "locator":  "$.spell[135].entries[1]",
                                               "mechanic":  "If spell kills a humanoid, it rises at start of caster\u0027s next turn as a zombie permanently under caster\u0027s command, following verbal orders to best of ability.",
                                               "basis":  "Source prose; structured SMN tag and creature reference",

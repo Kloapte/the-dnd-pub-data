@@ -2352,7 +2352,7 @@
                                                                            "R20",
                                                                            "R32",
                                                                            "U22",
-                                                                           "U23"
+                                                                           "U60"
                                                                        ],
                                                         "evidenceLocator":  "$.spell[19].entries[3]",
                                                         "mechanic":  "Ritual omen about planned course within 30 minutes uses four-result table; changing circumstances excluded; repeated cast before long rest risks cumulative 25-percent no-answer per later casting; tokens 25+ GP."
@@ -5417,7 +5417,7 @@
                                                         "patternIds":  [
                                                                            "R02",
                                                                            "R17",
-                                                                           "U23"
+                                                                           "U60"
                                                                        ],
                                                         "occurrenceId":  "SPM-1780",
                                                         "ambiguity":  "PHB $.spell[55] says two or more castings before next Long Rest and explicitly says DM rolls secretly; XPHB says more than once before finishing Long Rest and omits secret-roll text.",
