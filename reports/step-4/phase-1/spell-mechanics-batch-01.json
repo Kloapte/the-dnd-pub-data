@@ -264,13 +264,22 @@
                         "analysisStatus":  "ANALYZED_COMPLETE",
                         "mechanics":  [
                                           {
-                                              "pattern":  "object_projectile_and_light_effect",
-                                              "locator":  "$.spell[4].entries[0]",
-                                              "mechanic":  "Hurl the coin component to a spot within 60 feet; it sheds light as the Light spell for 1 minute.",
-                                              "basis":  "Structured component/range/duration plus prose",
+                                              "pattern":  "object_state_interaction",
+                                              "locator":  "$.spell[4].time[0]; $.spell[4].range; $.spell[4].entries[0]",
+                                              "mechanic":  "With a casting time of 1 action, hurl the material-component coin to any spot within the spell's 60-foot range; the coin is moved there.",
+                                              "basis":  "Structured casting time/range plus source prose",
                                               "dependencies":  [
                                                                    "Spell reference: Light (Step 4)",
                                                                    "Object identity (Step 3, if needed)"
+                                                               ]
+                                          },
+                                          {
+                                              "pattern":  "created_light_field",
+                                              "locator":  "$.spell[4].entries[0]",
+                                              "mechanic":  "The coin lights up as if under the effect of the Light spell for the duration.",
+                                              "basis":  "Source spell reference plus structured duration",
+                                              "dependencies":  [
+                                                                   "Spell reference: Light (Step 4); light field (Step 2)"
                                                                ]
                                           },
                                           {
