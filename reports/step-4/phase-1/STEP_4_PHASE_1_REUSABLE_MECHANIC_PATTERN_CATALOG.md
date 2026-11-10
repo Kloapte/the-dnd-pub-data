@@ -1,6 +1,14 @@
 # Step 4 — Phase 1 Reusable Spell Mechanic Pattern Consolidation
 
-**Status:** Reusable-pattern consolidation covers 70 of 969 spells across batches 01-06. Phase 1 is incomplete and unapproved. Counts and occurrence mappings are cumulative only over analyzed records.
+**Current status (2026-11-10):** Phase 1 discovery and approved classification/documentation corrections are complete, pending formal approval. All 969 source-qualified spells are `ANALYZED_COMPLETE`; current reconciled totals are 2,255 occurrences, 7,534 assignments, 53 reusable patterns, 74 unique exceptions, one nonmechanical classification, and 128 active catalog entries across seven families. Phase 2 has not started.
+
+### Current disposition and historical-checkpoint convention
+
+This catalog began as a partial 70-spell consolidation. Its initial definitions, counts, review questions, and chronological batch addenda below are retained as historical checkpoints and are not current recommendations where later approved corrections supersede them. The active CSV catalog, occurrence mapping, crosswalk, count inventory, and latest correction summary govern current classifications. The formerly open SPM-012 classification and R48/U40, R49/U26, U15/U58, and R52/U38 consolidation questions are resolved in the later updates; retired U15, U26, U38, U40, and U58 are historical references only. Current U05, U23/U60, Finger of Death, SPM-022, SPM-060, and SPM-098 classifications are reflected in the final correction updates.
+
+Accepted historical limitations: original fixed selection CSVs for Batches 01-06 are missing and have not been recreated; 259 early-batch prose-mechanic list entries reconcile to 256 surviving ledger occurrences through documented duplicate dispositions SPM-135, SPM-147, and SPM-237; the first 30 records have a completed structural evidence supplement at `SPELL_PHASE_1_EARLY_BATCH_STRUCTURAL_EVIDENCE_SUPPLEMENT_BATCHES_01-04.md`; U41 remains unexplained; the historical 550/552 assignment discrepancy and eight sequence gaps (SPM-269-SPM-274, SPM-557-SPM-558) remain unrecoverable and were not fabricated or renumbered. Source ambiguities and Step 5 creature-statistics, traits, actions, and independent-behavior dependencies remain explicit in the inventories. All spell-native mechanics are analyzed; the deferrals do not mean their spells are unexamined.
+
+`spell-batch-08-ordinals-81-100-working.json` is superseded and non-authoritative. Its historical contents remain unchanged; it must not be used as current evidence or as the source of active assignments.
 
 ## Scope and method
 
@@ -159,7 +167,7 @@ The detailed current catalog definitions and dependency notes remain in `spell-r
 
 R28's definition now includes fixed damage reduction as well as resistance/immunity, supported by FRHoF Backlash. The reduction amount, triggering reaction, and retaliatory damage remain independent source-specific mechanics; this is a definition refinement, not a new pattern ID.
 
-## Current audited catalog state (70 records)
+## Historical audited catalog state at 70 records
 
 The classification-quality audit supersedes the initial 86-occurrence consolidation totals below. The current occurrence ledger covers 70 completed records and contains 265 distinct occurrence rows mapped by 552 assignments. The catalog has 7 families, 38 reusable patterns (R01-R38), 13 unique exception patterns (U01-U13), and one nonmechanical cue (N01). The 185 interim labels are source-specific evidence labels, not the reusable-pattern count. Current per-pattern totals are in `spell-pattern-consolidation-counts.csv`.
 
@@ -167,7 +175,7 @@ R15 is limited to actual entity form or functional-identity transformation. R36 
 
 The audited occurrence ledger removes three confirmed duplicate occurrence rows and adds nine missing or separated source-backed outcomes; SPM-165 retains the Wither and Bloom plant effect as a distinct outcome. All three deleted duplicate rows are documented in Discovery Report Section 15. All retained occurrences preserve their source evidence locator and existing IDs. Multi-pattern assignment remains valid when a source occurrence contains independent constituent mechanics, or where a U-pattern records an exceptional architecture in addition to reusable constituent behavior.
 
-This remains a partial catalog: 70 of 969 records are analyzed; the remaining 899 are unexamined. It is research only, with Step 5 summoned-creature mechanics deferred as documented in the deferral inventory. Phase 1 is not approved.
+At this checkpoint the catalog was partial: 70 of 969 records were analyzed and 899 were unexamined. That status was superseded by the completed record-level analysis and later approved updates documented below. Step 5 creature-specific mechanics remain deferred as documented in the current deferral inventory.
 
 ## Superseded Batch 07 snapshot before classification-quality corrections
 
@@ -604,10 +612,10 @@ U05 is limited to stored-spell post-activation concentration/duration overrides.
 
 The four approved consolidations are now reflected in active assignments and counts. U40 was retired into R48; U26 into R49; U15 and U58 into reusable R53; and U38 into R52. R49 now records casting schedule, location, final-cast component consumption, resulting duration, and dispelling/termination conditions. R52 explicitly preserves whether magical tracking is addressed and does not infer an effect from silence. R53 represents failed-save spell interruption that wastes the casting action while preserving a spell slot; its source-specific trigger and eligibility remain parameters. PHB Counterspell is not assigned R53.
 
-Current reconciliation: 969/969 spells complete, 2,255 occurrences, and 7,537 assignments. The active catalog has 128 entries across seven families: 53 reusable patterns, 74 unique exceptions, and one nonmechanical classification. Retired IDs U15, U26, U38, U40, and U58 remain only in historical discussion/audit context and are excluded from active catalog, mapping, crosswalk, and counts. Phase 1 remains in progress and unapproved; Phase 2 has not started.
+Historical reconciliation before the approved early-batch occurrence correction: 969/969 spells complete, 2,255 occurrences, and 7,537 assignments. The subsequent correction removed three duplicate assignments, yielding the current 7,534. The active catalog remains 128 entries across seven families: 53 reusable patterns, 74 unique exceptions, and one nonmechanical classification. Retired IDs U15, U26, U38, U40, and U58 remain only in historical discussion/audit context and are excluded from active catalog, mapping, crosswalk, and counts. Phase 1 is complete pending formal approval; Phase 2 has not started.
 
 ## Approved early-batch occurrence correction update
 
 SPM-022 now uses the 1-action and 60-foot source-root facts for Jim's Glowing Coin placement and states any spot within range; R36 and the separate SPM-264 Light effect remain. SPM-060 now records Detonate's qualifying object damage as the explosion's 10d10 Fire damage and maps to R01/R10/R36; SPM-265/R37 remains the separate flammable-object ignition. SPM-098 is narrowed to Illusory Dragon manifestation, placement, space, duration, and illusion properties; R11/R28 are removed there while SPM-099/R28 and SPM-263/R11 preserve the distinct immunity mechanics. SPM-038 and its R18/U05 assignments remain unchanged, including the unresolved concentration interaction.
 
-The ledger remains at 2,255 occurrences. Removing one duplicate assignment each from R11, R28, and R37 produces 7,534 assignments. Pattern occurrence counts are now R11=362, R28=71, and R37=263; affected-spell counts remain unchanged. The active catalog stays at 128 entries (53 reusable, 74 unique exceptions, one nonmechanical classification). No pattern definition changed.
+The ledger remains at 2,255 occurrences. Removing one duplicate assignment each from R11, R28, and R37 produces the current 7,534 assignments. Pattern occurrence counts are now R11=362, R28=71, and R37=263; affected-spell counts remain unchanged. The active catalog stays at 128 entries (53 reusable, 74 unique exceptions, one nonmechanical classification). No pattern definition changed.
