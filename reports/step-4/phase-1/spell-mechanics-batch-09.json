@@ -5848,7 +5848,7 @@
                                           {
                                               "occurrenceId":  "SPM-1173",
                                               "pattern":  "private_sanctum_permanence",
-                                              "consolidatedPatterns":  "U26;R18",
+                                              "consolidatedPatterns":  "R49;R18",
                                               "locator":  "$.spell[237].entries[3]; $.spell[237].duration[0]",
                                               "mechanic":  "Casting at same spot every day for a year makes effect permanent.",
                                               "basis":  "Source prose",
@@ -6574,7 +6574,7 @@
                                           {
                                               "occurrenceId":  "SPM-1194",
                                               "pattern":  "pass_without_trace_stealth_and_trace",
-                                              "consolidatedPatterns":  "R01;R02;R12;U38",
+                                              "consolidatedPatterns":  "R01;R02;R12;R52",
                                               "locator":  "$.spell[245].entries[0]",
                                               "mechanic":  "Chosen creatures within 30 feet including caster gain +10 Dexterity Stealth and cannot be tracked except magically; they leave no tracks or other passage traces.",
                                               "basis":  "Source prose and structured areaTags",
@@ -9088,7 +9088,7 @@
                                           {
                                               "occurrenceId":  "SPM-1274",
                                               "pattern":  "raise_dead_poison_disease_and_wounds",
-                                              "consolidatedPatterns":  "R11;U40",
+                                              "consolidatedPatterns":  "R11;R48",
                                               "locator":  "$.spell[270].entries[1]; $.spell[270].entries[2]",
                                               "mechanic":  "Neutralizes poison and cures nonmagical disease present at death, but not magical disease/curse/similar effects; closes mortal wounds but missing parts not restored; fails if essential part absent.",
                                               "basis":  "Source prose",

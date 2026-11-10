@@ -600,3 +600,8 @@ The catalog now contains 132 entries across seven families: 52 reusable R-patter
 ## Approved targeted classification correction update
 
 U05 is limited to stored-spell post-activation concentration/duration overrides. SPM-1742 and SPM-1780 use U60 for the cumulative no-answer outcome; U23 remains for random-reading risk. PHB Finger of Death SPM-820 maps to R17, R44, and U61, preserving the permanent control duration; XPHB SPM-1862 remains unchanged. Counts now reconcile to 2217 occurrences and 7415 assignments; the catalog remains at 132 entries across seven families.
+## Approved pattern consolidation update
+
+The four approved consolidations are now reflected in active assignments and counts. U40 was retired into R48; U26 into R49; U15 and U58 into reusable R53; and U38 into R52. R49 now records casting schedule, location, final-cast component consumption, resulting duration, and dispelling/termination conditions. R52 explicitly preserves whether magical tracking is addressed and does not infer an effect from silence. R53 represents failed-save spell interruption that wastes the casting action while preserving a spell slot; its source-specific trigger and eligibility remain parameters. PHB Counterspell is not assigned R53.
+
+Current reconciliation: 969/969 spells complete, 2,255 occurrences, and 7,537 assignments. The active catalog has 128 entries across seven families: 53 reusable patterns, 74 unique exceptions, and one nonmechanical classification. Retired IDs U15, U26, U38, U40, and U58 remain only in historical discussion/audit context and are excluded from active catalog, mapping, crosswalk, and counts. Phase 1 remains in progress and unapproved; Phase 2 has not started.

@@ -7416,10 +7416,10 @@
                                                                            "R01",
                                                                            "R05",
                                                                            "R17",
-                                                                           "U58"
+                                                                           "R53"
                                                                        ],
                                                         "occurrenceId":  "SPM-1802",
-                                                        "ambiguity":  "XPHB redesign differs from PHB $.spell[77]: PHB automatically stops spells of level 3 or lower and uses ability check for higher levels; XPHB uses Constitution save and preserves slot. Candidate unique exception U58 because slot-preserving interruption is not covered by generic save-gate or suppression pattern.",
+                                                        "ambiguity":  "PHB Counterspell automatically interrupts spells of 3rd level or lower and uses an ability check for higher levels; XPHB uses a Constitution save and preserves a slot on a failed save. The XPHB assignment uses R53 while retaining its source-specific trigger and eligibility.",
                                                         "evidenceLocator":  "$.spell[79].time[0]; $.spell[79].range; $.spell[79].entries[0]",
                                                         "dependencies":  "Step 2 reaction trigger, visibility/range, component eligibility, Constitution save, action economy and spell-slot accounting.",
                                                         "mechanic":  "counterspell_reactive_spell_interruption"

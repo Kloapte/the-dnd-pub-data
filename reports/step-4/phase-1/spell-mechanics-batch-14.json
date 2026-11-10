@@ -5145,7 +5145,7 @@
                         "R52"
                     ],
                     "evidenceLocator": "$.spell[254]; $.spell[254].time[0].number; $.spell[254].time[0].unit; $.spell[254].range.type; $.spell[254].range.distance.type; $.spell[254].range.distance.amount; $.spell[254].components.v; $.spell[254].components.s; $.spell[254].components.m; $.spell[254].duration[0].type; $.spell[254].duration[0].duration.type; $.spell[254].duration[0].duration.amount; $.spell[254].duration[0].concentration; $.spell[254].entries[0]; $.spell[254].areaTags[0]",
-                    "ambiguity": "PHB expressly allows magic tracking; R52 retains modality distinction, U38 not assigned.",
+                    "ambiguity": "PHB explicitly says affected creatures cannot be tracked except by magical means; XPHB says they leave no tracks but does not state whether magical tracking works. R52 preserves this source difference without inferring an XPHB interaction.",
                     "dependencies": "Step 2 area, Stealth/tracking; XPHB silent on magical tracking.",
                     "interpretation": "1h concentration 30-foot Emanation; caster/chosen creatures gain +10 Dex (Stealth) and leave no tracks."
                 }
@@ -7357,11 +7357,11 @@
                         "R17",
                         "R19",
                         "R20",
-                        "U40"
+                        "R48"
                     ],
                     "evidenceLocator": "$.spell[280]; $.spell[280].name; $.spell[280].source; $.spell[280].page; $.spell[280].srd52; $.spell[280].basicRules2024; $.spell[280].level; $.spell[280].school; $.spell[280].time; $.spell[280].time[0]; $.spell[280].time[0].number; $.spell[280].time[0].unit; $.spell[280].range; $.spell[280].range.type; $.spell[280].range.distance; $.spell[280].range.distance.type; $.spell[280].components; $.spell[280].components.v; $.spell[280].components.s; $.spell[280].components.m; $.spell[280].components.m.text; $.spell[280].components.m.cost; $.spell[280].components.m.consume; $.spell[280].duration; $.spell[280].duration[0]; $.spell[280].duration[0].type; $.spell[280].entries; $.spell[280].entries[0]; $.spell[280].entries[1]; $.spell[280].entries[2]; $.spell[280].entries[3]; $.spell[280].affectsCreatureType; $.spell[280].affectsCreatureType[0]; $.spell[280].affectsCreatureType[1]; $.spell[280].affectsCreatureType[2]; $.spell[280].affectsCreatureType[3]; $.spell[280].affectsCreatureType[4]; $.spell[280].affectsCreatureType[5]; $.spell[280].affectsCreatureType[6]; $.spell[280].affectsCreatureType[7]; $.spell[280].affectsCreatureType[8]; $.spell[280].affectsCreatureType[9]; $.spell[280].affectsCreatureType[10]; $.spell[280].affectsCreatureType[11]; $.spell[280].affectsCreatureType[12]; $.spell[280].miscTags; $.spell[280].miscTags[0]; $.spell[280].hasFluffImages",
-                    "ambiguity": "PHB also requires soul free/willing, cures nonmagical disease, excludes undead revival explicitly; same body-part limitation. Preserve open R48/U40 consolidation; classify this source to existing U40.",
-                    "dependencies": "Step 2 death, HP, poison, D20 modifier and Long Rest; Step 5 anatomy/identity dependency; U40 body-integrity exception retained.",
+                    "ambiguity": "PHB additionally requires a free and willing soul, cures nonmagical diseases, and explicitly excludes undead; XPHB states that the creature was not Undead when it died. Both versions retain the same body-integrity failure.",
+                    "dependencies": "Step 2 death, Hit Points, poison, D20 modifier, and Long Rest; Step 5 anatomy and identity. Body-integrity outcomes use R48.",
                     "interpretation": "Touch revives eligible non-Undead creature dead <=10 days with 1 HP, neutralizes poisons present at death, closes mortal wounds but does not restore parts; fails if survival-essential part absent. Target takes -4 D20 Test penalty, reduced by 1 after each Long Rest. Consumes 500gp diamond, 1-hour casting."
                 }
             ]

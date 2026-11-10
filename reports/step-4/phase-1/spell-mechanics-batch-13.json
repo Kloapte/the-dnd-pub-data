@@ -6610,12 +6610,12 @@
                                     "R20",
                                     "R39",
                                     "R47",
-                                    "U26"
+                                    "R49"
                                 ],
                                 "occurrenceId": "SPM-1893",
                                 "ambiguity": "PHB allows arbitrary shape across walkable contiguous areas/stories and broader effect exclusions. XPHB specifies exact tilings and password distance. XPHB ends when all four effects are dispelled and permanence after 365 days; PHB says one year. PHB stair webs regrow if burned/torn; XPHB if destroyed. Other nested effects are substantially retained.",
                                 "evidenceLocator": "$.spell[170].entries[0]; $.spell[170].entries[1]; $.spell[170].entries[2]",
-                                "dependencies": "Ward geometry, protected/excepted entities/password; nested area effects and embedded spells; illusion, objects, environment, delivery, dispelling, lifecycle and U26 permanence; referenced spells/conditions remain Step 2 dependencies.",
+                                "dependencies": "Ward geometry, protected/excepted entities/password; nested area effects and embedded spells; illusion, objects, environment, delivery, dispelling, lifecycle and R49 repeated-casting permanence; referenced spells/conditions remain Step 2 dependencies.",
                                 "mechanic": "Create a ward over the source-defined floor area and height; choose excluded individuals and a password. The listed effects last 24 hours, can be individually dispelled, end when all four effects are dispelled, and become permanent after daily casting on the same area for 365 days."
                             },
                             {
@@ -6630,7 +6630,7 @@
                                 "occurrenceId": "SPM-2247",
                                 "ambiguity": "PHB allows arbitrary shape across walkable contiguous areas/stories and broader effect exclusions. XPHB specifies exact tilings and password distance. XPHB ends when all four effects are dispelled and permanence after 365 days; PHB says one year. PHB stair webs regrow if burned/torn; XPHB if destroyed. Other nested effects are substantially retained.",
                                 "evidenceLocator": "$.spell[170].entries[3].entries[0]",
-                                "dependencies": "Ward geometry, protected/excepted entities/password; nested area effects and embedded spells; illusion, objects, environment, delivery, dispelling, lifecycle and U26 permanence; referenced spells/conditions remain Step 2 dependencies.",
+                                "dependencies": "Ward geometry, protected/excepted entities/password; nested area effects and embedded spells; illusion, objects, environment, delivery, dispelling, lifecycle and R49 repeated-casting permanence; referenced spells/conditions remain Step 2 dependencies.",
                                 "mechanic": "Corridors are Heavily Obscured by fog and source-defined intersections can disorient creatures with a 50% chance."
                             },
                             {
@@ -6646,7 +6646,7 @@
                                 "occurrenceId": "SPM-2248",
                                 "ambiguity": "PHB allows arbitrary shape across walkable contiguous areas/stories and broader effect exclusions. XPHB specifies exact tilings and password distance. XPHB ends when all four effects are dispelled and permanence after 365 days; PHB says one year. PHB stair webs regrow if burned/torn; XPHB if destroyed. Other nested effects are substantially retained.",
                                 "evidenceLocator": "$.spell[170].entries[4].entries[0]",
-                                "dependencies": "Ward geometry, protected/excepted entities/password; nested area effects and embedded spells; illusion, objects, environment, delivery, dispelling, lifecycle and U26 permanence; referenced spells/conditions remain Step 2 dependencies.",
+                                "dependencies": "Ward geometry, protected/excepted entities/password; nested area effects and embedded spells; illusion, objects, environment, delivery, dispelling, lifecycle and R49 repeated-casting permanence; referenced spells/conditions remain Step 2 dependencies.",
                                 "mechanic": "Doors in the ward are magically locked as Arcane Lock; up to ten can be covered by an illusion appearing as plain wall."
                             },
                             {
@@ -6660,7 +6660,7 @@
                                 "occurrenceId": "SPM-2249",
                                 "ambiguity": "PHB allows arbitrary shape across walkable contiguous areas/stories and broader effect exclusions. XPHB specifies exact tilings and password distance. XPHB ends when all four effects are dispelled and permanence after 365 days; PHB says one year. PHB stair webs regrow if burned/torn; XPHB if destroyed. Other nested effects are substantially retained.",
                                 "evidenceLocator": "$.spell[170].entries[5].entries[0]",
-                                "dependencies": "Ward geometry, protected/excepted entities/password; nested area effects and embedded spells; illusion, objects, environment, delivery, dispelling, lifecycle and U26 permanence; referenced spells/conditions remain Step 2 dependencies.",
+                                "dependencies": "Ward geometry, protected/excepted entities/password; nested area effects and embedded spells; illusion, objects, environment, delivery, dispelling, lifecycle and R49 repeated-casting permanence; referenced spells/conditions remain Step 2 dependencies.",
                                 "mechanic": "Webs fill warded stairs, and destroyed strands regrow in 10 minutes while Guards and Wards lasts."
                             },
                             {
@@ -6681,7 +6681,7 @@
                                 "occurrenceId": "SPM-2250",
                                 "ambiguity": "PHB allows arbitrary shape across walkable contiguous areas/stories and broader effect exclusions. XPHB specifies exact tilings and password distance. XPHB ends when all four effects are dispelled and permanence after 365 days; PHB says one year. PHB stair webs regrow if burned/torn; XPHB if destroyed. Other nested effects are substantially retained.",
                                 "evidenceLocator": "$.spell[170].entries[6].entries[0]; $.spell[170].entries[6].entries[1].items[0]; $.spell[170].entries[6].entries[1].items[1]; $.spell[170].entries[6].entries[1].items[2]; $.spell[170].entries[6].entries[1].items[3]; $.spell[170].entries[6].entries[1].items[4]",
-                                "dependencies": "Ward geometry, protected/excepted entities/password; nested area effects and embedded spells; illusion, objects, environment, delivery, dispelling, lifecycle and U26 permanence; referenced spells/conditions remain Step 2 dependencies.",
+                                "dependencies": "Ward geometry, protected/excepted entities/password; nested area effects and embedded spells; illusion, objects, environment, delivery, dispelling, lifecycle and R49 repeated-casting permanence; referenced spells/conditions remain Step 2 dependencies.",
                                 "mechanic": "Choose one Other Spell Effect from the five listed effects and place it within the ward; preserve its distinct object/creature targeting, trigger/program, and persistence as written."
                             }
                         ]

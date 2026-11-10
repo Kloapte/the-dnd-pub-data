@@ -3752,7 +3752,7 @@
                                           },
                                           {
                                               "pattern":  "thirty_day_repeated_casting_permanence",
-                                              "consolidatedPatterns":  "U26;R18;R20",
+                                              "consolidatedPatterns":  "R49;R18;R20",
                                               "locator":  "$.spell[146].entries[3]",
                                               "mechanic":  "Casting Forbiddance every day for 30 days in same location makes it last until dispelled; components are consumed on final casting.",
                                               "basis":  "Source prose; structured optional consume flag",
@@ -4951,7 +4951,7 @@
                                           },
                                           {
                                               "pattern":  "annual_repeated_casting_permanence",
-                                              "consolidatedPatterns":  "U26;R18",
+                                              "consolidatedPatterns":  "R49;R18",
                                               "locator":  "$.spell[165].entries[8]",
                                               "mechanic":  "Casting Guards and Wards in a structure every day for one year makes it permanently guarded and warded.",
                                               "basis":  "Source prose",

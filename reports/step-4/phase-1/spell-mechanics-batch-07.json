@@ -727,7 +727,7 @@
                                           {
                                               "occurrenceId":  "SPM-303",
                                               "pattern":  "spellcasting_interruption_slot_preserved",
-                                              "consolidatedPatterns":  "R05;R17;R38;U15",
+                                              "consolidatedPatterns":  "R05;R17;R38;R53",
                                               "locator":  "$.spell[16].entries[1]",
                                               "mechanic":  "When a creature in the cylinder casts a spell, it makes a Constitution save; failure makes the spell dissipate and wastes its action, Bonus Action, or Reaction, but does not expend a slot if one was used.",
                                               "basis":  "Structured fields and/or source prose",
