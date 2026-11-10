@@ -627,19 +627,51 @@
                                                     {
                                                         "occurrenceId":  "SPM-1721",
                                                         "patternIds":  [
-                                                                           "R03",
-                                                                           "R04",
-                                                                           "R05",
-                                                                           "R07",
-                                                                           "R08",
-                                                                           "R10",
-                                                                           "R11",
-                                                                           "R13",
-                                                                           "R17",
-                                                                           "R37"
-                                                                       ],
-                                                        "evidenceLocator":  "$.spell[93].entries",
-                                                        "mechanic":  "Wrath of Nature animates a 60-foot cube: enemy undergrowth is difficult terrain; trees may slash nearby enemies at caster turn start after Dex saves; caster turn-end can restrain a chosen grounded creature after Strength save, with Athletics escape; bonus action launches a loose rock via ranged spell attack for bludgeoning damage and possible prone."
+                                                            "R03",
+                                                            "R13",
+                                                            "R37"
+                                                        ],
+                                                        "evidenceLocator":  "$.spell[93].entries[0]; $.spell[93].entries[1].entries[0]",
+                                                        "mechanic":  "The caster animates trees, rocks, and grasses in a 60-foot cube until the spell ends; ground covered by grass or undergrowth in the cube is difficult terrain for enemies."
+                                                    },
+                                                    {
+                                                        "occurrenceId":  "SPM-2229",
+                                                        "patternIds":  [
+                                                            "R01",
+                                                            "R03",
+                                                            "R04",
+                                                            "R05",
+                                                            "R10",
+                                                            "R17"
+                                                        ],
+                                                        "evidenceLocator":  "$.spell[93].entries[0]; $.spell[93].entries[2].entries[0]",
+                                                        "mechanic":  "At the start of each caster turn, each enemy within 10 feet of a tree in the cube makes a Dexterity save or takes 4d6 slashing damage."
+                                                    },
+                                                    {
+                                                        "occurrenceId":  "SPM-2230",
+                                                        "patternIds":  [
+                                                            "R01",
+                                                            "R05",
+                                                            "R07",
+                                                            "R11",
+                                                            "R13",
+                                                            "R17",
+                                                            "R18"
+                                                        ],
+                                                        "evidenceLocator":  "$.spell[93].entries[0]; $.spell[93].entries[3].entries[0]",
+                                                        "mechanic":  "At each caster turn end, one chosen grounded creature in the cube makes a Strength save or becomes Restrained until the spell ends; it can use an action for a Strength (Athletics) check to escape."
+                                                    },
+                                                    {
+                                                        "occurrenceId":  "SPM-2231",
+                                                        "patternIds":  [
+                                                            "R01",
+                                                            "R08",
+                                                            "R10",
+                                                            "R11",
+                                                            "R17"
+                                                        ],
+                                                        "evidenceLocator":  "$.spell[93].entries[0]; $.spell[93].entries[4].entries[0]",
+                                                        "mechanic":  "As a Bonus Action, launch a loose rock at a visible creature in the cube with a ranged spell attack; on a hit it takes 3d8 bludgeoning damage and makes a Strength save or falls Prone."
                                                     }
                                                 ]
                     },
@@ -3375,26 +3407,36 @@
                         "mechanicOccurrences":  [
                                                     {
                                                         "patternIds":  [
-                                                                           "R01",
-                                                                           "R02",
-                                                                           "R03",
-                                                                           "R05",
-                                                                           "R08",
-                                                                           "R10",
-                                                                           "R11",
-                                                                           "R12",
-                                                                           "R13",
-                                                                           "R14",
-                                                                           "R17",
-                                                                           "R18",
-                                                                           "R19",
-                                                                           "R22",
-                                                                           "R36"
-                                                                       ],
+                                                            "R01",
+                                                            "R03",
+                                                            "R18",
+                                                            "R19",
+                                                            "R36"
+                                                        ],
                                                         "occurrenceId":  "SPM-1755",
-                                                        "evidenceLocator":  "$.spell[32].entries[3].items",
+                                                        "evidenceLocator":  "$.spell[32].entries[0]; $.spell[32].entries[1]",
                                                         "dependencies":  "Applicable Step 2 rules for attacks, saves, conditions, HP, movement, timing and resource terms.",
-                                                        "mechanic":  "Bigbys_Hand",
+                                                        "mechanic":  "Create a Large shimmering hand in a visible unoccupied space; it lasts for the duration, mimics the caster's hand movements, has AC 20 and HP equal to the caster's HP maximum, and the spell ends if it reaches 0 HP.",
+                                                        "ambiguity":  "Compared with PHB $.spell[30], XPHB changes push/grapple resolution to saving throws, changes effect damage, and uses an external stat reference instead of PHB hand ability scores; boundaries retained source-specific."
+                                                    },
+                                                    {
+                                                        "patternIds":  [
+                                                            "R02",
+                                                            "R05",
+                                                            "R08",
+                                                            "R10",
+                                                            "R11",
+                                                            "R12",
+                                                            "R13",
+                                                            "R14",
+                                                            "R17",
+                                                            "R22",
+                                                            "R36"
+                                                        ],
+                                                        "occurrenceId":  "SPM-2232",
+                                                        "evidenceLocator":  "$.spell[32].entries[2]; $.spell[32].entries[3].items[0]; $.spell[32].entries[3].items[1]; $.spell[32].entries[3].items[2]; $.spell[32].entries[3].items[3]; $.spell[32].entriesHigherLevel[0].entries[0]",
+                                                        "dependencies":  "Applicable Step 2 rules for attacks, saves, conditions, HP, movement, timing and resource terms.",
+                                                        "mechanic":  "When cast and as a later Bonus Action, move the hand up to 60 feet and choose one of its four listed actions: fist attack, forceful push, grapple/crush, or cover/difficult terrain. Preserve each option's distinct saves, checks, damage, movement, and cover; upcasting increases fist/crush damage.",
                                                         "ambiguity":  "Compared with PHB $.spell[30], XPHB changes push/grapple resolution to saving throws, changes effect damage, and uses an external stat reference instead of PHB hand ability scores; boundaries retained source-specific."
                                                     }
                                                 ]
@@ -5990,23 +6032,34 @@
                         "mechanicOccurrences":  [
                                                     {
                                                         "patternIds":  [
-                                                                           "R01",
-                                                                           "R03",
-                                                                           "R04",
-                                                                           "R05",
-                                                                           "R09",
-                                                                           "R10",
-                                                                           "R13",
-                                                                           "R18",
-                                                                           "R19",
-                                                                           "R22",
-                                                                           "R25"
-                                                                       ],
+                                                            "R01",
+                                                            "R03",
+                                                            "R09",
+                                                            "R13",
+                                                            "R18",
+                                                            "R19",
+                                                            "R25"
+                                                        ],
                                                         "occurrenceId":  "SPM-1787",
                                                         "ambiguity":  "PHB $.spell[62] selects 1/2/4/8 individual Beasts by CR, grants initiative/commands/default behavior and upcasts quantity. XPHB instead has one stat-less pack with authored aura/movement/damage; no monster reference.",
-                                                        "evidenceLocator":  "$.spell[64].time; $.spell[64].range; $.spell[64].components; $.spell[64].duration; $.spell[64].entries[0]; $.spell[64].entries[1]; $.spell[64].entries[2]; $.spell[64].entriesHigherLevel[0].entries[0]; $.spell[64].damageInflict; $.spell[64].savingThrow; $.spell[64].miscTags; $.spell[64].areaTags",
+                                                        "evidenceLocator":  "$.spell[64].entries[0]; $.spell[64].entries[1]",
                                                         "dependencies":  "Step 2 space occupancy, movement, advantage, triggers, saves, damage and scaling; Step 5 animal-form stats/traits are not supplied.",
-                                                        "mechanic":  "batch12_conjure_animals_mechanics"
+                                                        "mechanic":  "For the duration, conjure one Large pack of spectral intangible animals of a caster-chosen form in a visible unoccupied space; while within 5 feet the caster has Advantage on Strength saves, and on the caster's turn the pack can move up to 30 feet to a visible unoccupied space."
+                                                    },
+                                                    {
+                                                        "patternIds":  [
+                                                            "R01",
+                                                            "R04",
+                                                            "R05",
+                                                            "R10",
+                                                            "R17",
+                                                            "R22"
+                                                        ],
+                                                        "occurrenceId":  "SPM-2233",
+                                                        "ambiguity":  "PHB $.spell[62] selects 1/2/4/8 individual Beasts by CR, grants initiative/commands/default behavior and upcasts quantity. XPHB instead has one stat-less pack with authored aura/movement/damage; no monster reference.",
+                                                        "evidenceLocator":  "$.spell[64].entries[2]; $.spell[64].entriesHigherLevel[0].entries[0]",
+                                                        "dependencies":  "Step 2 space occupancy, movement, advantage, triggers, saves, damage and scaling; Step 5 animal-form stats/traits are not supplied.",
+                                                        "mechanic":  "When the pack moves within 10 feet of a visible creature, or a visible creature enters or ends its turn within 10 feet, the caster can force a Dexterity save; failure deals 3d10 slashing damage, once per creature per turn. Slots above 6th add 1d10 damage each."
                                                     }
                                                 ]
                     },
@@ -6184,24 +6237,36 @@
                         "mechanicOccurrences":  [
                                                     {
                                                         "patternIds":  [
-                                                                           "R01",
-                                                                           "R02",
-                                                                           "R03",
-                                                                           "R04",
-                                                                           "R05",
-                                                                           "R10",
-                                                                           "R14",
-                                                                           "R17",
-                                                                           "R18",
-                                                                           "R19",
-                                                                           "R22",
-                                                                           "R25"
-                                                                       ],
+                                                            "R01",
+                                                            "R03",
+                                                            "R13",
+                                                            "R18",
+                                                            "R19",
+                                                            "R25",
+                                                            "R37"
+                                                        ],
                                                         "occurrenceId":  "SPM-1789",
                                                         "ambiguity":  "PHB $.spell[64] summons CR-limited celestial with initiative, commands and Couatl stats; XPHB creates effect-bearing pillar spirit without creature turns/stats, and scales healing/damage rather than CR.",
-                                                        "evidenceLocator":  "$.spell[66].time; $.spell[66].range; $.spell[66].components; $.spell[66].duration; $.spell[66].entries[0]; $.spell[66].entries[1].items[0].entries[0]; $.spell[66].entries[1].items[1].entries[0]; $.spell[66].entries[2]; $.spell[66].entries[3]; $.spell[66].entriesHigherLevel[0].entries[0]; $.spell[66].damageInflict; $.spell[66].savingThrow; $.spell[66].miscTags; $.spell[66].areaTags",
+                                                        "evidenceLocator":  "$.spell[66].entries[0]; $.spell[66].entries[2]",
                                                         "dependencies":  "Step 2 cylinder, visibility, healing, saves, light, movement and once-per-turn; no celestial stat block cited; effects are spell-authored.",
-                                                        "mechanic":  "batch12_conjure_celestial_mechanics"
+                                                        "mechanic":  "Conjure an Upper Planes spirit manifested as a 10-foot-radius, 40-foot-high cylinder of light at a point within range; bright light fills the cylinder, and the caster can move it up to 30 feet when moving on their turn for the duration."
+                                                    },
+                                                    {
+                                                        "patternIds":  [
+                                                            "R01",
+                                                            "R02",
+                                                            "R04",
+                                                            "R05",
+                                                            "R10",
+                                                            "R14",
+                                                            "R17",
+                                                            "R22"
+                                                        ],
+                                                        "occurrenceId":  "SPM-2234",
+                                                        "ambiguity":  "PHB $.spell[64] summons CR-limited celestial with initiative, commands and Couatl stats; XPHB creates effect-bearing pillar spirit without creature turns/stats, and scales healing/damage rather than CR.",
+                                                        "evidenceLocator":  "$.spell[66].entries[1].items[0].entries[0]; $.spell[66].entries[1].items[1].entries[0]; $.spell[66].entries[3]; $.spell[66].entriesHigherLevel[0].entries[0]",
+                                                        "dependencies":  "Step 2 cylinder, visibility, healing, saves, light, movement and once-per-turn; no celestial stat block cited; effects are spell-authored.",
+                                                        "mechanic":  "When the cylinder moves into a visible creature's space, or a visible creature enters or ends its turn there, the caster can choose Healing Light or Searing Light for that creature; each creature can be affected once per turn. Healing restores 4d12 plus the spellcasting modifier; Searing requires a Dexterity save and deals 6d12 radiant or half on success. Each slot above 7th adds 1d12 to the selected light's effect."
                                                     }
                                                 ]
                     },
@@ -8264,16 +8329,29 @@
                         "mechanicOccurrences":  [
                                                     {
                                                         "patternIds":  [
-                                                                           "R01",
-                                                                           "R14",
-                                                                           "R17",
-                                                                           "R19"
-                                                                       ],
+                                                            "R01",
+                                                            "R14",
+                                                            "R17",
+                                                            "R19"
+                                                        ],
                                                         "occurrenceId":  "SPM-1814",
                                                         "ambiguity":  "PHB $.spell[89] prevents reaching 0 HP only as a result of taking damage; XPHB also negates instant-kill effects that cause no damage.",
                                                         "evidenceLocator":  "$.spell[91].entries[0]",
                                                         "dependencies":  "Step 2 HP state, instant death effect and spell termination.",
-                                                        "mechanic":  "death_ward_defeat_prevention"
+                                                        "mechanic":  "The touched target is protected for 8 hours; the first time it would drop to 0 HP before the spell ends, it instead drops to 1 HP and the spell ends."
+                                                    },
+                                                    {
+                                                        "patternIds":  [
+                                                            "R01",
+                                                            "R14",
+                                                            "R17",
+                                                            "R19"
+                                                        ],
+                                                        "occurrenceId":  "SPM-2235",
+                                                        "ambiguity":  "PHB $.spell[89] prevents reaching 0 HP only as a result of taking damage; XPHB also negates instant-kill effects that cause no damage.",
+                                                        "evidenceLocator":  "$.spell[91].entries[1]",
+                                                        "dependencies":  "Step 2 HP state, instant death effect and spell termination.",
+                                                        "mechanic":  "If still in effect when an effect would kill the target instantly without damage, negate that effect against the target and end the spell."
                                                     }
                                                 ]
                     }

@@ -1513,3 +1513,10 @@ Cumulative reconciliation: 2217 surviving occurrence rows, 7415 assignments, and
 ## Approved targeted classification corrections
 
 U05 remains assigned to SPM-038 and SPM-925 with R18; it was removed from SPM-428 and SPM-1121. Its catalog definition now limits it to stored-spell post-activation concentration/duration overrides, excluding ordinary upcast duration changes. U23 remains on PHB Divination SPM-672 for random-reading risk; XPHB Augury SPM-1742 and Commune SPM-1780 now use U60 for no-answer risk, as does XPHB Divination SPM-1828. PHB Finger of Death SPM-820 now maps to R17, R44, and U61, preserving its start-of-turn animation and permanent verbal-order control; XPHB SPM-1862 remains unchanged and its source does not state the control duration. Occurrence IDs and source evidence are unchanged. These corrections reduce assignments by two; final totals are 969 completed spells, 2217 occurrences, and 7415 assignments. Catalog membership remains 52 reusable patterns, 79 unique exceptions, and N01 (132 entries across seven families).
+
+
+## Approved occurrence-granularity correction — Batches 12–14
+
+The approved roster review was implemented for exactly its 28 split parents. Each parent retained its original occurrence ID for the first documented mechanic, and 38 new occurrence IDs (SPM-2229–SPM-2266) were allocated to the additional independently traceable mechanics. The 21 borderline occurrences, eight combined option sets, and 243 sufficiently granular occurrences remain unchanged. The three batch analyses, occurrence ledger, mappings, crosswalk, per-pattern counts, interim-label counts, and roster report now reflect the split records and evidence locators.
+
+The occurrence total increased from 2,217 to 2,255 (+38). The assignment total increased from 7,415 to 7,537 (+122): split remapping adds 123 assignment rows, while SPM-1825's inherited R28 assignment was replaced by R09 for the source-defined attack-roll Disadvantage. No mechanic coverage was removed by that correction. The existing 132 catalog entries were unchanged. All 969 spells remain ANALYZED_COMPLETE; Phase 1 remains unapproved and Phase 2 has not started.

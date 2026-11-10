@@ -522,21 +522,34 @@
                         "mechanicOccurrences":  [
                                                     {
                                                         "patternIds":  [
-                                                                           "R01",
-                                                                           "R03",
-                                                                           "R05",
-                                                                           "R07",
-                                                                           "R17",
-                                                                           "R18",
-                                                                           "R19",
-                                                                           "R42",
-                                                                           "U24"
-                                                                       ],
+                                                            "R01",
+                                                            "R03",
+                                                            "R17",
+                                                            "R18",
+                                                            "R19",
+                                                            "R42",
+                                                            "U24"
+                                                        ],
                                                         "occurrenceId":  "SPM-1821",
-                                                        "ambiguity":  "PHB $.spell[96] allows reading surface thoughts on cast/each action and a separate search for hidden thoughts; XPHB divides Sense/Read modes and restricts sensing to language-knowing or telepathic creatures. XPHB\u0027s barrier clause is attached to Sense Thoughts; PHB defines a different barrier rule for hidden thought search. U24 remains appropriate for reading and deeper probe.",
-                                                        "evidenceLocator":  "$.spell[98].range; $.spell[98].duration; $.spell[98].entries[0]; $.spell[98].entries[1].entries[0]; $.spell[98].entries[1].entries[1]; $.spell[98].entries[2].entries[0]; $.spell[98].entries[2].entries[1]; $.spell[98].savingThrow; $.spell[98].abilityCheck; $.spell[98].miscTags",
+                                                        "ambiguity":  "PHB $.spell[96] allows reading surface thoughts on cast/each action and a separate search for hidden thoughts; XPHB divides Sense/Read modes and restricts sensing to language-knowing or telepathic creatures. XPHB's barrier clause is attached to Sense Thoughts; PHB defines a different barrier rule for hidden thought search. U24 remains appropriate for reading and deeper probe.",
+                                                        "evidenceLocator":  "$.spell[98].entries[0]; $.spell[98].entries[1].entries[0]; $.spell[98].entries[1].entries[1]; $.spell[98].entries[2].entries[0]",
                                                         "dependencies":  "Step 2 language/telepathy, thought information, action timing, Wisdom save, Intelligence (Arcana) check and spell DC; barrier rules.",
-                                                        "mechanic":  "detect_thoughts_modes_and_probing"
+                                                        "mechanic":  "For 1 minute with Concentration, choose Sense Thoughts or Read Thoughts initially and activate either as a later-turn Magic Action. Sense Thoughts detects thought presence within 30 feet only from creatures that know languages or are telepathic, without reading them; specified barriers block this mode. Read Thoughts targets a visible creature or one detected by Sense Thoughts and reveals what is foremost in its mind, if it can think in a language or telepathically."
+                                                    },
+                                                    {
+                                                        "patternIds":  [
+                                                            "R01",
+                                                            "R05",
+                                                            "R07",
+                                                            "R17",
+                                                            "R19",
+                                                            "U24"
+                                                        ],
+                                                        "occurrenceId":  "SPM-2236",
+                                                        "ambiguity":  "PHB $.spell[96] allows reading surface thoughts on cast/each action and a separate search for hidden thoughts; XPHB divides Sense/Read modes and restricts sensing to language-knowing or telepathic creatures. XPHB's barrier clause is attached to Sense Thoughts; PHB defines a different barrier rule for hidden thought search. U24 remains appropriate for reading and deeper probe.",
+                                                        "evidenceLocator":  "$.spell[98].entries[2].entries[1]; $.spell[98].savingThrow; $.spell[98].abilityCheck",
+                                                        "dependencies":  "Step 2 language/telepathy, thought information, action timing, Wisdom save, Intelligence (Arcana) check and spell DC; barrier rules.",
+                                                        "mechanic":  "After reading a creature's thoughts, on a later turn use a Magic Action to probe deeper. The target makes a Wisdom save; failure reveals reasoning, emotions, and a concern, while success ends the spell. The target knows of the probe and can use an action while attention remains to make an Intelligence (Arcana) check against the spell save DC, ending the spell on success."
                                                     }
                                                 ]
                     },
@@ -843,20 +856,31 @@
                         "mechanicOccurrences":  [
                                                     {
                                                         "patternIds":  [
-                                                                           "R01",
-                                                                           "R05",
-                                                                           "R11",
-                                                                           "R13",
-                                                                           "R17",
-                                                                           "R18",
-                                                                           "R19",
-                                                                           "R28"
-                                                                       ],
+                                                            "R01",
+                                                            "R09",
+                                                            "R18",
+                                                            "R19"
+                                                        ],
                                                         "occurrenceId":  "SPM-1825",
                                                         "ambiguity":  "PHB $.spell[100] Dismissal first requires a melee spell attack; XPHB removes attack roll and instead chooses visible target within 5 feet, then Charisma save. XPHB Break Enchantment explicitly limits effects to those from types listed above and uses Magic action.",
-                                                        "evidenceLocator":  "$.spell[102].duration; $.spell[102].entries[0]; $.spell[102].entries[1].entries[0]; $.spell[102].entries[2].entries[0]; $.spell[102].savingThrow; $.spell[102].affectsCreatureType; $.spell[102].miscTags; $.spell[102].areaTags",
+                                                        "evidenceLocator":  "$.spell[102].entries[0]",
                                                         "dependencies":  "Step 2 attack disadvantage, conditions, possession, action costs, Charisma save, planar relocation and spell termination; Step 5 creature types.",
-                                                        "mechanic":  "dispel_evil_good_protection_break_and_dismissal"
+                                                        "mechanic":  "For the duration, Celestials, Elementals, Fey, Fiends, and Undead have Disadvantage on attack rolls against the caster."
+                                                    },
+                                                    {
+                                                        "patternIds":  [
+                                                            "R01",
+                                                            "R05",
+                                                            "R11",
+                                                            "R13",
+                                                            "R17",
+                                                            "R19"
+                                                        ],
+                                                        "occurrenceId":  "SPM-2237",
+                                                        "ambiguity":  "PHB $.spell[100] Dismissal first requires a melee spell attack; XPHB removes attack roll and instead chooses visible target within 5 feet, then Charisma save. XPHB Break Enchantment explicitly limits effects to those from types listed above and uses Magic action.",
+                                                        "evidenceLocator":  "$.spell[102].entries[1].entries[0]; $.spell[102].entries[2].entries[0]; $.spell[102].savingThrow; $.spell[102].affectsCreatureType",
+                                                        "dependencies":  "Step 2 attack disadvantage, conditions, possession, action costs, Charisma save, planar relocation and spell termination; Step 5 creature types.",
+                                                        "mechanic":  "The caster can end the spell early with either Magic Action special function: Break Enchantment touches and removes specified possession, Charmed, or Frightened effects from listed creature types; Dismissal targets a visible eligible creature within 5 feet and uses a Charisma save to send it to the source-defined plane. Preserve both functions as one expressly grouped special-function option set."
                                                     }
                                                 ]
                     },
@@ -1299,20 +1323,33 @@
                         "mechanicOccurrences":  [
                                                     {
                                                         "patternIds":  [
-                                                                           "R01",
-                                                                           "R02",
-                                                                           "R05",
-                                                                           "R11",
-                                                                           "R13",
-                                                                           "R18",
-                                                                           "R19",
-                                                                           "U13"
-                                                                       ],
+                                                            "R01",
+                                                            "R02",
+                                                            "R05",
+                                                            "R11",
+                                                            "R18",
+                                                            "R19",
+                                                            "U13"
+                                                        ],
                                                         "occurrenceId":  "SPM-1831",
                                                         "ambiguity":  "PHB $.spell[105] requires target hear utterance and encodes cumulative threshold bullet list; XPHB uses explicit nonoverlapping table bands and omits hearing requirement. U13 covers threshold death; R32 is not used because this is deterministic HP-threshold selection, not random-roll table.",
-                                                        "evidenceLocator":  "$.spell[108].range; $.spell[108].entries[0]; $.spell[108].entries[1].rows[0]; $.spell[108].entries[1].rows[1]; $.spell[108].entries[1].rows[2]; $.spell[108].entries[1].rows[3]; $.spell[108].savingThrow; $.spell[108].conditionInflict; $.spell[108].areaTags",
+                                                        "evidenceLocator":  "$.spell[108].entries[0]; $.spell[108].entries[1].rows[0]; $.spell[108].entries[1].rows[1]; $.spell[108].entries[1].rows[2]; $.spell[108].entries[1].rows[3]",
                                                         "dependencies":  "Step 2 target selection, current HP, Charisma save, death/conditions/durations, plane transition and Wish identity; Step 5 creature type.",
-                                                        "mechanic":  "divine_word_hp_threshold_outcomes_and_exile"
+                                                        "mechanic":  "Each chosen creature in range makes a Charisma save. On a failure, a target with 50 HP or fewer receives the outcome for its current-HP band in the Divine Word Effects table: death at 0–20 HP; Blinded, Deafened, and Stunned for 1 hour at 21–30; Blinded and Deafened for 10 minutes at 31–40; Deafened for 1 minute at 41–50."
+                                                    },
+                                                    {
+                                                        "patternIds":  [
+                                                            "R01",
+                                                            "R05",
+                                                            "R13",
+                                                            "R18",
+                                                            "R19"
+                                                        ],
+                                                        "occurrenceId":  "SPM-2238",
+                                                        "ambiguity":  "PHB $.spell[105] requires target hear utterance and encodes cumulative threshold bullet list; XPHB uses explicit nonoverlapping table bands and omits hearing requirement. U13 covers threshold death; R32 is not used because this is deterministic HP-threshold selection, not random-roll table.",
+                                                        "evidenceLocator":  "$.spell[108].entries[0]",
+                                                        "dependencies":  "Step 2 target selection, current HP, Charisma save, death/conditions/durations, plane transition and Wish identity; Step 5 creature type.",
+                                                        "mechanic":  "Regardless of HP, a failed-save Celestial, Elemental, Fey, or Fiend is sent to its origin plane (or the source-defined Shadowfell/Feywild destination) and barred from the current plane for 24 hours, except by Wish."
                                                     }
                                                 ]
                     },
@@ -1813,21 +1850,34 @@
                         "mechanicOccurrences":  [
                                                     {
                                                         "patternIds":  [
-                                                                           "R01",
-                                                                           "R05",
-                                                                           "R10",
-                                                                           "R11",
-                                                                           "R13",
-                                                                           "R17",
-                                                                           "R18",
-                                                                           "R46",
-                                                                           "U59"
-                                                                       ],
+                                                            "R01",
+                                                            "R11",
+                                                            "R13",
+                                                            "R17",
+                                                            "R18",
+                                                            "R19",
+                                                            "R46"
+                                                        ],
                                                         "occurrenceId":  "SPM-1837",
                                                         "ambiguity":  "PHB $.spell[110] excludes creatures that do not sleep; XPHB omits this restriction. PHB messenger remains aware but cannot act/move; XPHB gives Incapacitated and Speed 0. PHB body-part component gives target save disadvantage; XPHB omits. U59 is added to PHB SPM-703 as an evidence-backed correction because the source already contains the same rest-denial outcome.",
-                                                        "evidenceLocator":  "$.spell[114].range; $.spell[114].duration; $.spell[114].entries[0]; $.spell[114].entries[1]; $.spell[114].entries[2]; $.spell[114].entries[3]; $.spell[114].damageInflict; $.spell[114].savingThrow; $.spell[114].areaTags",
+                                                        "evidenceLocator":  "$.spell[114].entries[0]; $.spell[114].entries[1]; $.spell[114].entries[2]",
                                                         "dependencies":  "Step 2 known/willing target, plane, sleep, Incapacitated, Speed, communication, rest benefits, Wisdom save and Psychic damage.",
-                                                        "mechanic":  "dream_messenger_and_nightmare_outcomes"
+                                                        "mechanic":  "Target a known creature on the same plane; the caster or a willing touched creature enters a trance as messenger, Incapacitated with Speed 0. The messenger converses/shapes the sleeping target's dream or waits if the target is awake, may end the trance, and the spell ends when the messenger emerges."
+                                                    },
+                                                    {
+                                                        "patternIds":  [
+                                                            "R01",
+                                                            "R05",
+                                                            "R10",
+                                                            "R11",
+                                                            "R17",
+                                                            "U59"
+                                                        ],
+                                                        "occurrenceId":  "SPM-2239",
+                                                        "ambiguity":  "PHB $.spell[110] excludes creatures that do not sleep; XPHB omits this restriction. PHB messenger remains aware but cannot act/move; XPHB gives Incapacitated and Speed 0. PHB body-part component gives target save disadvantage; XPHB omits. U59 is added to PHB SPM-703 as an evidence-backed correction because the source already contains the same rest-denial outcome.",
+                                                        "evidenceLocator":  "$.spell[114].entries[3]; $.spell[114].savingThrow; $.spell[114].damageInflict",
+                                                        "dependencies":  "Step 2 known/willing target, plane, sleep, Incapacitated, Speed, communication, rest benefits, Wisdom save and Psychic damage.",
+                                                        "mechanic":  "The caster may make the messenger terrifying; it delivers no more than ten words, then the target makes a Wisdom save. On failure it gains no benefit from that rest and takes 3d6 Psychic damage when it wakes."
                                                     }
                                                 ]
                     },
@@ -2007,23 +2057,52 @@
                         "mechanicOccurrences":  [
                                                     {
                                                         "patternIds":  [
-                                                                           "R03",
-                                                                           "R04",
-                                                                           "R05",
-                                                                           "R07",
-                                                                           "R10",
-                                                                           "R11",
-                                                                           "R13",
-                                                                           "R17",
-                                                                           "R18",
-                                                                           "R36",
-                                                                           "R37"
-                                                                       ],
+                                                            "R03",
+                                                            "R04",
+                                                            "R05",
+                                                            "R07",
+                                                            "R11",
+                                                            "R17",
+                                                            "R18",
+                                                            "R37"
+                                                        ],
                                                         "occurrenceId":  "SPM-1839",
                                                         "ambiguity":  "PHB $.spell[112] fissures open next turn at DM-chosen locations and a fissure under structure collapses it; XPHB opens at end of casting turn, caster chooses locations, and excludes under-structure placement. PHB structure damage each turn start vs XPHB turn end; collapse damage rises 5d6 to 12d6; PHB burial DC adjustable, XPHB fixed DC20; successful save outcomes and concentration handling differ. PHB includes additional terrain adjudication, which XPHB omits.",
-                                                        "evidenceLocator":  "$.spell[116].range; $.spell[116].duration; $.spell[116].entries[0]; $.spell[116].entries[1]; $.spell[116].entries[2]; $.spell[116].entries[3].entries[0]; $.spell[116].entries[4].entries[0]; $.spell[116].entries[4].entries[1]; $.spell[116].damageInflict; $.spell[116].conditionInflict; $.spell[116].savingThrow; $.spell[116].abilityCheck; $.spell[116].miscTags; $.spell[116].areaTags",
+                                                        "evidenceLocator":  "$.spell[116].entries[0]; $.spell[116].entries[1]",
                                                         "dependencies":  "Step 2 area geometry, Difficult Terrain, turn timing, Dexterity saves, Concentration, fissures/falling, structure HP/collapse, damage, Prone, buried state, Strength (Athletics) DC20 and action escape.",
-                                                        "mechanic":  "earthquake_tremor_fissures_and_structure_collapse"
+                                                        "mechanic":  "For 1 minute with Concentration, a tremor makes ground in a 100-foot-radius area Difficult Terrain. At casting and each caster turn end, each creature on the ground there makes a Dexterity save or becomes Prone and loses Concentration."
+                                                    },
+                                                    {
+                                                        "patternIds":  [
+                                                            "R03",
+                                                            "R05",
+                                                            "R13",
+                                                            "R17",
+                                                            "R37"
+                                                        ],
+                                                        "occurrenceId":  "SPM-2240",
+                                                        "ambiguity":  "PHB $.spell[112] fissures open next turn at DM-chosen locations and a fissure under structure collapses it; XPHB opens at end of casting turn, caster chooses locations, and excludes under-structure placement. PHB structure damage each turn start vs XPHB turn end; collapse damage rises 5d6 to 12d6; PHB burial DC adjustable, XPHB fixed DC20; successful save outcomes and concentration handling differ. PHB includes additional terrain adjudication, which XPHB omits.",
+                                                        "evidenceLocator":  "$.spell[116].entries[2]; $.spell[116].entries[3].entries[0]",
+                                                        "dependencies":  "Step 2 area geometry, Difficult Terrain, turn timing, Dexterity saves, Concentration, fissures/falling, structure HP/collapse, damage, Prone, buried state, Strength (Athletics) DC20 and action escape.",
+                                                        "mechanic":  "Optionally create 1d6 fissures at caster-chosen locations in the area at the end of the casting turn, not under structures. Each is 1d10×10 feet deep and 10 feet wide across the area; a creature in its space saves or falls, while a successful save moves with the opening edge."
+                                                    },
+                                                    {
+                                                        "patternIds":  [
+                                                            "R03",
+                                                            "R04",
+                                                            "R05",
+                                                            "R07",
+                                                            "R10",
+                                                            "R11",
+                                                            "R17",
+                                                            "R36",
+                                                            "R37"
+                                                        ],
+                                                        "occurrenceId":  "SPM-2241",
+                                                        "ambiguity":  "PHB $.spell[112] fissures open next turn at DM-chosen locations and a fissure under structure collapses it; XPHB opens at end of casting turn, caster chooses locations, and excludes under-structure placement. PHB structure damage each turn start vs XPHB turn end; collapse damage rises 5d6 to 12d6; PHB burial DC adjustable, XPHB fixed DC20; successful save outcomes and concentration handling differ. PHB includes additional terrain adjudication, which XPHB omits.",
+                                                        "evidenceLocator":  "$.spell[116].entries[2]; $.spell[116].entries[4].entries[0]; $.spell[116].entries[4].entries[1]",
+                                                        "dependencies":  "Step 2 area geometry, Difficult Terrain, turn timing, Dexterity saves, Concentration, fissures/falling, structure HP/collapse, damage, Prone, buried state, Strength (Athletics) DC20 and action escape.",
+                                                        "mechanic":  "The tremor repeatedly deals 50 Bludgeoning damage to structures in contact with the ground; at 0 HP a structure collapses. A nearby creature makes a Dexterity save or takes 12d6 Bludgeoning damage, becomes Prone and buried, and can escape with a DC 20 Strength (Athletics) action check; success deals half damage only."
                                                     }
                                                 ]
                     },
@@ -3590,19 +3669,41 @@
                                     "R01",
                                     "R02",
                                     "R15",
-                                    "R16",
                                     "R17",
                                     "R18",
                                     "R19",
                                     "R25",
-                                    "R26",
-                                    "R27"
+                                    "R26"
                                 ],
                                 "occurrenceId": "SPM-1858",
                                 "ambiguity": "PHB adds Crab, Poisonous Snake, Quipper, Sea Horse and DM-approved forms; XPHB fixed list plus any CR 0 Beast, explicit own Initiative and Magic-action dismissal.",
                                 "dependencies": "Eligible Beast statistics/traits/actions; summoning, command, initiative, telepathy, senses, action economy, spell routing.",
-                                "mechanic": "find_familiar_spell_native_effect_cluster",
-                                "evidenceLocator": "$.spell[135].name; $.spell[135].source; $.spell[135].page; $.spell[135].srd52; $.spell[135].basicRules2024; $.spell[135].level; $.spell[135].school; $.spell[135].time; $.spell[135].range; $.spell[135].components; $.spell[135].duration; $.spell[135].meta; $.spell[135].entries[0]; $.spell[135].entries[1].type; $.spell[135].entries[1].name; $.spell[135].entries[1].entries[0]; $.spell[135].entries[1].entries[1]; $.spell[135].entries[1].entries; $.spell[135].entries[1]; $.spell[135].entries[2].type; $.spell[135].entries[2].name; $.spell[135].entries[2].entries[0]; $.spell[135].entries[2].entries; $.spell[135].entries[2]; $.spell[135].entries[3].type; $.spell[135].entries[3].name; $.spell[135].entries[3].entries[0]; $.spell[135].entries[3].entries; $.spell[135].entries[3]; $.spell[135].entries[4].type; $.spell[135].entries[4].name; $.spell[135].entries[4].entries[0]; $.spell[135].entries[4].entries; $.spell[135].entries[4]; $.spell[135].entries; $.spell[135].miscTags; $.spell[135].hasFluffImages"
+                                "mechanic": "A one-hour casting that consumes incense grants service of a chosen spirit familiar in a listed animal form or another CR 0 Beast form, with chosen Celestial, Fey, or Fiend type. It obeys commands, acts on its own initiative, cannot attack, can adopt another eligible form when recast, and is limited to one familiar; dismissal, return, and disappearance follow the spell's stated lifecycle.",
+                                "evidenceLocator": "$.spell[135].time; $.spell[135].components; $.spell[135].entries[0]; $.spell[135].entries[2]; $.spell[135].entries[3]; $.spell[135].entries[4]"
+                            },
+                            {
+                                "patternIds": [
+                                    "R16",
+                                    "R17",
+                                    "R18",
+                                    "R19"
+                                ],
+                                "occurrenceId": "SPM-2242",
+                                "ambiguity": "PHB adds Crab, Poisonous Snake, Quipper, Sea Horse and DM-approved forms; XPHB fixed list plus any CR 0 Beast, explicit own Initiative and Magic-action dismissal.",
+                                "dependencies": "Eligible Beast statistics/traits/actions; summoning, command, initiative, telepathy, senses, action economy, spell routing.",
+                                "mechanic": "While within 100 feet, the familiar and caster can communicate telepathically; as a Bonus Action the caster sees through its eyes and hears through its ears until the start of the next turn, gaining its special senses.",
+                                "evidenceLocator": "$.spell[135].entries[1].entries[0]"
+                            },
+                            {
+                                "patternIds": [
+                                    "R17",
+                                    "R27"
+                                ],
+                                "occurrenceId": "SPM-2243",
+                                "ambiguity": "PHB adds Crab, Poisonous Snake, Quipper, Sea Horse and DM-approved forms; XPHB fixed list plus any CR 0 Beast, explicit own Initiative and Magic-action dismissal.",
+                                "dependencies": "Eligible Beast statistics/traits/actions; summoning, command, initiative, telepathy, senses, action economy, spell routing.",
+                                "mechanic": "When the caster casts a spell with range Touch, the familiar can use its Reaction to deliver it as if the familiar had cast it, using the familiar's location for the touch.",
+                                "evidenceLocator": "$.spell[135].entries[1].entries[1]"
                             }
                         ]
                     },
@@ -3881,16 +3982,26 @@
                                 "patternIds": [
                                     "R01",
                                     "R05",
-                                    "R10",
-                                    "R17",
-                                    "R44",
-                                    "U61"
+                                    "R10"
                                 ],
                                 "occurrenceId": "SPM-1862",
                                 "ambiguity": "The Zombie is conditionally animated rather than summoned and follows verbal orders; the source does not specify a control duration. PHB Finger of Death states permanent command, while XPHB omits duration. R26 is limited to summoned-entity control and R43 requires mental-link compulsion, so this spell-specific command/lifecycle remains a unique exception.",
                                 "dependencies": "Humanoid/death trigger, save/damage/timing/control; Zombie stat/traits/actions Step 5.",
-                                "mechanic": "finger_of_death_conditional_animation_and_verbal_order_control",
-                                "evidenceLocator": "$.spell[139].name; $.spell[139].source; $.spell[139].page; $.spell[139].srd52; $.spell[139].basicRules2024; $.spell[139].level; $.spell[139].school; $.spell[139].time; $.spell[139].range; $.spell[139].components; $.spell[139].duration; $.spell[139].entries[0]; $.spell[139].entries[1]; $.spell[139].entries; $.spell[139].damageInflict; $.spell[139].savingThrow; $.spell[139].miscTags; $.spell[139].areaTags"
+                                "mechanic": "A visible creature makes a Constitution save against 7d8 + 30 Necrotic damage, half on success.",
+                                "evidenceLocator": "$.spell[139].entries[0]; $.spell[139].savingThrow; $.spell[139].damageInflict"
+                            },
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R17",
+                                    "R44",
+                                    "U61"
+                                ],
+                                "occurrenceId": "SPM-2244",
+                                "ambiguity": "The Zombie is conditionally animated rather than summoned and follows verbal orders; the source does not specify a control duration. PHB Finger of Death states permanent command, while XPHB omits duration. R26 is limited to summoned-entity control and R43 requires mental-link compulsion, so this spell-specific command/lifecycle remains a unique exception.",
+                                "dependencies": "Humanoid/death trigger, save/damage/timing/control; Zombie stat/traits/actions Step 5.",
+                                "mechanic": "A Humanoid killed by the spell rises at the start of the caster's next turn as a Zombie that follows the caster's verbal orders; Zombie statistics and actions are deferred to Step 5.",
+                                "evidenceLocator": "$.spell[139].entries[1]"
                             }
                         ]
                     },
@@ -5875,24 +5986,51 @@
                         "mechanicOccurrences": [
                             {
                                 "patternIds": [
+                                    "R01",
                                     "R03",
                                     "R04",
-                                    "R05",
                                     "R07",
-                                    "R10",
                                     "R18",
                                     "R19",
                                     "R20",
+                                    "R36"
+                                ],
+                                "occurrenceId": "SPM-1886",
+                                "ambiguity": "PHB uses Intelligence (Investigation), has broader trigger refinements (physical traits/alignment), explosive rune spreads around corners, and allows storing spell up to slot level using a 4th-level+ slot. XPHB uses Wisdom (Perception), creature types/password filters, omits corner spread, and expresses storage capacity by the slot used. Stored summoning remains conditional; Step 5 target stats depend on stored spell.",
+                                "evidenceLocator": "$.spell[163].components.m; $.spell[163].duration; $.spell[163].entries[0]; $.spell[163].entries[1]; $.spell[163].entries[2]; $.spell[163].entries[3]",
+                                "dependencies": "Inscription/object movement, concealment check, trigger frequency/eligibility/password, area/save/damage, permanent-with-trigger lifecycle, consumed component, scalable damage/capacity, triggered stored-spell routing. Conditional summoned-creature effects depend on the stored spell; no fixed creature block is provided.",
+                                "mechanic": "Inscription setup: consume a 200+ GP diamond to place a nearly imperceptible glyph on a surface or closable object within 10 feet diameter; moving the inscribed object more than 10 feet breaks it. A Wisdom (Perception) check against the spell save DC detects it. Set the trigger and select Explosive Rune or Spell Glyph; source-defined trigger filters and duration conditions govern activation."
+                            },
+                            {
+                                "patternIds": [
+                                    "R03",
+                                    "R05",
+                                    "R10",
+                                    "R22"
+                                ],
+                                "occurrenceId": "SPM-2245",
+                                "ambiguity": "PHB uses Intelligence (Investigation), has broader trigger refinements (physical traits/alignment), explosive rune spreads around corners, and allows storing spell up to slot level using a 4th-level+ slot. XPHB uses Wisdom (Perception), creature types/password filters, omits corner spread, and expresses storage capacity by the slot used. Stored summoning remains conditional; Step 5 target stats depend on stored spell.",
+                                "evidenceLocator": "$.spell[163].entries[4].entries[0]; $.spell[163].entriesHigherLevel[0].entries[0]",
+                                "dependencies": "Inscription/object movement, concealment check, trigger frequency/eligibility/password, area/save/damage, permanent-with-trigger lifecycle, consumed component, scalable damage/capacity, triggered stored-spell routing. Conditional summoned-creature effects depend on the stored spell; no fixed creature block is provided.",
+                                "mechanic": "When triggered, Explosive Rune erupts in a 20-foot-radius Sphere; creatures make Dexterity saves against the chosen 5d8 damage type, half on success. Upcast adds 1d8 damage per slot above 3rd."
+                            },
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R05",
+                                    "R17",
+                                    "R18",
+                                    "R19",
                                     "R22",
                                     "R24",
                                     "R27",
                                     "R36"
                                 ],
-                                "occurrenceId": "SPM-1886",
+                                "occurrenceId": "SPM-2246",
                                 "ambiguity": "PHB uses Intelligence (Investigation), has broader trigger refinements (physical traits/alignment), explosive rune spreads around corners, and allows storing spell up to slot level using a 4th-level+ slot. XPHB uses Wisdom (Perception), creature types/password filters, omits corner spread, and expresses storage capacity by the slot used. Stored summoning remains conditional; Step 5 target stats depend on stored spell.",
-                                "evidenceLocator": "$.spell[163].name; $.spell[163].source; $.spell[163].page; $.spell[163].srd52; $.spell[163].basicRules2024; $.spell[163].referenceSources[0]; $.spell[163].referenceSources; $.spell[163].level; $.spell[163].school; $.spell[163].time[0].number; $.spell[163].time[0].unit; $.spell[163].time[0]; $.spell[163].time; $.spell[163].range.type; $.spell[163].range.distance.type; $.spell[163].range.distance; $.spell[163].range; $.spell[163].components.v; $.spell[163].components.s; $.spell[163].components.m.text; $.spell[163].components.m.cost; $.spell[163].components.m.consume; $.spell[163].components.m; $.spell[163].components; $.spell[163].duration[0].type; $.spell[163].duration[0].ends[0]; $.spell[163].duration[0].ends[1]; $.spell[163].duration[0].ends; $.spell[163].duration[0]; $.spell[163].duration; $.spell[163].entries[0]; $.spell[163].entries[1]; $.spell[163].entries[2]; $.spell[163].entries[3].type; $.spell[163].entries[3].name; $.spell[163].entries[3].entries[0]; $.spell[163].entries[3].entries[1]; $.spell[163].entries[3].entries; $.spell[163].entries[3]; $.spell[163].entries[4].type; $.spell[163].entries[4].name; $.spell[163].entries[4].entries[0]; $.spell[163].entries[4].entries; $.spell[163].entries[4]; $.spell[163].entries[5].type; $.spell[163].entries[5].name; $.spell[163].entries[5].entries[0]; $.spell[163].entries[5].entries[1]; $.spell[163].entries[5].entries; $.spell[163].entries[5]; $.spell[163].entries; $.spell[163].entriesHigherLevel[0].type; $.spell[163].entriesHigherLevel[0].name; $.spell[163].entriesHigherLevel[0].entries[0]; $.spell[163].entriesHigherLevel[0].entries; $.spell[163].entriesHigherLevel[0]; $.spell[163].entriesHigherLevel; $.spell[163].damageInflict[0]; $.spell[163].damageInflict[1]; $.spell[163].damageInflict[2]; $.spell[163].damageInflict[3]; $.spell[163].damageInflict[4]; $.spell[163].damageInflict; $.spell[163].savingThrow[0]; $.spell[163].savingThrow; $.spell[163].abilityCheck[0]; $.spell[163].abilityCheck; $.spell[163].areaTags[0]; $.spell[163].areaTags; $.spell[163]",
+                                "evidenceLocator": "$.spell[163].entries[5].entries[0]; $.spell[163].entries[5].entries[1]; $.spell[163].entriesHigherLevel[0].entries[0]",
                                 "dependencies": "Inscription/object movement, concealment check, trigger frequency/eligibility/password, area/save/damage, permanent-with-trigger lifecycle, consumed component, scalable damage/capacity, triggered stored-spell routing. Conditional summoned-creature effects depend on the stored spell; no fixed creature block is provided.",
-                                "mechanic": "glyph_of_warding_spell_native_effect_cluster"
+                                "mechanic": "Spell Glyph stores a prepared spell of level 3 or lower targeting one creature or an area; on trigger it takes effect under the source-defined target/proximity and spell-level restrictions. Upcasting raises the stored-spell level limit."
                             }
                         ]
                     },
@@ -6466,26 +6604,85 @@
                             {
                                 "patternIds": [
                                     "R01",
-                                    "R02",
                                     "R03",
-                                    "R11",
-                                    "R16",
-                                    "R17",
                                     "R18",
                                     "R19",
                                     "R20",
-                                    "R27",
-                                    "R36",
-                                    "R37",
                                     "R39",
                                     "R47",
                                     "U26"
                                 ],
                                 "occurrenceId": "SPM-1893",
                                 "ambiguity": "PHB allows arbitrary shape across walkable contiguous areas/stories and broader effect exclusions. XPHB specifies exact tilings and password distance. XPHB ends when all four effects are dispelled and permanence after 365 days; PHB says one year. PHB stair webs regrow if burned/torn; XPHB if destroyed. Other nested effects are substantially retained.",
-                                "evidenceLocator": "$.spell[170].name; $.spell[170].source; $.spell[170].page; $.spell[170].srd52; $.spell[170].basicRules2024; $.spell[170].level; $.spell[170].school; $.spell[170].time[0].number; $.spell[170].time[0].unit; $.spell[170].time[0]; $.spell[170].time; $.spell[170].range.type; $.spell[170].range.distance.type; $.spell[170].range.distance; $.spell[170].range; $.spell[170].components.v; $.spell[170].components.s; $.spell[170].components.m.text; $.spell[170].components.m.cost; $.spell[170].components.m; $.spell[170].components; $.spell[170].duration[0].type; $.spell[170].duration[0].duration.type; $.spell[170].duration[0].duration.amount; $.spell[170].duration[0].duration; $.spell[170].duration[0]; $.spell[170].duration; $.spell[170].entries[0]; $.spell[170].entries[1]; $.spell[170].entries[2]; $.spell[170].entries[3].type; $.spell[170].entries[3].name; $.spell[170].entries[3].entries[0]; $.spell[170].entries[3].entries; $.spell[170].entries[3]; $.spell[170].entries[4].type; $.spell[170].entries[4].name; $.spell[170].entries[4].entries[0]; $.spell[170].entries[4].entries; $.spell[170].entries[4]; $.spell[170].entries[5].type; $.spell[170].entries[5].name; $.spell[170].entries[5].entries[0]; $.spell[170].entries[5].entries; $.spell[170].entries[5]; $.spell[170].entries[6].type; $.spell[170].entries[6].name; $.spell[170].entries[6].entries[0]; $.spell[170].entries[6].entries[1].type; $.spell[170].entries[6].entries[1].items[0]; $.spell[170].entries[6].entries[1].items[1]; $.spell[170].entries[6].entries[1].items[2]; $.spell[170].entries[6].entries[1].items[3]; $.spell[170].entries[6].entries[1].items[4]; $.spell[170].entries[6].entries[1].items; $.spell[170].entries[6].entries[1]; $.spell[170].entries[6].entries; $.spell[170].entries[6]; $.spell[170].entries; $.spell[170].miscTags[0]; $.spell[170].miscTags[1]; $.spell[170].miscTags[2]; $.spell[170].miscTags; $.spell[170].areaTags[0]; $.spell[170].areaTags; $.spell[170]",
+                                "evidenceLocator": "$.spell[170].entries[0]; $.spell[170].entries[1]; $.spell[170].entries[2]",
                                 "dependencies": "Ward geometry, protected/excepted entities/password; nested area effects and embedded spells; illusion, objects, environment, delivery, dispelling, lifecycle and U26 permanence; referenced spells/conditions remain Step 2 dependencies.",
-                                "mechanic": "guards_and_wards_spell_native_effect_cluster"
+                                "mechanic": "Create a ward over the source-defined floor area and height; choose excluded individuals and a password. The listed effects last 24 hours, can be individually dispelled, end when all four effects are dispelled, and become permanent after daily casting on the same area for 365 days."
+                            },
+                            {
+                                "patternIds": [
+                                    "R03",
+                                    "R11",
+                                    "R16",
+                                    "R17",
+                                    "R37",
+                                    "R47"
+                                ],
+                                "occurrenceId": "SPM-2247",
+                                "ambiguity": "PHB allows arbitrary shape across walkable contiguous areas/stories and broader effect exclusions. XPHB specifies exact tilings and password distance. XPHB ends when all four effects are dispelled and permanence after 365 days; PHB says one year. PHB stair webs regrow if burned/torn; XPHB if destroyed. Other nested effects are substantially retained.",
+                                "evidenceLocator": "$.spell[170].entries[3].entries[0]",
+                                "dependencies": "Ward geometry, protected/excepted entities/password; nested area effects and embedded spells; illusion, objects, environment, delivery, dispelling, lifecycle and U26 permanence; referenced spells/conditions remain Step 2 dependencies.",
+                                "mechanic": "Corridors are Heavily Obscured by fog and source-defined intersections can disorient creatures with a 50% chance."
+                            },
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R03",
+                                    "R16",
+                                    "R17",
+                                    "R36",
+                                    "R39",
+                                    "R47"
+                                ],
+                                "occurrenceId": "SPM-2248",
+                                "ambiguity": "PHB allows arbitrary shape across walkable contiguous areas/stories and broader effect exclusions. XPHB specifies exact tilings and password distance. XPHB ends when all four effects are dispelled and permanence after 365 days; PHB says one year. PHB stair webs regrow if burned/torn; XPHB if destroyed. Other nested effects are substantially retained.",
+                                "evidenceLocator": "$.spell[170].entries[4].entries[0]",
+                                "dependencies": "Ward geometry, protected/excepted entities/password; nested area effects and embedded spells; illusion, objects, environment, delivery, dispelling, lifecycle and U26 permanence; referenced spells/conditions remain Step 2 dependencies.",
+                                "mechanic": "Doors in the ward are magically locked as Arcane Lock; up to ten can be covered by an illusion appearing as plain wall."
+                            },
+                            {
+                                "patternIds": [
+                                    "R11",
+                                    "R16",
+                                    "R17",
+                                    "R37",
+                                    "R47"
+                                ],
+                                "occurrenceId": "SPM-2249",
+                                "ambiguity": "PHB allows arbitrary shape across walkable contiguous areas/stories and broader effect exclusions. XPHB specifies exact tilings and password distance. XPHB ends when all four effects are dispelled and permanence after 365 days; PHB says one year. PHB stair webs regrow if burned/torn; XPHB if destroyed. Other nested effects are substantially retained.",
+                                "evidenceLocator": "$.spell[170].entries[5].entries[0]",
+                                "dependencies": "Ward geometry, protected/excepted entities/password; nested area effects and embedded spells; illusion, objects, environment, delivery, dispelling, lifecycle and U26 permanence; referenced spells/conditions remain Step 2 dependencies.",
+                                "mechanic": "Webs fill warded stairs, and destroyed strands regrow in 10 minutes while Guards and Wards lasts."
+                            },
+                            {
+                                "patternIds": [
+                                    "R01",
+                                    "R02",
+                                    "R03",
+                                    "R11",
+                                    "R13",
+                                    "R16",
+                                    "R17",
+                                    "R18",
+                                    "R27",
+                                    "R36",
+                                    "R37",
+                                    "R47"
+                                ],
+                                "occurrenceId": "SPM-2250",
+                                "ambiguity": "PHB allows arbitrary shape across walkable contiguous areas/stories and broader effect exclusions. XPHB specifies exact tilings and password distance. XPHB ends when all four effects are dispelled and permanence after 365 days; PHB says one year. PHB stair webs regrow if burned/torn; XPHB if destroyed. Other nested effects are substantially retained.",
+                                "evidenceLocator": "$.spell[170].entries[6].entries[0]; $.spell[170].entries[6].entries[1].items[0]; $.spell[170].entries[6].entries[1].items[1]; $.spell[170].entries[6].entries[1].items[2]; $.spell[170].entries[6].entries[1].items[3]; $.spell[170].entries[6].entries[1].items[4]",
+                                "dependencies": "Ward geometry, protected/excepted entities/password; nested area effects and embedded spells; illusion, objects, environment, delivery, dispelling, lifecycle and U26 permanence; referenced spells/conditions remain Step 2 dependencies.",
+                                "mechanic": "Choose one Other Spell Effect from the five listed effects and place it within the ward; preserve its distinct object/creature targeting, trigger/program, and persistence as written."
                             }
                         ]
                     },

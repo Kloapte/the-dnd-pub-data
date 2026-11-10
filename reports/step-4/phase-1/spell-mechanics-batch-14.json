@@ -71,17 +71,30 @@
                 {
                     "patternIds": [
                         "R01",
+                        "R08",
+                        "R10"
+                    ],
+                    "interpretation": "Make a ranged spell attack against one creature; on hit deal 1d10 piercing. Whether the attack hits or misses, the shard explodes: the target and creatures within 5 feet make Dexterity saves against 2d6 cold damage, half on success. Slots above 1st add 1d6 to the explosion.",
+                    "occurrenceId": "SPM-1915",
+                    "ambiguity": "XGE Ice Knife is an exact earlier reprint and XPHB marks it reprintedAs XGE; PHB/XGE attack-and-explosion wording is substantively equivalent.",
+                    "evidenceLocator": "$.spell[192].entries[0]",
+                    "dependencies": "Step 2 attack-roll outcomes, Dexterity saves, damage, area geometry, and slot scaling.",
+                    "mechanic": "Make a ranged spell attack against one creature with the created ice shard; on a hit it takes 1d10 Piercing damage."
+                },
+                {
+                    "patternIds": [
+                        "R01",
                         "R03",
                         "R05",
                         "R10",
                         "R22"
                     ],
                     "interpretation": "Make a ranged spell attack against one creature; on hit deal 1d10 piercing. Whether the attack hits or misses, the shard explodes: the target and creatures within 5 feet make Dexterity saves against 2d6 cold damage, half on success. Slots above 1st add 1d6 to the explosion.",
-                    "occurrenceId": "SPM-1915",
+                    "occurrenceId": "SPM-2251",
                     "ambiguity": "XGE Ice Knife is an exact earlier reprint and XPHB marks it reprintedAs XGE; PHB/XGE attack-and-explosion wording is substantively equivalent.",
-                    "evidenceLocator": "$.spell[192].time; $.spell[192].range; $.spell[192].components; $.spell[192].duration; $.spell[192].entries[0]; $.spell[192].entriesHigherLevel[0].entries[0]; $.spell[192].damageInflict; $.spell[192].savingThrow; $.spell[192].spellAttack; $.spell[192].areaTags",
+                    "evidenceLocator": "$.spell[192].entries[0]; $.spell[192].entriesHigherLevel[0].entries[0]",
                     "dependencies": "Step 2 attack-roll outcomes, Dexterity saves, damage, area geometry, and slot scaling.",
-                    "mechanic": "ice_knife_attack_and_explosion"
+                    "mechanic": "Whether the attack hits or misses, the shard explodes; the target and creatures within 5 feet make Dexterity saves against 2d6 Cold damage, half on success. Upcast adds 1d6 to this explosion."
                 }
             ]
         },
@@ -861,21 +874,33 @@
                 {
                     "patternIds": [
                         "R03",
-                        "R04",
-                        "R05",
-                        "R10",
                         "R11",
-                        "R17",
                         "R18",
-                        "R22",
                         "R38"
                     ],
                     "interpretation": "A 10-foot-radius, 40-foot-high Cylinder causes Blinded and Deafened and prevents casting spells with Verbal components while within it. On appearance and when a creature first enters on a turn or ends its turn, once per turn, it makes a Constitution save against 2d10 radiant plus 2d10 thunder damage, half on success. Slots above 5th add 1d10 to each damage type.",
                     "occurrenceId": "SPM-1924",
                     "ambiguity": "XPHB-only in reviewed catalog; no PHB counterpart established in this selection.",
-                    "evidenceLocator": "$.spell[201].time; $.spell[201].range; $.spell[201].components; $.spell[201].duration; $.spell[201].entries[0]; $.spell[201].entries[1]; $.spell[201].entriesHigherLevel[0].entries[0]; $.spell[201].damageInflict; $.spell[201].savingThrow; $.spell[201].conditionInflict; $.spell[201].areaTags; $.spell[201].miscTags",
+                    "evidenceLocator": "$.spell[201].entries[0]",
                     "dependencies": "Step 2 area geometry, repeated triggers, conditions, spellcasting component restriction, saves, typed damage, and scaling.",
-                    "mechanic": "storm_of_radiance_repeated_area_disruption"
+                    "mechanic": "While in the cylinder, creatures are Blinded and Deafened and cannot cast spells with Verbal components."
+                },
+                {
+                    "patternIds": [
+                        "R03",
+                        "R04",
+                        "R05",
+                        "R10",
+                        "R17",
+                        "R18",
+                        "R22"
+                    ],
+                    "interpretation": "A 10-foot-radius, 40-foot-high Cylinder causes Blinded and Deafened and prevents casting spells with Verbal components while within it. On appearance and when a creature first enters on a turn or ends its turn, once per turn, it makes a Constitution save against 2d10 radiant plus 2d10 thunder damage, half on success. Slots above 5th add 1d10 to each damage type.",
+                    "occurrenceId": "SPM-2252",
+                    "ambiguity": "XPHB-only in reviewed catalog; no PHB counterpart established in this selection.",
+                    "evidenceLocator": "$.spell[201].entries[1]; $.spell[201].entriesHigherLevel[0].entries[0]",
+                    "dependencies": "Step 2 area geometry, repeated triggers, conditions, spellcasting component restriction, saves, typed damage, and scaling.",
+                    "mechanic": "When the storm appears, or a creature first enters on a turn or ends its turn in the area, it makes a Constitution save against Radiant and Thunder damage, half on success; once per turn. Upcast increases both damage types."
                 }
             ]
         },
@@ -1018,17 +1043,41 @@
                     "patternIds": [
                         "R01",
                         "R17",
-                        "R18",
-                        "R36",
-                        "R37",
-                        "R39"
+                        "R36"
                     ],
                     "interpretation": "Choose a visible object preventing access: mundane lock/stuck/barred state becomes unlocked/unstuck/unbarred, but only one lock is affected if multiple. Arcane Lock is suppressed for 10 minutes. A loud knock is audible up to 300 feet; object opens/closes if applicable.",
                     "occurrenceId": "SPM-1926",
                     "ambiguity": "PHB and XPHB mechanics align; XPHB presents the spell as a Magic action.",
-                    "evidenceLocator": "$.spell[203].time; $.spell[203].range; $.spell[203].components; $.spell[203].duration; $.spell[203].entries[0]; $.spell[203].miscTags",
+                    "evidenceLocator": "$.spell[203].entries[0]; $.spell[203].entries[1]",
                     "dependencies": "Step 2 object access/lock states, magical suppression, audible sound range, and action timing.",
-                    "mechanic": "knock_object_access_and_arcane_lock_suppression"
+                    "mechanic": "Choose a visible object preventing access; a mundane lock, stuck, or barred state becomes unlocked, unstuck, or unbarred; only one lock is affected if there are multiple."
+                },
+                {
+                    "patternIds": [
+                        "R01",
+                        "R17",
+                        "R18",
+                        "R39"
+                    ],
+                    "interpretation": "Choose a visible object preventing access: mundane lock/stuck/barred state becomes unlocked/unstuck/unbarred, but only one lock is affected if multiple. Arcane Lock is suppressed for 10 minutes. A loud knock is audible up to 300 feet; object opens/closes if applicable.",
+                    "occurrenceId": "SPM-2253",
+                    "ambiguity": "PHB and XPHB mechanics align; XPHB presents the spell as a Magic action.",
+                    "evidenceLocator": "$.spell[203].entries[0]; $.spell[203].entries[2]",
+                    "dependencies": "Step 2 object access/lock states, magical suppression, audible sound range, and action timing.",
+                    "mechanic": "If held shut by Arcane Lock, suppress that spell for 10 minutes so the object can be opened and closed."
+                },
+                {
+                    "patternIds": [
+                        "R01",
+                        "R17",
+                        "R37"
+                    ],
+                    "interpretation": "Choose a visible object preventing access: mundane lock/stuck/barred state becomes unlocked/unstuck/unbarred, but only one lock is affected if multiple. Arcane Lock is suppressed for 10 minutes. A loud knock is audible up to 300 feet; object opens/closes if applicable.",
+                    "occurrenceId": "SPM-2254",
+                    "ambiguity": "PHB and XPHB mechanics align; XPHB presents the spell as a Magic action.",
+                    "evidenceLocator": "$.spell[203].entries[0]; $.spell[203].entries[3]",
+                    "dependencies": "Step 2 object access/lock states, magical suppression, audible sound range, and action timing.",
+                    "mechanic": "When cast, a loud knock emanates from the target and is audible up to 300 feet away."
                 }
             ]
         },
@@ -1531,7 +1580,6 @@
                     "patternIds": [
                         "R01",
                         "R04",
-                        "R05",
                         "R08",
                         "R10",
                         "R15",
@@ -1542,9 +1590,25 @@
                     "interpretation": "Immediately after hitting or missing with a ranged weapon attack, transform the weapon/ammunition into a lightning bolt; replace normal attack damage/effects with 4d8 lightning to target on hit or half on miss, plus 2d8 lightning to creatures within 10 feet on failed Dexterity saves (half on success). Weapon/ammunition returns to normal. Slots above 3rd add 1d8 to both damage amounts.",
                     "occurrenceId": "SPM-1933",
                     "ambiguity": "PHB stores the spell with concentration up to 1 minute until next ranged weapon attack; XPHB only permits immediate casting after a hit or miss and replaces attack effects.",
-                    "evidenceLocator": "$.spell[210].time; $.spell[210].range; $.spell[210].components; $.spell[210].duration; $.spell[210].entries[0]; $.spell[210].entries[1]; $.spell[210].entriesHigherLevel[0].entries[0]; $.spell[210].damageInflict; $.spell[210].savingThrow; $.spell[210].areaTags",
+                    "evidenceLocator": "$.spell[210].entries[0]; $.spell[210].entries[1]; $.spell[210].entriesHigherLevel[0].entries[0]",
                     "dependencies": "Step 2 attack outcome, triggered spell timing, transformation, target routing, area, saves, damage, and scaling; Step 3 weapon/ammunition reference.",
-                    "mechanic": "lightning_arrow_attack_replacement_and_splash"
+                    "mechanic": "Immediately after a ranged weapon attack hits or misses, its weapon or ammunition transforms into a lightning bolt and the attack's normal damage/effects are replaced by Lightning damage to that target: 4d8 on a hit or half on a miss; the weapon/ammunition then returns to normal."
+                },
+                {
+                    "patternIds": [
+                        "R01",
+                        "R03",
+                        "R05",
+                        "R10",
+                        "R17",
+                        "R22"
+                    ],
+                    "interpretation": "Immediately after hitting or missing with a ranged weapon attack, transform the weapon/ammunition into a lightning bolt; replace normal attack damage/effects with 4d8 lightning to target on hit or half on miss, plus 2d8 lightning to creatures within 10 feet on failed Dexterity saves (half on success). Weapon/ammunition returns to normal. Slots above 3rd add 1d8 to both damage amounts.",
+                    "occurrenceId": "SPM-2255",
+                    "ambiguity": "PHB stores the spell with concentration up to 1 minute until next ranged weapon attack; XPHB only permits immediate casting after a hit or miss and replaces attack effects.",
+                    "evidenceLocator": "$.spell[210].entries[0]; $.spell[210].entriesHigherLevel[0].entries[0]",
+                    "dependencies": "Step 2 attack outcome, triggered spell timing, transformation, target routing, area, saves, damage, and scaling; Step 3 weapon/ammunition reference.",
+                    "mechanic": "After the primary target's replacement damage, each creature within 10 feet makes a Dexterity save against 2d8 Lightning damage, half on success; upcast adds 1d8 to this damage."
                 }
             ]
         },
@@ -2695,14 +2759,25 @@
             "mechanicOccurrences": [
                 {
                     "occurrenceId": "SPM-1948",
-                    "mechanic": "mass_heal_distributed_pool_and_condition_removal",
+                    "mechanic": "Restore up to 700 HP, divided as the caster chooses among any number of visible creatures within range.",
                     "patternIds": [
                         "R01",
                         "R02",
-                        "R11",
                         "R14"
                     ],
-                    "evidenceLocator": "$.spell[225].time; $.spell[225].range; $.spell[225].components; $.spell[225].duration; $.spell[225].entries[0]; $.spell[225].miscTags; $.spell[225].areaTags",
+                    "evidenceLocator": "$.spell[225].entries[0]",
+                    "ambiguity": "PHB also cures all diseases and expressly has no effect on Undead or Constructs. XPHB removes those clauses and instead lists exactly three conditions removed.",
+                    "dependencies": "Step 2 target selection, allocated HP pool and recovery, condition removal. No healing allocation algorithm is specified beyond caster choice.",
+                    "interpretation": "Restore up to 700 HP divided as caster chooses among any number of visible creatures within range. Each creature healed also loses Blinded, Deafened, and Poisoned conditions."
+                },
+                {
+                    "occurrenceId": "SPM-2256",
+                    "mechanic": "Each creature healed by the spell also loses Blinded, Deafened, and Poisoned.",
+                    "patternIds": [
+                        "R01",
+                        "R11"
+                    ],
+                    "evidenceLocator": "$.spell[225].entries[0]",
                     "ambiguity": "PHB also cures all diseases and expressly has no effect on Undead or Constructs. XPHB removes those clauses and instead lists exactly three conditions removed.",
                     "dependencies": "Step 2 target selection, allocated HP pool and recovery, condition removal. No healing allocation algorithm is specified beyond caster choice.",
                     "interpretation": "Restore up to 700 HP divided as caster chooses among any number of visible creatures within range. Each creature healed also loses Blinded, Deafened, and Poisoned conditions."
@@ -3540,18 +3615,30 @@
             "mechanicOccurrences": [
                 {
                     "occurrenceId": "SPM-1959",
-                    "mechanic": "mind_spike_damage_and_failed_save_tracking",
+                    "mechanic": "A visible creature makes a Wisdom save against 3d8 Psychic damage, half on success; slots above 2nd add 1d8 damage.",
                     "patternIds": [
                         "R01",
                         "R05",
                         "R10",
-                        "R11",
                         "R17",
+                        "R22"
+                    ],
+                    "evidenceLocator": "$.spell[236].entries[0]; $.spell[236].entriesHigherLevel[0].entries[0]",
+                    "ambiguity": "XGE version range is 60 feet; XPHB range is 120 feet. Core failed-save tracking and damage/scaling are otherwise aligned.",
+                    "dependencies": "Step 2 Wisdom save/damage, time-limited same-plane location detection, hiding/Invisible interaction and slot scaling.",
+                    "interpretation": "Target visible creature within 120 feet makes Wisdom save against 3d8 Psychic damage, half on success. Failure also lets caster know target location until spell ends, only while on same plane; it cannot become hidden from caster and Invisible grants no benefit against caster. Slots above 2 add 1d8 damage."
+                },
+                {
+                    "occurrenceId": "SPM-2257",
+                    "mechanic": "On a failed save, the caster knows the target's location until the spell ends while they are on the same plane; the target cannot become hidden from the caster, and Invisible gives it no benefit against the caster.",
+                    "patternIds": [
+                        "R01",
+                        "R11",
                         "R18",
-                        "R22",
+                        "R19",
                         "R42"
                     ],
-                    "evidenceLocator": "$.spell[236].time; $.spell[236].range; $.spell[236].components; $.spell[236].duration; $.spell[236].entries[0]; $.spell[236].entriesHigherLevel[0].entries[0]; $.spell[236].damageInflict; $.spell[236].savingThrow; $.spell[236].miscTags; $.spell[236].areaTags",
+                    "evidenceLocator": "$.spell[236].entries[0]; $.spell[236].duration; $.spell[236].miscTags",
                     "ambiguity": "XGE version range is 60 feet; XPHB range is 120 feet. Core failed-save tracking and damage/scaling are otherwise aligned.",
                     "dependencies": "Step 2 Wisdom save/damage, time-limited same-plane location detection, hiding/Invisible interaction and slot scaling.",
                     "interpretation": "Target visible creature within 120 feet makes Wisdom save against 3d8 Psychic damage, half on success. Failure also lets caster know target location until spell ends, only while on same plane; it cannot become hidden from caster and Invisible grants no benefit against caster. Slots above 2 add 1d8 damage."
@@ -3830,9 +3917,21 @@
             "mechanicOccurrences": [
                 {
                     "occurrenceId": "SPM-1963",
-                    "mechanic": "mislead_invisibility_and_remote_double_senses",
+                    "mechanic": "The caster gains Invisible; the condition ends immediately after the caster makes an attack roll, deals damage, or casts a spell.",
                     "patternIds": [
                         "R11",
+                        "R17",
+                        "R19"
+                    ],
+                    "evidenceLocator": "$.spell[240].entries[0]; $.spell[240].conditionInflict",
+                    "ambiguity": "PHB double control is Action and adds Bonus Action switching between its senses and own, with caster Blinded/Deafened to surroundings while using double senses. XPHB uses Magic Action and omits the switch/self-condition rules, expressly calls double intangible/invulnerable.",
+                    "dependencies": "Step 2 Invisible condition and break events, illusion, action-controlled proxy movement and remote sensory perspective.",
+                    "interpretation": "Caster gains Invisible while an illusory double appears where caster stood; Invisible ends immediately after caster makes an attack roll, deals damage, or casts a spell; double persists for up to 1 hour concentration. As a Magic Action caster moves double up to twice Speed and controls its gestures/speech/behavior. Double is intangible/invulnerable; caster sees/hears through its senses."
+                },
+                {
+                    "occurrenceId": "SPM-2258",
+                    "mechanic": "An illusory double appears where the caster stood, lasts for the duration, is intangible and invulnerable, can be moved up to twice the caster's Speed and directed to gesture/speak/behave via Magic Action, and relays its sight and hearing to the caster.",
+                    "patternIds": [
                         "R13",
                         "R16",
                         "R17",
@@ -3840,7 +3939,7 @@
                         "R19",
                         "U65"
                     ],
-                    "evidenceLocator": "$.spell[240].time; $.spell[240].range; $.spell[240].components; $.spell[240].duration; $.spell[240].entries[0]; $.spell[240].entries[1]; $.spell[240].entries[2]; $.spell[240].conditionInflict; $.spell[240].miscTags",
+                    "evidenceLocator": "$.spell[240].entries[0]; $.spell[240].entries[1]; $.spell[240].entries[2]",
                     "ambiguity": "PHB double control is Action and adds Bonus Action switching between its senses and own, with caster Blinded/Deafened to surroundings while using double senses. XPHB uses Magic Action and omits the switch/self-condition rules, expressly calls double intangible/invulnerable.",
                     "dependencies": "Step 2 Invisible condition and break events, illusion, action-controlled proxy movement and remote sensory perspective.",
                     "interpretation": "Caster gains Invisible while an illusory double appears where caster stood; Invisible ends immediately after caster makes an attack roll, deals damage, or casts a spell; double persists for up to 1 hour concentration. As a Magic Action caster moves double up to twice Speed and controls its gestures/speech/behavior. Double is intangible/invulnerable; caster sees/hears through its senses."
@@ -4075,21 +4174,36 @@
             "mechanicOccurrences": [
                 {
                     "occurrenceId": "SPM-1966",
-                    "mechanic": "moonbeam",
+                    "mechanic": "A 5-foot-radius, 40-foot-high cylinder of Dim Light persists for the duration; as a later-turn Magic Action the caster moves it up to 60 feet. Creatures make a Constitution save when it appears, moves into their space, when they enter, or end a turn there; once per turn, failure deals 2d10 Radiant damage, success half. Upcast adds 1d10 damage.",
                     "patternIds": [
                         "R03",
                         "R04",
                         "R05",
                         "R10",
+                        "R17",
+                        "R18",
+                        "R22",
+                        "R37"
+                    ],
+                    "evidenceLocator": "$.spell[243].entries[0]; $.spell[243].entries[1]; $.spell[243].entriesHigherLevel[0].entries[0]",
+                    "ambiguity": "PHB uses different entry/start-turn triggers and shapechanger disadvantage; XPHB has area-move trigger/reversion.",
+                    "dependencies": "Step 2 area, timing, saves, damage and shape-shift restriction.",
+                    "interpretation": "5-foot radius 40-foot Cylinder of Dim Light, later Magic Action moves 60 feet. On appearance, area moves into space, creature enters or turn ends: Con save once/turn; fail 2d10 Radiant and shape-shifted creature reverts/cannot shift until it leaves; success half damage. Upcast +1d10."
+                },
+                {
+                    "occurrenceId": "SPM-2259",
+                    "mechanic": "On a failed save, a shape-shifted creature also reverts to its true form and cannot shape-shift again until it leaves the cylinder.",
+                    "patternIds": [
+                        "R03",
+                        "R04",
+                        "R05",
                         "R11",
                         "R13",
                         "R17",
                         "R18",
-                        "R19",
-                        "R22",
-                        "R37"
+                        "R19"
                     ],
-                    "evidenceLocator": "$.spell[243]; $.spell[243].time[0].number; $.spell[243].time[0].unit; $.spell[243].range.type; $.spell[243].range.distance.type; $.spell[243].range.distance.amount; $.spell[243].components.v; $.spell[243].components.s; $.spell[243].components.m; $.spell[243].duration[0].type; $.spell[243].duration[0].duration.type; $.spell[243].duration[0].duration.amount; $.spell[243].duration[0].concentration; $.spell[243].entries[0]; $.spell[243].entries[1]; $.spell[243].entriesHigherLevel[0].type; $.spell[243].entriesHigherLevel[0].name; $.spell[243].entriesHigherLevel[0].entries[0]; $.spell[243].damageInflict[0]; $.spell[243].savingThrow[0]; $.spell[243].miscTags[0]; $.spell[243].miscTags[1]; $.spell[243].areaTags[0]",
+                    "evidenceLocator": "$.spell[243].entries[1]",
                     "ambiguity": "PHB uses different entry/start-turn triggers and shapechanger disadvantage; XPHB has area-move trigger/reversion.",
                     "dependencies": "Step 2 area, timing, saves, damage and shape-shift restriction.",
                     "interpretation": "5-foot radius 40-foot Cylinder of Dim Light, later Magic Action moves 60 feet. On appearance, area moves into space, creature enters or turn ends: Con save once/turn; fail 2d10 Radiant and shape-shifted creature reverts/cannot shift until it leaves; success half damage. Upcast +1d10."
@@ -4158,7 +4272,23 @@
             "mechanicOccurrences": [
                 {
                     "occurrenceId": "SPM-1967",
-                    "mechanic": "mordenkainen_s_faithful_hound",
+                    "mechanic": "Conjure a phantom watchdog in a visible unoccupied space; it remains for the duration or until more than 300 feet from the caster. Only the caster sees it; it is intangible and invulnerable, has 30-foot Truesight, and can be moved 30 feet by a later-turn Magic Action.",
+                    "patternIds": [
+                        "R01",
+                        "R18",
+                        "R19",
+                        "R25",
+                        "R26",
+                        "R42"
+                    ],
+                    "evidenceLocator": "$.spell[244].entries[0]; $.spell[244].entries[1]; $.spell[244].entries[3]",
+                    "ambiguity": "PHB has differing senses/range/dismissal and attack mechanics.",
+                    "dependencies": "No external stat block; senses and behaviors are spell-native.",
+                    "interpretation": "Conjure caster-visible intangible invulnerable watchdog in visible empty space; 8h or >300 feet from caster ends. Password-gated Small+ creature within 30 feet triggers bark. Truesight 30 feet. Caster turn-start enemy within 5 feet Dex save or 4d8 Force; later Magic Action moves it 30 feet."
+                },
+                {
+                    "occurrenceId": "SPM-2260",
+                    "mechanic": "A Small or larger creature within 30 feet that has not spoken the caster's password triggers loud barking; at each caster turn start the hound attempts to bite one enemy within 5 feet, which makes a Dexterity save or takes 4d8 Force damage.",
                     "patternIds": [
                         "R01",
                         "R04",
@@ -4166,12 +4296,9 @@
                         "R10",
                         "R17",
                         "R18",
-                        "R19",
-                        "R25",
-                        "R26",
-                        "R42"
+                        "R19"
                     ],
-                    "evidenceLocator": "$.spell[244]; $.spell[244].time[0].number; $.spell[244].time[0].unit; $.spell[244].range.type; $.spell[244].range.distance.type; $.spell[244].range.distance.amount; $.spell[244].components.v; $.spell[244].components.s; $.spell[244].components.m; $.spell[244].duration[0].type; $.spell[244].duration[0].duration.type; $.spell[244].duration[0].duration.amount; $.spell[244].entries[0]; $.spell[244].entries[1]; $.spell[244].entries[2]; $.spell[244].entries[3]; $.spell[244].damageInflict[0]; $.spell[244].savingThrow[0]; $.spell[244].miscTags[0]; $.spell[244].miscTags[1]",
+                    "evidenceLocator": "$.spell[244].entries[1]; $.spell[244].entries[2]",
                     "ambiguity": "PHB has differing senses/range/dismissal and attack mechanics.",
                     "dependencies": "No external stat block; senses and behaviors are spell-native.",
                     "interpretation": "Conjure caster-visible intangible invulnerable watchdog in visible empty space; 8h or >300 feet from caster ends. Password-gated Small+ creature within 30 feet triggers bark. Truesight 30 feet. Caster turn-start enemy within 5 feet Dex save or 4d8 Force; later Magic Action moves it 30 feet."
@@ -4238,7 +4365,7 @@
             "mechanicOccurrences": [
                 {
                     "occurrenceId": "SPM-1968",
-                    "mechanic": "mordenkainen_s_magnificent_mansion",
+                    "mechanic": "Conjure a door to an extradimensional dwelling for the duration; designated creatures can enter while open, the caster within 30 feet can open/close it without an action, the dwelling has the source-defined bounded floor plan/furnishings/food, removed objects dissipate, and occupants/objects are expelled near the entrance when the spell ends.",
                     "patternIds": [
                         "R01",
                         "R03",
@@ -4247,13 +4374,27 @@
                         "R18",
                         "R19",
                         "R20",
-                        "R25",
-                        "R26",
                         "R36",
                         "R37",
                         "R41"
                     ],
-                    "evidenceLocator": "$.spell[245]; $.spell[245].time[0].number; $.spell[245].time[0].unit; $.spell[245].range.type; $.spell[245].range.distance.type; $.spell[245].range.distance.amount; $.spell[245].components.v; $.spell[245].components.s; $.spell[245].components.m.text; $.spell[245].components.m.cost; $.spell[245].duration[0].type; $.spell[245].duration[0].duration.type; $.spell[245].duration[0].duration.amount; $.spell[245].entries[0]; $.spell[245].entries[1]; $.spell[245].entries[2]; $.spell[245].entries[3]; $.spell[245].entries[4]; $.spell[245].miscTags[0]",
+                    "evidenceLocator": "$.spell[245].entries[0]; $.spell[245].entries[1]; $.spell[245].entries[2]; $.spell[245].entries[4]",
+                    "ambiguity": "PHB portal wording differs; no stat blocks supplied.",
+                    "dependencies": "No external servant stats; only described work/commands/limits are spell-native.",
+                    "interpretation": "24h conjured door to extradimensional dwelling; designated creatures enter while open; caster within 30 feet opens/closes without action; closed door imperceptible. Floor plan <=50 contiguous 10-foot Cubes, furnishings and banquet for 100. Create 100 invulnerable commanded servants; human tasks allowed, cannot attack/harm/leave. Removed items dissipate; end expels occupants/items near entrance."
+                },
+                {
+                    "occurrenceId": "SPM-2261",
+                    "mechanic": "Create 100 near-transparent servants that obey caster commands, perform human tasks, and cannot attack, directly harm another creature, or leave the dwelling; they are expressly invulnerable.",
+                    "patternIds": [
+                        "R17",
+                        "R18",
+                        "R19",
+                        "R25",
+                        "R26",
+                        "R36"
+                    ],
+                    "evidenceLocator": "$.spell[245].entries[3]",
                     "ambiguity": "PHB portal wording differs; no stat blocks supplied.",
                     "dependencies": "No external servant stats; only described work/commands/limits are spell-native.",
                     "interpretation": "24h conjured door to extradimensional dwelling; designated creatures enter while open; caster within 30 feet opens/closes without action; closed door imperceptible. Floor plan <=50 contiguous 10-foot Cubes, furnishings and banquet for 100. Create 100 invulnerable commanded servants; human tasks allowed, cannot attack/harm/leave. Removed items dissipate; end expels occupants/items near entrance."
@@ -5928,14 +6069,36 @@
             "mechanicOccurrences": [
                 {
                     "occurrenceId": "SPM-1989",
-                    "mechanic": "power_word_heal",
+                    "mechanic": "One visible creature within range regains all HP.",
                     "patternIds": [
                         "R01",
-                        "R11",
-                        "R14",
+                        "R14"
+                    ],
+                    "evidenceLocator": "$.spell[266].entries[0]",
+                    "ambiguity": "PHB Touch, excludes Undead/Constructs, omits Poisoned removal.",
+                    "dependencies": "Step 2 healing/conditions/reaction.",
+                    "interpretation": "One visible target within 60 feet restores all HP; removes Charmed/Frightened/Paralyzed/Poisoned/Stunned. Prone target may Reaction stand."
+                },
+                {
+                    "occurrenceId": "SPM-2262",
+                    "mechanic": "The target loses any Charmed, Frightened, Paralyzed, Poisoned, or Stunned condition.",
+                    "patternIds": [
+                        "R01",
+                        "R11"
+                    ],
+                    "evidenceLocator": "$.spell[266].entries[0]",
+                    "ambiguity": "PHB Touch, excludes Undead/Constructs, omits Poisoned removal.",
+                    "dependencies": "Step 2 healing/conditions/reaction.",
+                    "interpretation": "One visible target within 60 feet restores all HP; removes Charmed/Frightened/Paralyzed/Poisoned/Stunned. Prone target may Reaction stand."
+                },
+                {
+                    "occurrenceId": "SPM-2263",
+                    "mechanic": "If the target is Prone, it can use its Reaction to stand; this movement does not provoke Opportunity Attacks.",
+                    "patternIds": [
+                        "R01",
                         "R17"
                     ],
-                    "evidenceLocator": "$.spell[266]; $.spell[266].time[0].number; $.spell[266].time[0].unit; $.spell[266].range.type; $.spell[266].range.distance.type; $.spell[266].range.distance.amount; $.spell[266].components.v; $.spell[266].components.s; $.spell[266].duration[0].type; $.spell[266].entries[0]; $.spell[266].miscTags[0]; $.spell[266].areaTags[0]",
+                    "evidenceLocator": "$.spell[266].entries[0]",
                     "ambiguity": "PHB Touch, excludes Undead/Constructs, omits Poisoned removal.",
                     "dependencies": "Step 2 healing/conditions/reaction.",
                     "interpretation": "One visible target within 60 feet restores all HP; removes Charmed/Frightened/Paralyzed/Poisoned/Stunned. Prone target may Reaction stand."
@@ -7025,15 +7188,26 @@
             "mechanicOccurrences": [
                 {
                     "occurrenceId": "SPM-2001",
-                    "mechanic": "protection_from_poison",
+                    "mechanic": "Touch ends the target's Poisoned condition.",
+                    "patternIds": [
+                        "R01",
+                        "R11"
+                    ],
+                    "evidenceLocator": "$.spell[278].entries[0]",
+                    "ambiguity": "PHB instead neutralizes one poison afflicting the target (known or random if multiple); shared duration benefits otherwise align.",
+                    "dependencies": "Step 2 condition removal/prevention, saving throw modifier and resistance.",
+                    "interpretation": "Touch ends Poisoned condition; for 1 hour target has Advantage on saves to avoid/end Poisoned and Resistance to Poison damage."
+                },
+                {
+                    "occurrenceId": "SPM-2264",
+                    "mechanic": "For the duration, the target has Advantage on saves to avoid or end Poisoned and Resistance to Poison damage.",
                     "patternIds": [
                         "R01",
                         "R09",
-                        "R11",
                         "R18",
                         "R28"
                     ],
-                    "evidenceLocator": "$.spell[278]; $.spell[278].name; $.spell[278].source; $.spell[278].page; $.spell[278].srd52; $.spell[278].basicRules2024; $.spell[278].referenceSources; $.spell[278].referenceSources[0]; $.spell[278].level; $.spell[278].school; $.spell[278].time; $.spell[278].time[0]; $.spell[278].time[0].number; $.spell[278].time[0].unit; $.spell[278].range; $.spell[278].range.type; $.spell[278].range.distance; $.spell[278].range.distance.type; $.spell[278].components; $.spell[278].components.v; $.spell[278].components.s; $.spell[278].duration; $.spell[278].duration[0]; $.spell[278].duration[0].type; $.spell[278].duration[0].duration; $.spell[278].duration[0].duration.type; $.spell[278].duration[0].duration.amount; $.spell[278].entries; $.spell[278].entries[0]; $.spell[278].damageResist; $.spell[278].damageResist[0]; $.spell[278].miscTags; $.spell[278].miscTags[0]; $.spell[278].areaTags; $.spell[278].areaTags[0]",
+                    "evidenceLocator": "$.spell[278].entries[0]; $.spell[278].damageResist[0]",
                     "ambiguity": "PHB instead neutralizes one poison afflicting the target (known or random if multiple); shared duration benefits otherwise align.",
                     "dependencies": "Step 2 condition removal/prevention, saving throw modifier and resistance.",
                     "interpretation": "Touch ends Poisoned condition; for 1 hour target has Advantage on saves to avoid/end Poisoned and Resistance to Poison damage."
@@ -7566,15 +7740,27 @@
             "mechanicOccurrences": [
                 {
                     "occurrenceId": "SPM-2008",
-                    "mechanic": "regenerate",
+                    "mechanic": "A touched creature regains 4d8 + 15 HP immediately, then 1 HP at the start of each of its turns for the duration.",
                     "patternIds": [
                         "R01",
                         "R14",
                         "R17",
+                        "R18"
+                    ],
+                    "evidenceLocator": "$.spell[285].entries[0]; $.spell[285].duration[0]",
+                    "ambiguity": "PHB also allows instant knitting if caster holds the severed part to stump; XPHB only states regrowth after 2 minutes.",
+                    "dependencies": "Step 2 healing and turn timing; source-defined body-part regrowth is not revival body-part restoration.",
+                    "interpretation": "Touched creature heals 4d8+15 immediately, then 1 HP at start of each turn for 1 hour; severed body parts regrow after 2 minutes."
+                },
+                {
+                    "occurrenceId": "SPM-2265",
+                    "mechanic": "Any severed body parts regrow after 2 minutes; anatomical details remain a Step 5 dependency.",
+                    "patternIds": [
+                        "R01",
                         "R18",
                         "U70"
                     ],
-                    "evidenceLocator": "$.spell[285]; $.spell[285].name; $.spell[285].source; $.spell[285].page; $.spell[285].srd52; $.spell[285].basicRules2024; $.spell[285].level; $.spell[285].school; $.spell[285].time; $.spell[285].time[0]; $.spell[285].time[0].number; $.spell[285].time[0].unit; $.spell[285].range; $.spell[285].range.type; $.spell[285].range.distance; $.spell[285].range.distance.type; $.spell[285].components; $.spell[285].components.v; $.spell[285].components.s; $.spell[285].components.m; $.spell[285].duration; $.spell[285].duration[0]; $.spell[285].duration[0].type; $.spell[285].duration[0].duration; $.spell[285].duration[0].duration.type; $.spell[285].duration[0].duration.amount; $.spell[285].entries; $.spell[285].entries[0]; $.spell[285].miscTags; $.spell[285].miscTags[0]; $.spell[285].areaTags; $.spell[285].areaTags[0]",
+                    "evidenceLocator": "$.spell[285].entries[0]",
                     "ambiguity": "PHB also allows instant knitting if caster holds the severed part to stump; XPHB only states regrowth after 2 minutes.",
                     "dependencies": "Step 2 healing and turn timing; source-defined body-part regrowth is not revival body-part restoration.",
                     "interpretation": "Touched creature heals 4d8+15 immediately, then 1 HP at start of each turn for 1 hour; severed body parts regrow after 2 minutes."
@@ -7901,11 +8087,10 @@
             "mechanicOccurrences": [
                 {
                     "occurrenceId": "SPM-2012",
-                    "mechanic": "resurrection",
+                    "mechanic": "Touch revives an eligible dead creature under the source-defined age, death-cause, and Undead exclusions. It returns with all HP; poisons are neutralized, mortal wounds closed, and missing body parts restored. The target's -4 D20 Test penalty decreases by 1 after each Long Rest until 0. Component/time requirements remain attached to the spell procedure.",
                     "patternIds": [
                         "R01",
                         "R11",
-                        "R12",
                         "R14",
                         "R17",
                         "R19",
@@ -7913,7 +8098,21 @@
                         "R38",
                         "R48"
                     ],
-                    "evidenceLocator": "$.spell[289]; $.spell[289].name; $.spell[289].source; $.spell[289].page; $.spell[289].srd52; $.spell[289].basicRules2024; $.spell[289].level; $.spell[289].school; $.spell[289].time; $.spell[289].time[0]; $.spell[289].time[0].number; $.spell[289].time[0].unit; $.spell[289].range; $.spell[289].range.type; $.spell[289].range.distance; $.spell[289].range.distance.type; $.spell[289].components; $.spell[289].components.v; $.spell[289].components.s; $.spell[289].components.m; $.spell[289].components.m.text; $.spell[289].components.m.cost; $.spell[289].components.m.consume; $.spell[289].duration; $.spell[289].duration[0]; $.spell[289].duration[0].type; $.spell[289].entries; $.spell[289].entries[0]; $.spell[289].entries[1]; $.spell[289].entries[2]; $.spell[289].entries[3]; $.spell[289].affectsCreatureType; $.spell[289].affectsCreatureType[0]; $.spell[289].affectsCreatureType[1]; $.spell[289].affectsCreatureType[2]; $.spell[289].affectsCreatureType[3]; $.spell[289].affectsCreatureType[4]; $.spell[289].affectsCreatureType[5]; $.spell[289].affectsCreatureType[6]; $.spell[289].affectsCreatureType[7]; $.spell[289].affectsCreatureType[8]; $.spell[289].affectsCreatureType[9]; $.spell[289].affectsCreatureType[10]; $.spell[289].affectsCreatureType[11]; $.spell[289].affectsCreatureType[12]; $.spell[289].miscTags; $.spell[289].miscTags[0]",
+                    "evidenceLocator": "$.spell[289].entries[0]; $.spell[289].entries[1]; $.spell[289].entries[2]; $.spell[289].components.m; $.spell[289].time",
+                    "ambiguity": "PHB broadly aligns but uses separate attack/check/save penalty wording, one-year boundary, and current Undead eligibility; XPHB says 365 days or longer and checks whether the creature was Undead when it died.",
+                    "dependencies": "Step 2 revival, healing, poison, penalties, rest schedule and caster casting restriction; Step 5 creature identity/anatomy.",
+                    "interpretation": "Touch revives eligible creature dead <=100 years, not old age/Undead, soul free/willing, with all HP; neutralizes poison, closes wounds and restores missing parts. Target takes -4 D20 Test penalty reduced after each Long Rest. If target dead >=365 days, caster cannot cast spells and has Disadvantage on D20 Tests until Long Rest. Consumes 1000gp diamond and takes 1 hour to cast."
+                },
+                {
+                    "occurrenceId": "SPM-2266",
+                    "mechanic": "If the revived creature had been dead for 365 days or longer, the caster cannot cast spells again and has Disadvantage on D20 Tests until finishing a Long Rest.",
+                    "patternIds": [
+                        "R12",
+                        "R17",
+                        "R18",
+                        "R38"
+                    ],
+                    "evidenceLocator": "$.spell[289].entries[3]",
                     "ambiguity": "PHB broadly aligns but uses separate attack/check/save penalty wording, one-year boundary, and current Undead eligibility; XPHB says 365 days or longer and checks whether the creature was Undead when it died.",
                     "dependencies": "Step 2 revival, healing, poison, penalties, rest schedule and caster casting restriction; Step 5 creature identity/anatomy.",
                     "interpretation": "Touch revives eligible creature dead <=100 years, not old age/Undead, soul free/willing, with all HP; neutralizes poison, closes wounds and restores missing parts. Target takes -4 D20 Test penalty reduced after each Long Rest. If target dead >=365 days, caster cannot cast spells and has Disadvantage on D20 Tests until Long Rest. Consumes 1000gp diamond and takes 1 hour to cast."
