@@ -1,0 +1,47 @@
+{
+  "id": "spell:test:fixed-area-geometry",
+  "name": "Synthetic schema test: fixed-area-geometry",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "level": 3,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 60,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "spatial": {
+      "areas": [
+        {
+          "id": "fixed-floor",
+          "geometry": {
+            "kind": "floorArea",
+            "area": {
+              "kind": "fixed",
+              "amount": 1000,
+              "unit": "square-feet"
+            },
+            "height": {
+              "amount": 20,
+              "unit": "feet"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

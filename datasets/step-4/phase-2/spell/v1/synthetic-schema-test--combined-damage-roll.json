@@ -1,0 +1,89 @@
+{
+  "id": "spell:test:combined-damage-roll",
+  "name": "Synthetic schema test: combined-damage-roll",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "level": 3,
+  "school": "evocation",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 60,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "resolutions": [
+      {
+        "id": "constitution-save",
+        "kind": "savingThrow",
+        "ability": "constitution",
+        "dc": {
+          "kind": "spellSaveDC"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "id": "combined-damage",
+        "resolution": {
+          "ref": "constitution-save"
+        },
+        "outcomes": [
+          {
+            "result": "success",
+            "effects": [
+              {
+                "kind": "damage",
+                "amountAdjustment": "half",
+                "roll": {
+                  "kind": "DAMAGE_ROLL",
+                  "damageTypes": [
+                    "necrotic"
+                  ],
+                  "base": {
+                    "kind": "DICE",
+                    "count": 7,
+                    "die": "d8",
+                    "modifier": 30
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "result": "failure",
+            "effects": [
+              {
+                "kind": "damage",
+                "roll": {
+                  "kind": "DAMAGE_ROLL",
+                  "damageTypes": [
+                    "necrotic"
+                  ],
+                  "base": {
+                    "kind": "DICE",
+                    "count": 7,
+                    "die": "d8",
+                    "modifier": 30
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

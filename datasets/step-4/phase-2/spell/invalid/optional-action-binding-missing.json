@@ -1,0 +1,370 @@
+{
+  "id": "spell:phb:delayed-blast-fireball",
+  "name": "Delayed Blast Fireball",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 230,
+    "flags": {
+      "srd": true,
+      "basicRules": true
+    },
+    "reprintedAs": [
+      {
+        "targetType": "spell",
+        "id": "spell:xphb:delayed-blast-fireball"
+      }
+    ]
+  },
+  "level": 7,
+  "school": "evocation",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+
+      "amount": 150,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true,
+    "material": {
+      "description": "A tiny ball of bat guano and sulfur"
+    }
+  },
+  "duration": {
+    "kind": "timed",
+    "amount": 1,
+    "unit": "minute",
+    "concentration": true
+  },
+  "mechanics": {
+    "targeting": [
+      {
+        "id": "detonation-creatures",
+        "kind": "creaturesInArea",
+        "area": {
+          "ref": "detonation-area"
+        }
+      },
+      {
+        "id": "detonation-objects",
+        "kind": "objectsInArea",
+        "area": {
+          "ref": "detonation-area"
+        }
+      },
+      {
+        "id": "flammable-objects",
+        "kind": "objectsInArea",
+        "area": {
+          "ref": "detonation-area"
+        },
+        "objectRequirements": [
+          "flammable",
+          "notWorn",
+          "notCarried"
+        ]
+      },
+      {
+        "id": "touching-creature",
+        "kind": "boundParticipant",
+        "bindingRef": "touching-creature-binding"
+      }
+    ],
+    "spatial": {
+      "areas": [
+        {
+          "id": "detonation-area",
+          "geometry": {
+            "shape": "sphere",
+            "dimensions": {
+              "radius": {
+                "amount": 20,
+                "unit": "feet"
+              }
+            },
+            "origin": {
+              "kind": "objectCurrentLocation",
+              "objectRef": "bead"
+            },
+            "placement": "centered",
+            "propagation": [
+              "aroundCorners"
+            ]
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "bead",
+          "createdByEffectRef": "bead-creation",
+          "initialLocation": "chosenPointWithinRange",
+          "lifecycleRef": "spell-lifecycle"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "bead-touched",
+          "trigger": {
+            "kind": "objectEvent",
+            "objectRef": "bead",
+            "event": "touched",
+            "bindings": [
+              {
+                "id": "touching-creature-binding",
+                "role": "eventActor",
+                "scope": "triggerOccurrence"
+              }
+            ]
+          }
+        },
+        {
+          "id": "contact-save-failed",
+          "trigger": {
+            "kind": "effectOutcome",
+            "effectRef": "contact-save",
+            "result": "failure"
+          }
+        },
+        {
+          "id": "bead-impact",
+          "trigger": {
+            "kind": "objectEvent",
+            "objectRef": "bead",
+            "event": "impact",
+            "impactTargetKinds": [
+              "creature",
+              "solidObject"
+            ]
+          }
+        },
+        {
+          "id": "spell-ended",
+          "trigger": {
+            "kind": "lifecycleEvent",
+            "lifecycleRef": "spell-lifecycle",
+            "event": "ended"
+          }
+        }
+      ]
+    },
+    "resolutions": [
+      {
+        "id": "contact-dexterity-save",
+        "kind": "savingThrow",
+        "ability": "dexterity",
+        "dc": {
+          "kind": "spellSaveDC"
+        }
+      },
+      {
+        "id": "detonation-dexterity-save",
+        "kind": "savingThrow",
+        "ability": "dexterity",
+        "dc": {
+          "kind": "spellSaveDC"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "id": "bead-creation",
+        "outcomes": [
+          {
+            "result": "always",
+            "effects": [
+              {
+                "kind": "objectChange",
+                "operation": "create"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "contact-save",
+        "targeting": {
+          "ref": "touching-creature"
+        },
+        "trigger": {
+          "ref": "bead-touched"
+        },
+        "resolution": {
+          "ref": "contact-dexterity-save"
+        },
+        "outcomes": [
+          {
+            "result": "success",
+            "optionalActions": [
+              {
+                "kind": "throwObject",
+                "actorBindingRef": "missing-binding",
+                "objectRef": "bead",
+                "maximumDistance": {
+
+                  "amount": 40,
+                  "unit": "feet"
+                }
+              }
+            ]
+          },
+          {
+            "result": "failure"
+          }
+        ]
+      },
+      {
+        "id": "detonation-damage",
+        "targeting": {
+          "ref": "detonation-creatures"
+        },
+        "trigger": {
+          "ref": "spell-ended"
+        },
+        "resolution": {
+          "ref": "detonation-dexterity-save"
+        },
+        "outcomes": [
+          {
+            "result": "success",
+            "effects": [
+              {
+                "kind": "damage",
+                "amountAdjustment": "half",
+                "roll": {
+                  "kind": "DAMAGE_ROLL",
+                  "damageTypes": [
+                    "fire"
+                  ],
+                  "base": {
+                    "kind": "DICE",
+                    "count": 12,
+                    "die": "d6"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "result": "failure",
+            "effects": [
+              {
+                "kind": "damage",
+                "roll": {
+                  "kind": "DAMAGE_ROLL",
+                  "damageTypes": [
+                    "fire"
+                  ],
+                  "base": {
+                    "kind": "DICE",
+                    "count": 12,
+                    "die": "d6"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "detonation-object-damage",
+        "targeting": {
+          "ref": "detonation-objects"
+        },
+        "trigger": {
+          "ref": "spell-ended"
+        },
+        "outcomes": [
+          {
+            "result": "always",
+            "effects": [
+              {
+                "kind": "objectChange",
+                "operation": "damage"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "detonation-ignition",
+        "targeting": {
+          "ref": "flammable-objects"
+        },
+        "trigger": {
+          "ref": "spell-ended"
+        },
+        "outcomes": [
+          {
+            "result": "always",
+            "effects": [
+              {
+                "kind": "objectChange",
+                "operation": "ignite"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "timingAndLifecycles": [
+      {
+        "id": "spell-lifecycle",
+        "owner": "spell",
+        "ends": [
+          {
+            "kind": "concentrationEnds"
+          },
+          {
+            "kind": "casterReleases"
+          },
+          {
+            "kind": "durationExpires"
+          },
+          {
+            "kind": "causalTriggerOccurs",
+            "triggerRef": "contact-save-failed"
+          },
+          {
+            "kind": "causalTriggerOccurs",
+            "triggerRef": "bead-impact"
+          }
+        ]
+      }
+    ],
+    "scalingAndResources": [
+      {
+        "kind": "accumulatingMagnitude",
+        "effectRef": "detonation-damage",
+        "trigger": {
+          "kind": "turnEvent",
+          "actor": "spell-caster",
+          "event": "turnEnds"
+        },
+        "increment": {
+          "kind": "dice",
+          "count": 1,
+          "die": "d6",
+          "unit": "hit-points"
+        },
+        "activeWhile": "affectedEffectPending"
+      },
+      {
+        "kind": "upcastMagnitude",
+        "effectRef": "detonation-damage",
+        "thresholdSlotLevel": 7,
+        "increment": {
+          "kind": "dice",
+          "count": 1,
+          "die": "d6",
+          "unit": "hit-points"
+        }
+      }
+    ]
+  }
+}

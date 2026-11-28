@@ -1,0 +1,49 @@
+{
+  "id": "spell:test:upcast-area-reference-wrong-category",
+  "name": "Synthetic schema test: upcast-area-reference-wrong-category",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "level": 3,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 60,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "targeting": [
+      {
+        "id": "target",
+        "kind": "chosenEntity"
+      }
+    ],
+    "scalingAndResources": [
+      {
+        "kind": "upcastAreaDimension",
+        "areaRef": "target",
+        "dimensions": [
+          "length"
+        ],
+        "dimensionPart": "amount",
+        "thresholdSlotLevel": 4,
+        "increment": {
+          "amount": 5,
+          "unit": "feet"
+        }
+      }
+    ]
+  }
+}

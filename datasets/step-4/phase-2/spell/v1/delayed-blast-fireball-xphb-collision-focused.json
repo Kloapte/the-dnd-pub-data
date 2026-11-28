@@ -1,0 +1,69 @@
+{
+  "id": "spell:xphb:delayed-blast-fireball",
+  "name": "Delayed Blast Fireball",
+  "sourceMetadata": { "source": "XPHB", "page": 261 },
+  "level": 7,
+  "school": "evocation",
+  "castingTime": { "kind": "action" },
+  "range": {
+    "kind": "point",
+    "distance": { "kind": "distance", "amount": 150, "unit": "feet" }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true,
+    "material": { "description": "A ball of bat guano and sulfur" }
+  },
+  "duration": { "kind": "timed", "amount": 1, "unit": "minute", "concentration": true },
+  "mechanics": {
+    "spatial": {
+      "objects": [
+        {
+          "id": "bead",
+          "createdByEffectRef": "bead-creation",
+          "initialLocation": "chosenPointWithinRange",
+          "lifecycleRef": "spell-lifecycle"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "bead-enters-creature-space",
+          "trigger": {
+            "kind": "objectEvent",
+            "objectRef": "bead",
+            "event": "entersCreatureSpace"
+          }
+        },
+        {
+          "id": "bead-collides-solid-object",
+          "trigger": {
+            "kind": "objectEvent",
+            "objectRef": "bead",
+            "event": "collidesWithSolidObject"
+          }
+        }
+      ]
+    },
+    "effects": [
+      {
+        "id": "bead-creation",
+        "outcomes": [
+          { "result": "always", "effects": [{ "kind": "objectChange", "operation": "create" }] }
+        ]
+      }
+    ],
+    "timingAndLifecycles": [
+      {
+        "id": "spell-lifecycle",
+        "owner": "spell",
+        "ends": [
+          { "kind": "concentrationEnds" },
+          { "kind": "casterReleases" },
+          { "kind": "durationExpires" },
+          { "kind": "causalTriggerOccurs", "triggerRef": "bead-enters-creature-space" },
+          { "kind": "causalTriggerOccurs", "triggerRef": "bead-collides-solid-object" }
+        ]
+      }
+    ]
+  }
+}

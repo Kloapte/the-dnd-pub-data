@@ -1,0 +1,6769 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:thedndpub:schemas:spell:v1",
+  "title": "Spell",
+  "allOf": [
+    {
+      "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/identity"
+    }
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "sourceMetadata",
+    "level",
+    "school",
+    "castingTime",
+    "range",
+    "components",
+    "duration"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^spell:[a-z0-9]+(?:-[a-z0-9]+)*:[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceMetadata": {
+      "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/sourceMetadata"
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9
+    },
+    "school": {
+      "enum": [
+        "abjuration",
+        "conjuration",
+        "divination",
+        "enchantment",
+        "evocation",
+        "illusion",
+        "necromancy",
+        "transmutation"
+      ]
+    },
+    "castingTime": {
+      "$ref": "#/$defs/castingTime"
+    },
+    "range": {
+      "$ref": "#/$defs/spellRange"
+    },
+    "components": {
+      "$ref": "#/$defs/components"
+    },
+    "duration": {
+      "$ref": "#/$defs/spellDuration"
+    },
+    "ritual": {
+      "type": "boolean"
+    },
+    "aliases": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "mechanics": {
+      "$ref": "#/$defs/mechanics"
+    }
+  },
+  "$defs": {
+    "localId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,63}$"
+    },
+    "localReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref"
+      ],
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/localId"
+        }
+      }
+    },
+    "spellReference": {
+      "allOf": [
+        {
+          "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/reference"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "targetType": {
+              "const": "spell"
+            }
+          },
+          "required": [
+            "targetType"
+          ]
+        }
+      ]
+    },
+    "creatureReference": {
+      "allOf": [
+        {
+          "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/reference"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "targetType": {
+              "const": "creature"
+            }
+          },
+          "required": [
+            "targetType"
+          ]
+        }
+      ]
+    },
+    "itemReference": {
+      "allOf": [
+        {
+          "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/reference"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "targetType": {
+              "const": "item"
+            }
+          },
+          "required": [
+            "targetType"
+          ]
+        }
+      ]
+    },
+    "objectReference": {
+      "allOf": [
+        {
+          "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/reference"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "targetType": {
+              "const": "object"
+            }
+          },
+          "required": [
+            "targetType"
+          ]
+        }
+      ]
+    },
+    "quantity": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/measure"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "count",
+            "die",
+            "unit"
+          ],
+          "properties": {
+            "kind": {
+              "const": "dice"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "die": {
+              "enum": [
+                "d4",
+                "d6",
+                "d8",
+                "d10",
+                "d12"
+              ]
+            },
+            "unit": {
+              "enum": [
+                "hit-points",
+                "uses",
+                "creatures",
+                "sourceDefined"
+              ]
+            },
+            "modifier": {
+              "type": "integer"
+            }
+          }
+        }
+      ]
+    },
+    "policyException": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "reference"
+          ],
+          "properties": {
+            "kind": {
+              "const": "spell"
+            },
+            "reference": {
+              "allOf": [
+                {
+                  "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/reference"
+                },
+                {
+                  "properties": {
+                    "targetType": {
+                      "const": "spell"
+                    }
+                  },
+                  "required": [
+                    "targetType"
+                  ],
+                  "type": "object"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "reference"
+          ],
+          "properties": {
+            "kind": {
+              "const": "item"
+            },
+            "reference": {
+              "allOf": [
+                {
+                  "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/reference"
+                },
+                {
+                  "properties": {
+                    "targetType": {
+                      "const": "item"
+                    }
+                  },
+                  "required": [
+                    "targetType"
+                  ],
+                  "type": "object"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "reference"
+          ],
+          "properties": {
+            "kind": {
+              "const": "object"
+            },
+            "reference": {
+              "allOf": [
+                {
+                  "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/reference"
+                },
+                {
+                  "properties": {
+                    "targetType": {
+                      "const": "object"
+                    }
+                  },
+                  "required": [
+                    "targetType"
+                  ],
+                  "type": "object"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "reference"
+          ],
+          "properties": {
+            "kind": {
+              "const": "creature"
+            },
+            "reference": {
+              "$ref": "#/$defs/creatureReference"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "reference"
+          ],
+          "properties": {
+            "kind": {
+              "const": "portal"
+            },
+            "reference": {
+              "allOf": [
+                {
+                  "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/reference"
+                },
+                {
+                  "properties": {
+                    "targetType": {
+                      "enum": [
+                        "object",
+                        "item"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "targetType"
+                  ],
+                  "type": "object"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "sourceDefined"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "establishment",
+            "condition",
+            "consequence"
+          ],
+          "properties": {
+            "kind": {
+              "const": "passwordException"
+            },
+            "establishment": {
+              "const": "casterMayDesignateAtCasting"
+            },
+            "condition": {
+              "enum": [
+                "speaksChosenPasswordAsEnteringArea",
+                "speaksChosenPasswordWithinFiveFeetOfAffectedObject"
+              ]
+            },
+            "consequence": {
+              "enum": [
+                "exemptFromOwningDamageEffect",
+                "suppressOwningPolicy"
+              ]
+            },
+            "duration": {
+              "$ref": "#/$defs/measure"
+            },
+            "persistence": {
+              "const": "sourceDefined"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "duration"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "duration": {
+                    "type": "object",
+                    "properties": {
+                      "unit": {
+                        "enum": [
+                          "rounds",
+                          "minutes",
+                          "hours",
+                          "days",
+                          "years"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "oneOf": [
+            {
+              "required": [
+                "duration"
+              ],
+              "not": {
+                "required": [
+                  "persistence"
+                ]
+              }
+            },
+            {
+              "required": [
+                "persistence"
+              ],
+              "not": {
+                "required": [
+                  "duration"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "proximity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "distance",
+        "relativeTo"
+      ],
+      "properties": {
+        "distance": {
+          "$ref": "#/$defs/measure"
+        },
+        "relativeTo": {
+          "enum": [
+            "caster",
+            "target",
+            "object",
+            "createdEntity",
+            "sourceDefined"
+          ]
+        }
+      }
+    },
+    "measure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "unit"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "enum": [
+            "feet",
+            "miles",
+            "inches",
+            "miles-per-hour",
+            "minutes",
+            "hours",
+            "days",
+            "years",
+            "gold-pieces",
+            "hit-points",
+            "spell-slots",
+            "spell-slot-levels",
+            "uses",
+            "castings",
+            "creatures",
+            "rounds",
+            "points"
+          ]
+        },
+        "comparison": {
+          "enum": [
+            "exactly",
+            "atLeast",
+            "atMost"
+          ]
+        }
+      }
+    },
+    "distance": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "self",
+                "touch",
+                "sight",
+                "unlimited",
+                "special"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "amount",
+            "unit"
+          ],
+          "properties": {
+            "kind": {
+              "const": "distance"
+            },
+            "amount": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "enum": [
+                "feet",
+                "miles"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "spellRange": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "distance"
+          ],
+          "properties": {
+            "kind": {
+              "const": "point"
+            },
+            "distance": {
+              "$ref": "#/$defs/distance"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "geometry"
+          ],
+          "properties": {
+            "kind": {
+              "const": "area"
+            },
+            "geometry": {
+              "$ref": "#/$defs/areaGeometry"
+            },
+            "id": {
+              "$ref": "#/$defs/localId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "special"
+            }
+          }
+        }
+      ],
+      "description": "Casting reach or target-origin range. Describe the spell-created effect region separately in mechanics.spatial when the source defines one; avoid duplicating the same geometry."
+    },
+    "castingTime": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "action",
+                "bonusAction",
+                "free"
+              ]
+            },
+            "amount": {
+              "const": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "amount",
+            "unit"
+          ],
+          "properties": {
+            "kind": {
+              "const": "time"
+            },
+            "amount": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "enum": [
+                "minute",
+                "hour"
+              ]
+            },
+            "completionRequirement": {
+              "enum": [
+                "continuous",
+                "uninterrupted"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "trigger"
+          ],
+          "properties": {
+            "kind": {
+              "const": "reaction"
+            },
+            "trigger": {
+              "$ref": "#/$defs/trigger"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "options"
+          ],
+          "properties": {
+            "kind": {
+              "const": "alternatives"
+            },
+            "options": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/castingTime"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "verbal": {
+          "type": "boolean"
+        },
+        "somatic": {
+          "type": "boolean"
+        },
+        "material": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "description"
+          ],
+          "properties": {
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "item": {
+              "$ref": "#/$defs/itemReference"
+            },
+            "cost": {
+              "$ref": "#/$defs/measure"
+            },
+            "consumed": {
+              "type": "boolean"
+            }
+          }
+        },
+        "royalty": {
+          "type": "boolean"
+        }
+      }
+    },
+    "spellDuration": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "instant"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "special"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "ends"
+          ],
+          "properties": {
+            "kind": {
+              "const": "permanent"
+            },
+            "ends": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "dispelled",
+                  "triggered",
+                  "destroyed",
+                  "sourceDefined"
+                ]
+              }
+            },
+            "concentration": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "amount",
+            "unit"
+          ],
+          "properties": {
+            "kind": {
+              "const": "timed"
+            },
+            "amount": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "enum": [
+                "round",
+                "minute",
+                "hour",
+                "day",
+                "year"
+              ]
+            },
+            "concentration": {
+              "type": "boolean"
+            }
+          }
+        }
+      ]
+    },
+    "areaGeometry": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/simpleAreaGeometry"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "area",
+            "height"
+          ],
+          "properties": {
+            "kind": {
+              "const": "floorArea"
+            },
+            "area": {
+              "$ref": "#/$defs/areaMeasure"
+            },
+            "height": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/measure"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "enum": [
+                        "feet",
+                        "miles",
+                        "inches"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "options",
+            "selectionTiming"
+          ],
+          "properties": {
+            "kind": {
+              "const": "choice"
+            },
+            "options": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "geometry"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/localId"
+                  },
+                  "geometry": {
+                    "$ref": "#/$defs/simpleAreaGeometry"
+                  }
+                }
+              }
+            },
+            "selectionTiming": {
+              "enum": [
+                "casting",
+                "trigger",
+                "perTarget"
+              ]
+            }
+          }
+        }
+      ],
+      "description": "Geometry for a selected or created area. Casting reach remains in spellRange; use a local area reference when another mechanic applies to this same region."
+    },
+    "areaMeasure": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "amount",
+            "unit"
+          ],
+          "properties": {
+            "kind": {
+              "const": "fixed"
+            },
+            "amount": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "enum": [
+                "square-inches",
+                "square-feet",
+                "square-yards",
+                "square-miles",
+                "square-meters",
+                "square-kilometers"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "unit"
+          ],
+          "properties": {
+            "kind": {
+              "const": "bounded"
+            },
+            "minimum": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "maximum": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "enum": [
+                "square-inches",
+                "square-feet",
+                "square-yards",
+                "square-miles",
+                "square-meters",
+                "square-kilometers"
+              ]
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "minimum"
+              ]
+            },
+            {
+              "required": [
+                "maximum"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "areaDimension": {
+      "oneOf": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measure"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "feet",
+                    "miles",
+                    "inches"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "minimum",
+            "maximum",
+            "unit",
+            "selectionTiming"
+          ],
+          "properties": {
+            "kind": {
+              "const": "boundedChoice"
+            },
+            "minimum": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "maximum": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "enum": [
+                "feet",
+                "miles",
+                "inches"
+              ]
+            },
+            "increment": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "selectionTiming": {
+              "enum": [
+                "casting",
+                "trigger",
+                "perTarget"
+              ]
+            }
+          }
+        }
+      ],
+      "description": "A fixed measure or a source-defined bounded choice for one area dimension. Dimensions not grouped by a dimension constraint are selected independently."
+    },
+    "simpleAreaGeometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shape",
+        "dimensions"
+      ],
+      "properties": {
+        "shape": {
+          "enum": [
+            "cone",
+            "cube",
+            "cylinder",
+            "emanation",
+            "hemisphere",
+            "line",
+            "ring",
+            "radius",
+            "sphere"
+          ]
+        },
+        "dimensions": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "length": {
+              "$ref": "#/$defs/areaDimension"
+            },
+            "width": {
+              "$ref": "#/$defs/areaDimension"
+            },
+            "height": {
+              "$ref": "#/$defs/areaDimension"
+            },
+            "radius": {
+              "$ref": "#/$defs/areaDimension"
+            },
+            "diameter": {
+              "$ref": "#/$defs/areaDimension"
+            },
+            "thickness": {
+              "$ref": "#/$defs/areaDimension"
+            }
+          }
+        },
+        "dimensionConstraints": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "dimensions"
+            ],
+            "properties": {
+              "kind": {
+                "const": "equal"
+              },
+              "dimensions": {
+                "type": "array",
+                "minItems": 2,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "length",
+                    "width",
+                    "height",
+                    "radius",
+                    "diameter",
+                    "thickness"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "origin": {
+          "oneOf": [
+            {
+              "enum": [
+                "pointWithinRange",
+                "caster",
+                "target",
+                "object",
+                "spellCreatedPoint"
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "objectRef"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "objectCurrentLocation"
+                },
+                "objectRef": {
+                  "$ref": "#/$defs/localId"
+                }
+              }
+            }
+          ]
+        },
+        "placement": {
+          "enum": [
+            "centered",
+            "emanates",
+            "extendsFrom",
+            "restsOnSurface",
+            "passesThrough"
+          ]
+        },
+        "propagation": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "aroundCorners",
+              "throughOpenings",
+              "sourceDefined"
+            ]
+          }
+        },
+        "orientation": {
+          "enum": [
+            "horizontal",
+            "vertical",
+            "casterDirected",
+            "sourceDefined"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "shape": {
+                "enum": [
+                  "cone",
+                  "radius",
+                  "sphere",
+                  "hemisphere",
+                  "emanation"
+                ]
+              }
+            },
+            "required": [
+              "shape"
+            ]
+          },
+          "then": {
+            "properties": {
+              "dimensions": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "radius": true
+                    },
+                    "required": [
+                      "radius"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "properties": {
+                      "diameter": true
+                    },
+                    "required": [
+                      "diameter"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "properties": {
+                      "length": true
+                    },
+                    "required": [
+                      "length"
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "shape": {
+                "const": "line"
+              }
+            },
+            "required": [
+              "shape"
+            ]
+          },
+          "then": {
+            "properties": {
+              "dimensions": {
+                "properties": {
+                  "length": true
+                },
+                "required": [
+                  "length"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "shape": {
+                "const": "cube"
+              }
+            },
+            "required": [
+              "shape"
+            ]
+          },
+          "then": {
+            "properties": {
+              "dimensions": {
+                "properties": {
+                  "length": true
+                },
+                "required": [
+                  "length"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "shape": {
+                "const": "cylinder"
+              }
+            },
+            "required": [
+              "shape"
+            ]
+          },
+          "then": {
+            "properties": {
+              "dimensions": {
+                "properties": {
+                  "radius": true,
+                  "height": true
+                },
+                "required": [
+                  "radius",
+                  "height"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "shape": {
+                "const": "ring"
+              }
+            },
+            "required": [
+              "shape"
+            ]
+          },
+          "then": {
+            "properties": {
+              "dimensions": {
+                "properties": {
+                  "diameter": true,
+                  "height": true,
+                  "thickness": true
+                },
+                "required": [
+                  "diameter",
+                  "height",
+                  "thickness"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "areaUse": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/areaGeometry"
+        },
+        {
+          "$ref": "#/$defs/localReference"
+        }
+      ]
+    },
+    "targetSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/localId"
+        },
+        "kind": {
+          "enum": [
+            "creature",
+            "object",
+            "creaturesInArea",
+            "objectsInArea",
+            "creaturesAndObjectsInArea",
+            "caster",
+            "self",
+            "chosenEntity",
+            "boundParticipant"
+          ]
+        },
+        "bindingRef": {
+          "$ref": "#/$defs/localId"
+        },
+        "area": {
+          "$ref": "#/$defs/areaUse"
+        },
+        "eligibility": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/eligibility"
+          }
+        },
+        "eligibilityMode": {
+          "enum": [
+            "allOf",
+            "anyOf"
+          ]
+        },
+        "count": {
+          "$ref": "#/$defs/targetCount"
+        },
+        "choice": {
+          "$ref": "#/$defs/choice"
+        },
+        "exclusions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "objectRequirements": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "flammable",
+              "notWorn",
+              "notCarried"
+            ]
+          }
+        },
+        "eligibilityChoice": {
+          "$ref": "#/$defs/typedValueChoice"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "boundParticipant"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "bindingRef"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "bindingRef"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "eligibility": {
+                "type": "array",
+                "minItems": 2
+              }
+            },
+            "required": [
+              "eligibility"
+            ]
+          },
+          "then": {
+            "required": [
+              "eligibilityMode"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "objectRequirements": {
+                "type": "array"
+              }
+            },
+            "required": [
+              "objectRequirements"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "object",
+                  "objectsInArea",
+                  "creaturesAndObjectsInArea"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "eligibilityChoice": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "eligibilityChoice"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "creature",
+                  "creaturesInArea"
+                ]
+              },
+              "eligibilityChoice": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "creatureTypeSubset"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "targetingDefinition": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/targetSelector"
+        },
+        {
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            }
+          }
+        }
+      ]
+    },
+    "eligibility": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "creatureType"
+          ],
+          "properties": {
+            "kind": {
+              "const": "creatureType"
+            },
+            "creatureType": {
+              "enum": [
+                "aberration",
+                "beast",
+                "celestial",
+                "construct",
+                "dragon",
+                "elemental",
+                "fey",
+                "fiend",
+                "giant",
+                "humanoid",
+                "monstrosity",
+                "ooze",
+                "plant",
+                "undead"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "condition"
+          ],
+          "properties": {
+            "kind": {
+              "const": "condition"
+            },
+            "condition": {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/reference"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "size"
+          ],
+          "properties": {
+            "kind": {
+              "const": "size"
+            },
+            "size": {
+              "enum": [
+                "tiny",
+                "small",
+                "medium",
+                "large",
+                "huge",
+                "gargantuan"
+              ]
+            },
+            "comparison": {
+              "enum": [
+                "exactly",
+                "atMost",
+                "atLeast"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "attitude"
+          ],
+          "properties": {
+            "kind": {
+              "const": "attitude"
+            },
+            "attitude": {
+              "enum": [
+                "willing",
+                "unwilling",
+                "friendly",
+                "hostile"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "visible",
+                "unoccupied",
+                "nonmagical",
+                "unattended",
+                "sourceDefined"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "mode"
+          ],
+          "properties": {
+            "kind": {
+              "const": "movementMode"
+            },
+            "mode": {
+              "enum": [
+                "flying"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "form"
+          ],
+          "properties": {
+            "kind": {
+              "const": "creatureForm"
+            },
+            "form": {
+              "enum": [
+                "gaseousForm"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "entitySource": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/creatureReference"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "eligibility"
+          ],
+          "properties": {
+            "kind": {
+              "const": "selectedTarget"
+            },
+            "eligibility": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/eligibility"
+              }
+            },
+            "eligibilityMode": {
+              "enum": [
+                "allOf",
+                "anyOf"
+              ]
+            },
+            "within": {
+              "$ref": "#/$defs/proximity"
+            },
+            "eligibilityDuration": {
+              "enum": [
+                "atCasting",
+                "throughoutCasting",
+                "sourceDefined"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "eligibility": {
+                    "type": "array",
+                    "minItems": 2
+                  }
+                },
+                "required": [
+                  "eligibility"
+                ]
+              },
+              "then": {
+                "required": [
+                  "eligibilityMode"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "targetCount": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minimum": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximum": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "anyNumber": {
+          "type": "boolean"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "maximum"
+          ],
+          "type": "object"
+        },
+        {
+          "required": [
+            "anyNumber"
+          ],
+          "properties": {
+            "anyNumber": {
+              "const": true
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "anyNumber": {
+                "const": true
+              }
+            },
+            "required": [
+              "anyNumber"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "maximum"
+              ],
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    "choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "options"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "one",
+            "onePerTarget",
+            "anySubset",
+            "sourceDefined"
+          ]
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "selectionTiming": {
+          "enum": [
+            "casting",
+            "trigger",
+            "perTarget"
+          ]
+        }
+      }
+    },
+    "targetingUse": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/targetSelector"
+        },
+        {
+          "$ref": "#/$defs/localReference"
+        }
+      ]
+    },
+    "simpleTrigger": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "onCasting",
+                "onManifestation",
+                "onActivation",
+                "onDamage",
+                "onDeath",
+                "onSpellCast",
+                "onAttackHit",
+                "onSourceDefinedEvent"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "areaRef",
+            "event"
+          ],
+          "properties": {
+            "kind": {
+              "const": "spatialEvent"
+            },
+            "areaRef": {
+              "$ref": "#/$defs/localId"
+            },
+            "event": {
+              "enum": [
+                "enters",
+                "exits",
+                "startsTurnWithin",
+                "endsTurnWithin",
+                "remainsWithin"
+              ]
+            },
+            "within": {
+              "$ref": "#/$defs/measure"
+            },
+            "side": {
+              "enum": [
+                "inside",
+                "selectedSide",
+                "oppositeSide",
+                "allSides",
+                "sourceDefined"
+              ]
+            },
+            "sideSelectionTiming": {
+              "enum": [
+                "casting",
+                "trigger",
+                "perTarget",
+                "sourceDefined"
+              ]
+            },
+            "frequency": {
+              "$ref": "#/$defs/repeatFrequency"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "side": {
+                    "const": "selectedSide"
+                  }
+                },
+                "required": [
+                  "side"
+                ]
+              },
+              "then": {
+                "required": [
+                  "sideSelectionTiming"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "actor",
+            "event"
+          ],
+          "properties": {
+            "kind": {
+              "const": "turnEvent"
+            },
+            "actor": {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/actor"
+            },
+            "event": {
+              "enum": [
+                "turnStarts",
+                "turnEnds",
+                "nextTurnStarts",
+                "longRestStarts",
+                "longRestEnds"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "event"
+          ],
+          "properties": {
+            "kind": {
+              "const": "condition"
+            },
+            "event": {
+              "enum": [
+                "conditionBegins",
+                "conditionEnds",
+                "targetReachesHitPointThreshold",
+                "effectIsDispelled",
+                "spellIsCastAgain"
+              ]
+            },
+            "condition": {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/reference"
+            }
+          }
+        }
+      ]
+    },
+    "simpleTriggerUse": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/simpleTrigger"
+        },
+        {
+          "$ref": "#/$defs/localReference"
+        }
+      ]
+    },
+    "eventBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role",
+        "scope"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/localId"
+        },
+        "role": {
+          "enum": [
+            "eventActor",
+            "affectedTarget",
+            "impactTarget",
+            "eventLocation"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "triggerOccurrence",
+            "spellCast"
+          ]
+        },
+        "eligibilityMode": {
+          "enum": [
+            "allOf",
+            "anyOf"
+          ]
+        },
+        "eligibility": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/eligibility"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "eligibility": {
+                "type": "array",
+                "minItems": 2
+              }
+            },
+            "required": [
+              "eligibility"
+            ]
+          },
+          "then": {
+            "required": [
+              "eligibilityMode"
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "eligibilityMode"
+            ]
+          },
+          "then": {
+            "required": [
+              "eligibility"
+            ]
+          }
+        }
+      ]
+    },
+    "causalTrigger": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "effectRef",
+            "result"
+          ],
+          "properties": {
+            "kind": {
+              "const": "effectOutcome"
+            },
+            "effectRef": {
+              "$ref": "#/$defs/localId"
+            },
+            "result": {
+              "enum": [
+                "success",
+                "failure",
+                "hit",
+                "miss",
+                "criticalHit",
+                "automatic",
+                "custom"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "effectRef",
+            "event"
+          ],
+          "properties": {
+            "kind": {
+              "const": "effectEvent"
+            },
+            "effectRef": {
+              "$ref": "#/$defs/localId"
+            },
+            "event": {
+              "enum": [
+                "damageApplied",
+                "targetKilledByEffect",
+                "targetReachesHitPointThreshold",
+                "effectApplied"
+              ]
+            },
+            "bindings": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/eventBinding"
+              }
+            },
+            "deferredTiming": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "actor",
+                "event"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "nextTurnEvent"
+                },
+                "actor": {
+                  "enum": [
+                    "spellCaster",
+                    "eventActor",
+                    "affectedTarget",
+                    "sourceDefined"
+                  ]
+                },
+                "event": {
+                  "enum": [
+                    "turnStarts",
+                    "turnEnds"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "objectRef",
+            "event"
+          ],
+          "properties": {
+            "kind": {
+              "const": "objectEvent"
+            },
+            "objectRef": {
+              "$ref": "#/$defs/localId"
+            },
+            "event": {
+              "enum": [
+                "touched",
+                "moved",
+                "impact",
+                "entersCreatureSpace",
+                "collidesWithSolidObject"
+              ]
+            },
+            "impactTargetKinds": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "creature",
+                  "solidObject"
+                ]
+              }
+            },
+            "bindings": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/eventBinding"
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "event": {
+                    "const": "impact"
+                  }
+                },
+                "required": [
+                  "event"
+                ]
+              },
+              "then": {
+                "required": [
+                  "impactTargetKinds"
+                ]
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "impactTargetKinds"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "event": {
+                    "const": "impact"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "lifecycleRef",
+            "event"
+          ],
+          "properties": {
+            "kind": {
+              "const": "lifecycleEvent"
+            },
+            "lifecycleRef": {
+              "$ref": "#/$defs/localId"
+            },
+            "event": {
+              "const": "ended"
+            }
+          }
+        }
+      ]
+    },
+    "spellObjectInstance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "createdByEffectRef",
+        "initialLocation",
+        "lifecycleRef"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/localId"
+        },
+        "createdByEffectRef": {
+          "$ref": "#/$defs/localId"
+        },
+        "initialLocation": {
+          "enum": [
+            "chosenPointWithinRange",
+            "casterLocation",
+            "sourceDefined"
+          ]
+        },
+        "lifecycleRef": {
+          "$ref": "#/$defs/localId"
+        }
+      }
+    },
+    "optionalActionPermission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "actorBindingRef",
+        "objectRef"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "throwObject",
+            "moveObject",
+            "placeObject"
+          ]
+        },
+        "actorBindingRef": {
+          "$ref": "#/$defs/localId"
+        },
+        "objectRef": {
+          "$ref": "#/$defs/localId"
+        },
+        "maximumDistance": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/measure"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "unit": {
+                  "enum": [
+                    "feet",
+                    "inches",
+                    "miles"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "throwObject"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "maximumDistance"
+            ]
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "maximumDistance"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "throwObject",
+                  "moveObject"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "conditionalRepeat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "effectRef",
+        "condition",
+        "targetRule",
+        "repeatResolution"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/localId"
+        },
+        "kind": {
+          "const": "conditionalRepeat"
+        },
+        "effectRef": {
+          "$ref": "#/$defs/localId"
+        },
+        "condition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "effectRef",
+            "outcome",
+            "damagePayloadIndex",
+            "damageDiceGroup",
+            "die",
+            "count"
+          ],
+          "properties": {
+            "kind": {
+              "const": "matchingDiceResults"
+            },
+            "effectRef": {
+              "$ref": "#/$defs/localId"
+            },
+            "outcome": {
+              "enum": [
+                "hit",
+                "success",
+                "failure",
+                "custom"
+              ]
+            },
+            "damagePayloadIndex": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "damageDiceGroup": {
+              "enum": [
+                "base",
+                "additionalDice"
+              ]
+            },
+            "diceGroupIndex": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "die": {
+              "enum": [
+                "d4",
+                "d6",
+                "d8",
+                "d10",
+                "d12",
+                "d20"
+              ]
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 2
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "damageDiceGroup": {
+                    "const": "base"
+                  }
+                },
+                "required": [
+                  "damageDiceGroup"
+                ]
+              },
+              "then": {
+                "not": {
+                  "required": [
+                    "diceGroupIndex"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "damageDiceGroup": {
+                    "const": "additionalDice"
+                  }
+                },
+                "required": [
+                  "damageDiceGroup"
+                ]
+              },
+              "then": {
+                "required": [
+                  "diceGroupIndex"
+                ]
+              }
+            }
+          ]
+        },
+        "targetRule": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "distance",
+            "choice",
+            "excludePreviouslyTargetedIn"
+          ],
+          "properties": {
+            "kind": {
+              "const": "differentCreatureNearPreviousTarget"
+            },
+            "distance": {
+              "$ref": "#/$defs/distance"
+            },
+            "choice": {
+              "const": "caster"
+            },
+            "excludePreviouslyTargetedIn": {
+              "const": "spellCast"
+            }
+          }
+        },
+        "repeatResolution": {
+          "const": "newAttackAndDamageRoll"
+        }
+      }
+    },
+    "damageTypeSelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "effectRef",
+        "outcome",
+        "damagePayloadIndex",
+        "damageDiceGroup",
+        "die",
+        "selectionCount",
+        "chooser",
+        "table"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/localId"
+        },
+        "kind": {
+          "const": "selectedDieResult"
+        },
+        "effectRef": {
+          "$ref": "#/$defs/localId"
+        },
+        "outcome": {
+          "const": "hit"
+        },
+        "damagePayloadIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "damageDiceGroup": {
+          "enum": [
+            "base",
+            "additionalDice"
+          ]
+        },
+        "diceGroupIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "die": {
+          "enum": [
+            "d4",
+            "d6",
+            "d8",
+            "d10",
+            "d12",
+            "d20"
+          ]
+        },
+        "selectionCount": {
+          "const": 1
+        },
+        "chooser": {
+          "const": "caster"
+        },
+        "table": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "result",
+              "damageType"
+            ],
+            "properties": {
+              "result": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "damageType": {
+                "enum": [
+                  "acid",
+                  "cold",
+                  "fire",
+                  "force",
+                  "lightning",
+                  "necrotic",
+                  "poison",
+                  "psychic",
+                  "radiant",
+                  "thunder"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "damageDiceGroup": {
+                "const": "base"
+              }
+            },
+            "required": [
+              "damageDiceGroup"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "diceGroupIndex"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "damageDiceGroup": {
+                "const": "additionalDice"
+              }
+            },
+            "required": [
+              "damageDiceGroup"
+            ]
+          },
+          "then": {
+            "required": [
+              "diceGroupIndex"
+            ]
+          }
+        }
+      ]
+    },
+    "trigger": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/simpleTrigger"
+        },
+        {
+          "$ref": "#/$defs/causalTrigger"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "triggers"
+          ],
+          "properties": {
+            "kind": {
+              "const": "anyOf"
+            },
+            "triggers": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/simpleTriggerUse"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "triggerUse": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/simpleTriggerUse"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "triggers"
+          ],
+          "properties": {
+            "kind": {
+              "const": "anyOf"
+            },
+            "triggers": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/simpleTriggerUse"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "repeatFrequency": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "once",
+                "oncePerTurn",
+                "oncePerRound",
+                "oncePerDay",
+                "eachOccurrence"
+              ]
+            },
+            "scope": {
+              "enum": [
+                "perAffectedCreature",
+                "perSpellInstance",
+                "sourceDefined"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "scope": {
+                    "const": "perAffectedCreature"
+                  }
+                },
+                "required": [
+                  "scope"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "kind": {
+                    "const": "oncePerTurn"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "maximum"
+          ],
+          "properties": {
+            "kind": {
+              "const": "boundedCount"
+            },
+            "maximum": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      ],
+      "description": "Cadence for a triggering event (for example, once per turn). A repeatSchedule instead describes a repeated application or casting procedure over a lifecycle."
+    },
+    "resolution": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "ability",
+            "dc"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "kind": {
+              "const": "savingThrow"
+            },
+            "ability": {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/ability"
+            },
+            "dc": {
+              "$ref": "#/$defs/difficultyClass"
+            },
+            "mayChooseToFail": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "check"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "kind": {
+              "const": "abilityCheck"
+            },
+            "check": {
+              "$ref": "#/$defs/abilityCheck"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "attackType"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "kind": {
+              "const": "attackRoll"
+            },
+            "attackType": {
+              "enum": [
+                "meleeSpell",
+                "rangedSpell",
+                "meleeWeapon",
+                "rangedWeapon"
+              ]
+            },
+            "target": {
+              "enum": [
+                "creature",
+                "object",
+                "armorClass"
+              ]
+            },
+            "sequence": {
+              "$ref": "#/$defs/attackSequence"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "table"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "kind": {
+              "const": "table"
+            },
+            "table": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/tableOutcome"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "kind": {
+              "enum": [
+                "automatic",
+                "noRoll"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "resolutionUse": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/resolution"
+        },
+        {
+          "$ref": "#/$defs/localReference"
+        }
+      ]
+    },
+    "difficultyClass": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "spellSaveDC"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "value"
+          ],
+          "properties": {
+            "kind": {
+              "const": "fixed"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "sourceDefined"
+            }
+          }
+        }
+      ]
+    },
+    "abilityCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ability",
+        "dc"
+      ],
+      "properties": {
+        "ability": {
+          "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/ability"
+        },
+        "skill": {
+          "$ref": "#/$defs/skillReference"
+        },
+        "dc": {
+          "$ref": "#/$defs/difficultyClass"
+        },
+        "contestant": {
+          "enum": [
+            "target",
+            "caster",
+            "sourceDefined"
+          ]
+        }
+      }
+    },
+    "attackSequence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "targetSelection": {
+          "enum": [
+            "sameTarget",
+            "independentPerAttack",
+            "sourceDefined"
+          ]
+        },
+        "criticalHitRule": {
+          "enum": [
+            "standard",
+            "sourceDefinedReplacement"
+          ]
+        }
+      }
+    },
+    "tableOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "result"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/localId"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/effectPayload"
+          }
+        }
+      }
+    },
+    "effectApplication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcomes"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/localId"
+        },
+        "targeting": {
+          "$ref": "#/$defs/targetingUse"
+        },
+        "trigger": {
+          "$ref": "#/$defs/triggerUse"
+        },
+        "resolution": {
+          "$ref": "#/$defs/resolutionUse"
+        },
+        "outcomes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/effectOutcome"
+          }
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/lifecycleUse"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "resolution"
+            ]
+          },
+          "then": {
+            "properties": {
+              "outcomes": {
+                "type": "array",
+                "items": {
+                  "required": [
+                    "result"
+                  ],
+                  "properties": {
+                    "result": {
+                      "enum": [
+                        "success",
+                        "failure",
+                        "hit",
+                        "miss",
+                        "criticalHit",
+                        "automatic",
+                        "custom"
+                      ]
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "outcomes": {
+                "type": "array",
+                "maxItems": 1,
+                "items": {
+                  "properties": {
+                    "result": {
+                      "const": "always"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "effectOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "result"
+      ],
+      "properties": {
+        "result": {
+          "enum": [
+            "always",
+            "success",
+            "failure",
+            "hit",
+            "miss",
+            "criticalHit",
+            "automatic",
+            "custom"
+          ]
+        },
+        "customOutcomeRef": {
+          "$ref": "#/$defs/localId"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effectPayload"
+          }
+        },
+        "optionalActions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/optionalActionPermission"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "const": "custom"
+              }
+            },
+            "required": [
+              "result"
+            ]
+          },
+          "then": {
+            "required": [
+              "customOutcomeRef"
+            ],
+            "not": {
+              "required": [
+                "effects"
+              ],
+              "type": "object"
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "customOutcomeRef"
+              ],
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    "effectPayload": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/damageEffect"
+        },
+        {
+          "$ref": "#/$defs/hitPointEffect"
+        },
+        {
+          "$ref": "#/$defs/conditionEffect"
+        },
+        {
+          "$ref": "#/$defs/modifierEffect"
+        },
+        {
+          "$ref": "#/$defs/movementEffect"
+        },
+        {
+          "$ref": "#/$defs/transformationEffect"
+        },
+        {
+          "$ref": "#/$defs/perceptionEffect"
+        },
+        {
+          "$ref": "#/$defs/detectionEffect"
+        },
+        {
+          "$ref": "#/$defs/objectEffect"
+        },
+        {
+          "$ref": "#/$defs/environmentEffect"
+        },
+        {
+          "$ref": "#/$defs/matterEffect"
+        },
+        {
+          "$ref": "#/$defs/damageInteractionEffect"
+        },
+        {
+          "$ref": "#/$defs/deathEffect"
+        },
+        {
+          "$ref": "#/$defs/communicationEffect"
+        },
+        {
+          "$ref": "#/$defs/entityControlEffect"
+        },
+        {
+          "$ref": "#/$defs/taskAssistanceEffect"
+        },
+        {
+          "$ref": "#/$defs/linkedEffect"
+        },
+        {
+          "$ref": "#/$defs/spellInterruptionEffect"
+        }
+      ]
+    },
+    "damageEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "roll"
+      ],
+      "properties": {
+        "kind": {
+          "const": "damage"
+        },
+        "roll": {
+          "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/damageRoll"
+        },
+        "damageTypeSelection": {
+          "$ref": "#/$defs/damageTypeSelection"
+        },
+        "amountAdjustment": {
+          "enum": [
+            "half",
+            "none",
+            "sourceDefined"
+          ]
+        },
+        "triggeringDamage": {
+          "type": "boolean"
+        },
+        "damageTypeChoice": {
+          "$ref": "#/$defs/typedValueChoice"
+        },
+        "exceptions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/policyException"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "damageTypeChoice"
+            ]
+          },
+          "then": {
+            "properties": {
+              "damageTypeChoice": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "oneDamageTypeFromOwningRoll"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "hitPointEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "change",
+        "amount"
+      ],
+      "properties": {
+        "kind": {
+          "const": "hitPointChange"
+        },
+        "change": {
+          "enum": [
+            "healing",
+            "temporaryHitPoints",
+            "currentHitPoints",
+            "maximumHitPoints",
+            "recoveryPrevention",
+            "setHitPoints"
+          ]
+        },
+        "amount": {
+          "$ref": "#/$defs/quantity"
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        }
+      }
+    },
+    "conditionEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "operation",
+        "condition"
+      ],
+      "properties": {
+        "kind": {
+          "const": "conditionChange"
+        },
+        "operation": {
+          "enum": [
+            "apply",
+            "remove",
+            "prevent",
+            "grantImmunity"
+          ]
+        },
+        "condition": {
+          "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/conditionReference"
+        }
+      }
+    },
+    "modifierEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "targetStatistic",
+        "amount"
+      ],
+      "properties": {
+        "kind": {
+          "const": "modifier"
+        },
+        "targetStatistic": {
+          "enum": [
+            "abilityScore",
+            "abilityCheck",
+            "attackRoll",
+            "savingThrow",
+            "d20Test",
+            "armorClass",
+            "taskDuration",
+            "proficiency",
+            "otherStatistic"
+          ]
+        },
+        "amount": {
+          "$ref": "#/$defs/quantity"
+        },
+        "direction": {
+          "enum": [
+            "increase",
+            "decrease",
+            "advantage",
+            "disadvantage",
+            "set"
+          ]
+        },
+        "ability": {
+          "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/ability"
+        }
+      }
+    },
+    "movementEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "operation"
+      ],
+      "properties": {
+        "kind": {
+          "const": "movement"
+        },
+        "operation": {
+          "enum": [
+            "restrict",
+            "force",
+            "relocate",
+            "teleport",
+            "modifySpeed"
+          ]
+        },
+        "distance": {
+          "$ref": "#/$defs/measure"
+        },
+        "destination": {
+          "enum": [
+            "chosen",
+            "nearestUnoccupiedSpace",
+            "preparedLocation",
+            "otherPlane",
+            "sourceDefined"
+          ]
+        },
+        "movementLimit": {
+          "enum": [
+            "cannotMove",
+            "speedZero",
+            "cannotApproach",
+            "cannotLeaveArea",
+            "sourceDefined"
+          ]
+        }
+      }
+    },
+    "transformationEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "subject"
+      ],
+      "properties": {
+        "kind": {
+          "const": "transformation"
+        },
+        "subject": {
+          "enum": [
+            "creature",
+            "object"
+          ]
+        },
+        "form": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/creatureReference"
+            },
+            {
+              "$ref": "#/$defs/objectReference"
+            }
+          ]
+        },
+        "formName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identityChange": {
+          "enum": [
+            "actualForm",
+            "functionalIdentity",
+            "objectToCreature",
+            "sourceDefined"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "subject": {
+                "const": "creature"
+              }
+            },
+            "required": [
+              "subject"
+            ]
+          },
+          "then": {
+            "properties": {
+              "form": {
+                "$ref": "#/$defs/creatureReference"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "subject": {
+                "const": "object"
+              }
+            },
+            "required": [
+              "subject"
+            ]
+          },
+          "then": {
+            "properties": {
+              "form": {
+                "$ref": "#/$defs/objectReference"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "perceptionEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "operation"
+      ],
+      "properties": {
+        "kind": {
+          "const": "perception"
+        },
+        "operation": {
+          "enum": [
+            "createIllusion",
+            "alterPerception",
+            "alterMemory",
+            "projectSensoryProxy"
+          ]
+        },
+        "senses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "sight",
+              "hearing",
+              "smell",
+              "taste",
+              "touch",
+              "special"
+            ]
+          }
+        },
+        "recognitionRule": {
+          "enum": [
+            "physicalInteractionReveals",
+            "checkReveals",
+            "sourceDefined"
+          ]
+        }
+      }
+    },
+    "detectionEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "subject"
+      ],
+      "properties": {
+        "kind": {
+          "const": "detection"
+        },
+        "subject": {
+          "enum": [
+            "presence",
+            "location",
+            "creatureType",
+            "condition",
+            "substance",
+            "magicalProperty",
+            "sourceDefined"
+          ]
+        },
+        "identifiedAs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "range": {
+          "$ref": "#/$defs/distance"
+        }
+      }
+    },
+    "objectEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "operation"
+      ],
+      "properties": {
+        "kind": {
+          "const": "objectChange"
+        },
+        "operation": {
+          "enum": [
+            "create",
+            "move",
+            "damage",
+            "repair",
+            "destroy",
+            "place",
+            "retain",
+            "drop",
+            "interact",
+            "ignite"
+          ]
+        },
+        "object": {
+          "$ref": "#/$defs/objectReference"
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dimensions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/measure"
+          }
+        }
+      },
+      "description": "Changes to identifiable objects or their state. Use matterEffect for bulk substance creation or removal rather than duplicating an object operation."
+    },
+    "environmentEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "field",
+        "change"
+      ],
+      "properties": {
+        "kind": {
+          "const": "environmentChange"
+        },
+        "field": {
+          "enum": [
+            "air",
+            "light",
+            "sound",
+            "terrain",
+            "ecology",
+            "weather",
+            "other"
+          ]
+        },
+        "change": {
+          "enum": [
+            "create",
+            "alter",
+            "remove",
+            "ignite",
+            "extinguish",
+            "sourceDefined"
+          ]
+        }
+      }
+    },
+    "matterEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "operation"
+      ],
+      "properties": {
+        "kind": {
+          "const": "matterChange"
+        },
+        "operation": {
+          "enum": [
+            "create",
+            "remove"
+          ]
+        },
+        "quantity": {
+          "$ref": "#/$defs/measure"
+        },
+        "material": {
+          "enum": [
+            "stone",
+            "metal",
+            "wood",
+            "water",
+            "other"
+          ]
+        },
+        "placement": {
+          "enum": [
+            "withinRange",
+            "touchingSurface",
+            "sourceDefined"
+          ]
+        }
+      },
+      "description": "Creation or removal of bulk nonliving substance. Use objectEffect for identifiable objects and their interactions."
+    },
+    "damageInteractionEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "operation",
+        "damageTypes"
+      ],
+      "properties": {
+        "kind": {
+          "const": "damageInteraction"
+        },
+        "operation": {
+          "enum": [
+            "reduce",
+            "resistance",
+            "immunity",
+            "vulnerability"
+          ]
+        },
+        "damageTypes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "acid",
+              "bludgeoning",
+              "cold",
+              "fire",
+              "force",
+              "lightning",
+              "necrotic",
+              "piercing",
+              "poison",
+              "psychic",
+              "radiant",
+              "slashing",
+              "thunder"
+            ]
+          }
+        },
+        "amount": {
+          "$ref": "#/$defs/quantity"
+        },
+        "trigger": {
+          "enum": [
+            "damageInstance",
+            "sourceDefined"
+          ]
+        }
+      }
+    },
+    "deathEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "outcome"
+      ],
+      "properties": {
+        "kind": {
+          "const": "deathOutcome"
+        },
+        "outcome": {
+          "enum": [
+            "dies",
+            "annihilated",
+            "returnsToLife",
+            "bodyIntegrityPreventsReturn",
+            "sourceDefined"
+          ]
+        },
+        "bodyPartOutcome": {
+          "enum": [
+            "restored",
+            "notRestored",
+            "requiredForEligibility",
+            "sourceDefined"
+          ]
+        },
+        "objectConsequences": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/objectEffect"
+          }
+        }
+      }
+    },
+    "communicationEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "modality"
+      ],
+      "properties": {
+        "kind": {
+          "const": "communication"
+        },
+        "modality": {
+          "enum": [
+            "spoken",
+            "telepathic",
+            "written",
+            "sensory",
+            "sourceDefined"
+          ]
+        },
+        "replyDirection": {
+          "enum": [
+            "oneWay",
+            "twoWay",
+            "sourceDefined"
+          ]
+        },
+        "distance": {
+          "$ref": "#/$defs/distance"
+        },
+        "crossesPlanes": {
+          "type": "boolean"
+        }
+      }
+    },
+    "entityControlDuration": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/lifecycleUse"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "permanent"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "unspecified"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "amount",
+            "unit"
+          ],
+          "properties": {
+            "kind": {
+              "const": "timed"
+            },
+            "amount": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "enum": [
+                "round",
+                "minute",
+                "hour",
+                "day",
+                "year"
+              ]
+            }
+          }
+        }
+      ],
+      "description": "Duration of a spell-imposed control relationship. Unspecified does not imply permanent; lifecycle references bind control to the referenced lifecycle."
+    },
+    "entityControlEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "controlType"
+      ],
+      "properties": {
+        "kind": {
+          "const": "entityControl"
+        },
+        "controlType": {
+          "enum": [
+            "command",
+            "serviceObligation",
+            "initiativeDirection",
+            "behaviorRestriction",
+            "attitude"
+          ]
+        },
+        "commandMode": {
+          "enum": [
+            "verbal",
+            "mentalLink",
+            "taskDirection",
+            "sourceDefined"
+          ]
+        },
+        "executionStandard": {
+          "enum": [
+            "toBestOfAbility",
+            "sourceDefined"
+          ]
+        },
+        "duration": {
+          "$ref": "#/$defs/entityControlDuration"
+        },
+        "releaseConditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "taskComplete",
+              "targetHarmed",
+              "targetDies",
+              "spellEnds",
+              "casterReleases",
+              "sourceDefined"
+            ]
+          }
+        },
+        "attitude": {
+          "enum": [
+            "friendly",
+            "hostile",
+            "indifferent"
+          ]
+        },
+        "beneficiaries": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "caster",
+              "designatedCreatures",
+              "sourceDefined"
+            ]
+          }
+        },
+        "designationTiming": {
+          "enum": [
+            "casting",
+            "later",
+            "sourceDefined"
+          ]
+        },
+        "serviceObligation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "requestScope",
+            "replacement",
+            "harmLimit"
+          ],
+          "properties": {
+            "requestScope": {
+              "enum": [
+                "singleTask",
+                "requestedService",
+                "sourceDefined"
+              ]
+            },
+            "replacement": {
+              "enum": [
+                "mayReplaceRequest",
+                "cannotReplaceRequest",
+                "sourceDefined"
+              ]
+            },
+            "harmLimit": {
+              "enum": [
+                "cannotRequireSelfHarm",
+                "obligationEndsIfHarmed",
+                "sourceDefined"
+              ]
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "controlType": {
+                "const": "attitude"
+              }
+            },
+            "required": [
+              "controlType"
+            ]
+          },
+          "then": {
+            "required": [
+              "attitude",
+              "beneficiaries",
+              "designationTiming"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "controlType": {
+                "const": "command"
+              }
+            },
+            "required": [
+              "controlType"
+            ]
+          },
+          "then": {
+            "required": [
+              "duration"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "controlType": {
+                "const": "serviceObligation"
+              }
+            },
+            "required": [
+              "controlType"
+            ]
+          },
+          "then": {
+            "required": [
+              "duration",
+              "serviceObligation"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "serviceObligation"
+              ],
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    "entityCopyRule": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "creatureType"
+          ],
+          "properties": {
+            "kind": {
+              "const": "creatureTypeOverride"
+            },
+            "creatureType": {
+              "enum": [
+                "aberration",
+                "beast",
+                "celestial",
+                "construct",
+                "dragon",
+                "elemental",
+                "fey",
+                "fiend",
+                "giant",
+                "humanoid",
+                "monstrosity",
+                "ooze",
+                "plant",
+                "undead"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "numerator",
+            "denominator"
+          ],
+          "properties": {
+            "kind": {
+              "const": "hitPointMaximumFraction"
+            },
+            "numerator": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "denominator": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "cannotCastCreatingSpell"
+            }
+          }
+        }
+      ]
+    },
+    "taskAssistanceEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "benefit"
+      ],
+      "properties": {
+        "kind": {
+          "const": "taskAssistance"
+        },
+        "benefit": {
+          "enum": [
+            "reduceDuration",
+            "increaseProficiency",
+            "grantAdvantage",
+            "sourceDefined"
+          ]
+        },
+        "helper": {
+          "$ref": "#/$defs/creatureReference"
+        },
+        "task": {
+          "enum": [
+            "abilityCheck",
+            "toolUse",
+            "production",
+            "sourceDefined"
+          ]
+        },
+        "durationChange": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "unit",
+            "direction"
+          ],
+          "properties": {
+            "amount": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "enum": [
+                "minutes",
+                "hours",
+                "days"
+              ]
+            },
+            "direction": {
+              "enum": [
+                "increase",
+                "decrease"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "linkedEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "transfer"
+      ],
+      "properties": {
+        "kind": {
+          "const": "linkedEffect"
+        },
+        "transfer": {
+          "enum": [
+            "damage",
+            "healing",
+            "hitPointChange",
+            "sourceDefined"
+          ]
+        },
+        "linkedTarget": {
+          "$ref": "#/$defs/targetingUse"
+        },
+        "termination": {
+          "$ref": "#/$defs/lifecycleUse"
+        },
+        "direction": {
+          "enum": [
+            "sourceToLinkedTarget",
+            "linkedTargetToSource",
+            "both",
+            "sourceDefined"
+          ]
+        },
+        "amount": {
+          "$ref": "#/$defs/quantity"
+        }
+      }
+    },
+    "spellInterruptionEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "interruptedSpellOutcome",
+        "castingActionOutcome",
+        "spellSlotOutcome"
+      ],
+      "properties": {
+        "kind": {
+          "const": "spellInterruption"
+        },
+        "interruptedSpellOutcome": {
+          "enum": [
+            "dissipates",
+            "hasNoEffect",
+            "sourceDefined"
+          ]
+        },
+        "castingActionOutcome": {
+          "enum": [
+            "wasted",
+            "notWasted",
+            "sourceDefined"
+          ]
+        },
+        "spellSlotOutcome": {
+          "enum": [
+            "preserved",
+            "expended",
+            "sourceDefined"
+          ]
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner",
+        "ends"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/localId"
+        },
+        "owner": {
+          "enum": [
+            "spell",
+            "effectInstance",
+            "perTarget",
+            "createdEntity",
+            "objectInstance"
+          ]
+        },
+        "ends": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/terminationCondition"
+          }
+        },
+        "repeat": {
+          "$ref": "#/$defs/repeatSchedule"
+        }
+      }
+    },
+    "lifecycleUse": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/lifecycle"
+        },
+        {
+          "$ref": "#/$defs/localReference"
+        }
+      ]
+    },
+    "terminationCondition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "durationExpires",
+                "concentrationEnds",
+                "targetDies",
+                "targetLeavesArea",
+                "conditionEnds",
+                "casterReleases",
+                "spellCastAgain",
+                "effectDispelled",
+                "hitPointThreshold",
+                "sourceDefined"
+              ]
+            },
+            "value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "condition": {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/reference"
+            },
+            "effects": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/effectPayload"
+              }
+            },
+            "actor": {
+              "enum": [
+                "caster",
+                "target",
+                "anyCreature",
+                "sourceDefined"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "hitPointThreshold"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "value"
+                ]
+              },
+              "else": {
+                "not": {
+                  "required": [
+                    "value"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "conditionEnds"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "condition"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "spellCastAgain"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "actor"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "successes",
+            "failures"
+          ],
+          "properties": {
+            "kind": {
+              "const": "repeatedSaveThreshold"
+            },
+            "successes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "failures": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "successOutcome": {
+              "enum": [
+                "effectEnds",
+                "conditionEnds",
+                "sourceDefined"
+              ]
+            },
+            "failureOutcome": {
+              "enum": [
+                "effectContinues",
+                "transformation",
+                "sourceDefined"
+              ]
+            },
+            "successEffects": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/effectPayload"
+              }
+            },
+            "failureEffects": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/effectPayload"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "triggerRef"
+          ],
+          "properties": {
+            "kind": {
+              "const": "causalTriggerOccurs"
+            },
+            "triggerRef": {
+              "$ref": "#/$defs/localId"
+            }
+          }
+        }
+      ]
+    },
+    "repeatSchedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trigger",
+        "frequency"
+      ],
+      "properties": {
+        "trigger": {
+          "$ref": "#/$defs/triggerUse"
+        },
+        "frequency": {
+          "$ref": "#/$defs/repeatFrequency"
+        },
+        "maximumOccurrences": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "resolution": {
+          "$ref": "#/$defs/resolutionUse"
+        },
+        "requiredOccurrences": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "requiredPeriod": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "unit"
+          ],
+          "properties": {
+            "amount": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "unit": {
+              "enum": [
+                "days",
+                "weeks",
+                "months",
+                "years"
+              ]
+            }
+          }
+        },
+        "locationConstraint": {
+          "enum": [
+            "sameLocation",
+            "sourceDefined"
+          ]
+        },
+        "continuity": {
+          "enum": [
+            "uninterrupted",
+            "sourceDefined"
+          ]
+        },
+        "completion": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "resultingDuration"
+          ],
+          "properties": {
+            "resultingDuration": {
+              "enum": [
+                "permanent",
+                "permanentUntilDispelled",
+                "sourceDefined"
+              ]
+            },
+            "termination": {
+              "$ref": "#/$defs/terminationCondition"
+            },
+            "resourceCost": {
+              "$ref": "#/$defs/resourceRule"
+            }
+          }
+        },
+        "perOccurrenceCost": {
+          "$ref": "#/$defs/resourceRule"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "requiredOccurrences"
+            ]
+          },
+          "then": {
+            "required": [
+              "locationConstraint",
+              "continuity",
+              "completion"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "requiredPeriod"
+            ]
+          },
+          "then": {
+            "required": [
+              "locationConstraint",
+              "continuity",
+              "completion"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "completion"
+            ]
+          },
+          "then": {
+            "required": [
+              "locationConstraint",
+              "continuity"
+            ],
+            "oneOf": [
+              {
+                "required": [
+                  "requiredOccurrences"
+                ]
+              },
+              {
+                "required": [
+                  "requiredPeriod"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "description": "A recurring application/casting schedule over a lifecycle, not an event frequency already represented on the trigger."
+    },
+    "scalingRule": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "effectRef",
+            "thresholdSlotLevel",
+            "increment"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "kind": {
+              "enum": [
+                "upcastTargetCount",
+                "upcastMagnitude",
+                "upcastQuantity",
+                "upcastCapacity"
+              ]
+            },
+            "effectRef": {
+              "$ref": "#/$defs/localId"
+            },
+            "thresholdSlotLevel": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9
+            },
+            "increment": {
+              "$ref": "#/$defs/quantity"
+            },
+            "damageTypeRef": {
+              "$ref": "#/$defs/localId"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "effectRef",
+            "levelBands"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "kind": {
+              "const": "characterLevelBands"
+            },
+            "effectRef": {
+              "$ref": "#/$defs/localId"
+            },
+            "levelBands": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "minimumLevel",
+                  "amount"
+                ],
+                "properties": {
+                  "minimumLevel": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "amount": {
+                    "$ref": "#/$defs/quantity"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "effectRef",
+            "die",
+            "maximumAdditionalDice"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "kind": {
+              "const": "maximumDieExplodes"
+            },
+            "effectRef": {
+              "$ref": "#/$defs/localId"
+            },
+            "die": {
+              "enum": [
+                "d4",
+                "d6",
+                "d8",
+                "d10",
+                "d12"
+              ]
+            },
+            "maximumAdditionalDice": {
+              "enum": [
+                "unlimited",
+                "abilityModifier",
+                "sourceDefined"
+              ]
+            },
+            "ability": {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/ability"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "effectRef",
+            "chanceIncrement",
+            "trigger",
+            "resetCondition"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "kind": {
+              "const": "cumulativeChance"
+            },
+            "effectRef": {
+              "$ref": "#/$defs/localId"
+            },
+            "chanceIncrement": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "trigger": {
+              "$ref": "#/$defs/triggerUse"
+            },
+            "resetCondition": {
+              "enum": [
+                "longRest",
+                "shortRest",
+                "sourceDefined"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "effectRef",
+            "trigger",
+            "increment",
+            "activeWhile"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "kind": {
+              "const": "accumulatingMagnitude"
+            },
+            "effectRef": {
+              "$ref": "#/$defs/localId"
+            },
+            "trigger": {
+              "$ref": "#/$defs/triggerUse"
+            },
+            "increment": {
+              "$ref": "#/$defs/quantity"
+            },
+            "maximumMagnitude": {
+              "$ref": "#/$defs/quantity"
+            },
+            "activeWhile": {
+              "const": "affectedEffectPending"
+            }
+          },
+          "description": "Adds the increment to the referenced effect for each trigger while that effect remains pending. maximumMagnitude, when source-defined, limits the total resulting magnitude rather than the accumulated increase alone."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "areaRef",
+            "dimensions",
+            "dimensionPart",
+            "thresholdSlotLevel",
+            "increment"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "kind": {
+              "const": "upcastAreaDimension"
+            },
+            "areaRef": {
+              "$ref": "#/$defs/localId"
+            },
+            "dimensions": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "length",
+                  "width",
+                  "height",
+                  "radius",
+                  "diameter",
+                  "thickness"
+                ]
+              }
+            },
+            "dimensionPart": {
+              "enum": [
+                "amount",
+                "minimum",
+                "maximum"
+              ]
+            },
+            "thresholdSlotLevel": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9
+            },
+            "increment": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/measure"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "enum": [
+                        "feet",
+                        "miles",
+                        "inches"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "description": "Increases named dimensions of a referenced area at each spell-slot level above the threshold. Connected equality dimensions must be scaled together by compatible amounts."
+        }
+      ]
+    },
+    "resourceRule": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "resource",
+            "amount"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "kind": {
+              "enum": [
+                "cost",
+                "consumption",
+                "recovery"
+              ]
+            },
+            "resource": {
+              "enum": [
+                "spellSlot",
+                "materialComponent",
+                "hitDice",
+                "goldPieces",
+                "boundedPool",
+                "sourceDefined"
+              ]
+            },
+            "amount": {
+              "$ref": "#/$defs/quantity"
+            },
+            "maximum": {
+              "$ref": "#/$defs/quantity"
+            },
+            "trigger": {
+              "$ref": "#/$defs/triggerUse"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "maximum",
+            "uses"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "kind": {
+              "const": "boundedPool"
+            },
+            "maximum": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "uses": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "effectRef",
+                  "cost"
+                ],
+                "properties": {
+                  "effectRef": {
+                    "$ref": "#/$defs/localId"
+                  },
+                  "cost": {
+                    "$ref": "#/$defs/quantity"
+                  },
+                  "trigger": {
+                    "$ref": "#/$defs/triggerUse"
+                  }
+                }
+              }
+            },
+            "resetCondition": {
+              "enum": [
+                "longRest",
+                "shortRest",
+                "spellEnds",
+                "sourceDefined"
+              ]
+            },
+            "accumulation": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "trigger",
+                "amount"
+              ],
+              "properties": {
+                "trigger": {
+                  "$ref": "#/$defs/triggerUse"
+                },
+                "amount": {
+                  "$ref": "#/$defs/quantity"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "entityProcedure": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "entity",
+            "lifecycle"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "subjectBindingRef": {
+              "$ref": "#/$defs/localId"
+            },
+            "kind": {
+              "enum": [
+                "summon",
+                "create",
+                "animate"
+              ]
+            },
+            "entity": {
+              "oneOf": [
+                {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/creatureReference"
+                    },
+                    {
+                      "$ref": "#/$defs/objectReference"
+                    }
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "identity"
+                  ],
+                  "properties": {
+                    "identity": {
+                      "enum": [
+                        "sourceDefined",
+                        "variableSelection",
+                        "spellCreated"
+                      ]
+                    },
+                    "creatureType": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "quantity": {
+              "$ref": "#/$defs/quantity"
+            },
+            "trigger": {
+              "$ref": "#/$defs/triggerUse"
+            },
+            "control": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/entityControlEffect"
+              }
+            },
+            "lifecycle": {
+              "$ref": "#/$defs/lifecycleUse"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "sourceEntity",
+            "snapshotAt",
+            "lifecycle"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "kind": {
+              "enum": [
+                "entityCopy",
+                "soulTransfer"
+              ]
+            },
+            "sourceEntity": {
+              "$ref": "#/$defs/entitySource"
+            },
+            "snapshotAt": {
+              "enum": [
+                "casting",
+                "creation",
+                "sourceDefined"
+              ]
+            },
+            "substrate": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "material",
+                "sizeRelation",
+                "transformsAtCompletion"
+              ],
+              "properties": {
+                "material": {
+                  "enum": [
+                    "ice",
+                    "snow",
+                    "iceOrSnow",
+                    "sourceDefined"
+                  ]
+                },
+                "sizeRelation": {
+                  "enum": [
+                    "sameAsSourceEntity",
+                    "sourceDefined"
+                  ]
+                },
+                "transformsAtCompletion": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "completionContact": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "sourceEntity",
+                  "substrate",
+                  "receptacle",
+                  "sourceDefined"
+                ]
+              }
+            },
+            "copyRules": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/entityCopyRule"
+              }
+            },
+            "limitations": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "cannotGainLevels",
+                  "cannotImproveAbilities",
+                  "cannotRegainSpellSlots",
+                  "cannotTakeShortRests",
+                  "cannotTakeLongRests",
+                  "noEquipment"
+                ]
+              }
+            },
+            "control": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/entityControlEffect"
+              }
+            },
+            "repair": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "method",
+                "costPerHitPoint"
+              ],
+              "properties": {
+                "method": {
+                  "enum": [
+                    "alchemicalLaboratory",
+                    "duringLongRest",
+                    "sourceDefined"
+                  ]
+                },
+                "consumesComponents": {
+                  "type": "boolean"
+                },
+                "costPerHitPoint": {
+                  "$ref": "#/$defs/measure"
+                },
+                "proximity": {
+                  "$ref": "#/$defs/proximity"
+                }
+              }
+            },
+            "lifecycle": {
+              "$ref": "#/$defs/lifecycleUse"
+            }
+          }
+        }
+      ],
+      "description": "Spell-native creation, summoning, animation, copying, or transfer procedure, including spell-defined control and lifecycle. Creature statistics, traits, actions, and independent behavior are Step 5 data."
+    },
+    "spellDelivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "spell",
+        "trigger"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/localId"
+        },
+        "kind": {
+          "enum": [
+            "storedSpell",
+            "triggeredDelivery",
+            "proxyDelivery",
+            "redirectedEffect",
+            "targetSubstitution",
+            "linkedTransfer"
+          ]
+        },
+        "spell": {
+          "$ref": "#/$defs/spellReference"
+        },
+        "trigger": {
+          "$ref": "#/$defs/triggerUse"
+        },
+        "targeting": {
+          "$ref": "#/$defs/targetingUse"
+        },
+        "destination": {
+          "enum": [
+            "target",
+            "proxy",
+            "storedLocation",
+            "nearestUnoccupiedSpace",
+            "sourceDefined"
+          ]
+        },
+        "spellLevelLimit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/lifecycleUse"
+        }
+      }
+    },
+    "interactionPolicy": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "operation"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "kind": {
+              "enum": [
+                "spellcastingRestriction",
+                "magicalSuppression",
+                "barrier",
+                "divinationWard",
+                "trackingConcealment",
+                "spellEffectImmunity",
+                "travelRestriction"
+              ]
+            },
+            "operation": {
+              "enum": [
+                "restrict",
+                "suppress",
+                "blockPassage",
+                "blockSensing",
+                "preventDivinationTargeting",
+                "blockRemoteSensing",
+                "concealTracking",
+                "grantImmunity",
+                "obscureVision",
+                "restrictTravel"
+              ]
+            },
+            "targeting": {
+              "$ref": "#/$defs/targetingUse"
+            },
+            "area": {
+              "$ref": "#/$defs/areaUse"
+            },
+            "spell": {
+              "$ref": "#/$defs/spellReference"
+            },
+            "exceptions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/policyException"
+              }
+            },
+            "affectedSpellSchool": {
+              "enum": [
+                "divination",
+                "sourceDefined"
+              ]
+            },
+            "tracking": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "physicalTrace",
+                "magicalTracking"
+              ],
+              "properties": {
+                "physicalTrace": {
+                  "enum": [
+                    "concealed",
+                    "notConcealed",
+                    "sourceDefined"
+                  ]
+                },
+                "magicalTracking": {
+                  "enum": [
+                    "allowed",
+                    "blocked",
+                    "notAddressed"
+                  ]
+                }
+              }
+            },
+            "features": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "opaque",
+                  "oneSideHazard",
+                  "blocksRangedAttacks",
+                  "blocksSpells",
+                  "tracksPhysicalPassage"
+                ]
+              }
+            },
+            "lifecycle": {
+              "$ref": "#/$defs/lifecycleUse"
+            },
+            "crossingRules": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/barrierCrossingRule"
+              }
+            },
+            "crossingDirectionChoice": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "selectionTiming",
+                "options"
+              ],
+              "properties": {
+                "selectionTiming": {
+                  "const": "casting"
+                },
+                "options": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "uniqueItems": true,
+                  "items": {
+                    "enum": [
+                      "inward",
+                      "outward"
+                    ]
+                  }
+                }
+              },
+              "allOf": [
+                {
+                  "properties": {
+                    "options": {
+                      "contains": {
+                        "const": "inward"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "options": {
+                      "contains": {
+                        "const": "outward"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            },
+            "withinAreaRules": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/withinAreaInteractionRule"
+              }
+            },
+            "sensorRestrictions": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "cannotAppearInsideArea",
+                  "cannotCrossPerimeter"
+                ]
+              }
+            },
+            "blockedPerceptionModes": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "vision",
+                  "darkvision"
+                ]
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "barrier"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "area"
+                ],
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "blockPassage",
+                      "blockSensing",
+                      "obscureVision"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "spellcastingRestriction"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "targeting"
+                ],
+                "properties": {
+                  "operation": {
+                    "const": "restrict"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "magicalSuppression"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "targeting"
+                ],
+                "properties": {
+                  "operation": {
+                    "const": "suppress"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "divinationWard"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "preventDivinationTargeting",
+                      "blockRemoteSensing",
+                      "blockSensing",
+                      "suppress"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "divinationWard"
+                  },
+                  "operation": {
+                    "const": "preventDivinationTargeting"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "operation"
+                ]
+              },
+              "then": {
+                "required": [
+                  "targeting",
+                  "affectedSpellSchool"
+                ],
+                "properties": {
+                  "affectedSpellSchool": {
+                    "const": "divination"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "divinationWard"
+                  },
+                  "operation": {
+                    "const": "blockRemoteSensing"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "operation"
+                ]
+              },
+              "then": {
+                "required": [
+                  "area"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "divinationWard"
+                  },
+                  "operation": {
+                    "enum": [
+                      "blockSensing",
+                      "suppress"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "operation"
+                ]
+              },
+              "then": {
+                "required": [
+                  "targeting"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "trackingConcealment"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "targeting",
+                  "tracking"
+                ],
+                "properties": {
+                  "operation": {
+                    "const": "concealTracking"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "spellEffectImmunity"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "targeting"
+                ],
+                "properties": {
+                  "operation": {
+                    "const": "grantImmunity"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "barrier"
+                  },
+                  "operation": {
+                    "const": "blockPassage"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "operation"
+                ]
+              },
+              "then": {
+                "required": [
+                  "crossingRules"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "crossingRules": {
+                    "contains": {
+                      "properties": {
+                        "direction": {
+                          "const": "selectedAtCasting"
+                        }
+                      },
+                      "required": [
+                        "direction"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "crossingRules"
+                ]
+              },
+              "then": {
+                "required": [
+                  "crossingDirectionChoice"
+                ]
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "crossingDirectionChoice"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "crossingRules": {
+                    "contains": {
+                      "properties": {
+                        "direction": {
+                          "const": "selectedAtCasting"
+                        }
+                      },
+                      "required": [
+                        "direction"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "travelRestriction"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "area"
+                ],
+                "properties": {
+                  "operation": {
+                    "const": "restrictTravel"
+                  }
+                },
+                "anyOf": [
+                  {
+                    "required": [
+                      "crossingRules"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "withinAreaRules"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "divinationWard"
+                  },
+                  "operation": {
+                    "const": "blockRemoteSensing"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "operation"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "sensorRestrictions": {
+                    "type": "array",
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "sensorRestrictions"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "kind",
+            "area",
+            "orderedLayers",
+            "lifecycle"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/localId"
+            },
+            "kind": {
+              "const": "layeredBarrier"
+            },
+            "area": {
+              "$ref": "#/$defs/areaUse"
+            },
+            "orderedLayers": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/barrierLayer"
+              }
+            },
+            "lifecycle": {
+              "$ref": "#/$defs/lifecycleUse"
+            }
+          }
+        }
+      ]
+    },
+    "barrierLayer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "order",
+        "name",
+        "effects"
+      ],
+      "properties": {
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/effectApplication"
+          }
+        },
+        "crossingRules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/barrierCrossingRule"
+          }
+        },
+        "destruction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method"
+          ],
+          "properties": {
+            "method": {
+              "enum": [
+                "damageThreshold",
+                "environmentalEffect",
+                "spell",
+                "sourceDefined"
+              ]
+            },
+            "damageType": {
+              "type": "string",
+              "minLength": 1
+            },
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "spell": {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/reference"
+            }
+          }
+        },
+        "destroyedPersists": {
+          "type": "boolean"
+        }
+      }
+    },
+    "orderedSequence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "steps"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/localId"
+        },
+        "kind": {
+          "const": "orderedEffects"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "order",
+              "effectRef"
+            ],
+            "properties": {
+              "order": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "effectRef": {
+                "$ref": "#/$defs/localId"
+              },
+              "resultCondition": {
+                "enum": [
+                  "success",
+                  "failure",
+                  "hit",
+                  "miss",
+                  "custom"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "mechanics": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "targeting": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/targetingDefinition"
+          }
+        },
+        "spatial": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "areas": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "geometry"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/localId"
+                  },
+                  "geometry": {
+                    "$ref": "#/$defs/areaGeometry"
+                  },
+                  "placementCondition": {
+                    "enum": [
+                      "solidSurface",
+                      "unoccupiedSpace",
+                      "pointWithinRange",
+                      "sourceDefined"
+                    ]
+                  }
+                }
+              }
+            },
+            "objects": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/spellObjectInstance"
+              }
+            },
+            "triggers": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "trigger"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/localId"
+                  },
+                  "trigger": {
+                    "$ref": "#/$defs/trigger"
+                  }
+                }
+              }
+            },
+            "areaConstraints": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/areaConstraint"
+              }
+            }
+          }
+        },
+        "resolutions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/resolution"
+          }
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/effectApplication"
+              },
+              {
+                "$ref": "#/$defs/orderedSequence"
+              },
+              {
+                "$ref": "#/$defs/conditionalRepeat"
+              },
+              {
+                "$ref": "#/$defs/mechanicSelection"
+              }
+            ]
+          }
+        },
+        "timingAndLifecycles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/lifecycle"
+          }
+        },
+        "scalingAndResources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/scalingRule"
+              },
+              {
+                "$ref": "#/$defs/resourceRule"
+              }
+            ]
+          }
+        },
+        "entityProcedures": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/entityProcedure"
+          }
+        },
+        "spellDelivery": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/spellDelivery"
+          }
+        },
+        "interactionPolicies": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/interactionPolicy"
+              },
+              {
+                "$ref": "#/$defs/mechanicSelection"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "skillReference": {
+      "allOf": [
+        {
+          "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/reference"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "targetType": {
+              "const": "skill"
+            }
+          },
+          "required": [
+            "targetType"
+          ]
+        }
+      ]
+    },
+    "barrierCrossingRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interaction",
+        "direction"
+      ],
+      "properties": {
+        "interaction": {
+          "enum": [
+            "creaturePassage",
+            "objectPassage",
+            "rangedAttack",
+            "nonmagicalRangedAttack",
+            "magicalRangedAttack",
+            "spell",
+            "sound",
+            "vision",
+            "teleportation",
+            "planarTravel",
+            "sourceDefined",
+            "portalEntry"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "inward",
+            "outward",
+            "both",
+            "selectedAtCasting",
+            "sourceDefined"
+          ]
+        },
+        "eligibility": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/eligibility"
+          }
+        },
+        "eligibilityMode": {
+          "enum": [
+            "allOf",
+            "anyOf"
+          ]
+        },
+        "crossingMethod": {
+          "enum": [
+            "nonmagical",
+            "magical",
+            "physical",
+            "sourceDefined"
+          ]
+        },
+        "volition": {
+          "enum": [
+            "willing",
+            "unwilling",
+            "any",
+            "sourceDefined"
+          ]
+        },
+        "projectileClass": {
+          "enum": [
+            "ordinaryProjectile",
+            "giantOrSiegeProjectile",
+            "sourceDefined"
+          ]
+        },
+        "resolution": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "ability",
+            "dc"
+          ],
+          "properties": {
+            "kind": {
+              "const": "savingThrow"
+            },
+            "ability": {
+              "$ref": "urn:thedndpub:schemas:core-rules:common:v1#/$defs/ability"
+            },
+            "dc": {
+              "$ref": "#/$defs/difficultyClass"
+            }
+          }
+        },
+        "outcomes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "result",
+              "outcome"
+            ],
+            "properties": {
+              "result": {
+                "enum": [
+                  "success",
+                  "failure"
+                ]
+              },
+              "outcome": {
+                "enum": [
+                  "allowed",
+                  "blocked",
+                  "hazard",
+                  "sourceDefined"
+                ]
+              }
+            }
+          },
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "result": {
+                    "const": "success"
+                  }
+                },
+                "required": [
+                  "result"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "contains": {
+                "properties": {
+                  "result": {
+                    "const": "failure"
+                  }
+                },
+                "required": [
+                  "result"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "allowed",
+            "blocked",
+            "hazard",
+            "automaticMiss",
+            "unaffected",
+            "sourceDefined"
+          ]
+        },
+        "eligibilitySelectionTiming": {
+          "enum": [
+            "casting",
+            "trigger",
+            "perTarget"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "allPlanarAccess",
+            "sourceDefined"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "eligibility"
+            ]
+          },
+          "then": {
+            "required": [
+              "eligibilityMode"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "eligibilityMode"
+            ]
+          },
+          "then": {
+            "required": [
+              "eligibility"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "eligibilitySelectionTiming"
+            ]
+          },
+          "then": {
+            "required": [
+              "eligibility"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "resolution"
+            ]
+          },
+          "then": {
+            "required": [
+              "outcomes"
+            ],
+            "not": {
+              "required": [
+                "outcome"
+              ],
+              "type": "object"
+            }
+          },
+          "else": {
+            "required": [
+              "outcome"
+            ],
+            "not": {
+              "required": [
+                "outcomes"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "interaction": {
+                "const": "rangedAttack"
+              }
+            },
+            "required": [
+              "interaction"
+            ]
+          },
+          "then": {
+            "required": [
+              "projectileClass"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "projectileClass"
+            ]
+          },
+          "then": {
+            "properties": {
+              "interaction": {
+                "const": "rangedAttack"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "interaction": {
+                "const": "planarTravel"
+              }
+            },
+            "required": [
+              "interaction"
+            ]
+          },
+          "then": {
+            "properties": {
+              "scope": {
+                "enum": [
+                  "allPlanarAccess",
+                  "sourceDefined"
+                ]
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "scope"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "mechanicSelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "candidateCategory",
+        "candidates",
+        "cardinality",
+        "actor",
+        "selectionTiming",
+        "lifecycleRef",
+        "activation"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/localId"
+        },
+        "kind": {
+          "const": "mechanicSelection"
+        },
+        "candidateCategory": {
+          "enum": [
+            "effect",
+            "interactionPolicy"
+          ]
+        },
+        "candidates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "effectRef"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "effect"
+                  },
+                  "effectRef": {
+                    "$ref": "#/$defs/localReference"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "policyRef"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "interactionPolicy"
+                  },
+                  "policyRef": {
+                    "$ref": "#/$defs/localReference"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "category",
+                  "provider"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "sourceDefinedAlternative"
+                  },
+                  "category": {
+                    "const": "effect"
+                  },
+                  "provider": {
+                    "const": "DM"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "cardinality": {
+          "enum": [
+            "one",
+            "oneOrMore",
+            "anySubset"
+          ]
+        },
+        "actor": {
+          "enum": [
+            "caster",
+            "target",
+            "affectedCreature",
+            "sourceDefined"
+          ]
+        },
+        "selectionTiming": {
+          "enum": [
+            "casting",
+            "trigger",
+            "perTarget"
+          ]
+        },
+        "lifecycleRef": {
+          "$ref": "#/$defs/localReference"
+        },
+        "activation": {
+          "const": "onlySelectedCandidates"
+        }
+      }
+    },
+    "typedValueChoice": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "cardinality",
+            "options",
+            "actor",
+            "selectionTiming",
+            "persistence"
+          ],
+          "properties": {
+            "kind": {
+              "const": "creatureTypeSubset"
+            },
+            "cardinality": {
+              "enum": [
+                "one",
+                "oneOrMore",
+                "anySubset"
+              ]
+            },
+            "options": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "aberration",
+                  "beast",
+                  "celestial",
+                  "construct",
+                  "dragon",
+                  "elemental",
+                  "fey",
+                  "fiend",
+                  "giant",
+                  "humanoid",
+                  "monstrosity",
+                  "ooze",
+                  "plant",
+                  "undead"
+                ]
+              }
+            },
+            "actor": {
+              "enum": [
+                "caster",
+                "target",
+                "affectedCreature",
+                "sourceDefined"
+              ]
+            },
+            "selectionTiming": {
+              "enum": [
+                "casting",
+                "trigger",
+                "perTarget"
+              ]
+            },
+            "persistence": {
+              "enum": [
+                "owningMechanic",
+                "owningLifecycle"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "cardinality",
+            "optionSource",
+            "actor",
+            "selectionTiming",
+            "persistence"
+          ],
+          "properties": {
+            "kind": {
+              "const": "oneDamageTypeFromOwningRoll"
+            },
+            "cardinality": {
+              "const": "one"
+            },
+            "optionSource": {
+              "const": "owningDamageRoll.damageTypes"
+            },
+            "actor": {
+              "enum": [
+                "caster",
+                "sourceDefined"
+              ]
+            },
+            "selectionTiming": {
+              "enum": [
+                "casting",
+                "trigger"
+              ]
+            },
+            "persistence": {
+              "enum": [
+                "owningMechanic",
+                "owningLifecycle"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "areaConstraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "areaRef",
+        "comparison",
+        "scope"
+      ],
+      "properties": {
+        "kind": {
+          "const": "noOverlap"
+        },
+        "areaRef": {
+          "$ref": "#/$defs/localReference"
+        },
+        "comparison": {
+          "const": "sameSourceQualifiedSpell"
+        },
+        "scope": {
+          "const": "independentResultingArea"
+        }
+      }
+    },
+    "withinAreaInteractionRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interaction",
+        "outcome"
+      ],
+      "properties": {
+        "interaction": {
+          "enum": [
+            "planarTravel",
+            "teleportation"
+          ]
+        },
+        "outcome": {
+          "const": "blocked"
+        },
+        "eligibility": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/eligibility"
+          }
+        },
+        "eligibilityMode": {
+          "enum": [
+            "allOf",
+            "anyOf"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "eligibility"
+            ]
+          },
+          "then": {
+            "required": [
+              "eligibilityMode"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

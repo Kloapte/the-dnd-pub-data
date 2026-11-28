@@ -1,0 +1,273 @@
+{
+  "id": "spell:phb:typed-pattern-extensions",
+  "name": "Typed Pattern Extensions",
+  "sourceMetadata": {
+    "source": "PHB"
+  },
+  "level": 6,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 120,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "targeting": [
+      {
+        "id": "effect-target",
+        "kind": "chosenEntity"
+      }
+    ],
+    "spatial": {
+      "areas": [
+        {
+          "id": "barrier-area",
+          "geometry": {
+            "shape": "cube",
+            "dimensions": {
+              "length": {
+                "amount": 20,
+                "unit": "feet"
+              }
+            },
+            "origin": "pointWithinRange",
+            "placement": "centered"
+          }
+        }
+      ]
+    },
+    "effects": [
+      {
+        "id": "pool-effect",
+        "targeting": {
+          "ref": "effect-target"
+        },
+        "outcomes": [
+          {
+            "result": "always",
+            "effects": [
+              {
+                "kind": "damage",
+                "roll": {
+                  "kind": "DAMAGE_ROLL",
+                  "damageTypes": [
+                    "fire"
+                  ],
+                  "base": {
+                    "kind": "DICE",
+                    "count": 1,
+                    "die": "d6"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "assistance-effect",
+        "outcomes": [
+          {
+            "result": "always",
+            "effects": [
+              {
+                "kind": "taskAssistance",
+                "benefit": "reduceDuration",
+                "durationChange": {
+                  "amount": 2,
+                  "unit": "hours",
+                  "direction": "decrease"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "scalingAndResources": [
+      {
+        "id": "sphere-pool",
+        "kind": "boundedPool",
+        "maximum": 3,
+        "uses": [
+          {
+            "effectRef": "pool-effect",
+            "cost": {
+              "amount": 1,
+              "unit": "uses"
+            },
+            "trigger": {
+              "kind": "onCasting"
+            }
+          }
+        ],
+        "resetCondition": "longRest",
+        "accumulation": {
+          "trigger": {
+            "kind": "onDamage"
+          },
+          "amount": {
+            "amount": 1,
+            "unit": "uses"
+          }
+        }
+      }
+    ],
+    "entityProcedures": [
+      {
+        "id": "created-entity",
+        "kind": "create",
+        "entity": {
+          "identity": "spellCreated"
+        },
+        "control": [
+          {
+            "kind": "entityControl",
+            "controlType": "serviceObligation",
+            "duration": {
+              "ref": "created-life"
+            },
+            "releaseConditions": [
+              "taskComplete",
+              "targetHarmed"
+            ],
+            "serviceObligation": {
+              "requestScope": "requestedService",
+              "replacement": "mayReplaceRequest"
+            }
+          }
+        ],
+        "lifecycle": {
+          "id": "created-life",
+          "owner": "createdEntity",
+          "ends": [
+            {
+              "kind": "durationExpires"
+            }
+          ]
+        }
+      }
+    ],
+    "interactionPolicies": [
+      {
+        "id": "suppression",
+        "kind": "magicalSuppression",
+        "operation": "suppress",
+        "targeting": {
+          "ref": "effect-target"
+        },
+        "exceptions": [
+          {
+            "kind": "spell",
+            "reference": {
+              "targetType": "spell",
+              "id": "spell:phb:antimagic-field"
+            }
+          }
+        ]
+      },
+      {
+        "id": "trace-concealment",
+        "kind": "trackingConcealment",
+        "operation": "concealTracking",
+        "targeting": {
+          "ref": "effect-target"
+        },
+        "tracking": {
+          "physicalTrace": "concealed",
+          "magicalTracking": "notAddressed"
+        }
+      },
+      {
+        "id": "layered-wall",
+        "kind": "layeredBarrier",
+        "area": {
+          "ref": "barrier-area"
+        },
+        "orderedLayers": [
+          {
+            "order": 1,
+            "name": "outer",
+            "effects": [
+              {
+                "outcomes": [
+                  {
+                    "result": "always",
+                    "effects": [
+                      {
+                        "kind": "environmentChange",
+                        "field": "light",
+                        "change": "alter"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "crossingRules": [
+              {
+                "interaction": "creaturePassage",
+                "direction": "inward",
+                "eligibility": [
+                  {
+                    "kind": "creatureType",
+                    "creatureType": "humanoid"
+                  }
+                ],
+                "outcome": "blocked"
+              }
+            ]
+          },
+          {
+            "order": 2,
+            "name": "inner",
+            "effects": [
+              {
+                "outcomes": [
+                  {
+                    "result": "always",
+                    "effects": [
+                      {
+                        "kind": "environmentChange",
+                        "field": "sound",
+                        "change": "alter"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "crossingRules": [
+              {
+                "interaction": "creaturePassage",
+                "direction": "outward",
+                "outcome": "allowed"
+              }
+            ]
+          }
+        ],
+        "lifecycle": {
+          "owner": "spell",
+          "ends": [
+            {
+              "kind": "durationExpires"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

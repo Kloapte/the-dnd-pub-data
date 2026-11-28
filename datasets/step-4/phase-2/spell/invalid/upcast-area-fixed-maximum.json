@@ -1,0 +1,59 @@
+{
+  "id": "spell:test:upcast-area-dimension-test",
+  "name": "Synthetic schema test: upcast-area-dimension-test",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "level": 3,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 60,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "spatial": {
+      "areas": [
+        {
+          "id": "area",
+          "geometry": {
+            "shape": "cube",
+            "dimensions": {
+              "length": {
+                "amount": 10,
+                "unit": "feet"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "scalingAndResources": [
+      {
+        "kind": "upcastAreaDimension",
+        "areaRef": "area",
+        "dimensions": [
+          "length"
+        ],
+        "dimensionPart": "maximum",
+        "thresholdSlotLevel": 4,
+        "increment": {
+          "amount": 5,
+          "unit": "feet"
+        }
+      }
+    ]
+  }
+}

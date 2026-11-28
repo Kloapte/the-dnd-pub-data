@@ -1,0 +1,70 @@
+{
+  "id": "spell:test:accumulating-magnitude-wrong-unit",
+  "name": "Synthetic schema test: accumulating-magnitude-wrong-unit",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "level": 3,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 60,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "effects": [
+      {
+        "id": "damage",
+        "outcomes": [
+          {
+            "result": "always",
+            "effects": [
+              {
+                "kind": "damage",
+                "roll": {
+                  "kind": "DAMAGE_ROLL",
+                  "damageTypes": [
+                    "fire"
+                  ],
+                  "base": {
+                    "kind": "DICE",
+                    "count": 1,
+                    "die": "d6"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "scalingAndResources": [
+      {
+        "kind": "accumulatingMagnitude",
+        "effectRef": "damage",
+        "trigger": {
+          "kind": "turnEvent",
+          "actor": "spell-caster",
+          "event": "turnEnds"
+        },
+        "increment": {
+          "amount": 1,
+          "unit": "uses"
+        },
+        "activeWhile": "affectedEffectPending"
+      }
+    ]
+  }
+}

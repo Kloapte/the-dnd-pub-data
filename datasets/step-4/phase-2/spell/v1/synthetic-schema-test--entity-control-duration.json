@@ -1,0 +1,136 @@
+{
+  "id": "spell:test:entity-control-duration",
+  "name": "Synthetic schema test: entity-control-duration",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "level": 3,
+  "school": "evocation",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 60,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "entityProcedures": [
+      {
+        "id": "permanent-control-procedure",
+        "kind": "create",
+        "entity": {
+          "identity": "spellCreated"
+        },
+        "control": [
+          {
+            "kind": "entityControl",
+            "controlType": "command",
+            "commandMode": "verbal",
+            "duration": {
+              "kind": "permanent"
+            }
+          }
+        ],
+        "lifecycle": {
+          "id": "control-life-0",
+          "owner": "createdEntity",
+          "ends": [
+            {
+              "kind": "sourceDefined"
+            }
+          ]
+        }
+      },
+      {
+        "id": "unspecified-control-procedure",
+        "kind": "create",
+        "entity": {
+          "identity": "spellCreated"
+        },
+        "control": [
+          {
+            "kind": "entityControl",
+            "controlType": "command",
+            "commandMode": "verbal",
+            "duration": {
+              "kind": "unspecified"
+            }
+          }
+        ],
+        "lifecycle": {
+          "id": "control-life-1",
+          "owner": "createdEntity",
+          "ends": [
+            {
+              "kind": "sourceDefined"
+            }
+          ]
+        }
+      },
+      {
+        "id": "timed-control-procedure",
+        "kind": "create",
+        "entity": {
+          "identity": "spellCreated"
+        },
+        "control": [
+          {
+            "kind": "entityControl",
+            "controlType": "command",
+            "commandMode": "verbal",
+            "duration": {
+              "kind": "timed",
+              "amount": 2,
+              "unit": "day"
+            }
+          }
+        ],
+        "lifecycle": {
+          "id": "control-life-2",
+          "owner": "createdEntity",
+          "ends": [
+            {
+              "kind": "sourceDefined"
+            }
+          ]
+        }
+      },
+      {
+        "id": "lifecycle-control-procedure",
+        "kind": "create",
+        "entity": {
+          "identity": "spellCreated"
+        },
+        "control": [
+          {
+            "kind": "entityControl",
+            "controlType": "command",
+            "commandMode": "verbal",
+            "duration": {
+              "ref": "lifecycle-control-life"
+            }
+          }
+        ],
+        "lifecycle": {
+          "id": "lifecycle-control-life",
+          "owner": "createdEntity",
+          "ends": [
+            {
+              "kind": "sourceDefined"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

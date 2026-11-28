@@ -1,0 +1,352 @@
+{
+  "id": "spell:xphb:mordenkainens-private-sanctum",
+  "name": "Mordenkainen's Private Sanctum",
+  "sourceMetadata": {
+    "source": "XPHB",
+    "page": 301,
+    "flags": {
+      "srd52": true,
+      "basicRules2024": true
+    }
+  },
+  "level": 4,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "time",
+    "amount": 10,
+    "unit": "minute"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 120,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true,
+    "material": {
+      "description": "A thin sheet of lead"
+    }
+  },
+  "duration": {
+    "kind": "timed",
+    "amount": 24,
+    "unit": "hour"
+  },
+  "mechanics": {
+    "spatial": {
+      "areas": [
+        {
+          "id": "sanctum-area",
+          "geometry": {
+            "shape": "cube",
+            "dimensions": {
+              "length": {
+                "kind": "boundedChoice",
+                "minimum": 5,
+                "maximum": 100,
+                "unit": "feet",
+                "selectionTiming": "casting"
+              },
+              "width": {
+                "kind": "boundedChoice",
+                "minimum": 5,
+                "maximum": 100,
+                "unit": "feet",
+                "selectionTiming": "casting"
+              },
+              "height": {
+                "kind": "boundedChoice",
+                "minimum": 5,
+                "maximum": 100,
+                "unit": "feet",
+                "selectionTiming": "casting"
+              }
+            },
+            "origin": "pointWithinRange",
+            "dimensionConstraints": [
+              {
+                "kind": "equal",
+                "dimensions": [
+                  "length",
+                  "width",
+                  "height"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "timingAndLifecycles": [
+      {
+        "id": "sanctum-lifecycle",
+        "owner": "spell",
+        "ends": [
+          {
+            "kind": "effectDispelled"
+          }
+        ],
+        "repeat": {
+          "trigger": {
+            "kind": "condition",
+            "event": "spellIsCastAgain"
+          },
+          "frequency": {
+            "kind": "oncePerDay"
+          },
+          "requiredPeriod": {
+            "amount": 365,
+            "unit": "days"
+          },
+          "locationConstraint": "sameLocation",
+          "continuity": "sourceDefined",
+          "completion": {
+            "resultingDuration": "permanentUntilDispelled",
+            "termination": {
+              "kind": "effectDispelled"
+            }
+          }
+        }
+      }
+    ],
+    "scalingAndResources": [
+      {
+        "kind": "upcastAreaDimension",
+        "areaRef": "sanctum-area",
+        "dimensions": [
+          "length",
+          "width",
+          "height"
+        ],
+        "dimensionPart": "maximum",
+        "thresholdSlotLevel": 4,
+        "increment": {
+          "amount": 100,
+          "unit": "feet"
+        }
+      }
+    ],
+    "targeting": [
+      {
+        "id": "sanctum-creatures-in-area",
+        "kind": "creaturesInArea",
+        "area": {
+          "ref": "sanctum-area"
+        }
+      }
+    ],
+    "interactionPolicies": [
+      {
+        "id": "sanctum-sound-policy",
+        "kind": "barrier",
+        "operation": "blockSensing",
+        "area": {
+          "ref": "sanctum-area"
+        },
+        "crossingRules": [
+          {
+            "interaction": "sound",
+            "direction": "both",
+            "outcome": "blocked"
+          }
+        ],
+        "lifecycle": {
+          "ref": "sanctum-lifecycle"
+        }
+      },
+      {
+        "id": "sanctum-vision-policy",
+        "kind": "barrier",
+        "operation": "obscureVision",
+        "area": {
+          "ref": "sanctum-area"
+        },
+        "blockedPerceptionModes": [
+          "vision",
+          "darkvision"
+        ],
+        "crossingRules": [
+          {
+            "interaction": "vision",
+            "direction": "both",
+            "outcome": "blocked"
+          }
+        ],
+        "lifecycle": {
+          "ref": "sanctum-lifecycle"
+        }
+      },
+      {
+        "id": "sanctum-sensor-policy",
+        "kind": "divinationWard",
+        "operation": "blockRemoteSensing",
+        "area": {
+          "ref": "sanctum-area"
+        },
+        "sensorRestrictions": [
+          "cannotAppearInsideArea",
+          "cannotCrossPerimeter"
+        ],
+        "lifecycle": {
+          "ref": "sanctum-lifecycle"
+        }
+      },
+      {
+        "id": "sanctum-targeting-policy",
+        "kind": "divinationWard",
+        "operation": "preventDivinationTargeting",
+        "targeting": {
+          "ref": "sanctum-creatures-in-area"
+        },
+        "affectedSpellSchool": "divination",
+        "lifecycle": {
+          "ref": "sanctum-lifecycle"
+        }
+      },
+      {
+        "id": "sanctum-teleportation-policy",
+        "kind": "travelRestriction",
+        "operation": "restrictTravel",
+        "area": {
+          "ref": "sanctum-area"
+        },
+        "crossingRules": [
+          {
+            "interaction": "teleportation",
+            "direction": "inward",
+            "outcome": "blocked"
+          },
+          {
+            "interaction": "teleportation",
+            "direction": "outward",
+            "outcome": "blocked"
+          }
+        ],
+        "lifecycle": {
+          "ref": "sanctum-lifecycle"
+        }
+      },
+      {
+        "id": "sanctum-planar-policy",
+        "kind": "travelRestriction",
+        "operation": "restrictTravel",
+        "area": {
+          "ref": "sanctum-area"
+        },
+        "withinAreaRules": [
+          {
+            "interaction": "planarTravel",
+            "outcome": "blocked"
+          }
+        ],
+        "lifecycle": {
+          "ref": "sanctum-lifecycle"
+        }
+      },
+      {
+        "id": "sanctum-selectable-ward-properties",
+        "kind": "mechanicSelection",
+        "candidateCategory": "interactionPolicy",
+        "candidates": [
+          {
+            "kind": "interactionPolicy",
+            "policyRef": {
+              "ref": "sanctum-sound-policy"
+            }
+          },
+          {
+            "kind": "interactionPolicy",
+            "policyRef": {
+              "ref": "sanctum-vision-policy"
+            }
+          },
+          {
+            "kind": "interactionPolicy",
+            "policyRef": {
+              "ref": "sanctum-sensor-policy"
+            }
+          },
+          {
+            "kind": "interactionPolicy",
+            "policyRef": {
+              "ref": "sanctum-targeting-policy"
+            }
+          },
+          {
+            "kind": "interactionPolicy",
+            "policyRef": {
+              "ref": "sanctum-teleportation-policy"
+            }
+          },
+          {
+            "kind": "interactionPolicy",
+            "policyRef": {
+              "ref": "sanctum-planar-policy"
+            }
+          }
+        ],
+        "cardinality": "anySubset",
+        "actor": "caster",
+        "selectionTiming": "casting",
+        "lifecycleRef": {
+          "ref": "sanctum-lifecycle"
+        },
+        "activation": "onlySelectedCandidates"
+      },
+      {
+        "id": "second-sanctum-selection",
+        "kind": "mechanicSelection",
+        "candidateCategory": "interactionPolicy",
+        "candidates": [
+          {
+            "kind": "interactionPolicy",
+            "policyRef": {
+              "ref": "sanctum-sound-policy"
+            }
+          },
+          {
+            "kind": "interactionPolicy",
+            "policyRef": {
+              "ref": "sanctum-vision-policy"
+            }
+          },
+          {
+            "kind": "interactionPolicy",
+            "policyRef": {
+              "ref": "sanctum-sensor-policy"
+            }
+          },
+          {
+            "kind": "interactionPolicy",
+            "policyRef": {
+              "ref": "sanctum-targeting-policy"
+            }
+          },
+          {
+            "kind": "interactionPolicy",
+            "policyRef": {
+              "ref": "sanctum-teleportation-policy"
+            }
+          },
+          {
+            "kind": "interactionPolicy",
+            "policyRef": {
+              "ref": "sanctum-planar-policy"
+            }
+          }
+        ],
+        "cardinality": "anySubset",
+        "actor": "caster",
+        "selectionTiming": "casting",
+        "lifecycleRef": {
+          "ref": "sanctum-lifecycle"
+        },
+        "activation": "onlySelectedCandidates"
+      }
+    ]
+  }
+}

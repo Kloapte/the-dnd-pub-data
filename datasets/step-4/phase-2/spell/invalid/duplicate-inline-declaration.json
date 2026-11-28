@@ -1,0 +1,75 @@
+{
+  "id": "spell:phb:private-sanctum",
+  "name": "Mordenkainen's Private Sanctum",
+  "sourceMetadata": {
+    "source": "PHB"
+  },
+  "level": 6,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 120,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "targeting": [
+      {
+        "id": "sanctum-area",
+        "kind": "chosenEntity"
+      }
+    ],
+    "spatial": {
+      "areas": [
+        {
+          "id": "sanctum-area",
+          "geometry": {
+            "shape": "cube",
+            "dimensions": {
+              "length": {
+                "amount": 100,
+                "unit": "feet"
+              }
+            },
+            "origin": "pointWithinRange",
+            "placement": "centered"
+          }
+        }
+      ]
+    },
+    "interactionPolicies": [
+      {
+        "id": "divination-target-ward",
+        "kind": "divinationWard",
+        "operation": "preventDivinationTargeting",
+        "targeting": {
+          "ref": "sanctum-subject"
+        },
+        "affectedSpellSchool": "divination"
+      },
+      {
+        "id": "remote-sensor-ward",
+        "kind": "divinationWard",
+        "operation": "blockRemoteSensing",
+        "area": {
+          "ref": "sanctum-area"
+        },
+        "sensorRestrictions": [
+          "cannotAppearInsideArea"
+        ]
+      }
+    ]
+  }
+}

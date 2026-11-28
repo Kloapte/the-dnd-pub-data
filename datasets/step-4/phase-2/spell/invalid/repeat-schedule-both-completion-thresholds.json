@@ -1,0 +1,58 @@
+{
+  "id": "spell:test:repeat-schedule-both-thresholds",
+  "name": "Synthetic schema test: repeat-schedule-both-thresholds",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "level": 3,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 60,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "timingAndLifecycles": [
+      {
+        "id": "life",
+        "owner": "spell",
+        "ends": [
+          {
+            "kind": "effectDispelled"
+          }
+        ],
+        "repeat": {
+          "trigger": {
+            "kind": "condition",
+            "event": "spellIsCastAgain"
+          },
+          "frequency": {
+            "kind": "oncePerDay"
+          },
+          "locationConstraint": "sameLocation",
+          "continuity": "sourceDefined",
+          "completion": {
+            "resultingDuration": "permanentUntilDispelled"
+          },
+          "requiredOccurrences": 30,
+          "requiredPeriod": {
+            "amount": 30,
+            "unit": "days"
+          }
+        }
+      }
+    ]
+  }
+}

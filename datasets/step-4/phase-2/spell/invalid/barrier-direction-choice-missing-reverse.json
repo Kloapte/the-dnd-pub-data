@@ -1,0 +1,204 @@
+{
+  "id": "spell:phb:magic-circle",
+  "name": "Magic Circle",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 256
+  },
+  "level": 3,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "time",
+    "amount": 1,
+    "unit": "minute"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 10,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true,
+    "material": {
+      "description": "Holy water or powdered silver and iron worth at least 100 gp, which the spell consumes",
+      "cost": {
+        "amount": 100,
+        "unit": "gold-pieces",
+        "comparison": "atLeast"
+      },
+      "consumed": true
+    }
+  },
+  "duration": {
+    "kind": "timed",
+    "amount": 1,
+    "unit": "hour"
+  },
+  "mechanics": {
+    "spatial": {
+      "areas": [
+        {
+          "id": "circle-area",
+          "geometry": {
+            "shape": "cylinder",
+            "dimensions": {
+              "radius": {
+                "amount": 10,
+                "unit": "feet"
+              },
+              "height": {
+                "amount": 20,
+                "unit": "feet"
+              }
+            },
+            "origin": "pointWithinRange",
+            "placement": "centered"
+          }
+        }
+      ]
+    },
+    "interactionPolicies": [
+      {
+        "id": "circle-crossing-policy",
+        "kind": "barrier",
+        "operation": "blockPassage",
+        "area": {
+          "ref": "circle-area"
+        },
+        "crossingDirectionChoice": {
+          "selectionTiming": "casting",
+          "options": [
+            "inward"
+          ]
+        },
+        "crossingRules": [
+          {
+            "interaction": "creaturePassage",
+            "direction": "selectedAtCasting",
+            "eligibility": [
+              {
+                "kind": "creatureType",
+                "creatureType": "celestial"
+              },
+              {
+                "kind": "creatureType",
+                "creatureType": "elemental"
+              },
+              {
+                "kind": "creatureType",
+                "creatureType": "fey"
+              },
+              {
+                "kind": "creatureType",
+                "creatureType": "fiend"
+              },
+              {
+                "kind": "creatureType",
+                "creatureType": "undead"
+              }
+            ],
+            "eligibilityMode": "anyOf",
+            "eligibilitySelectionTiming": "casting",
+            "crossingMethod": "nonmagical",
+            "volition": "willing",
+            "outcome": "blocked"
+          },
+          {
+            "interaction": "teleportation",
+            "direction": "selectedAtCasting",
+            "eligibility": [
+              {
+                "kind": "creatureType",
+                "creatureType": "celestial"
+              },
+              {
+                "kind": "creatureType",
+                "creatureType": "elemental"
+              },
+              {
+                "kind": "creatureType",
+                "creatureType": "fey"
+              },
+              {
+                "kind": "creatureType",
+                "creatureType": "fiend"
+              },
+              {
+                "kind": "creatureType",
+                "creatureType": "undead"
+              }
+            ],
+            "eligibilityMode": "anyOf",
+            "eligibilitySelectionTiming": "casting",
+            "resolution": {
+              "kind": "savingThrow",
+              "ability": "charisma",
+              "dc": {
+                "kind": "spellSaveDC"
+              }
+            },
+            "outcomes": [
+              {
+                "result": "success",
+                "outcome": "allowed"
+              },
+              {
+                "result": "failure",
+                "outcome": "blocked"
+              }
+            ]
+          },
+          {
+            "interaction": "planarTravel",
+            "direction": "selectedAtCasting",
+            "eligibility": [
+              {
+                "kind": "creatureType",
+                "creatureType": "celestial"
+              },
+              {
+                "kind": "creatureType",
+                "creatureType": "elemental"
+              },
+              {
+                "kind": "creatureType",
+                "creatureType": "fey"
+              },
+              {
+                "kind": "creatureType",
+                "creatureType": "fiend"
+              },
+              {
+                "kind": "creatureType",
+                "creatureType": "undead"
+              }
+            ],
+            "eligibilityMode": "anyOf",
+            "eligibilitySelectionTiming": "casting",
+            "resolution": {
+              "kind": "savingThrow",
+              "ability": "charisma",
+              "dc": {
+                "kind": "spellSaveDC"
+              }
+            },
+            "outcomes": [
+              {
+                "result": "success",
+                "outcome": "allowed"
+              },
+              {
+                "result": "failure",
+                "outcome": "blocked"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

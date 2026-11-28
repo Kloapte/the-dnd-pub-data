@@ -1,0 +1,104 @@
+{
+  "id": "spell:xphb:mordenkainens-private-sanctum",
+  "name": "Mordenkainen's Private Sanctum",
+  "sourceMetadata": {
+    "source": "XPHB",
+    "page": 301
+  },
+  "level": 4,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "time",
+    "amount": 10,
+    "unit": "minute"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 120,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true,
+    "material": {
+      "description": "A thin sheet of lead"
+    }
+  },
+  "duration": {
+    "kind": "timed",
+    "amount": 24,
+    "unit": "hour"
+  },
+  "mechanics": {
+    "targeting": [
+      {
+        "id": "protected-creatures",
+        "kind": "creaturesInArea",
+        "area": {
+          "ref": "sanctum-area"
+        }
+      }
+    ],
+    "spatial": {
+      "areas": [
+        {
+          "id": "sanctum-area",
+          "geometry": {
+            "shape": "cube",
+            "dimensions": {
+              "length": {
+                "kind": "boundedChoice",
+                "minimum": 5,
+                "maximum": 100,
+                "unit": "feet",
+                "selectionTiming": "casting"
+              },
+              "height": {
+                "kind": "boundedChoice",
+                "minimum": 5,
+                "maximum": 100,
+                "unit": "feet",
+                "selectionTiming": "casting"
+              }
+            },
+            "origin": "pointWithinRange",
+            "dimensionConstraints": [
+              {
+                "kind": "equal",
+                "dimensions": [
+                  "length",
+                  "width"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "interactionPolicies": [
+      {
+        "id": "divination-targeting-ward",
+        "kind": "divinationWard",
+        "operation": "preventDivinationTargeting",
+        "targeting": {
+          "ref": "protected-creatures"
+        },
+        "affectedSpellSchool": "divination"
+      },
+      {
+        "id": "divination-sensor-ward",
+        "kind": "divinationWard",
+        "operation": "blockRemoteSensing",
+        "area": {
+          "ref": "sanctum-area"
+        },
+        "sensorRestrictions": [
+          "cannotAppearInsideArea"
+        ]
+      }
+    ]
+  }
+}

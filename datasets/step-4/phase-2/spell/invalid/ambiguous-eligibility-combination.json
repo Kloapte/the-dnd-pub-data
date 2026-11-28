@@ -1,0 +1,172 @@
+{
+  "id": "spell:xphb:simulacrum",
+  "name": "Simulacrum",
+  "sourceMetadata": {
+    "source": "XPHB",
+    "page": 317
+  },
+  "level": 7,
+  "school": "illusion",
+  "castingTime": {
+    "kind": "time",
+    "amount": 12,
+    "unit": "hour",
+    "completionRequirement": "uninterrupted"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "touch"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true,
+    "material": {
+      "description": "Powdered ruby worth 1,500+ GP, which the spell consumes",
+      "cost": {
+        "amount": 1500,
+        "unit": "gold-pieces",
+        "comparison": "atLeast"
+      },
+      "consumed": true
+    }
+  },
+  "duration": {
+    "kind": "permanent",
+    "ends": [
+      "dispelled"
+    ]
+  },
+  "mechanics": {
+    "entityProcedures": [
+      {
+        "id": "simulacrum-copy",
+        "kind": "entityCopy",
+        "sourceEntity": {
+          "kind": "selectedTarget",
+          "eligibility": [
+            {
+              "kind": "creatureType",
+              "creatureType": "beast"
+            },
+            {
+              "kind": "creatureType",
+              "creatureType": "humanoid"
+            }
+          ],
+          "within": {
+            "distance": {
+              "amount": 10,
+              "unit": "feet"
+            },
+            "relativeTo": "caster"
+          },
+          "eligibilityDuration": "throughoutCasting"
+        },
+        "snapshotAt": "casting",
+        "substrate": {
+          "material": "iceOrSnow",
+          "sizeRelation": "sameAsSourceEntity",
+          "transformsAtCompletion": true
+        },
+        "completionContact": [
+          "sourceEntity",
+          "substrate"
+        ],
+        "copyRules": [
+          {
+            "kind": "creatureTypeOverride",
+            "creatureType": "construct"
+          },
+          {
+            "kind": "hitPointMaximumFraction",
+            "numerator": 1,
+            "denominator": 2
+          },
+          {
+            "kind": "cannotCastCreatingSpell"
+          }
+        ],
+        "limitations": [
+          "cannotGainLevels",
+          "cannotTakeShortRests",
+          "cannotTakeLongRests"
+        ],
+        "repair": {
+          "method": "duringLongRest",
+          "consumesComponents": true,
+          "costPerHitPoint": {
+            "amount": 100,
+            "unit": "gold-pieces"
+          },
+          "proximity": {
+            "distance": {
+              "amount": 5,
+              "unit": "feet"
+            },
+            "relativeTo": "caster"
+          }
+        },
+        "control": [
+          {
+            "kind": "entityControl",
+            "controlType": "attitude",
+            "attitude": "friendly",
+            "beneficiaries": [
+              "caster",
+              "designatedCreatures"
+            ],
+            "designationTiming": "casting",
+            "duration": {
+              "ref": "simulacrum-lifecycle"
+            }
+          },
+          {
+            "kind": "entityControl",
+            "controlType": "command",
+            "duration": {
+              "ref": "simulacrum-lifecycle"
+            }
+          },
+          {
+            "kind": "entityControl",
+            "controlType": "initiativeDirection",
+            "duration": {
+              "ref": "simulacrum-lifecycle"
+            }
+          }
+        ],
+        "lifecycle": {
+          "id": "simulacrum-lifecycle",
+          "owner": "createdEntity",
+          "ends": [
+            {
+              "kind": "hitPointThreshold",
+              "value": 0,
+              "effects": [
+                {
+                  "kind": "transformation",
+                  "subject": "creature",
+                  "formName": "snow",
+                  "identityChange": "sourceDefined"
+                },
+                {
+                  "kind": "objectChange",
+                  "operation": "destroy"
+                }
+              ]
+            },
+            {
+              "kind": "spellCastAgain",
+              "actor": "caster"
+            },
+            {
+              "kind": "durationExpires"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

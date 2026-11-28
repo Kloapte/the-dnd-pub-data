@@ -1,0 +1,109 @@
+{
+  "id": "spell:xphb:guards-and-wards",
+  "name": "Guards and Wards",
+  "sourceMetadata": {
+    "source": "XPHB",
+    "page": 282
+  },
+  "level": 6,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "time",
+    "amount": 1,
+    "unit": "hour"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "touch"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true,
+    "material": {
+      "description": "a silver rod worth 10+ GP",
+      "cost": {
+        "amount": 10,
+        "unit": "gold-pieces",
+        "comparison": "atLeast"
+      }
+    }
+  },
+  "duration": {
+    "kind": "timed",
+    "amount": 24,
+    "unit": "hour"
+  },
+  "mechanics": {
+    "effects": [
+      {
+        "id": "guards-lights-option",
+        "outcomes": [
+          {
+            "result": "always",
+            "effects": [
+              {
+                "kind": "environmentChange",
+                "field": "light",
+                "change": "create"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "guards-wind-option",
+        "outcomes": [
+          {
+            "result": "always",
+            "effects": [
+              {
+                "kind": "environmentChange",
+                "field": "weather",
+                "change": "create"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "guards-other-spell-selection",
+        "kind": "mechanicSelection",
+        "candidateCategory": "effect",
+        "candidates": [
+          {
+            "kind": "effect",
+            "effectRef": {
+              "ref": "guards-lights-option"
+            }
+          },
+          {
+            "kind": "effect",
+            "effectRef": {
+              "ref": "guards-wind-option"
+            }
+          }
+        ],
+        "cardinality": "one",
+        "actor": "caster",
+        "selectionTiming": "casting",
+        "lifecycleRef": {
+          "ref": "guards-lifecycle"
+        },
+        "activation": "onlySelectedCandidates"
+      }
+    ],
+    "timingAndLifecycles": [
+      {
+        "id": "guards-lifecycle",
+        "owner": "spell",
+        "ends": [
+          {
+            "kind": "durationExpires"
+          }
+        ]
+      }
+    ]
+  }
+}

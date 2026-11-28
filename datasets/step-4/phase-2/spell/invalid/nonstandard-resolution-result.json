@@ -1,0 +1,55 @@
+{
+  "id": "spell:phb:invalid-result",
+  "name": "Invalid Result",
+  "sourceMetadata": {
+    "source": "PHB"
+  },
+  "level": 1,
+  "school": "evocation",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "special"
+  },
+  "components": {
+    "verbal": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "effects": [
+      {
+        "resolution": {
+          "kind": "savingThrow",
+          "ability": "wisdom",
+          "dc": {
+            "kind": "spellSaveDC"
+          }
+        },
+        "outcomes": [
+          {
+            "result": "rolledWell",
+            "effects": [
+              {
+                "kind": "damage",
+                "roll": {
+                  "kind": "DAMAGE_ROLL",
+                  "damageTypes": [
+                    "fire"
+                  ],
+                  "base": {
+                    "kind": "DICE",
+                    "count": 1,
+                    "die": "d6"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

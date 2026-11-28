@@ -772,6 +772,9 @@
                     "d12",
                     "d20"
                   ]
+            },
+            "modifier": {
+              "type": "integer"
                 }
               }
             },
@@ -793,6 +796,34 @@
               }
             }
           ]
+        },
+        "additionalDice": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "count",
+              "die"
+            ],
+            "properties": {
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "die": {
+                "enum": [
+                  "d4",
+                  "d6",
+                  "d8",
+                  "d10",
+                  "d12",
+                  "d20"
+                ]
+              }
+            }
+          }
         },
         "abilityModifier": {
           "$ref": "#/$defs/ability"

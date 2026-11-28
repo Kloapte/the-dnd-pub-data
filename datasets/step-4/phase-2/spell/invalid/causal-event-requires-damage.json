@@ -1,0 +1,201 @@
+{
+  "id": "spell:phb:finger-of-death",
+  "name": "Finger of Death",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 241,
+    "flags": {
+      "srd": true,
+      "basicRules": true
+    },
+    "reprintedAs": [
+      {
+        "targetType": "spell",
+        "id": "spell:xphb:finger-of-death"
+      }
+    ]
+  },
+  "level": 7,
+  "school": "necromancy",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 60,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "targeting": [
+      {
+        "id": "visible-creature",
+        "kind": "creature",
+        "eligibility": [
+          {
+            "kind": "visible"
+          }
+        ],
+        "count": {
+          "minimum": 1,
+          "maximum": 1
+        }
+      }
+    ],
+    "spatial": {
+      "triggers": [
+        {
+          "id": "humanoid-killed-by-spell",
+          "trigger": {
+            "kind": "effectEvent",
+            "effectRef": "non-damage-effect",
+            "event": "targetKilledByEffect",
+            "bindings": [
+              {
+                "id": "slain-humanoid",
+                "role": "affectedTarget",
+                "scope": "spellCast",
+                "eligibility": [
+                  {
+                    "kind": "creatureType",
+                    "creatureType": "humanoid"
+                  }
+                ]
+              }
+            ],
+            "deferredTiming": {
+              "kind": "nextTurnEvent",
+              "actor": "spellCaster",
+              "event": "turnStarts"
+            }
+          }
+        }
+      ]
+    },
+    "resolutions": [
+      {
+        "id": "constitution-save",
+        "kind": "savingThrow",
+        "ability": "constitution",
+        "dc": {
+          "kind": "spellSaveDC"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "id": "necrotic-damage",
+        "targeting": {
+          "ref": "visible-creature"
+        },
+        "resolution": {
+          "ref": "constitution-save"
+        },
+        "outcomes": [
+          {
+            "result": "success",
+            "effects": [
+              {
+                "kind": "damage",
+                "amountAdjustment": "half",
+                "roll": {
+                  "kind": "DAMAGE_ROLL",
+                  "damageTypes": [
+                    "necrotic"
+                  ],
+                  "base": {
+                    "kind": "DICE",
+                    "count": 7,
+                    "die": "d8",
+                    "modifier": 30
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "result": "failure",
+            "effects": [
+              {
+                "kind": "damage",
+                "roll": {
+                  "kind": "DAMAGE_ROLL",
+                  "damageTypes": [
+                    "necrotic"
+                  ],
+                  "base": {
+                    "kind": "DICE",
+                    "count": 7,
+                    "die": "d8",
+                    "modifier": 30
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "non-damage-effect",
+        "outcomes": [
+          {
+            "result": "always",
+            "effects": [
+              {
+                "kind": "objectChange",
+                "operation": "create"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "entityProcedures": [
+      {
+        "id": "conditional-zombie-animation",
+        "kind": "animate",
+        "entity": {
+          "identity": "sourceDefined",
+          "creatureType": "undead"
+        },
+        "quantity": {
+          "amount": 1,
+          "unit": "creatures"
+        },
+        "trigger": {
+          "ref": "humanoid-killed-by-spell"
+        },
+        "subjectBindingRef": "slain-humanoid",
+        "control": [
+          {
+            "kind": "entityControl",
+            "controlType": "command",
+            "commandMode": "verbal",
+            "executionStandard": "toBestOfAbility",
+            "duration": {
+              "kind": "permanent"
+            }
+          }
+        ],
+        "lifecycle": {
+          "id": "zombie-lifecycle",
+          "owner": "createdEntity",
+          "ends": [
+            {
+              "kind": "sourceDefined"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

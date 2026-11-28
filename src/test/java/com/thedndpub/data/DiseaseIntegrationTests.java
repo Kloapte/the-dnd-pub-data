@@ -1,6 +1,7 @@
 package com.thedndpub.data;
 
 import com.thedndpub.data.dto.disease.DiseaseRecord;
+import com.thedndpub.data.dto.disease.effects.DiseaseDamageRoll;
 import com.thedndpub.data.dto.disease.effects.DiseaseEffect;
 import com.thedndpub.data.dto.disease.infection.DiseaseExposure;
 import com.thedndpub.data.dto.disease.progression.DiseaseProgression;
@@ -44,6 +45,42 @@ class DiseaseIntegrationTests {
     void deserializesAndSerializesEveryDiseaseWithoutChangingJsonMeaning() throws Exception {
         CoreRulesCanonicalAssertions.assertAllRecordsRoundTrip(
                 objectMapper, diseasesDataset, DiseaseRecord[].class, 28);
+    }
+
+    @Test
+    void diseaseDamageRollRoundTripsOptionalSignedModifier() throws Exception {
+        assertDiseaseDamageRollRoundTrip(5, "{\"count\":2,\"die\":6,\"modifier\":5}");
+        assertDiseaseDamageRollRoundTrip(-3, "{\"count\":2,\"die\":6,\"modifier\":-3}");
+        assertDiseaseDamageRollRoundTrip(0, "{\"count\":2,\"die\":6,\"modifier\":0}");
+
+        String withoutModifier = "{\"count\":2,\"die\":6}";
+        DiseaseDamageRoll deserialized = objectMapper.readValue(withoutModifier, DiseaseDamageRoll.class);
+        assertEquals(null, deserialized.modifier());
+        assertEquals(objectMapper.readTree(withoutModifier),
+                objectMapper.readTree(objectMapper.writeValueAsString(deserialized)));
+    }
+
+    @Test
+    void diseaseDamageRollRoundTripsAdditionalDiceAndKeepsThemOptional() throws Exception {
+        String mixedDice = "{\"count\":2,\"die\":8,\"additionalDice\":[{\"count\":1,\"die\":6}]}";
+        DiseaseDamageRoll deserialized = objectMapper.readValue(mixedDice, DiseaseDamageRoll.class);
+        assertEquals(1, deserialized.additionalDice().size());
+        assertEquals(6, deserialized.additionalDice().getFirst().die());
+        assertEquals(objectMapper.readTree(mixedDice),
+                objectMapper.readTree(objectMapper.writeValueAsString(deserialized)));
+
+        String legacy = "{\"count\":2,\"die\":8}";
+        DiseaseDamageRoll legacyValue = objectMapper.readValue(legacy, DiseaseDamageRoll.class);
+        assertEquals(java.util.List.of(), legacyValue.additionalDice());
+        assertEquals(objectMapper.readTree(legacy),
+                objectMapper.readTree(objectMapper.writeValueAsString(legacyValue)));
+    }
+
+    private void assertDiseaseDamageRollRoundTrip(Integer modifier, String json) throws Exception {
+        DiseaseDamageRoll deserialized = objectMapper.readValue(json, DiseaseDamageRoll.class);
+        assertEquals(modifier, deserialized.modifier());
+        assertEquals(objectMapper.readTree(json),
+                objectMapper.readTree(objectMapper.writeValueAsString(deserialized)));
     }
 
     @Test

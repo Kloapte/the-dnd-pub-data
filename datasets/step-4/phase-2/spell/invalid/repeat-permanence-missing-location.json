@@ -1,0 +1,57 @@
+{
+  "id": "spell:phb:forbiddance",
+  "name": "Forbiddance",
+  "sourceMetadata": {
+    "source": "PHB"
+  },
+  "level": 6,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 120,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "timingAndLifecycles": [
+      {
+        "id": "warding-lifecycle",
+        "owner": "spell",
+        "ends": [
+          {
+            "kind": "effectDispelled"
+          }
+        ],
+        "repeat": {
+          "trigger": {
+            "kind": "condition",
+            "event": "spellIsCastAgain"
+          },
+          "frequency": {
+            "kind": "oncePerDay"
+          },
+          "requiredOccurrences": 365,
+          "continuity": "sourceDefined",
+          "completion": {
+            "resultingDuration": "permanentUntilDispelled",
+            "termination": {
+              "kind": "effectDispelled"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

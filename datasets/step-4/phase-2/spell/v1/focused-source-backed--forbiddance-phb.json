@@ -1,0 +1,100 @@
+{
+  "id": "spell:phb:forbiddance",
+  "name": "Forbiddance",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 243
+  },
+  "level": 6,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "time",
+    "amount": 10,
+    "unit": "minute"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "touch"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true,
+    "material": {
+      "description": "A sprinkling of holy water, rare incense, and powdered ruby worth at least 1,000 gp",
+      "cost": {
+        "amount": 1000,
+        "unit": "gold-pieces",
+        "comparison": "atLeast"
+      }
+    }
+  },
+  "duration": {
+    "kind": "timed",
+    "amount": 1,
+    "unit": "day"
+  },
+  "ritual": true,
+  "mechanics": {
+    "spatial": {
+      "areas": [
+        {
+          "id": "forbiddance-area",
+          "geometry": {
+            "kind": "floorArea",
+            "area": {
+              "kind": "bounded",
+              "maximum": 40000,
+              "unit": "square-feet"
+            },
+            "height": {
+              "amount": 30,
+              "unit": "feet"
+            }
+          }
+        }
+      ]
+    },
+    "timingAndLifecycles": [
+      {
+        "id": "forbiddance-ward-lifecycle",
+        "owner": "spell",
+        "ends": [
+          {
+            "kind": "effectDispelled"
+          }
+        ],
+        "repeat": {
+          "trigger": {
+            "kind": "condition",
+            "event": "spellIsCastAgain"
+          },
+          "frequency": {
+            "kind": "oncePerDay"
+          },
+          "requiredPeriod": {
+            "amount": 30,
+            "unit": "days"
+          },
+          "locationConstraint": "sameLocation",
+          "continuity": "sourceDefined",
+          "completion": {
+            "resultingDuration": "permanentUntilDispelled",
+            "termination": {
+              "kind": "effectDispelled"
+            },
+            "resourceCost": {
+              "kind": "consumption",
+              "resource": "materialComponent",
+              "amount": {
+                "amount": 1000,
+                "unit": "gold-pieces"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

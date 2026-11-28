@@ -1,0 +1,55 @@
+{
+  "id": "spell:test:damage-roll-noninteger-modifier",
+  "name": "Synthetic schema test: damage-roll-noninteger-modifier",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "level": 3,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 60,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "effects": [
+      {
+        "id": "damage",
+        "outcomes": [
+          {
+            "result": "always",
+            "effects": [
+              {
+                "kind": "damage",
+                "roll": {
+                  "kind": "DAMAGE_ROLL",
+                  "damageTypes": [
+                    "necrotic"
+                  ],
+                  "base": {
+                    "kind": "DICE",
+                    "count": 7,
+                    "die": "d8",
+                    "modifier": 30.5
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

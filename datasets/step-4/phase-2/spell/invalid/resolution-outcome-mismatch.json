@@ -1,0 +1,157 @@
+{
+  "id": "spell:phb:fireball",
+  "name": "Fireball",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 241
+  },
+  "level": 3,
+  "school": "evocation",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 150,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true,
+    "material": {
+      "description": "A tiny ball of bat guano and sulfur"
+    }
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "targeting": [
+      {
+        "id": "creatures-in-blast",
+        "kind": "creaturesInArea",
+        "area": {
+          "ref": "blast-area"
+        }
+      }
+    ],
+    "spatial": {
+      "areas": [
+        {
+          "id": "blast-area",
+          "geometry": {
+            "shape": "sphere",
+            "dimensions": {
+              "radius": {
+                "amount": 20,
+                "unit": "feet"
+              }
+            },
+            "origin": "pointWithinRange",
+            "placement": "centered",
+            "propagation": [
+              "aroundCorners"
+            ]
+          }
+        }
+      ]
+    },
+    "effects": [
+      {
+        "id": "blast-damage",
+        "targeting": {
+          "ref": "creatures-in-blast"
+        },
+        "resolution": {
+          "kind": "savingThrow",
+          "ability": "dexterity",
+          "dc": {
+            "kind": "spellSaveDC"
+          }
+        },
+        "outcomes": [
+          {
+            "result": "hit",
+            "effects": [
+              {
+                "kind": "damage",
+                "amountAdjustment": "half",
+                "roll": {
+                  "kind": "DAMAGE_ROLL",
+                  "damageTypes": [
+                    "fire"
+                  ],
+                  "base": {
+                    "kind": "DICE",
+                    "count": 8,
+                    "die": "d6"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "result": "failure",
+            "effects": [
+              {
+                "kind": "damage",
+                "roll": {
+                  "kind": "DAMAGE_ROLL",
+                  "damageTypes": [
+                    "fire"
+                  ],
+                  "base": {
+                    "kind": "DICE",
+                    "count": 8,
+                    "die": "d6"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ignite-flammable-objects",
+        "targeting": {
+          "kind": "objectsInArea",
+          "area": {
+            "ref": "blast-area"
+          },
+          "objectRequirements": [
+            "flammable",
+            "notWorn",
+            "notCarried"
+          ]
+        },
+        "outcomes": [
+          {
+            "result": "always",
+            "effects": [
+              {
+                "kind": "objectChange",
+                "operation": "ignite"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "scalingAndResources": [
+      {
+        "kind": "upcastMagnitude",
+        "effectRef": "blast-damage",
+        "thresholdSlotLevel": 3,
+        "increment": {
+          "kind": "dice",
+          "count": 1,
+          "die": "d6",
+          "unit": "hit-points"
+        }
+      }
+    ]
+  }
+}

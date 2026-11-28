@@ -1,0 +1,69 @@
+{
+  "id": "spell:phb:hallow",
+  "name": "Hallow",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 249
+  },
+  "level": 5,
+  "school": "evocation",
+  "castingTime": {
+    "kind": "time",
+    "amount": 24,
+    "unit": "hour"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "touch"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true,
+    "material": {
+      "description": "herbs, oils, and incense",
+      "consumed": true
+    }
+  },
+  "duration": {
+    "kind": "permanent",
+    "ends": [
+      "dispelled"
+    ]
+  },
+  "mechanics": {
+    "effects": [
+      {
+        "id": "hallow-dm-provided-option",
+        "kind": "mechanicSelection",
+        "candidateCategory": "effect",
+        "candidates": [
+          {
+            "kind": "sourceDefinedAlternative",
+            "category": "effect",
+            "provider": "DM"
+          }
+        ],
+        "cardinality": "one",
+        "actor": "sourceDefined",
+        "selectionTiming": "casting",
+        "lifecycleRef": {
+          "ref": "hallow-lifecycle"
+        },
+        "activation": "onlySelectedCandidates"
+      }
+    ],
+    "timingAndLifecycles": [
+      {
+        "id": "hallow-lifecycle",
+        "owner": "spell",
+        "ends": [
+          {
+            "kind": "effectDispelled"
+          }
+        ]
+      }
+    ]
+  }
+}

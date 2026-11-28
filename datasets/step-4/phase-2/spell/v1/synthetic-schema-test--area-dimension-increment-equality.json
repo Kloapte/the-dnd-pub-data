@@ -1,0 +1,111 @@
+{
+  "id": "spell:test:area-dimension-increment-equality",
+  "name": "Synthetic area dimension increment equality",
+  "sourceMetadata": {
+    "source": "TEST",
+    "page": 1
+  },
+  "level": 4,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "time",
+    "amount": 10,
+    "unit": "minute"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 120,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true,
+    "material": {
+      "description": "A thin sheet of lead"
+    }
+  },
+  "duration": {
+    "kind": "timed",
+    "amount": 24,
+    "unit": "hour"
+  },
+  "mechanics": {
+    "targeting": [
+      {
+        "id": "protected-creatures",
+        "kind": "creaturesInArea",
+        "area": {
+          "ref": "sanctum-area"
+        }
+      }
+    ],
+    "spatial": {
+      "areas": [
+        {
+          "id": "sanctum-area",
+          "geometry": {
+            "shape": "cube",
+            "dimensions": {
+              "length": {
+                "kind": "boundedChoice",
+                "minimum": 5,
+                "maximum": 9,
+                "unit": "feet",
+                "selectionTiming": "casting",
+                "increment": 2
+              },
+              "width": {
+                "kind": "boundedChoice",
+                "minimum": 6,
+                "maximum": 10,
+                "unit": "feet",
+                "selectionTiming": "casting",
+                "increment": 1
+              },
+              "height": {
+                "amount": 9,
+                "unit": "feet"
+              }
+            },
+            "origin": "pointWithinRange",
+            "dimensionConstraints": [
+              {
+                "kind": "equal",
+                "dimensions": [
+                  "length",
+                  "width",
+                  "height"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "interactionPolicies": [
+      {
+        "id": "divination-targeting-ward",
+        "kind": "divinationWard",
+        "operation": "preventDivinationTargeting",
+        "targeting": {
+          "ref": "protected-creatures"
+        },
+        "affectedSpellSchool": "divination"
+      },
+      {
+        "id": "divination-sensor-ward",
+        "kind": "divinationWard",
+        "operation": "blockRemoteSensing",
+        "area": {
+          "ref": "sanctum-area"
+        },
+        "sensorRestrictions": [
+          "cannotAppearInsideArea"
+        ]
+      }
+    ]
+  }
+}

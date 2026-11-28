@@ -1,0 +1,176 @@
+{
+  "id": "spell:xge:chaos-bolt",
+  "name": "Chaos Bolt",
+  "sourceMetadata": {
+    "source": "XGE",
+    "page": 151
+  },
+  "level": 1,
+  "school": "evocation",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 120,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "targeting": [
+      {
+        "id": "initial-target",
+        "kind": "creature",
+        "count": {
+          "minimum": 1,
+          "maximum": 1
+        }
+      }
+    ],
+    "resolutions": [
+      {
+        "id": "ranged-spell-attack",
+        "kind": "attackRoll",
+        "attackType": "rangedSpell",
+        "target": "creature"
+      }
+    ],
+    "effects": [
+      {
+        "id": "chaos-attack",
+        "targeting": {
+          "ref": "initial-target"
+        },
+        "resolution": {
+          "ref": "ranged-spell-attack"
+        },
+        "outcomes": [
+          {
+            "result": "hit",
+            "effects": [
+              {
+                "kind": "damage",
+                "roll": {
+                  "kind": "DAMAGE_ROLL",
+                  "damageTypes": [
+                    "acid",
+                    "cold",
+                    "fire",
+                    "force",
+                    "lightning",
+                    "poison",
+                    "psychic",
+                    "thunder"
+                  ],
+                  "base": {
+                    "kind": "DICE",
+                    "count": 2,
+                    "die": "d8"
+                  },
+                  "additionalDice": [
+                    {
+                      "count": 1,
+                      "die": "d6"
+                    }
+                  ]
+                },
+                "damageTypeSelection": {
+                  "id": "chaos-damage-type",
+                  "kind": "selectedDieResult",
+                  "effectRef": "chaos-attack",
+                  "outcome": "hit",
+                  "damagePayloadIndex": 0,
+                  "damageDiceGroup": "base",
+                  "die": "d8",
+                  "selectionCount": 1,
+                  "chooser": "caster",
+                  "table": [
+                    {
+                      "result": 1,
+                      "damageType": "acid"
+                    },
+                    {
+                      "result": 2,
+                      "damageType": "cold"
+                    },
+                    {
+                      "result": 3,
+                      "damageType": "fire"
+                    },
+                    {
+                      "result": 4,
+                      "damageType": "force"
+                    },
+                    {
+                      "result": 5,
+                      "damageType": "lightning"
+                    },
+                    {
+                      "result": 6,
+                      "damageType": "poison"
+                    },
+                    {
+                      "result": 7,
+                      "damageType": "psychic"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "result": "miss"
+          }
+        ]
+      },
+      {
+        "id": "chaos-leap",
+        "kind": "conditionalRepeat",
+        "effectRef": "chaos-attack",
+        "condition": {
+          "kind": "matchingDiceResults",
+          "effectRef": "chaos-attack",
+          "outcome": "hit",
+          "damagePayloadIndex": 0,
+          "damageDiceGroup": "base",
+          "die": "d8",
+          "count": 2
+        },
+        "targetRule": {
+          "kind": "differentCreatureNearPreviousTarget",
+          "distance": {
+            "kind": "distance",
+            "amount": 30,
+            "unit": "feet"
+          },
+          "choice": "caster",
+          "excludePreviouslyTargetedIn": "spellCast"
+        },
+        "repeatResolution": "newAttackAndDamageRoll"
+      }
+    ],
+    "scalingAndResources": [
+      {
+        "kind": "upcastMagnitude",
+        "effectRef": "chaos-attack",
+        "thresholdSlotLevel": 1,
+        "increment": {
+          "kind": "dice",
+          "count": 1,
+          "die": "d6",
+          "unit": "hit-points"
+        },
+        "damageTypeRef": "chaos-damage-type"
+      }
+    ]
+  }
+}

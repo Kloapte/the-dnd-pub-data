@@ -1,0 +1,66 @@
+{
+  "id": "spell:test:accumulating-magnitude-incompatible-effect",
+  "name": "Synthetic schema test: accumulating-magnitude-incompatible-effect",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "level": 3,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 60,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "effects": [
+      {
+        "id": "modifier-effect",
+        "outcomes": [
+          {
+            "result": "always",
+            "effects": [
+              {
+                "kind": "modifier",
+                "targetStatistic": "proficiency",
+                "amount": {
+                  "amount": 1,
+                  "unit": "points"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "scalingAndResources": [
+      {
+        "kind": "accumulatingMagnitude",
+        "effectRef": "modifier-effect",
+        "trigger": {
+          "kind": "turnEvent",
+          "actor": "spell-caster",
+          "event": "turnEnds"
+        },
+        "increment": {
+          "kind": "dice",
+          "count": 1,
+          "die": "d6",
+          "unit": "hit-points"
+        },
+        "activeWhile": "affectedEffectPending"
+      }
+    ]
+  }
+}

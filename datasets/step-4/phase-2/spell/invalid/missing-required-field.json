@@ -1,0 +1,18 @@
+{
+  "id": "spell:phb:invalid-spell",
+  "name": "Invalid Spell",
+  "sourceMetadata": {
+    "source": "PHB"
+  },
+  "level": 1,
+  "school": "evocation",
+  "range": {
+    "kind": "special"
+  },
+  "components": {
+    "verbal": true
+  },
+  "duration": {
+    "kind": "instant"
+  }
+}

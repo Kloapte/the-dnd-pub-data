@@ -1,0 +1,83 @@
+{
+  "id": "spell:test:accumulating-magnitude",
+  "name": "Synthetic schema test: accumulating-magnitude",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "level": 3,
+  "school": "evocation",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 60,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "effects": [
+      {
+        "id": "delayed-damage",
+        "outcomes": [
+          {
+            "result": "always",
+            "effects": [
+              {
+                "kind": "damage",
+                "roll": {
+                  "kind": "DAMAGE_ROLL",
+                  "damageTypes": [
+                    "fire"
+                  ],
+                  "base": {
+                    "kind": "DICE",
+                    "count": 12,
+                    "die": "d6"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "scalingAndResources": [
+      {
+        "kind": "accumulatingMagnitude",
+        "effectRef": "delayed-damage",
+        "trigger": {
+          "kind": "turnEvent",
+          "actor": "spell-caster",
+          "event": "turnEnds"
+        },
+        "increment": {
+          "kind": "dice",
+          "count": 1,
+          "die": "d6",
+          "unit": "hit-points"
+        },
+        "activeWhile": "affectedEffectPending"
+      },
+      {
+        "kind": "upcastMagnitude",
+        "effectRef": "delayed-damage",
+        "thresholdSlotLevel": 3,
+        "increment": {
+          "kind": "dice",
+          "count": 1,
+          "die": "d6",
+          "unit": "hit-points"
+        }
+      }
+    ]
+  }
+}

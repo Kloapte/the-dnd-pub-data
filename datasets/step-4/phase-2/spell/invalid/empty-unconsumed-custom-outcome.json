@@ -1,0 +1,24 @@
+{
+  "id": "spell:test:empty-custom-outcome",
+  "name": "Synthetic schema test: empty custom outcome",
+  "sourceMetadata": { "source": "TEST" },
+  "level": 1,
+  "school": "evocation",
+  "castingTime": { "kind": "action" },
+  "range": { "kind": "point", "distance": { "kind": "distance", "amount": 1, "unit": "feet" } },
+  "components": { "verbal": true },
+  "duration": { "kind": "instant" },
+  "mechanics": {
+    "effects": [
+      {
+        "id": "table-effect",
+        "resolution": {
+          "kind": "table",
+          "id": "table-resolution",
+          "table": [{ "id": "empty-row", "result": "none" }]
+        },
+        "outcomes": [{ "result": "custom", "customOutcomeRef": "empty-row" }]
+      }
+    ]
+  }
+}

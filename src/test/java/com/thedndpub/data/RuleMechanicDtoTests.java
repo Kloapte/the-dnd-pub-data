@@ -65,6 +65,45 @@ class RuleMechanicDtoTests {
     }
 
     @Test
+    void diceDamageBaseRoundTripsOptionalSignedModifier() throws Exception {
+        assertDiceDamageBaseRoundTrip(5, "{\"kind\":\"DICE\",\"count\":2,\"die\":\"d6\",\"modifier\":5}");
+        assertDiceDamageBaseRoundTrip(-3, "{\"kind\":\"DICE\",\"count\":2,\"die\":\"d6\",\"modifier\":-3}");
+        assertDiceDamageBaseRoundTrip(0, "{\"kind\":\"DICE\",\"count\":2,\"die\":\"d6\",\"modifier\":0}");
+
+        String withoutModifier = "{\"kind\":\"DICE\",\"count\":2,\"die\":\"d6\"}";
+        RuleDiceDamageBase deserialized = objectMapper.readValue(withoutModifier, RuleDiceDamageBase.class);
+        assertEquals(null, deserialized.modifier());
+        assertEquals(objectMapper.readTree(withoutModifier),
+                objectMapper.readTree(objectMapper.writeValueAsString(deserialized)));
+    }
+
+    @Test
+    void damageRollRoundTripsAdditionalDiceAndKeepsThemOptional() throws Exception {
+        String mixedDice = "{\"kind\":\"DAMAGE_ROLL\",\"damageTypes\":[\"fire\"],"
+                + "\"base\":{\"kind\":\"DICE\",\"count\":2,\"die\":\"d8\"},"
+                + "\"additionalDice\":[{\"count\":1,\"die\":\"d6\"}]}";
+        RuleDamageRollValue deserialized = objectMapper.readValue(mixedDice, RuleDamageRollValue.class);
+        assertEquals(1, deserialized.additionalDice().size());
+        assertEquals(RuleDamageDie.D6, deserialized.additionalDice().getFirst().die());
+        assertEquals(objectMapper.readTree(mixedDice),
+                objectMapper.readTree(objectMapper.writeValueAsString(deserialized)));
+
+        String legacy = "{\"kind\":\"DAMAGE_ROLL\",\"damageTypes\":[\"fire\"],"
+                + "\"base\":{\"kind\":\"DICE\",\"count\":2,\"die\":\"d8\"}}";
+        RuleDamageRollValue legacyValue = objectMapper.readValue(legacy, RuleDamageRollValue.class);
+        assertEquals(java.util.List.of(), legacyValue.additionalDice());
+        assertEquals(objectMapper.readTree(legacy),
+                objectMapper.readTree(objectMapper.writeValueAsString(legacyValue)));
+    }
+
+    private void assertDiceDamageBaseRoundTrip(Integer modifier, String json) throws Exception {
+        RuleDiceDamageBase deserialized = objectMapper.readValue(json, RuleDiceDamageBase.class);
+        assertEquals(modifier, deserialized.modifier());
+        assertEquals(objectMapper.readTree(json),
+                objectMapper.readTree(objectMapper.writeValueAsString(deserialized)));
+    }
+
+    @Test
     void usesConcreteDtosForEachCanonicalSubtypeGroup() throws Exception {
         RuleRecord[] rules;
         try (InputStream input = rulesDataset.getInputStream()) {

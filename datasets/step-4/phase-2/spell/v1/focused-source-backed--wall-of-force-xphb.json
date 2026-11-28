@@ -1,0 +1,76 @@
+{
+  "id": "spell:xphb:wall-of-force",
+  "name": "Wall of Force",
+  "sourceMetadata": {
+    "source": "XPHB",
+    "page": 338
+  },
+  "level": 5,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 120,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true,
+    "material": {
+      "description": "A shard of glass"
+    }
+  },
+  "duration": {
+    "kind": "timed",
+    "amount": 10,
+    "unit": "minute",
+    "concentration": true
+  },
+  "mechanics": {
+    "spatial": {
+      "areas": [
+        {
+          "id": "force-wall-area",
+          "geometry": {
+            "shape": "sphere",
+            "dimensions": {
+              "radius": {
+                "amount": 10,
+                "unit": "feet"
+              }
+            },
+            "origin": "pointWithinRange",
+            "placement": "centered"
+          }
+        }
+      ]
+    },
+    "interactionPolicies": [
+      {
+        "id": "force-wall-passage",
+        "kind": "barrier",
+        "operation": "blockPassage",
+        "area": {
+          "ref": "force-wall-area"
+        },
+        "crossingRules": [
+          {
+            "interaction": "creaturePassage",
+            "direction": "both",
+            "outcome": "blocked"
+          },
+          {
+            "interaction": "objectPassage",
+            "direction": "both",
+            "outcome": "blocked"
+          }
+        ]
+      }
+    ]
+  }
+}

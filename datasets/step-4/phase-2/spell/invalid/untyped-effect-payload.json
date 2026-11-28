@@ -1,0 +1,40 @@
+{
+  "id": "spell:phb:invalid-payload",
+  "name": "Invalid Payload",
+  "sourceMetadata": {
+    "source": "PHB"
+  },
+  "level": 1,
+  "school": "evocation",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "special"
+  },
+  "components": {
+    "verbal": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "effects": [
+      {
+        "outcomes": [
+          {
+            "result": "always",
+            "effects": [
+              {
+                "kind": "damage",
+                "payload": {
+                  "text": "untyped effect"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

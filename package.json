@@ -5,7 +5,9 @@
     "sync:core-rules:phase3-registers": "node tools/scripts/step-2/sync-phase-3-source-registers.cjs",
     "aggregate:core-rules": "node tools/scripts/step-2/aggregate-core-rules-resources.cjs",
     "generate:core-rules-reference-index": "node tools/scripts/step-2/generate-core-rules-reference-identities.cjs",
-    "validate:core-rules": "node tools/scripts/step-2/validate-core-rules.cjs"
+    "validate:core-rules": "node tools/scripts/step-2/validate-core-rules.cjs",
+    "validate:spell-schema": "node tools/scripts/step-4/validate-spell-schema.cjs",
+    "validate:spell-phase3": "node tools/scripts/step-4/validate-spell-schema.cjs --phase3"
   },
   "devDependencies": {
     "ajv": "8.17.1"

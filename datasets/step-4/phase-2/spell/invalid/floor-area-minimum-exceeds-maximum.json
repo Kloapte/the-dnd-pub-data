@@ -1,0 +1,48 @@
+{
+  "id": "spell:test:floor-area-minimum-exceeds-maximum",
+  "name": "Synthetic schema test: floor-area-minimum-exceeds-maximum",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "level": 3,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 60,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "spatial": {
+      "areas": [
+        {
+          "id": "area",
+          "geometry": {
+            "kind": "floorArea",
+            "area": {
+              "kind": "bounded",
+              "minimum": 50000,
+              "maximum": 40000,
+              "unit": "square-feet"
+            },
+            "height": {
+              "amount": 30,
+              "unit": "feet"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

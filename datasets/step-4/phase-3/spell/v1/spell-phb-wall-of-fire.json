@@ -1,0 +1,284 @@
+{
+  "id": "spell:phb:wall-of-fire",
+  "name": "Wall of Fire",
+  "sourceMetadata": {
+    "source": "PHB",
+    "page": 285,
+    "flags": {
+      "srd": true,
+      "basicRules": true
+    },
+    "reprintedAs": [
+      {
+        "targetType": "spell",
+        "id": "spell:xphb:wall-of-fire"
+      }
+    ]
+  },
+  "level": 4,
+  "school": "evocation",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 120,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true,
+    "material": {
+      "description": "A small piece of phosphorus"
+    }
+  },
+  "duration": {
+    "kind": "timed",
+    "amount": 1,
+    "unit": "minute",
+    "concentration": true
+  },
+  "mechanics": {
+    "targeting": [
+      {
+        "id": "creatures-in-wall",
+        "kind": "creaturesInArea",
+        "area": {
+          "ref": "wall-area"
+        }
+      }
+    ],
+    "spatial": {
+      "areas": [
+        {
+          "id": "wall-area",
+          "geometry": {
+            "kind": "choice",
+            "selectionTiming": "casting",
+            "options": [
+              {
+                "id": "straight-wall",
+                "geometry": {
+                  "shape": "line",
+                  "dimensions": {
+                    "length": {
+                      "amount": 60,
+                      "unit": "feet",
+                      "comparison": "atMost"
+                    },
+                    "height": {
+                      "amount": 20,
+                      "unit": "feet"
+                    },
+                    "thickness": {
+                      "amount": 1,
+                      "unit": "feet"
+                    }
+                  },
+                  "origin": "pointWithinRange",
+                  "placement": "restsOnSurface"
+                }
+              },
+              {
+                "id": "ring-wall",
+                "geometry": {
+                  "shape": "ring",
+                  "dimensions": {
+                    "diameter": {
+                      "amount": 20,
+                      "unit": "feet",
+                      "comparison": "atMost"
+                    },
+                    "height": {
+                      "amount": 20,
+                      "unit": "feet"
+                    },
+                    "thickness": {
+                      "amount": 1,
+                      "unit": "feet"
+                    }
+                  },
+                  "origin": "pointWithinRange",
+                  "placement": "restsOnSurface"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "triggers": [
+        {
+          "id": "wall-appears",
+          "trigger": {
+            "kind": "onManifestation"
+          }
+        },
+        {
+          "id": "wall-exposure",
+          "trigger": {
+            "kind": "anyOf",
+            "triggers": [
+              {
+                "kind": "spatialEvent",
+                "areaRef": "wall-area",
+                "event": "enters",
+                "frequency": {
+                  "kind": "oncePerTurn"
+                }
+              },
+              {
+                "kind": "spatialEvent",
+                "areaRef": "wall-area",
+                "event": "endsTurnWithin",
+                "within": {
+                  "amount": 10,
+                  "unit": "feet"
+                },
+                "side": "selectedSide",
+                "sideSelectionTiming": "casting"
+              },
+              {
+                "kind": "spatialEvent",
+                "areaRef": "wall-area",
+                "event": "endsTurnWithin",
+                "side": "inside"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "resolutions": [
+      {
+        "id": "wall-dexterity-save",
+        "kind": "savingThrow",
+        "ability": "dexterity",
+        "dc": {
+          "kind": "spellSaveDC"
+        }
+      }
+    ],
+    "effects": [
+      {
+        "id": "manifestation-damage",
+        "targeting": {
+          "ref": "creatures-in-wall"
+        },
+        "trigger": {
+          "ref": "wall-appears"
+        },
+        "resolution": {
+          "ref": "wall-dexterity-save"
+        },
+        "outcomes": [
+          {
+            "result": "success",
+            "effects": [
+              {
+                "kind": "damage",
+                "amountAdjustment": "half",
+                "roll": {
+                  "kind": "DAMAGE_ROLL",
+                  "damageTypes": [
+                    "fire"
+                  ],
+                  "base": {
+                    "kind": "DICE",
+                    "count": 5,
+                    "die": "d8"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "result": "failure",
+            "effects": [
+              {
+                "kind": "damage",
+                "roll": {
+                  "kind": "DAMAGE_ROLL",
+                  "damageTypes": [
+                    "fire"
+                  ],
+                  "base": {
+                    "kind": "DICE",
+                    "count": 5,
+                    "die": "d8"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "persistent-wall-damage",
+        "targeting": {
+          "kind": "creature"
+        },
+        "trigger": {
+          "ref": "wall-exposure"
+        },
+        "outcomes": [
+          {
+            "result": "always",
+            "effects": [
+              {
+                "kind": "damage",
+                "roll": {
+                  "kind": "DAMAGE_ROLL",
+                  "damageTypes": [
+                    "fire"
+                  ],
+                  "base": {
+                    "kind": "DICE",
+                    "count": 5,
+                    "die": "d8"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "scalingAndResources": [
+      {
+        "kind": "upcastMagnitude",
+        "effectRef": "persistent-wall-damage",
+        "thresholdSlotLevel": 4,
+        "increment": {
+          "kind": "dice",
+          "count": 1,
+          "die": "d8",
+          "unit": "hit-points"
+        }
+      },
+      {
+        "kind": "upcastMagnitude",
+        "effectRef": "manifestation-damage",
+        "thresholdSlotLevel": 4,
+        "increment": {
+          "kind": "dice",
+          "count": 1,
+          "die": "d8",
+          "unit": "hit-points"
+        }
+      }
+    ],
+    "interactionPolicies": [
+      {
+        "id": "wall-barrier",
+        "kind": "barrier",
+        "operation": "obscureVision",
+        "area": {
+          "ref": "wall-area"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "spell:test:entity-control-permanent-with-termination",
+  "name": "Synthetic schema test: entity-control-permanent-with-termination",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "level": 3,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 60,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "entityProcedures": [
+      {
+        "id": "entity-procedure",
+        "kind": "create",
+        "entity": {
+          "identity": "spellCreated"
+        },
+        "control": [
+          {
+            "kind": "entityControl",
+            "controlType": "command",
+            "duration": {
+              "kind": "permanent",
+              "ends": [
+                {
+                  "kind": "sourceDefined"
+                }
+              ]
+            }
+          }
+        ],
+        "lifecycle": {
+          "id": "life",
+          "owner": "createdEntity",
+          "ends": [
+            {
+              "kind": "sourceDefined"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

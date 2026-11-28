@@ -1,0 +1,46 @@
+{
+  "id": "spell:test:floor-area-bounded-without-bounds",
+  "name": "Synthetic schema test: floor-area-bounded-without-bounds",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "level": 3,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 60,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "spatial": {
+      "areas": [
+        {
+          "id": "area",
+          "geometry": {
+            "kind": "floorArea",
+            "area": {
+              "kind": "bounded",
+              "unit": "square-feet"
+            },
+            "height": {
+              "amount": 30,
+              "unit": "feet"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

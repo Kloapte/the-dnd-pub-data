@@ -1,0 +1,127 @@
+{
+  "id": "spell:xphb:wind-wall",
+  "name": "Wind Wall",
+  "sourceMetadata": {
+    "source": "XPHB",
+    "page": 341
+  },
+  "level": 3,
+  "school": "evocation",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 120,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true,
+    "somatic": true,
+    "material": {
+      "description": "A fan and a feather"
+    }
+  },
+  "duration": {
+    "kind": "timed",
+    "amount": 1,
+    "unit": "minute",
+    "concentration": true
+  },
+  "mechanics": {
+    "spatial": {
+      "areas": [
+        {
+          "id": "wind-wall-area",
+          "geometry": {
+            "shape": "line",
+            "dimensions": {
+              "length": {
+                "amount": 50,
+                "unit": "feet",
+                "comparison": "atMost"
+              },
+              "height": {
+                "amount": 15,
+                "unit": "feet",
+                "comparison": "atMost"
+              },
+              "thickness": {
+                "amount": 1,
+                "unit": "feet",
+                "comparison": "atMost"
+              }
+            },
+            "origin": "pointWithinRange",
+            "placement": "restsOnSurface",
+            "orientation": "casterDirected"
+          }
+        }
+      ]
+    },
+    "interactionPolicies": [
+      {
+        "id": "wind-wall-crossing-policy",
+        "kind": "barrier",
+        "operation": "blockPassage",
+        "area": {
+          "ref": "wind-wall-area"
+        },
+        "crossingRules": [
+          {
+            "interaction": "creaturePassage",
+            "direction": "both",
+            "eligibility": [
+              {
+                "kind": "size",
+                "size": "small",
+                "comparison": "atMost"
+              },
+              {
+                "kind": "movementMode",
+                "mode": "flying"
+              }
+            ],
+            "eligibilityMode": "allOf",
+            "crossingMethod": "physical",
+            "outcome": "blocked"
+          },
+          {
+            "interaction": "creaturePassage",
+            "direction": "both",
+            "eligibility": [
+              {
+                "kind": "creatureForm",
+                "form": "gaseousForm"
+              }
+            ],
+            "eligibilityMode": "anyOf",
+            "crossingMethod": "physical",
+            "outcome": "blocked"
+          },
+          {
+            "interaction": "objectPassage",
+            "direction": "both",
+            "crossingMethod": "physical",
+            "outcome": "blocked"
+          },
+          {
+            "interaction": "rangedAttack",
+            "direction": "both",
+            "projectileClass": "ordinaryProjectile",
+            "outcome": "automaticMiss"
+          },
+          {
+            "interaction": "rangedAttack",
+            "direction": "both",
+            "projectileClass": "giantOrSiegeProjectile",
+            "outcome": "unaffected"
+          }
+        ]
+      }
+    ]
+  }
+}

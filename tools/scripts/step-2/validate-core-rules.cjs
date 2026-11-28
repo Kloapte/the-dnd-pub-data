@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const Ajv2020 = require('ajv/dist/2020').default;
 
-const workspace = path.resolve(__dirname, '../..');
+const workspace = path.resolve(__dirname, '../../..');
 const schemaRoot = path.join(workspace, 'src/main/resources/schemas');
 const coreRulesSchemaFiles = [
     'action.schema.json',
@@ -203,6 +203,40 @@ function canonicalSlug(value) {
     return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-+|-+$/g, '');
+}
+
+function approvedSourceCatalogs() {
+    const sourceRoot = path.join(workspace, 'src/main/resources/data');
+    const spellRoot = path.join(sourceRoot, 'spells');
+    const monsterRoot = path.join(sourceRoot, 'monsters');
+    return {
+        action: [['actions.json', 'action']],
+        rule: [['variantrules.json', 'variantrule']],
+        skill: [['skills.json', 'skill']],
+        condition: [['conditionsdiseases.json', 'condition']],
+        disease: [['conditionsdiseases.json', 'disease']],
+        status: [['conditionsdiseases.json', 'status']],
+        sense: [['senses.json', 'sense']],
+        language: [['languages.json', 'language']],
+        race: [['races.json', 'race']],
+        spell: fs.readdirSync(spellRoot, { recursive: true })
+            .filter(file => file.endsWith('.json'))
+            .map(file => [path.join('spells', file), 'spell']),
+        creature: fs.readdirSync(monsterRoot)
+            .filter(file => file.startsWith('bestiary-') && file.endsWith('.json'))
+            .map(file => [path.join('monsters', file), 'monster'])
+    };
+}
+
+function approvedSourceIdentities(targetType) {
+    const catalogs = approvedSourceCatalogs()[targetType];
+    if (!catalogs) fail(`no approved source catalog for reference target type ${targetType}`);
+    const sourceRoot = path.join(workspace, 'src/main/resources/data');
+    return new Set(catalogs.flatMap(([file, property]) => {
+        const records = readJson(path.join(sourceRoot, file))[property] ?? [];
+        return records.map(record =>
+            `${targetType}:${canonicalSlug(record.source)}:${canonicalSlug(record.name)}`);
+    }));
 }
 
 const sourceConditionIds = new Set(sourceConditionData.condition.map(condition =>
@@ -1046,38 +1080,9 @@ function assertCoreRulesReferenceIdentityIndex(records) {
     };
     records.forEach(visit);
 
-    const sourceFiles = {
-        action: [['actions.json', 'action']],
-        rule: [['variantrules.json', 'variantrule']],
-        skill: [['skills.json', 'skill']],
-        condition: [['conditionsdiseases.json', 'condition']],
-        disease: [['conditionsdiseases.json', 'disease']],
-        status: [['conditionsdiseases.json', 'status']],
-        sense: [['senses.json', 'sense']],
-        language: [['languages.json', 'language']],
-        race: [['races.json', 'race']]
-    };
     const expected = new Set();
     for (const type of targetTypes) {
-        let catalogs = sourceFiles[type];
-        if (type === 'spell') {
-            const directory = path.join(workspace, 'src/main/resources/data/spells');
-            catalogs = fs.readdirSync(directory, { recursive: true })
-                .filter(file => file.endsWith('.json'))
-                .map(file => [path.join('spells', file), 'spell']);
-        } else if (type === 'creature') {
-            const directory = path.join(workspace, 'src/main/resources/data/monsters');
-            catalogs = fs.readdirSync(directory)
-                .filter(file => file.startsWith('bestiary-') && file.endsWith('.json'))
-                .map(file => [path.join('monsters', file), 'monster']);
-        }
-        assert.ok(catalogs, `no pinned source catalog for ${type}`);
-        for (const [file, property] of catalogs) {
-            const recordsInSource = readJson(path.join(workspace, 'src/main/resources/data', file))[property] ?? [];
-            for (const record of recordsInSource) {
-                expected.add(`${type}:${canonicalSlug(record.source)}:${canonicalSlug(record.name)}`);
-            }
-        }
+        for (const identity of approvedSourceIdentities(type)) expected.add(identity);
     }
     const identityIndex = path.join(
         workspace,
@@ -1176,41 +1181,39 @@ function assertNoSourceFallback(entity) {
 
 function validatePhase3Records(schemaFiles) {
     const files = phase3Files();
-    const manifestPath = path.join(workspace, 'reports/step-2/CORE_RULES_PHASE_3_SOURCE_ACCOUNTING.json');
+    const manifestPath = path.join(workspace, 'reports/step-2/phase-3/CORE_RULES_PHASE_3_SOURCE_ACCOUNTING.json');
     const manifest = readJson(manifestPath);
     const canonicalIds = new Set();
     const entities = files.map(file => ({ file, entity: readJson(file) }));
     const outputById = new Map(entities.map(({ entity }) => [entity.id, entity]));
     const sourceIndexes = new Map();
-    const sourceDefinitions = {
-        action: ['actions.json', 'action'],
-        rule: ['variantrules.json', 'variantrule'],
-        skill: ['skills.json', 'skill'],
-        condition: ['conditionsdiseases.json', 'condition'],
-        disease: ['conditionsdiseases.json', 'disease'],
-        status: ['conditionsdiseases.json', 'status'],
-        sense: ['senses.json', 'sense'],
-        language: ['languages.json', 'language'],
-        spell: ['spells/spells-phb.json', 'spell'],
-        creature: ['monsters/bestiary-mm.json', 'monster'],
-        race: ['races.json', 'race']
-    };
     const sourceIds = targetType => {
         if (sourceIndexes.has(targetType)) return sourceIndexes.get(targetType);
-        const [file, property] = sourceDefinitions[targetType] ?? [];
-        if (!file) fail(`no source index for reference target type ${targetType}`);
-        const records = readJson(path.join(workspace, 'src/main/resources/data', file))[property];
-        const ids = new Set(records.map(record =>
-            `${targetType}:${canonicalSlug(record.source)}:${canonicalSlug(record.name)}`));
+        const ids = approvedSourceIdentities(targetType);
         sourceIndexes.set(targetType, ids);
         return ids;
     };
+    const sourceReferenceResolves = (targetType, id) => sourceIds(targetType).has(id);
+    check('source-qualified PHB and XPHB spell references resolve', () => {
+        assert.ok(sourceReferenceResolves('spell', 'spell:phb:heal'));
+        assert.ok(sourceReferenceResolves('spell', 'spell:xphb:heal'));
+    });
+    rejects('nonexistent source-qualified spell reference is rejected', () =>
+        sourceReferenceResolves('spell', 'spell:xphb:spell-that-does-not-exist'));
+    rejects('incorrect edition qualifier is rejected', () =>
+        sourceReferenceResolves('spell', 'spell:xphb:branding-smite'));
+    check('a same-named spell from another edition does not satisfy a reference', () => {
+        assert.ok(sourceReferenceResolves('spell', 'spell:phb:branding-smite'));
+        assert.equal(sourceReferenceResolves('spell', 'spell:xphb:branding-smite'), false);
+    });
+    rejects('out-of-scope source qualifier is rejected', () =>
+        sourceReferenceResolves('spell', 'spell:unapproved-source:heal'));
     const assertSourceReferences = entity => {
         const visit = value => {
             if (Array.isArray(value)) return value.forEach(visit);
             if (!value || typeof value !== 'object') return;
             if (value.targetType && value.id) {
-                assert.ok(sourceIds(value.targetType).has(value.id),
+                assert.ok(sourceReferenceResolves(value.targetType, value.id),
                     `${entity.id}: typed reference does not resolve to a pinned source object: ${value.id}`);
             }
             for (const child of Object.values(value)) visit(child);
@@ -2300,7 +2303,7 @@ function validatePhase5Expansion() {
                 .filter(record => record.model === 'rule')
                 .map(record => [record.canonicalId, record]));
             const p3RuleAccounting = new Map(readJson(path.join(workspace,
-                'reports/step-2/CORE_RULES_PHASE_3_SOURCE_ACCOUNTING.json')).records
+                'reports/step-2/phase-3/CORE_RULES_PHASE_3_SOURCE_ACCOUNTING.json')).records
                 .filter(record => record.model === 'rule')
                 .map(record => [record.canonicalId, record]));
             const documentedGaps = fs.readFileSync(path.join(workspace,
@@ -4670,7 +4673,7 @@ function validatePhase5Expansion() {
         assert.ok(diseases.has('disease:oota:grackle-lung'));
         assert.equal(diseases.has('disease:tftyp:super-tetanus'), false);
         const phase3DiseaseManifest = readJson(path.join(workspace,
-            'reports/step-2/CORE_RULES_PHASE_3_SOURCE_ACCOUNTING.json'));
+            'reports/step-2/phase-3/CORE_RULES_PHASE_3_SOURCE_ACCOUNTING.json'));
         const allDiseaseAccounting = [...phase3DiseaseManifest.records.filter(record => record.model === 'disease'),
             ...manifest.records.filter(record => record.model === 'disease')];
         assert.equal(allDiseaseAccounting.length, 29);
@@ -4952,7 +4955,7 @@ function validatePhase5Expansion() {
         const phbAttack = readJson(path.join(phase3Root, 'action/phb-attack.json'));
         assert.equal(phbAttack.operations.length, 1);
         const phase3Accounting = readJson(path.join(workspace,
-            'reports/step-2/CORE_RULES_PHASE_3_SOURCE_ACCOUNTING.json'));
+            'reports/step-2/phase-3/CORE_RULES_PHASE_3_SOURCE_ACCOUNTING.json'));
         const attackEntry = phase3Accounting.records.find(record => record.canonicalId === 'action:phb:attack')
             .entries[1].classifications;
         assert.ok(attackEntry.some(item => item.classification === 'INTERPRETED'

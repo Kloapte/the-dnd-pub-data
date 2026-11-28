@@ -1,0 +1,59 @@
+{
+  "id": "spell:test:upcast-fixed-area-dimension",
+  "name": "Synthetic schema test: upcast-fixed-area-dimension",
+  "sourceMetadata": {
+    "source": "TEST"
+  },
+  "level": 3,
+  "school": "abjuration",
+  "castingTime": {
+    "kind": "action"
+  },
+  "range": {
+    "kind": "point",
+    "distance": {
+      "kind": "distance",
+      "amount": 60,
+      "unit": "feet"
+    }
+  },
+  "components": {
+    "verbal": true
+  },
+  "duration": {
+    "kind": "instant"
+  },
+  "mechanics": {
+    "spatial": {
+      "areas": [
+        {
+          "id": "fixed-cube",
+          "geometry": {
+            "shape": "cube",
+            "dimensions": {
+              "length": {
+                "amount": 10,
+                "unit": "feet"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "scalingAndResources": [
+      {
+        "kind": "upcastAreaDimension",
+        "areaRef": "fixed-cube",
+        "dimensions": [
+          "length"
+        ],
+        "dimensionPart": "amount",
+        "thresholdSlotLevel": 4,
+        "increment": {
+          "amount": 5,
+          "unit": "feet"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,723 @@
+{
+  "version": 1,
+  "declarations": [
+    {
+      "path": "$.mechanics.effects[*]",
+      "typeByKind": {
+        "orderedEffects": "sequence",
+        "default": "effect",
+        "conditionalRepeat": "conditionalRepeat",
+        "mechanicSelection": "mechanicSelection"
+      }
+    },
+    {
+      "path": "$.mechanics.effects[*].lifecycle",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.effects[*].lifecycle.repeat.completion.resourceCost",
+      "type": "scalingOrResource"
+    },
+    {
+      "path": "$.mechanics.effects[*].lifecycle.repeat.perOccurrenceCost",
+      "type": "scalingOrResource"
+    },
+    {
+      "path": "$.mechanics.effects[*].lifecycle.repeat.resolution",
+      "type": "resolution"
+    },
+    {
+      "path": "$.mechanics.effects[*].outcomes[*].effects[*].damageTypeSelection",
+      "type": "damageTypeSelection"
+    },
+    {
+      "path": "$.mechanics.effects[*].outcomes[*].effects[*].duration",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.effects[*].outcomes[*].effects[*].termination",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.effects[*].resolution",
+      "type": "resolution"
+    },
+    {
+      "path": "$.mechanics.effects[*].resolution.table[*]",
+      "type": "tableOutcome"
+    },
+    {
+      "path": "$.mechanics.effects[*].targeting",
+      "type": "targeting"
+    },
+    {
+      "path": "$.mechanics.effects[*].targeting.area.options[*]",
+      "type": "geometryOption"
+    },
+    {
+      "path": "$.mechanics.entityProcedures[*]",
+      "type": "entityProcedure"
+    },
+    {
+      "path": "$.mechanics.entityProcedures[*].control[*].duration",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.entityProcedures[*].lifecycle",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.entityProcedures[*].lifecycle.repeat.resolution",
+      "type": "resolution"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*]",
+      "typeByKind": {
+        "layeredBarrier": "layeredBarrier",
+        "default": "interactionPolicy",
+        "mechanicSelection": "mechanicSelection"
+      }
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].area.options[*]",
+      "type": "geometryOption"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].lifecycle",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].lifecycle.repeat.resolution",
+      "type": "resolution"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].orderedLayers[*].effects[*]",
+      "type": "effect"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].orderedLayers[*].effects[*].lifecycle",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].orderedLayers[*].effects[*].outcomes[*].effects[*].damageTypeSelection",
+      "type": "damageTypeSelection"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].orderedLayers[*].effects[*].outcomes[*].effects[*].duration",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].orderedLayers[*].effects[*].outcomes[*].effects[*].termination",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].orderedLayers[*].effects[*].resolution",
+      "type": "resolution"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].orderedLayers[*].effects[*].resolution.table[*]",
+      "type": "tableOutcome"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].orderedLayers[*].effects[*].targeting",
+      "type": "targeting"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].targeting.area.options[*]",
+      "type": "geometryOption"
+    },
+    {
+      "path": "$.mechanics.resolutions[*]",
+      "type": "resolution"
+    },
+    {
+      "path": "$.mechanics.resolutions[*].table[*]",
+      "type": "tableOutcome"
+    },
+    {
+      "path": "$.mechanics.scalingAndResources[*]",
+      "type": "scalingOrResource"
+    },
+    {
+      "path": "$.mechanics.spatial.areas[*]",
+      "type": "area"
+    },
+    {
+      "path": "$.mechanics.spatial.areas[*].geometry.options[*]",
+      "type": "geometryOption"
+    },
+    {
+      "path": "$.mechanics.spatial.objects[*]",
+      "type": "spellObjectInstance"
+    },
+    {
+      "path": "$.mechanics.spatial.triggers[*]",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.spatial.triggers[*].trigger.bindings[*]",
+      "type": "eventBinding"
+    },
+    {
+      "path": "$.mechanics.spellDelivery[*]",
+      "type": "spellDelivery"
+    },
+    {
+      "path": "$.mechanics.spellDelivery[*].lifecycle",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.spellDelivery[*].lifecycle.repeat.resolution",
+      "type": "resolution"
+    },
+    {
+      "path": "$.mechanics.targeting[*]",
+      "type": "targeting"
+    },
+    {
+      "path": "$.mechanics.targeting[*].area.options[*]",
+      "type": "geometryOption"
+    },
+    {
+      "path": "$.mechanics.timingAndLifecycles[*]",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.timingAndLifecycles[*].ends[*].effects[*].damageTypeSelection",
+      "type": "damageTypeSelection"
+    },
+    {
+      "path": "$.mechanics.timingAndLifecycles[*].repeat.completion.resourceCost",
+      "type": "scalingOrResource"
+    },
+    {
+      "path": "$.mechanics.timingAndLifecycles[*].repeat.perOccurrenceCost",
+      "type": "scalingOrResource"
+    },
+    {
+      "path": "$.mechanics.timingAndLifecycles[*].repeat.resolution",
+      "type": "resolution"
+    },
+    {
+      "path": "$.range",
+      "type": "area"
+    },
+    {
+      "path": "$.range.geometry.options[*]",
+      "type": "geometryOption"
+    }
+  ],
+  "references": [
+    {
+      "path": "$.mechanics.effects[*].condition.effectRef",
+      "type": "effect"
+    },
+    {
+      "path": "$.mechanics.effects[*].effectRef",
+      "type": "effect"
+    },
+    {
+      "path": "$.mechanics.effects[*].lifecycle.ref",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.effects[*].lifecycle.repeat.completion.resourceCost.trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.effects[*].lifecycle.repeat.perOccurrenceCost.trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.effects[*].lifecycle.repeat.resolution.ref",
+      "type": "resolution"
+    },
+    {
+      "path": "$.mechanics.effects[*].lifecycle.repeat.trigger.areaRef",
+      "type": "area"
+    },
+    {
+      "path": "$.mechanics.effects[*].lifecycle.repeat.trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.effects[*].lifecycle.repeat.trigger.triggers[*].ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.effects[*].outcomes[*].customOutcomeRef",
+      "type": "tableOutcome"
+    },
+    {
+      "path": "$.mechanics.effects[*].outcomes[*].effects[*].damageTypeSelection.effectRef",
+      "type": "effect"
+    },
+    {
+      "path": "$.mechanics.effects[*].outcomes[*].effects[*].duration.ref",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.effects[*].outcomes[*].effects[*].termination.ref",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.effects[*].outcomes[*].optionalActions[*].actorBindingRef",
+      "type": "eventBinding"
+    },
+    {
+      "path": "$.mechanics.effects[*].outcomes[*].optionalActions[*].objectRef",
+      "type": "spellObjectInstance"
+    },
+    {
+      "path": "$.mechanics.effects[*].resolution.ref",
+      "type": "resolution"
+    },
+    {
+      "path": "$.mechanics.effects[*].steps[*].effectRef",
+      "type": "effect"
+    },
+    {
+      "path": "$.mechanics.effects[*].targeting.area.options[*].ref",
+      "type": "area"
+    },
+    {
+      "path": "$.mechanics.effects[*].targeting.area.ref",
+      "type": "area"
+    },
+    {
+      "path": "$.mechanics.effects[*].targeting.ref",
+      "type": "targeting"
+    },
+    {
+      "path": "$.mechanics.effects[*].trigger.areaRef",
+      "type": "area"
+    },
+    {
+      "path": "$.mechanics.effects[*].trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.effects[*].trigger.triggers[*].areaRef",
+      "type": "area"
+    },
+    {
+      "path": "$.mechanics.effects[*].trigger.triggers[*].ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.entityProcedures[*].control[*].duration.ref",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.entityProcedures[*].lifecycle.ref",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.entityProcedures[*].lifecycle.repeat.completion.resourceCost.trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.entityProcedures[*].lifecycle.repeat.perOccurrenceCost.trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.entityProcedures[*].lifecycle.repeat.resolution.ref",
+      "type": "resolution"
+    },
+    {
+      "path": "$.mechanics.entityProcedures[*].lifecycle.repeat.trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.entityProcedures[*].lifecycle.repeat.trigger.triggers[*].ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.entityProcedures[*].subjectBindingRef",
+      "type": "eventBinding"
+    },
+    {
+      "path": "$.mechanics.entityProcedures[*].trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].area.options[*].ref",
+      "type": "area"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].area.ref",
+      "type": "area"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].lifecycle.ref",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].lifecycle.repeat.completion.resourceCost.trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].lifecycle.repeat.perOccurrenceCost.trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].lifecycle.repeat.resolution.ref",
+      "type": "resolution"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].lifecycle.repeat.trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].orderedLayers[*].effects[*].lifecycle.ref",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].orderedLayers[*].effects[*].outcomes[*].effects[*].duration.ref",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].orderedLayers[*].effects[*].outcomes[*].effects[*].termination.ref",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].orderedLayers[*].effects[*].outcomes[*].optionalActions[*].actorBindingRef",
+      "type": "eventBinding"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].orderedLayers[*].effects[*].outcomes[*].optionalActions[*].objectRef",
+      "type": "spellObjectInstance"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].orderedLayers[*].effects[*].resolution.ref",
+      "type": "resolution"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].orderedLayers[*].effects[*].targeting.area.ref",
+      "type": "area"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].orderedLayers[*].effects[*].targeting.ref",
+      "type": "targeting"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].orderedLayers[*].effects[*].trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].targeting.area.options[*].ref",
+      "type": "area"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].targeting.area.ref",
+      "type": "area"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].targeting.ref",
+      "type": "targeting"
+    },
+    {
+      "path": "$.mechanics.scalingAndResources[*].accumulation.trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.scalingAndResources[*].areaRef",
+      "type": "area"
+    },
+    {
+      "path": "$.mechanics.scalingAndResources[*].damageTypeRef",
+      "type": "damageTypeSelection"
+    },
+    {
+      "path": "$.mechanics.scalingAndResources[*].effectRef",
+      "type": "effect"
+    },
+    {
+      "path": "$.mechanics.scalingAndResources[*].resolution.ref",
+      "type": "resolution"
+    },
+    {
+      "path": "$.mechanics.scalingAndResources[*].trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.scalingAndResources[*].uses[*].effectRef",
+      "type": "effect"
+    },
+    {
+      "path": "$.mechanics.scalingAndResources[*].uses[*].trigger.areaRef",
+      "type": "area"
+    },
+    {
+      "path": "$.mechanics.scalingAndResources[*].uses[*].trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.scalingAndResources[*].uses[*].trigger.triggers[*].ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.spatial.areas[*].geometry.origin.objectRef",
+      "type": "spellObjectInstance"
+    },
+    {
+      "path": "$.mechanics.spatial.objects[*].createdByEffectRef",
+      "type": "effect"
+    },
+    {
+      "path": "$.mechanics.spatial.objects[*].lifecycleRef",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.spatial.triggers[*].trigger.areaRef",
+      "type": "area"
+    },
+    {
+      "path": "$.mechanics.spatial.triggers[*].trigger.effectRef",
+      "type": "effect"
+    },
+    {
+      "path": "$.mechanics.spatial.triggers[*].trigger.lifecycleRef",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.spatial.triggers[*].trigger.objectRef",
+      "type": "spellObjectInstance"
+    },
+    {
+      "path": "$.mechanics.spatial.triggers[*].trigger.triggers[*].ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.spellDelivery[*].lifecycle.ref",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.spellDelivery[*].lifecycle.repeat.completion.resourceCost.trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.spellDelivery[*].lifecycle.repeat.perOccurrenceCost.trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.spellDelivery[*].lifecycle.repeat.resolution.ref",
+      "type": "resolution"
+    },
+    {
+      "path": "$.mechanics.spellDelivery[*].lifecycle.repeat.trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.spellDelivery[*].targeting.ref",
+      "type": "targeting"
+    },
+    {
+      "path": "$.mechanics.spellDelivery[*].trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.targeting[*].area.options[*].ref",
+      "type": "area"
+    },
+    {
+      "path": "$.mechanics.targeting[*].area.ref",
+      "type": "area"
+    },
+    {
+      "path": "$.mechanics.targeting[*].bindingRef",
+      "type": "eventBinding"
+    },
+    {
+      "path": "$.mechanics.timingAndLifecycles[*].ends[*].triggerRef",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.timingAndLifecycles[*].repeat.completion.resourceCost.trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.timingAndLifecycles[*].repeat.perOccurrenceCost.trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.timingAndLifecycles[*].repeat.resolution.ref",
+      "type": "resolution"
+    },
+    {
+      "path": "$.mechanics.timingAndLifecycles[*].repeat.trigger.areaRef",
+      "type": "area"
+    },
+    {
+      "path": "$.mechanics.timingAndLifecycles[*].repeat.trigger.ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.timingAndLifecycles[*].repeat.trigger.triggers[*].ref",
+      "type": "trigger"
+    },
+    {
+      "path": "$.mechanics.effects[*].candidates[*].effectRef.ref",
+      "type": "effect"
+    },
+    {
+      "path": "$.mechanics.effects[*].candidates[*].policyRef.ref",
+      "type": "interactionPolicy"
+    },
+    {
+      "path": "$.mechanics.effects[*].lifecycleRef.ref",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].candidates[*].effectRef.ref",
+      "type": "effect"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].candidates[*].policyRef.ref",
+      "type": "interactionPolicy"
+    },
+    {
+      "path": "$.mechanics.interactionPolicies[*].lifecycleRef.ref",
+      "type": "lifecycle"
+    },
+    {
+      "path": "$.mechanics.spatial.areaConstraints[*].areaRef.ref",
+      "type": "area"
+    }
+  ],
+  "schemaSites": [
+    "#/$defs/areaConstraint/properties/areaRef",
+    "#/$defs/areaGeometry/oneOf/2/properties/options/items/properties/id",
+    "#/$defs/areaUse/oneOf/0",
+    "#/$defs/areaUse/oneOf/1",
+    "#/$defs/barrierLayer/properties/effects/items",
+    "#/$defs/castingTime/oneOf/2/properties/trigger",
+    "#/$defs/causalTrigger/oneOf/0/properties/effectRef",
+    "#/$defs/causalTrigger/oneOf/1/properties/effectRef",
+    "#/$defs/causalTrigger/oneOf/2/properties/objectRef",
+    "#/$defs/causalTrigger/oneOf/3/properties/lifecycleRef",
+    "#/$defs/conditionalRepeat/properties/condition/properties/effectRef",
+    "#/$defs/conditionalRepeat/properties/effectRef",
+    "#/$defs/conditionalRepeat/properties/id",
+    "#/$defs/damageTypeSelection/properties/effectRef",
+    "#/$defs/damageTypeSelection/properties/id",
+    "#/$defs/effectApplication/properties/id",
+    "#/$defs/effectApplication/properties/lifecycle",
+    "#/$defs/effectApplication/properties/outcomes/items",
+    "#/$defs/effectApplication/properties/resolution",
+    "#/$defs/effectApplication/properties/targeting",
+    "#/$defs/effectApplication/properties/trigger",
+    "#/$defs/effectOutcome/properties/customOutcomeRef",
+    "#/$defs/effectOutcome/properties/effects/items",
+    "#/$defs/entityControlDuration/oneOf/0",
+    "#/$defs/entityProcedure/oneOf/0/properties/id",
+    "#/$defs/entityProcedure/oneOf/0/properties/lifecycle",
+    "#/$defs/entityProcedure/oneOf/0/properties/subjectBindingRef",
+    "#/$defs/entityProcedure/oneOf/0/properties/trigger",
+    "#/$defs/entityProcedure/oneOf/1/properties/id",
+    "#/$defs/entityProcedure/oneOf/1/properties/lifecycle",
+    "#/$defs/eventBinding/properties/id",
+    "#/$defs/interactionPolicy/oneOf/0/properties/area",
+    "#/$defs/interactionPolicy/oneOf/0/properties/id",
+    "#/$defs/interactionPolicy/oneOf/0/properties/lifecycle",
+    "#/$defs/interactionPolicy/oneOf/0/properties/targeting",
+    "#/$defs/interactionPolicy/oneOf/1/properties/area",
+    "#/$defs/interactionPolicy/oneOf/1/properties/id",
+    "#/$defs/interactionPolicy/oneOf/1/properties/lifecycle",
+    "#/$defs/lifecycle/properties/id",
+    "#/$defs/lifecycle/properties/repeat",
+    "#/$defs/lifecycleUse/oneOf/0",
+    "#/$defs/lifecycleUse/oneOf/1",
+    "#/$defs/linkedEffect/properties/linkedTarget",
+    "#/$defs/linkedEffect/properties/termination",
+    "#/$defs/localReference/properties/ref",
+    "#/$defs/mechanicSelection/properties/candidates/items/oneOf/0/properties/effectRef",
+    "#/$defs/mechanicSelection/properties/candidates/items/oneOf/1/properties/policyRef",
+    "#/$defs/mechanicSelection/properties/id",
+    "#/$defs/mechanicSelection/properties/lifecycleRef",
+    "#/$defs/mechanics/properties/effects/items/oneOf/0",
+    "#/$defs/mechanics/properties/effects/items/oneOf/1",
+    "#/$defs/mechanics/properties/effects/items/oneOf/3",
+    "#/$defs/mechanics/properties/entityProcedures/items",
+    "#/$defs/mechanics/properties/interactionPolicies/items/oneOf/0",
+    "#/$defs/mechanics/properties/interactionPolicies/items/oneOf/1",
+    "#/$defs/mechanics/properties/resolutions/items",
+    "#/$defs/mechanics/properties/scalingAndResources/items/oneOf/0",
+    "#/$defs/mechanics/properties/scalingAndResources/items/oneOf/1",
+    "#/$defs/mechanics/properties/spatial/properties/areas/items/properties/geometry",
+    "#/$defs/mechanics/properties/spatial/properties/areas/items/properties/id",
+    "#/$defs/mechanics/properties/spatial/properties/triggers/items/properties/id",
+    "#/$defs/mechanics/properties/spatial/properties/triggers/items/properties/trigger",
+    "#/$defs/mechanics/properties/spellDelivery/items",
+    "#/$defs/mechanics/properties/targeting/items",
+    "#/$defs/mechanics/properties/timingAndLifecycles/items",
+    "#/$defs/optionalActionPermission/properties/actorBindingRef",
+    "#/$defs/optionalActionPermission/properties/objectRef",
+    "#/$defs/orderedSequence/properties/id",
+    "#/$defs/orderedSequence/properties/steps/items/properties/effectRef",
+    "#/$defs/repeatSchedule/properties/completion/properties/resourceCost",
+    "#/$defs/repeatSchedule/properties/perOccurrenceCost",
+    "#/$defs/repeatSchedule/properties/resolution",
+    "#/$defs/repeatSchedule/properties/trigger",
+    "#/$defs/resolution/oneOf/0/properties/id",
+    "#/$defs/resolution/oneOf/1/properties/id",
+    "#/$defs/resolution/oneOf/2/properties/id",
+    "#/$defs/resolution/oneOf/3/properties/id",
+    "#/$defs/resolution/oneOf/3/properties/table/items",
+    "#/$defs/resolution/oneOf/4/properties/id",
+    "#/$defs/resolutionUse/oneOf/0",
+    "#/$defs/resolutionUse/oneOf/1",
+    "#/$defs/resourceRule/oneOf/0/properties/id",
+    "#/$defs/resourceRule/oneOf/0/properties/trigger",
+    "#/$defs/resourceRule/oneOf/1/properties/accumulation/properties/trigger",
+    "#/$defs/resourceRule/oneOf/1/properties/id",
+    "#/$defs/resourceRule/oneOf/1/properties/uses/items/properties/effectRef",
+    "#/$defs/resourceRule/oneOf/1/properties/uses/items/properties/trigger",
+    "#/$defs/scalingRule/oneOf/0/properties/damageTypeRef",
+    "#/$defs/scalingRule/oneOf/0/properties/effectRef",
+    "#/$defs/scalingRule/oneOf/0/properties/id",
+    "#/$defs/scalingRule/oneOf/1/properties/effectRef",
+    "#/$defs/scalingRule/oneOf/1/properties/id",
+    "#/$defs/scalingRule/oneOf/2/properties/effectRef",
+    "#/$defs/scalingRule/oneOf/2/properties/id",
+    "#/$defs/scalingRule/oneOf/3/properties/effectRef",
+    "#/$defs/scalingRule/oneOf/3/properties/id",
+    "#/$defs/scalingRule/oneOf/3/properties/trigger",
+    "#/$defs/scalingRule/oneOf/4/properties/effectRef",
+    "#/$defs/scalingRule/oneOf/4/properties/id",
+    "#/$defs/scalingRule/oneOf/4/properties/trigger",
+    "#/$defs/scalingRule/oneOf/5/properties/areaRef",
+    "#/$defs/scalingRule/oneOf/5/properties/id",
+    "#/$defs/simpleAreaGeometry/properties/origin/oneOf/1/properties/objectRef",
+    "#/$defs/simpleTrigger/oneOf/1/properties/areaRef",
+    "#/$defs/simpleTriggerUse/oneOf/0",
+    "#/$defs/simpleTriggerUse/oneOf/1",
+    "#/$defs/spellDelivery/properties/id",
+    "#/$defs/spellDelivery/properties/lifecycle",
+    "#/$defs/spellDelivery/properties/targeting",
+    "#/$defs/spellDelivery/properties/trigger",
+    "#/$defs/spellObjectInstance/properties/createdByEffectRef",
+    "#/$defs/spellObjectInstance/properties/id",
+    "#/$defs/spellObjectInstance/properties/lifecycleRef",
+    "#/$defs/spellRange/oneOf/1/properties/geometry",
+    "#/$defs/spellRange/oneOf/1/properties/id",
+    "#/$defs/tableOutcome/properties/effects/items",
+    "#/$defs/tableOutcome/properties/id",
+    "#/$defs/targetSelector/properties/area",
+    "#/$defs/targetSelector/properties/bindingRef",
+    "#/$defs/targetSelector/properties/id",
+    "#/$defs/targetingDefinition/allOf/0",
+    "#/$defs/targetingDefinition/allOf/1/properties/id",
+    "#/$defs/targetingUse/oneOf/0",
+    "#/$defs/targetingUse/oneOf/1",
+    "#/$defs/terminationCondition/oneOf/0/properties/effects/items",
+    "#/$defs/terminationCondition/oneOf/1/properties/failureEffects/items",
+    "#/$defs/terminationCondition/oneOf/1/properties/successEffects/items",
+    "#/$defs/terminationCondition/oneOf/2/properties/triggerRef",
+    "#/$defs/trigger/oneOf/0",
+    "#/$defs/trigger/oneOf/2/properties/triggers/items",
+    "#/$defs/triggerUse/oneOf/0",
+    "#/$defs/triggerUse/oneOf/1/properties/triggers/items",
+    "#/properties/range"
+  ]
+}

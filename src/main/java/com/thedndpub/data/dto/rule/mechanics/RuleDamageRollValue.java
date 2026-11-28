@@ -6,8 +6,9 @@ import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public record RuleDamageRollValue(String kind, List<RuleDamageType> damageTypes, RuleDamageRollBase base,
-        String abilityModifier) {
+        List<RuleAdditionalDamageDice> additionalDice, String abilityModifier) {
     public RuleDamageRollValue {
         damageTypes = damageTypes == null ? List.of() : List.copyOf(damageTypes);
+        additionalDice = additionalDice == null ? List.of() : List.copyOf(additionalDice);
     }
 }
